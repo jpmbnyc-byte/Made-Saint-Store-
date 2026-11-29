@@ -11,7 +11,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function GET(req: NextRequest) {
   const rows = await listReservations();
-  const body: Record<string, unknown> = { ...tally(rows), threshold: CAMPAIGN.threshold, status: campaignStatus(), payments: stripeEnabled() ? "stripe" : "mock" };
+  const body: Record<string, unknown> = { ...tally(rows), threshold: CAMPAIGN.threshold, status: campaignStatus(), payments: stripeEnabled() && process.env.LEGACY_CHECKOUT_ENABLED === "1" ? "stripe" : "mock" };
   if (isAdmin(req.nextUrl.searchParams.get("token"))) body.reservations = rows;
   return NextResponse.json(body);
 }
@@ -37,6 +37,11 @@ export async function POST(req: NextRequest) {
 
   if (!SIZES.includes(input.size as (typeof SIZES)[number])) return NextResponse.json({ error: "Choose a size." }, { status: 400 });
 
+  // Legacy products require an individually confirmed quotation; no direct payment until production is approved.
+  if (process.env.LEGACY_CHECKOUT_ENABLED !== "1") {
+    const r = await createReservation({ kind: "waitlist", productId: product.id, size: input.size, email, name, note, amountUsd: 0, status: "reserved" });
+    return NextResponse.json({ ok: true, mode: "enquiry", id: r.id, redirect: `/shop/confirmed?r=${r.id}&product=${encodeURIComponent(product.id)}&size=${encodeURIComponent(input.size ?? "")}` });
+  }
   const amountUsd = product.usd * CAMPAIGN.depositShare;
 
   if (!stripeEnabled()) {

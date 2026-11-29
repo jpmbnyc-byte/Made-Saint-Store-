@@ -57,7 +57,7 @@ function mutate<T>(fn: (rows: Reservation[]) => T | Promise<T>): Promise<T> {
   return run;
 }
 
-export const counts = (r: Reservation) => r.kind === "preorder" && (r.status === "paid" || r.status === "reserved");
+export const counts = (r: Reservation) => r.kind === "preorder" && r.status === "paid";
 
 function nextNumber(rows: Reservation[], productId: string) {
   return rows.filter((r) => r.productId === productId && r.number).reduce((m, r) => Math.max(m, r.number ?? 0), 0) + 1;

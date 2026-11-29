@@ -3,19 +3,19 @@ export const ORDER_STEPS = [
     n: "1",
     when: "Now",
     title: "Choose",
-    body: "Pick a colourway and a preferred size.",
+    body: "Choose a colourway and preferred fit.",
   },
   {
     n: "2",
     when: "Enquire",
     title: "Send",
-    body: "Send your preferred style, size and colour. We will confirm availability, price and delivery before you order.",
+    body: "We confirm availability, fit, total price, estimated delivery and applicable terms before payment.",
   },
   {
     n: "3",
     when: "Quotation",
     title: "Confirm",
-    body: "Delivery is confirmed with your quotation.",
+    body: "Production begins after order confirmation.",
   },
 ] as const;
 

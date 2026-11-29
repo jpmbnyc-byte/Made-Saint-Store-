@@ -3,7 +3,7 @@ import { ShopFooter } from "@/components/shop/chrome";
 import { Mast } from "@/components/house/mast";
 import { EditorialHero } from "@/components/house/editorial-hero";
 import { HomeSignature } from "@/components/house/home-signature";
-import { Range1213 } from "@/components/house/range-1213";
+import Link from "next/link";
 import { WardrobeChapter } from "@/components/house/wardrobe-chapter";
 import { HomeArchive } from "@/components/house/home-archive";
 import { TheHouse } from "@/components/house/the-house";
@@ -34,7 +34,7 @@ export default function Home() {
       <Mast />
       <EditorialHero />
       <HomeSignature />
-      <Range1213 />
+      <section className="mx-auto max-w-[1100px] px-5 py-16 md:px-8"><p className="text-xs uppercase tracking-[.2em]">The Collection</p><h2 className="mt-4 font-serif text-5xl">In your own measure.</h2><p className="mt-4 max-w-lg">Considered footwear, trousers and layers for everyday life.</p><div className="mt-8 flex flex-wrap gap-5"><Link href="/collection" className="border-b pb-2">Explore the collection</Link><Link href="/collection#trousers" className="border-b pb-2">Trousers</Link><Link href="/collection#footwear" className="border-b pb-2">Footwear</Link></div></section>
       <WardrobeChapter />
       <HomeArchive />
       <TheHouse />

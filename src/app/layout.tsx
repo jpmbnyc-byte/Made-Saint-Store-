@@ -27,11 +27,11 @@ export const metadata: Metadata = {
     template: "%s · MADE SAiNT",
   },
   description:
-    "Explore MADE SAiNT footwear, clothing and accessories. Discover the 1101 runner and enquire about a private wardrobe.",
+    "Explore MADE SAiNT footwear, clothing and accessories. Explore the collection and Private Wardrobe.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "MADE SAiNT",
-    description: "Once sinner. Made Saint. Explore the 1101 and enquire about a private wardrobe.",
+    description: "Once sinner. Made Saint. Considered pieces, made to order.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "MADE SAiNT" }],
   },
   twitter: {

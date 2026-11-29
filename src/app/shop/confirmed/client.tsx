@@ -31,8 +31,8 @@ export function ConfirmedClient() {
     );
   }
 
-  const shown = product ?? productById("ms-runner-chalk-navy");
-  const paid = Boolean(params.get("session_id"));
+  const shown = product;
+  const paymentPending = Boolean(params.get("session_id"));
 
   return (
     <div className="min-h-screen bg-[#f6f4ef] text-[#1c1a17]">
@@ -45,14 +45,14 @@ export function ConfirmedClient() {
             </div>
           )}
           <div>
-            <p className="text-sm text-[#1c1a17]/60">{paid ? "Paid reservation" : "Enquiry received"}</p>
-            <h1 className="mt-4 font-serif text-5xl leading-[1.02] md:text-6xl">{paid ? "Thank you" : "Enquiry received."}</h1>
+            <p className="text-sm text-[#1c1a17]/60">{paymentPending ? "Payment verification pending" : "Enquiry received"}</p>
+            <h1 className="mt-4 font-serif text-5xl leading-[1.02] md:text-6xl">{paymentPending ? "Thank you" : "Enquiry received."}</h1>
             <dl className="mt-8 divide-y divide-[#1c1a17]/12 border-y border-[#1c1a17]/12 text-sm">
               {[
                 ["Colourway", shown?.name ?? "Runner"],
                 ["Size", size ? `US ${size}` : "As selected"],
                 ["Reference", id || "We will confirm by email"],
-                ["Payment", paid ? "Charged at checkout" : "None taken"],
+                ["Payment", paymentPending ? "Awaiting verification" : "No payment confirmed"],
                 ["Status", shown ? offerLine(shown.series) : "Recorded"],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-6 py-3">
@@ -62,8 +62,8 @@ export function ConfirmedClient() {
               ))}
             </dl>
             <p className="mt-6 text-sm leading-relaxed text-[#1c1a17]/70">
-              {paid
-                ? `${shown ? offerLine(shown.series) : "The paid reservation is recorded."} You may withdraw before the pair is started.`
+              {paymentPending
+                ? "Payment is not confirmed on this page. Please refer to your verified receipt or contact Client Services."
                 : "Your preferred style, size and colour have been sent to MADE SAiNT. No payment is taken with this enquiry. We will confirm availability, price and delivery before you order."}
             </p>
             <Link href="/shop" className="mt-8 inline-block border-b border-[#1c1a17] pb-1 text-[11px] tracking-[0.18em] uppercase">

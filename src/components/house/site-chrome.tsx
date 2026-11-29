@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Wordmark } from "@/components/house/wordmark";
 
 const PRIMARY = [
-  { href: "/line", label: "Collection" },
-  { href: "/pieces", label: "Pieces" },
+  { href: "/collection", label: "Collection" },
+  { href: "/collection#trousers", label: "Trousers" },
   { href: "/wardrobe", label: "Private Wardrobe" },
 ] as const;
 
@@ -83,13 +83,13 @@ export function SiteHeader({
               key={item.href}
               href={item.href}
               className={linkClass(
-                item.label === "Collection" ? "collection" : item.label === "Pieces" ? "pieces" : "wardrobe",
+                item.label === "Collection" ? "collection" : item.label === "Trousers" ? "pieces" : "wardrobe",
               )}
             >
               {item.label}
             </Link>
           ))}
-          <Link href="/shop" className={linkClass("shop")}>
+          <Link href="/collection#footwear" className={linkClass("shop")}>
             Footwear
           </Link>
         </nav>
@@ -131,7 +131,7 @@ export function SiteHeader({
         className="border-t border-[#1c1a17]/10 bg-[#f5f0e8] px-4 py-6 md:hidden"
       >
         <ul className="space-y-4 text-[14px]">
-          {[...PRIMARY, { href: "/shop", label: "Footwear" }, ...SECONDARY, { href: "/brand", label: "The House" }, { href: "/line/lookbook", label: "Lookbook" }].map(
+          {[...PRIMARY, { href: "/collection#footwear", label: "Footwear" }, ...SECONDARY, { href: "/brand", label: "The House" }, { href: "/line/lookbook", label: "Lookbook" }].map(
             (item) => (
               <li key={item.href}>
                 <Link href={item.href} className="block py-1" onClick={() => setOpen(false)}>

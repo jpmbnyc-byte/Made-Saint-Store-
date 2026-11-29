@@ -1,10 +1,7 @@
 export const QUESTIONS = [
-  { q: "How long does a pair take?", a: "Delivery is confirmed with your quotation." },
-  { q: "Why enquire first?", a: "We confirm availability, price and delivery before you order. A pair is started after that confirmation." },
-  { q: "How do they fit?", a: "Need help choosing a size? Ask about fit with your enquiry. Share your usual size and sizing system. A fit enquiry does not confirm that a size or adjustment is available." },
-  { q: "Can I cancel?", a: "An enquiry can be withdrawn before a quotation is accepted. A paid checkout follows the terms shown there." },
-  { q: "Will there be a sale?", a: "No. The price is the same for everyone, on the first day and the last." },
-  { q: "Can I enquire about leather studies or the 2027 line?", a: "The priced runners on the shop can be enquired about now. Leather studies can be discussed; a price is not listed. The 2027 line can be planned through Private Wardrobe." },
-  { q: "What do the runner numbers mean?", a: "1101 leads the range. 1213 is the sculpted-sole runner in seven colourways: Espresso, Olive, Mineral Blue, Midnight, Chestnut, Sacred Light, and Graphite. 0929 is the studded-sole runner. Enquire about a colourway to confirm price and delivery." },
-  { q: "Caring for suede and woven leather", a: "Brush with a soft crepe or nylon brush after wear. Treat once with a suede protector before the first wear. Store in the dust bag, away from direct sun." },
+{q:"What does made to order mean?",a:"Each accepted order is produced for you. Availability, size, colour, total price and estimated delivery are confirmed before payment."},
+{q:"How do I choose a size?",a:"Share your usual size and any fit preferences. Available sizes and adjustments are confirmed before ordering."},
+{q:"When will my piece arrive?",a:"Your estimated delivery window is confirmed before payment. Contact Client Services for a specific occasion."},
+{q:"Can I cancel or return my order?",a:"Applicable cancellation and return terms are supplied before payment. Your statutory rights are not affected."},
+{q:"Can I order a coordinated wardrobe?",a:"Private Wardrobe brings individual pieces together in a proposal tailored to your preferences."}
 ] as const;

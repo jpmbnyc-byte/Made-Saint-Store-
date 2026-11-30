@@ -1,0 +1,3 @@
+# Collection imagery
+
+New Genesis textile views imported from visually inspected MADE SAINT source images. Existing apparel reference images are assigned using repository asset names; these must be visually checked in the deployed storefront. Saint Fold footwear, Genesis leather and Mantle Cap remain text-only development entries until clean matching commercial references are available. Product images are labelled design references, not production photographs. No target price boards or preorder graphics are published. All existing image sources are retained. Product pages are generated from the modular catalogue. Payment configuration unchanged.

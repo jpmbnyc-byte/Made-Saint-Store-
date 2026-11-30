@@ -10,6 +10,7 @@ import { ShopFooter, ShopHeader } from "@/components/shop/chrome";
 import { CancelledBanner } from "@/components/shop/live";
 import { HashScroll } from "@/components/shop/hash-scroll";
 import { copy } from "@/lib/copy";
+import { seriesStory } from "@/lib/series-story";
 
 const colorOf = (name: string) => name.split("—").pop()?.trim() ?? name;
 
@@ -47,7 +48,8 @@ export default async function ShopPage() {
       </Suspense>
 
       <section className="mx-auto max-w-[1100px] px-5 pt-12 md:px-8 md:pt-16">
-        <h1 className="font-serif text-[44px] leading-[0.95] text-[#1c1a17] md:text-[64px]">{copy.footwearCollection.heading}</h1>
+        <h1 className="font-serif text-[44px] leading-[0.95] text-[#1c1a17] md:text-[64px]">Footwear archive</h1>
+        <p className="mt-4 max-w-xl text-sm">Previous design series. Explore our <Link href="/collection#footwear" className="underline underline-offset-4">current footwear collection</Link>.</p>
         <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">{copy.footwearCollection.intro}</p>
         <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-[#1c1a17]/65">
           Wardrobe knits and columns live on{" "}
@@ -82,6 +84,8 @@ export default async function ShopPage() {
       <section id="1101" className="scroll-mt-36 border-t border-[#1c1a17]/10 bg-[#f6f4ef] md:scroll-mt-28">
         <div className="mx-auto max-w-[1100px] px-5 py-12 md:px-8 md:py-16">
           <SeriesPlate series="1101" size="md" />
+          <p className="mt-4 max-w-xl font-serif text-[22px] italic">{seriesStory("1101").quote}</p>
+          <p className="mt-2 text-[13px] uppercase tracking-[0.08em] text-[#1c1a17]/60">{seriesStory("1101").date} · {seriesStory("1101").feast}</p>
           <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">
             Brown Mesh, Teal, Navy, Blush and Onyx. $550.
           </p>
@@ -97,6 +101,8 @@ export default async function ShopPage() {
 
       <section id="1213" className="mx-auto max-w-[1100px] scroll-mt-36 border-t border-[#1c1a17]/10 px-5 py-16 md:scroll-mt-28 md:px-8">
         <SeriesPlate series="1213" size="md" />
+          <p className="mt-4 max-w-xl font-serif text-[22px] italic">{seriesStory("1213").quote}</p>
+          <p className="mt-2 text-[13px] uppercase tracking-[0.08em] text-[#1c1a17]/60">{seriesStory("1213").date} · {seriesStory("1213").feast}</p>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#1c1a17]/70">
           Espresso, Olive, Mineral Blue, Midnight, Chestnut, Sacred Light and Graphite. $550.
         </p>
@@ -111,6 +117,8 @@ export default async function ShopPage() {
         <div id="order" className="scroll-mt-36 md:scroll-mt-28" />
         <div id="edition" className="scroll-mt-36 md:scroll-mt-28" />
         <SeriesPlate series="0929" size="md" />
+          <p className="mt-4 max-w-xl font-serif text-[22px] italic">{seriesStory("0929").quote}</p>
+          <p className="mt-2 text-[13px] uppercase tracking-[0.08em] text-[#1c1a17]/60">{seriesStory("0929").date} · {seriesStory("0929").feast}</p>
         <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">
           Navy / Ivory, Navy / Sand and Washed / Indigo. $490.
         </p>

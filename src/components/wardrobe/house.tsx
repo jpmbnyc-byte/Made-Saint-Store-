@@ -18,6 +18,7 @@ import { IMAGE_STATUS_LABEL, IMAGE_STATUS_MARK, statusFromNote } from "@/lib/ima
 import { tonalRunner } from "@/lib/tonal-runners";
 import { capsuleBySlug, capsuleOutfit, type CapsuleSide } from "@/lib/capsules";
 import { copy } from "@/lib/copy";
+import { houseProductById } from "@/lib/house-catalogue";
 
 const CATALOG = PIECES.filter((piece) => {
   if (!piece.image || offerFor(piece.id).kind === "waitlist") return false;
@@ -249,6 +250,19 @@ export function PrivateHouse() {
         return;
       }
     }
+    const houseProduct = houseProductById(params.get("house") ?? "")
+      ?? houseProductById(params.get("ref") ?? "");
+    if (houseProduct) {
+      const preferred = params.get("color") ?? "";
+      const color = houseProduct.colors.includes(preferred) ? preferred : "";
+      const size = (params.get("size") ?? "").trim().slice(0,80);
+      const label = [houseProduct.name,color,size ? "Fit preference: "+size : ""].filter(Boolean).join(" · ");
+      setScope("piece");
+      setNote(label);
+      setMatchingPieces([houseProduct.name]);
+      if (houseProduct.image) setLineImage(houseProduct.image);
+      return;
+    }
     const lookParam = params.get("look") ?? "";
     const wardrobeLook = lookById(lookParam);
     const cast = lookBySlug(lookParam);
@@ -371,10 +385,10 @@ export function PrivateHouse() {
           fit: foldBrief ? { ...foldBrief.fit, ease: ease.fit } : {
             shoulderStyle: shoulder.id,
             ease: ease.fit,
-            height: physiqueId === "athletic-tall" ? "196" : "",
-            thigh: physiqueId === "athletic" || physiqueId === "athletic-tall" ? "66" : "",
-            sleeve: physiqueId === "athletic-tall" ? "70" : "",
-            inseam: physiqueId === "athletic-tall" ? "90" : "",
+            height: "",
+            thigh: "",
+            sleeve: "",
+            inseam: "",
             // discuss / empty leave measures unset until conversation
           } satisfies Partial<FitInput>,
           remoteFitting,

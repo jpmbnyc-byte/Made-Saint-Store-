@@ -250,7 +250,8 @@ export function PrivateHouse() {
         return;
       }
     }
-    const houseProduct = houseProductById(params.get("house") ?? "");
+    const houseProduct = houseProductById(params.get("house") ?? "")
+      ?? houseProductById(params.get("ref") ?? "");
     if (houseProduct) {
       const preferred = params.get("color") ?? "";
       const color = houseProduct.colors.includes(preferred) ? preferred : "";

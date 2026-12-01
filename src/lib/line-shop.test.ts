@@ -54,7 +54,7 @@ test("published looks only list pieces already named on the frames", () => {
     for (const offer of look.offers ?? []) {
       if (offer.kind === "runner") {
         assert.match(offer.href, /^\/shop\/ms-runner-/);
-        assert.equal(offer.price, "$550");
+        assert.equal(offer.price, "Archive study");
       } else {
         assert.equal(offer.href, "/wardrobe#introduction");
         assert.equal(offer.price, "Enquire");
@@ -102,7 +102,7 @@ test("editorial stills stay shoppable without inventing a tee sku", () => {
   }
   const runner = stills.find((still) => still.src.includes("navy-ivory-worn"));
   assert.equal(runner?.href, "/shop/ms-runner-chalk-navy#gallery");
-  assert.equal(runner?.price, "$490");
+  assert.equal(runner?.price, "Archive study");
   for (const still of stills.filter((block) => block.src.includes("tee-"))) {
     assert.equal(still.href, "/wardrobe#introduction");
     assert.equal(still.cta, "Enquire");

@@ -43,17 +43,3 @@ export function ShopHeader({ status }: { status?: string }) {
 export function ShopFooter() {
   return <SiteFooter />;
 }
-
-export function Progress({ n, of, dark }: { n: number; of: number; dark?: boolean }) {
-  const p = Math.min(1, n / of);
-  return (
-    <div>
-      <div className={`h-[3px] w-full ${dark ? "bg-[#f6f4ef]/20" : "bg-[#1c1a17]/10"}`}>
-        <div className={`h-full ${dark ? "bg-[#f6f4ef]" : "bg-[#1c1a17]"} transition-all`} style={{ width: `${Math.max(p * 100, n ? 2 : 0)}%` }} />
-      </div>
-      <p className={`mt-2 text-[11px] tracking-[0.14em] uppercase ${dark ? "text-[#f6f4ef]/70" : "text-[#1c1a17]/60"}`}>
-        {n >= of ? `${n} reserved · run confirmed` : `${n} of ${of} reserved to confirm the run`}
-      </p>
-    </div>
-  );
-}

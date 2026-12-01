@@ -1,4 +1,4 @@
-import { PRODUCTS } from "@/lib/business";
+import { PRODUCTS, isArchived } from "@/lib/business";
 import { pieceById, retailOf, shopHref, type LifestyleId } from "@/lib/private-client";
 
 /** Occasions a client dresses for. The same three rooms as a lookbook: the day, the weekend, the formal hour. */
@@ -137,24 +137,28 @@ export const LOOKS: Look[] = [
 ];
 
 export type Offer =
-  | { kind: "reserve"; href: string; usd: number }
-  | { kind: "waitlist"; href: string; usd: number }
+  | { kind: "order"; href: string; usd: number }
+  | { kind: "archive"; href: string }
   | { kind: "commission" };
 
+/**
+ * "order": a current, priced runner. "archive": a runner from an archived series, shown as a
+ * study with no price. "commission": clothing requested through Private Wardrobe.
+ */
 export function offerFor(pieceId: string): Offer {
   const href = shopHref(pieceId);
   const usd = retailOf(pieceId);
   if (!href || usd == null) return { kind: "commission" };
   const product = PRODUCTS.find((p) => href === `/shop/${p.id}` || href.startsWith(`/shop/${p.id}?`) || href.startsWith(`/shop/${p.id}#`));
-  if (product?.launch) return { kind: "reserve", href, usd };
-  return { kind: "waitlist", href, usd };
+  if (product?.launch && !isArchived(product)) return { kind: "order", href, usd };
+  return { kind: "archive", href };
 }
 
-/** Only a founding pair is added. A commission and a waitlist stay out of the figure. */
-export function reserveTotal(look: Look) {
+/** Sum of the orderable pairs in a look. Commissions and archive studies stay out of the figure. */
+export function orderTotal(look: Look) {
   return look.pieces.reduce((sum, piece) => {
     const offer = offerFor(piece.id);
-    return offer.kind === "reserve" ? sum + offer.usd : sum;
+    return offer.kind === "order" ? sum + offer.usd : sum;
   }, 0);
 }
 

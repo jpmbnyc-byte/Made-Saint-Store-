@@ -260,6 +260,16 @@ export function campaignStatus(now = new Date(), c: Campaign = CAMPAIGN): Campai
 
 export const productById = (id: string) => PRODUCTS.find((p) => p.id === id);
 
+/**
+ * The four previous runner series are archive studies. Their pages, URLs and any
+ * existing customer records are kept, but they are not offered for sale: no price is
+ * shown and no payment is taken. To reactivate a series, remove it from this list.
+ */
+export const ARCHIVED_SERIES: readonly SeriesId[] = ["0106", "1101", "1213", "0929"];
+export const isArchived = (product: Pick<Product, "series">) => ARCHIVED_SERIES.includes(product.series);
+/** Shown wherever an archived runner would otherwise carry a price. */
+export const ARCHIVE_LABEL = "Archive study";
+
 /** Product pages open on the shoe image (`#gallery`) so mobile does not land below the hero. */
 export function runnerHref(id: string, opts?: { size?: string }) {
   const query = opts?.size ? `?size=${encodeURIComponent(opts.size)}` : "";
@@ -270,14 +280,12 @@ export function seriesHref(series: SeriesId) {
   return `/shop#${series}`;
 }
 
-/** Every launched runner is live and made to order on the same promise. */
 export function offerLine(series: SeriesId) {
-  void series;
-  return "Delivery is confirmed with your quotation.";
+  return ARCHIVED_SERIES.includes(series) ? "Archive study · not currently offered" : "Made to order · delivery confirmed before payment";
 }
 
 export function statusLine() {
-  return "Enquire · delivery confirmed with your quotation";
+  return "Footwear archive · previous design series";
 }
 
 export type FundingId = "owner" | "lean" | "render" | "crowd";

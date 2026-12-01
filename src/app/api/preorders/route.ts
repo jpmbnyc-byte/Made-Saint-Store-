@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { CAMPAIGN, SIZES, campaignStatus, offerLine, productById } from "@/lib/business";
+import { CAMPAIGN, SIZES, isArchived, offerLine, productById } from "@/lib/business";
 import { createReservation, listReservations, tally, updateReservation } from "@/lib/preorders";
 import { createCheckout, stripeEnabled } from "@/lib/stripe";
 import { isAdmin } from "@/lib/admin";
@@ -9,11 +9,13 @@ export const dynamic = "force-dynamic";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** House-only: counts and records. Production tallies are not published. */
 export async function GET(req: NextRequest) {
+  if (!isAdmin(req.nextUrl.searchParams.get("token"))) {
+    return NextResponse.json({ error: "Not found." }, { status: 404 });
+  }
   const rows = await listReservations();
-  const body: Record<string, unknown> = { ...tally(rows), threshold: CAMPAIGN.threshold, status: campaignStatus(), payments: stripeEnabled() && process.env.LEGACY_CHECKOUT_ENABLED === "1" ? "stripe" : "mock" };
-  if (isAdmin(req.nextUrl.searchParams.get("token"))) body.reservations = rows;
-  return NextResponse.json(body);
+  return NextResponse.json({ ...tally(rows), reservations: rows });
 }
 
 export async function POST(req: NextRequest) {
@@ -30,9 +32,10 @@ export async function POST(req: NextRequest) {
   if (!product) return NextResponse.json({ error: "That colorway does not exist." }, { status: 400 });
   if (!EMAIL.test(email)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
 
-  if (input.kind === "waitlist" || !product.launch) {
+  // Interest only. Stored as kind "waitlist" so existing records keep their meaning. No payment, no hold.
+  if (input.kind === "waitlist" || input.kind === "interest" || !product.launch || isArchived(product)) {
     const r = await createReservation({ kind: "waitlist", productId: product.id, email, name, note, amountUsd: 0, status: "reserved" });
-    return NextResponse.json({ ok: true, mode: "waitlist", id: r.id });
+    return NextResponse.json({ ok: true, mode: "interest", id: r.id });
   }
 
   if (!SIZES.includes(input.size as (typeof SIZES)[number])) return NextResponse.json({ error: "Choose a size." }, { status: 400 });
@@ -46,7 +49,7 @@ export async function POST(req: NextRequest) {
 
   if (!stripeEnabled()) {
     const r = await createReservation({ kind: "preorder", productId: product.id, size: input.size, email, name, note, amountUsd, status: "reserved" });
-    return NextResponse.json({ ok: true, mode: "mock", id: r.id, redirect: `/shop/confirmed?r=${r.id}` });
+    return NextResponse.json({ ok: true, mode: "unpaid", id: r.id, redirect: `/shop/confirmed?r=${r.id}` });
   }
 
   const r = await createReservation({ kind: "preorder", productId: product.id, size: input.size, email, name, note, amountUsd, status: "pending" });

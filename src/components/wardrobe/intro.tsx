@@ -43,9 +43,9 @@ export function WardrobeIntro() {
             </a>
           </div>
           <p className="mt-5 text-[13px] leading-relaxed text-[#f5f0e8]/55">
-            Prefer a founding pair only?{" "}
-            <Link href="/shop#1101" className="underline underline-offset-4">
-              Enquire about 1101
+            Looking for footwear?{" "}
+            <Link href="/collection#footwear" className="underline underline-offset-4">
+              See Saint Fold and 0101 Genesis
             </Link>
             .
           </p>

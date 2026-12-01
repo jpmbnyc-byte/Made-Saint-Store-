@@ -24,10 +24,12 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "MADE SAiNT",
-      "heading": "Once sinner. Made Saint.",
-      "primaryAction": "Explore 1101",
-      "secondaryAction": "View the collection"
+      "eyebrow": "The House of MADE SAiNT",
+      "heading": "In your own measure.",
+      "body": "Considered pieces. Individual proportions. A wardrobe composed around the way you live.",
+      "primaryAction": "Explore the collection",
+      "secondaryAction": "Begin a Private Wardrobe",
+      "imageAlt": "A woman walks along a sunlit stone colonnade in a rose leisure jacket and trouser"
     },
     "signature": {
       "heading": "Once sinner. Made Saint.",
@@ -59,6 +61,27 @@
       "eyebrow": "THE ARCHIVE",
       "heading": "Selected chapters.",
       "action": "View all twelve chapters"
+    },
+    "footwear": {
+      "eyebrow": "Signature footwear",
+      "heading": "Two silhouettes.",
+      "body": "Saint Fold and 0101 Genesis open the new footwear collection. Each pair will be made individually once production is confirmed.",
+      "note": "Colour studies are illustrative. Product photography follows approved samples.",
+      "status": "Design preview",
+      "action": "Register interest",
+      "secondary": "View in the collection"
+    },
+    "collection": {
+      "eyebrow": "The Collection",
+      "heading": "Less, but more considered.",
+      "body": "Footwear, trousers, knitwear and leisure tailoring, composed to work together.",
+      "action": "Explore the collection"
+    },
+    "clientServices": {
+      "eyebrow": "Client Services",
+      "heading": "Guidance, whenever you need it.",
+      "body": "For individual fit requirements or further assistance, Client Services is available to guide your selection.",
+      "action": "Contact Client Services"
     }
   },
   "footwearCollection": {
@@ -276,7 +299,7 @@
   "seo": {
     "home": {
       "title": "MADE SAiNT | Footwear and Private Wardrobe",
-      "description": "Explore MADE SAiNT footwear, clothing and accessories. Discover the 1101 runner and enquire about a private wardrobe."
+      "description": "MADE SAiNT is a house of considered pieces, made to order: Saint Fold and 0101 Genesis footwear, leisure tailoring and the Private Wardrobe service."
     },
     "shop": {
       "title": "Footwear | MADE SAiNT",
@@ -294,5 +317,11 @@
       "title": "Fit Enquiries | MADE SAiNT",
       "description": "Ask MADE SAiNT about footwear fit. Share your usual size, sizing system and the fit you are looking for."
     }
+  },
+  "madeToOrder": {
+    "heading": "Made to Order",
+    "body": "This piece is produced for you following order confirmation.",
+    "detail": "Your selected size, colour, total price and estimated delivery window will be presented before payment.",
+    "bodyGeneral": "Each piece is produced for you following order confirmation."
   }
 }

@@ -13,6 +13,7 @@ import { copy } from "@/lib/copy";
 export const metadata: Metadata = {
   title: { absolute: copy.seo.home.title },
   description: copy.seo.home.description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: copy.seo.home.title,
     description: copy.seo.home.description,

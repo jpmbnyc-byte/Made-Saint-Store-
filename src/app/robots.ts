@@ -8,8 +8,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/studio", "/launch", "/package", "/wardrobe/study", "/admin", "/api"],
+      disallow: ["/studio", "/launch", "/package", "/wardrobe/study", "/admin", "/ms-tm01", "/api", "/bag", "/closet", "/shop/confirmed"],
     },
     host: PRODUCTION_ORIGIN,
+    sitemap: `${(process.env.SITE_URL || PRODUCTION_ORIGIN).replace(/\/$/, "")}/sitemap.xml`,
   };
 }

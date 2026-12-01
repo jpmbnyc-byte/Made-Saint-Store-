@@ -53,6 +53,7 @@ export default async function ArchiveChapterPage({
                 fill
                 priority
                 sizes="(min-width: 1024px) 50vw, 100vw"
+                style={chapter.primary.position ? { objectPosition: chapter.primary.position } : undefined}
                 className="object-cover object-top"
               />
               <figcaption className="sr-only">{chapter.primary.label}</figcaption>

@@ -106,12 +106,12 @@ export function ReserveForm({
 
       <div className="border border-[#1c1a17]/15 px-4 py-3 text-sm leading-relaxed text-[#1c1a17]/75">
         <p className="text-[11px] tracking-[0.14em] text-[#1c1a17] uppercase">
-          {payments === "stripe" ? "Checkout" : "Reserve"}
+          {payments === "stripe" ? "Checkout" : "Enquire"}
         </p>
         <p className="mt-2">{copy.runnerProduct.body}</p>
         <p className="mt-2">Listed reference ${priceUsd}.</p>
         {payments === "stripe" ? (
-          <p className="mt-2">Continue to secure checkout. Availability and delivery are confirmed with your order.</p>
+          <p className="mt-2">Continue to secure checkout only after availability and delivery are confirmed.</p>
         ) : (
           <p className="mt-2">{copy.enquiry.noPayment}</p>
         )}
@@ -123,7 +123,7 @@ export function ReserveForm({
         className="flex h-14 w-full items-center justify-center gap-3 bg-[#B03236] text-[11px] tracking-[0.2em] text-[#f6f4ef] uppercase transition hover:opacity-90 disabled:opacity-60"
       >
         {busy ? <Loader2 className="size-4 animate-spin" /> : null}
-        {busy ? copy.enquiry.submitting : payments === "stripe" ? "Checkout" : "Reserve this pair"}
+        {busy ? copy.enquiry.submitting : payments === "stripe" ? "Checkout" : "Request this pair"}
       </button>
       <p className="text-center text-sm leading-relaxed text-[#1c1a17]/70">
         {offerLine(productById(productId)?.series ?? "0929")}

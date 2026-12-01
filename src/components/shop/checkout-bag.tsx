@@ -60,10 +60,10 @@ export function CheckoutBag() {
       <div className="mt-12 border border-[#1c1a17]/12 bg-white/40 p-8">
         <p className="text-[15px] leading-relaxed text-[#1c1a17]/75">Your checkout bag is empty.</p>
         <div className="mt-6 flex flex-wrap gap-4">
-          <Link href="/shop" className="inline-flex h-12 items-center bg-[#B03236] px-5 text-[11px] tracking-[0.16em] text-white uppercase">
+          <Link href="/collection#footwear" className="inline-flex h-12 items-center bg-[#B03236] px-5 text-[11px] tracking-[0.16em] text-white uppercase">
             Shop footwear
           </Link>
-          <Link href="/line" className="inline-flex h-12 items-center border border-[#1c1a17] px-5 text-[11px] tracking-[0.16em] uppercase">
+          <Link href="/collection" className="inline-flex h-12 items-center border border-[#1c1a17] px-5 text-[11px] tracking-[0.16em] uppercase">
             Browse the collection
           </Link>
         </div>
@@ -107,9 +107,9 @@ export function CheckoutBag() {
 
       {runners.length > 0 ? (
         <section className="space-y-4 border border-[#1c1a17]/12 bg-white/50 p-6">
-          <h2 className="font-serif text-2xl">Footwear checkout</h2>
+          <h2 className="font-serif text-2xl">Footwear enquiry</h2>
           <p className="text-[14px] text-[#1c1a17]/70">
-            Total {formatUsd(runnerTotal)}. When card checkout is configured you continue to payment; otherwise the house records a reservation and confirms by email.
+            Reference total {formatUsd(runnerTotal)}. Availability, final price and delivery are confirmed before payment.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="text-[11px] tracking-[0.14em] uppercase">
@@ -130,7 +130,7 @@ export function CheckoutBag() {
                 className="inline-flex h-12 items-center bg-[#B03236] px-5 text-[11px] tracking-[0.16em] text-white uppercase disabled:opacity-40"
                 onClick={() => checkoutRunner(row.item.productId, row.item.size)}
               >
-                Checkout {row.label.split("—").pop()?.trim() ?? "pair"}
+                Request {row.label.split("—").pop()?.trim() ?? "pair"}
               </button>
             ))}
           </div>

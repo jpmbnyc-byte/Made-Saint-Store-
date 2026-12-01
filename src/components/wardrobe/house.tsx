@@ -18,6 +18,7 @@ import { IMAGE_STATUS_LABEL, IMAGE_STATUS_MARK, statusFromNote } from "@/lib/ima
 import { tonalRunner } from "@/lib/tonal-runners";
 import { capsuleBySlug, capsuleOutfit, type CapsuleSide } from "@/lib/capsules";
 import { copy } from "@/lib/copy";
+import { houseProduct } from "@/lib/house-catalogue";
 
 const CATALOG = PIECES.filter((piece) => {
   if (!piece.image || offerFor(piece.id).kind === "waitlist") return false;
@@ -249,6 +250,18 @@ export function PrivateHouse() {
         return;
       }
     }
+    const requestedHouseProduct = houseProduct(params.get("house") ?? "");
+    if (requestedHouseProduct) {
+      const preferredColor = params.get("color") ?? "";
+      const color = requestedHouseProduct.colors.includes(preferredColor) ? preferredColor : "";
+      const size = (params.get("size") ?? "").trim().slice(0,60);
+      setScope("piece");
+      setMatchingPieces([requestedHouseProduct.name + (color ? " · " + color : "") + (size ? " · Fit " + size : "")]);
+      setNote([requestedHouseProduct.name, "Reference: " + requestedHouseProduct.id, color && "Colour: " + color, size && "Fit: " + size].filter(Boolean).join("\n"));
+      return;
+    }
+    const requestedNote = (params.get("note") ?? "").trim().slice(0,600);
+    if(requestedNote) setNote(current=>current || requestedNote);
     const lookParam = params.get("look") ?? "";
     const wardrobeLook = lookById(lookParam);
     const cast = lookBySlug(lookParam);

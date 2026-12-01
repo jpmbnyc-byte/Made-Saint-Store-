@@ -3,38 +3,57 @@ import Link from "next/link";
 import { copy } from "@/lib/copy";
 
 /**
- * A single, calm campaign image. The photograph carries no baked-in type, so the
- * headline sits on the open wall at desktop widths and below the image on smaller
- * screens, where an overlay would cover the subject.
+ * Campaign hero: Rugby Knit, Collection 001. The photograph carries no type; the
+ * headline is live text in a dark panel beside it (stacked below it on small screens).
  */
 export function HomeHero() {
-  const { eyebrow, heading, body, primaryAction, secondaryAction, imageAlt } = copy.home.hero;
+  const { heading, kicker, primaryAction, primaryHref, secondaryAction, imageAlt } = copy.home.hero;
   return (
-    <section className="relative bg-[#e9e1d5] text-[#1c1a17]" aria-labelledby="home-hero-heading">
-      <div className="relative aspect-[4/5] sm:aspect-[3/2] lg:aspect-auto lg:h-[min(86vh,860px)] lg:min-h-[600px]">
-        <Image
-          src="/collection/ines-campaign.webp"
-          alt={imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[72%_50%] lg:object-[70%_15%]"
-        />
-      </div>
-      <div className="mx-auto max-w-[1440px] px-5 py-10 md:px-8 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:items-center lg:px-14 lg:py-0">
-        <div className="max-w-[30rem] lg:pointer-events-auto">
-          <p className="ms-kicker">{eyebrow}</p>
-          <h1 id="home-hero-heading" className="ms-display mt-4">
-            {heading}
-          </h1>
-          <p className="ms-lede mt-5">{body}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/collection" className="ms-cta bg-[#1c1a17] text-[#f5f0e8] transition-opacity hover:opacity-85">
-              {primaryAction}
-            </Link>
-            <Link href="/wardrobe" className="ms-cta border border-[#1c1a17]/35 bg-[#f5f0e8]/70 transition-opacity hover:opacity-80">
-              {secondaryAction}
-            </Link>
+    <section className="bg-[#2a231d] text-[#f3ede4]" aria-labelledby="home-hero-heading">
+      <div className="lg:grid lg:h-[min(86vh,860px)] lg:min-h-[600px] lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)]">
+        <div className="relative aspect-[4/5] sm:aspect-[3/2] lg:order-2 lg:aspect-auto lg:h-full">
+          <Image
+            src="/hero/rugby-knit-open-texture-portrait.webp"
+            alt={imageAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_20%] sm:hidden"
+          />
+          <Image
+            src="/hero/rugby-knit-open-texture.webp"
+            alt={imageAlt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="hidden object-cover object-[45%_25%] sm:block"
+          />
+        </div>
+        <div className="flex items-center px-5 py-12 md:px-8 lg:order-1 lg:px-14 lg:py-0">
+          <div>
+            <h1 id="home-hero-heading" className="font-serif text-[clamp(3rem,2rem+4vw,5.5rem)] leading-[0.98] tracking-[-0.02em]">
+              {heading}
+            </h1>
+            <span className="mt-8 block h-px w-10 bg-[#f3ede4]/70" aria-hidden />
+            <p className="mt-8 text-[12px] leading-[2] tracking-[0.32em] uppercase">
+              {kicker.map((line, i) => (
+                <span key={line} className="block">
+                  {line}
+                  {i < kicker.length - 1 ? " /" : ""}
+                </span>
+              ))}
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link
+                href={primaryHref}
+                className="inline-flex h-12 items-center border border-[#f3ede4]/80 px-7 text-[12px] tracking-[0.3em] uppercase transition-colors hover:bg-[#f3ede4] hover:text-[#2a231d]"
+              >
+                {primaryAction}
+              </Link>
+              <Link href="/wardrobe" className="border-b border-[#f3ede4]/50 pb-1 text-[13px] tracking-[0.06em] transition-opacity hover:opacity-75">
+                {secondaryAction}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

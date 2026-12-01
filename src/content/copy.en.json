@@ -24,12 +24,15 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "The House of MADE SAiNT",
-      "heading": "In your own measure.",
-      "body": "Considered pieces. Individual proportions. A wardrobe composed around the way you live.",
-      "primaryAction": "Explore the collection",
-      "secondaryAction": "Begin a Private Wardrobe",
-      "imageAlt": "A woman walks along a sunlit stone colonnade in a rose leisure jacket and trouser"
+      "heading": "Open Texture.",
+      "kicker": [
+        "Rugby Knit",
+        "Collection 001"
+      ],
+      "primaryAction": "Discover",
+      "primaryHref": "/line/n008",
+      "secondaryAction": "Private Wardrobe",
+      "imageAlt": "A man seated against a sunlit stone arcade in a navy rugby knit striped in red, teal and ecru, with ivory trousers"
     },
     "signature": {
       "heading": "Once sinner. Made Saint.",

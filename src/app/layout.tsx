@@ -28,7 +28,6 @@ export const metadata: Metadata = {
   },
   description:
     "Explore MADE SAiNT footwear, clothing and accessories. Explore the collection and Private Wardrobe.",
-  alternates: { canonical: "/" },
   openGraph: {
     title: "MADE SAiNT",
     description: "Once sinner. Made Saint. Considered pieces, made to order.",

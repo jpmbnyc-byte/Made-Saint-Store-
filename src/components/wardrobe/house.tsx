@@ -21,7 +21,7 @@ import { copy } from "@/lib/copy";
 import { houseProductById } from "@/lib/house-catalogue";
 
 const CATALOG = PIECES.filter((piece) => {
-  if (!piece.image || offerFor(piece.id).kind === "waitlist") return false;
+  if (!piece.image || offerFor(piece.id).kind === "archive") return false;
   return statusFromNote(piece.note, Boolean(piece.image)) !== "proposed";
 });
 
@@ -63,7 +63,7 @@ function AlternateCard({
         <p className="font-serif text-lg leading-tight">{piece.name}</p>
         <p className="mt-1 text-[12px] leading-snug text-[#1c1a17]/60">
           {IMAGE_STATUS_LABEL[status]}.{" "}
-          {offer.kind === "commission" ? "Available to request" : `Available · $${offer.usd} · made to order`}
+          {offer.kind === "commission" ? "Available to request" : offer.kind === "order" ? `Available · $${offer.usd} · made to order` : "Archive study · not currently offered"}
         </p>
         {offer.kind === "commission" ? (
           <button type="button" onClick={onAdd} className="mt-3 h-10 text-left text-[11px] tracking-[0.12em] uppercase underline underline-offset-4">
@@ -71,7 +71,7 @@ function AlternateCard({
           </button>
         ) : (
           <Link href={offer.href} className="mt-3 inline-flex h-10 items-center text-[11px] tracking-[0.12em] uppercase underline underline-offset-4">
-            Request this pair
+            {offer.kind === "order" ? "Request this pair" : "See the study"}
           </Link>
         )}
       </div>
@@ -551,7 +551,7 @@ export function PrivateHouse() {
                         <PreviewTrigger
                           src={piece.image}
                           alt={piece.name}
-                          caption={`${IMAGE_STATUS_LABEL[status]} · $${offer.usd}`}
+                          caption={offer.kind === "order" ? `${IMAGE_STATUS_LABEL[status]} · $${offer.usd}` : "Archive study"}
                           className="relative shrink-0"
                           imgClassName="size-20 bg-[#e7e0d4] object-contain"
                           onOpen={setPreview}
@@ -561,10 +561,10 @@ export function PrivateHouse() {
                       )}
                       <span className="min-w-0 flex-1">
                         <span className="block font-serif text-2xl">{piece.name}</span>
-                        <span className="text-[13px] text-[#1c1a17]/60">{IMAGE_STATUS_LABEL[status]} · ${offer.usd} · made to order</span>
+                        <span className="text-[13px] text-[#1c1a17]/60">{offer.kind === "order" ? `${IMAGE_STATUS_LABEL[status]} · $${offer.usd} · made to order` : "Archive study · not currently offered"}</span>
                       </span>
                       <Link href={offer.href} className="inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">
-                        Request this pair
+                        {offer.kind === "order" ? "Request this pair" : "See the study"}
                       </Link>
                     </li>
                   );

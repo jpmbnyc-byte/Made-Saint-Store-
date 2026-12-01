@@ -4,17 +4,22 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Wordmark } from "@/components/house/wordmark";
 
-const PRIMARY = [
-  { href: "/collection", label: "Collection" },
-  { href: "/collection#trousers", label: "Trousers" },
-  { href: "/wardrobe", label: "Private Wardrobe" },
-] as const;
+type NavKey = "collection" | "pieces" | "wardrobe" | "closet" | "checkout" | "enquire" | "shop" | "house";
 
-const SECONDARY = [
-  { href: "/closet", label: "My Closet" },
-  { href: "/bag", label: "Checkout" },
-  { href: "/wardrobe#introduction", label: "Enquire" },
-] as const;
+/**
+ * Checkout and My Closet stay out of the navigation until a product is orderable
+ * (see docs/house-commerce-release.md). Their routes remain reachable directly.
+ */
+const PRIMARY: readonly { href: string; label: string; key: NavKey }[] = [
+  { href: "/collection", label: "Collection", key: "collection" },
+  { href: "/collection#footwear", label: "Footwear", key: "shop" },
+  { href: "/wardrobe", label: "Private Wardrobe", key: "wardrobe" },
+  { href: "/brand", label: "The House", key: "house" },
+];
+
+const SECONDARY: readonly { href: string; label: string; key: NavKey }[] = [
+  { href: "/wardrobe#introduction", label: "Enquire", key: "enquire" },
+];
 
 /** SET12-style house chrome: upright wordmark, cream bar, red accents. */
 export function SiteBanner({ message = "ONCE SINNER. MADE SAINT." }: { message?: string }) {
@@ -29,7 +34,7 @@ export function SiteHeader({
   active,
   showBanner = true,
 }: {
-  active?: "collection" | "pieces" | "wardrobe" | "closet" | "checkout" | "enquire" | "shop" | "house";
+  active?: NavKey;
   showBanner?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -79,19 +84,10 @@ export function SiteHeader({
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 md:px-8 md:py-4">
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
           {PRIMARY.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={linkClass(
-                item.label === "Collection" ? "collection" : item.label === "Trousers" ? "pieces" : "wardrobe",
-              )}
-            >
+            <Link key={item.href} href={item.href} className={linkClass(item.key)}>
               {item.label}
             </Link>
           ))}
-          <Link href="/collection#footwear" className={linkClass("shop")}>
-            Footwear
-          </Link>
         </nav>
 
         <Link href="/" className="justify-self-start md:justify-self-center" aria-label="MADE Saint — home" onClick={() => setOpen(false)}>
@@ -101,13 +97,7 @@ export function SiteHeader({
         <div className="flex items-center justify-end gap-4 md:gap-6">
           <nav className="hidden items-center gap-5 md:flex" aria-label="Account">
             {SECONDARY.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={linkClass(
-                  item.label === "My Closet" ? "closet" : item.label === "Checkout" ? "checkout" : "enquire",
-                )}
-              >
+              <Link key={item.href} href={item.href} className={linkClass(item.key)}>
                 {item.label}
               </Link>
             ))}
@@ -131,7 +121,7 @@ export function SiteHeader({
         className="border-t border-[#1c1a17]/10 bg-[#f5f0e8] px-4 py-6 md:hidden"
       >
         <ul className="space-y-4 text-[14px]">
-          {[...PRIMARY, { href: "/collection#footwear", label: "Footwear" }, ...SECONDARY, { href: "/brand", label: "The House" }, { href: "/line/lookbook", label: "Lookbook" }].map(
+          {[...PRIMARY, ...SECONDARY, { href: "/line/lookbook", label: "Lookbook" }].map(
             (item) => (
               <li key={item.href}>
                 <Link href={item.href} className="block py-1" onClick={() => setOpen(false)}>

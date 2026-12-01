@@ -56,7 +56,9 @@ In **Vercel → Project → Settings → General → Build & Development Setting
 | Node.js Version | 24.x |
 | Install Command | `npm ci` |
 
-If Output Directory is left as `public`, Vercel serves only static files. This repo also commits prerendered `public/index.html` (and `/shop`, `/wardrobe`, …) so that setting still shows the site instead of a platform 404. Clear it so App Router and `/api/preorders` run on Vercel. `vercel.json` pins Framework to Next.js and Node 24 (`engines` in `package.json`). If a deploy is Ready in ~30 seconds, it did not compile Next.js — click **Redeploy** on the latest `main` commit.
+If Output Directory is left as `public`, Vercel serves only static files: the App Router, `/api/*`, the Stripe webhook and the internal-tool password protection would not run. The repository no longer commits a prerendered snapshot into `public/`, so that setting now shows a 404 rather than a stale copy of the site. Keep Output Directory empty. `vercel.json` pins Framework to Next.js and Node 24 (`engines` in `package.json`). If a deploy is Ready in ~30 seconds, it did not compile Next.js — click **Redeploy** on the latest `main` commit.
+
+Set Production env `ADMIN_TOKEN`. `/launch`, `/studio`, `/package`, `/wardrobe/study`, `/admin` and `/ms-tm01` ask for it as the password (any username); without it they return 404 in production.
 
 Propagation is usually a few minutes; SSL issues until both DNS and the Vercel domain are in place.
 

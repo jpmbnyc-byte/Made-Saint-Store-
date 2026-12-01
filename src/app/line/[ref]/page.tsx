@@ -170,7 +170,7 @@ export default async function LineProductPage({
             </dl>
             {product.ref === "N001" && (
               <p className="mt-6 text-sm leading-relaxed text-[#111]/70">
-                This plum and ivory runner is not a Founding Edition colorway. Those pairs, and their prices, stay on the shop.
+                This plum and ivory runner is a design study, not a house colorway. Earlier runner series are kept in the footwear archive.
               </p>
             )}
             {product.ref === "N014" && (

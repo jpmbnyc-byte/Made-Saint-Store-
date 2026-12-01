@@ -168,7 +168,7 @@ export const FRAMES: Frame[] = [
   { n: 51, alt: "Dusty rose jacket over a teal wordmark neck", refs: ["N014"] },
   { n: 52, alt: "Dusty rose zip leisure set, back", refs: [] },
   { n: 53, alt: "Black jacket and grey wordmark neck", refs: ["N014"] },
-  { n: 54, alt: "Black and ivory runner, low-resolution crop. Not a founding colorway", refs: [] },
+  { n: 54, alt: "Black and ivory runner, low-resolution crop. Not a house colorway", refs: [] },
   { n: 55, alt: "Black zip leisure set", refs: [] },
   { n: 56, alt: "Black jacket, technical trouser, and a yellow crossbody", refs: [] },
   { n: 57, alt: "Black jacket, technical trouser, and a yellow crossbody, front", refs: [] },

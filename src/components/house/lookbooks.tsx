@@ -10,7 +10,7 @@ import {
   looksIn,
   lookFrame,
   offerFor,
-  reserveTotal,
+  orderTotal,
   resolvePiece,
   type Look,
   type OccasionId,
@@ -69,7 +69,7 @@ export function Lookbooks({
             <p className="ms-kicker">Lookbooks</p>
             <h2 className="ms-display mt-4">Shop the day you are dressing for.</h2>
             <p className="ms-lede mt-4 max-w-md">
-              Open a look. A founding pair is listed on its own. The clothes are requested with the house.
+              Open a look. The clothes are requested with the house. Runners in the photographs are archive studies.
             </p>
           </>
         )}
@@ -139,8 +139,8 @@ function LookFigure({ look }: { look: Look }) {
 }
 
 function LookBill({ look }: { look: Look }) {
-  const total = reserveTotal(look);
-  const reservable = look.pieces.map((piece) => ({ piece, offer: offerFor(piece.id) })).filter((row) => row.offer.kind === "reserve");
+  const total = orderTotal(look);
+  const orderable = look.pieces.map((piece) => ({ piece, offer: offerFor(piece.id) })).filter((row) => row.offer.kind === "order");
 
   return (
     <div className="mt-8">
@@ -164,7 +164,7 @@ function LookBill({ look }: { look: Look }) {
                   <p className="mt-1 text-[13px] text-[#1c1a17]/60">{piece.material}</p>
                 </div>
                 <div className="shrink-0 text-right">
-                  {offer.kind === "reserve" && (
+                  {offer.kind === "order" && (
                     <>
                       <p className="text-sm tabular-nums">{usd(offer.usd)}</p>
                       <Link href={offer.href} className="mt-2 inline-block text-sm underline underline-offset-4">
@@ -172,11 +172,11 @@ function LookBill({ look }: { look: Look }) {
                       </Link>
                     </>
                   )}
-                  {offer.kind === "waitlist" && (
+                  {offer.kind === "archive" && (
                     <>
-                      <p className="text-sm tabular-nums">{usd(offer.usd)}</p>
-                      <Link href={offer.href} className="mt-2 inline-block text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">
-                        Join the list
+                      <p className="text-sm text-[#1c1a17]/60">Archive study</p>
+                      <Link href={offer.href} className="mt-2 inline-block text-sm underline underline-offset-4">
+                        See the study
                       </Link>
                     </>
                   )}
@@ -195,14 +195,14 @@ function LookBill({ look }: { look: Look }) {
         </ul>
 
         <div className="mt-6">
-          {total > 0 && reservable.length > 0 ? (
+          {total > 0 && orderable.length > 0 ? (
             <>
-              <p className="text-sm text-[#1c1a17]/55">Listed pair</p>
+              <p className="text-sm text-[#1c1a17]/55">Footwear in this look</p>
               <p className="mt-2 font-serif text-4xl tabular-nums">{usd(total)}</p>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-[#1c1a17]/65">
-                That figure is the founding {reservable.length === 1 ? "pair" : "pairs"} only. This page does not take payment.
+                Made to order. Size, total price and estimated delivery are confirmed before payment.
               </p>
-              <Link href={reservable[0].offer.kind === "reserve" ? reservable[0].offer.href : "/shop#edition"} className="mt-5 inline-flex h-12 items-center bg-[#1c1a17] px-6 text-sm text-[#f6f4ef]">
+              <Link href={orderable[0].offer.kind === "order" ? orderable[0].offer.href : "/collection#footwear"} className="mt-5 inline-flex h-12 items-center bg-[#1c1a17] px-6 text-sm text-[#f6f4ef]">
                 Continue to the pair
               </Link>
             </>

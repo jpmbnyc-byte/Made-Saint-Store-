@@ -41,3 +41,37 @@ export const houseProductById=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id);
 export const productImages=(p:HouseProduct)=>p.gallery?.length?p.gallery:p.image?[{src:p.image,label:"Design reference"}]:[];
 export const enquiryHref=(p:HouseProduct,color="",size="")=>"/wardrobe?"+new URLSearchParams({house:p.id,...(p.colors.includes(color)?{color}:{}),...(size.trim()?{size:size.trim().slice(0,80)}:{})}).toString()+"#introduction";
 
+/** Illustrative swatch tones for colour studies. Not production colour standards. */
+export const COLOR_SWATCH: Record<string, readonly string[]> = {
+  "Santorini Navy": ["#26364f"],
+  Espresso: ["#3d2b22"],
+  "Butter Yellow": ["#e8d08c"],
+  "Vintage Black": ["#262422"],
+  Oxblood: ["#5b2124"],
+  "Midnight Navy": ["#1d2537"],
+  "Onyx / Ivory": ["#161616", "#eee8db"],
+};
+
+export type Silhouette = { id: string; name: string; role: string; line: string; body: string; editions: readonly string[] };
+
+/** The two signature footwear silhouettes and the catalogue entries (editions) that belong to each. */
+export const SILHOUETTES: readonly Silhouette[] = [
+  {
+    id: "saint-fold",
+    name: "Saint Fold",
+    role: "Signature footwear",
+    line: "Low-profile leather sneaker",
+    body: "Layered leather waves, a refined toe and a sculpted heel. The more sartorial of the two, between a sneaker and casual tailoring.",
+    editions: ["saint-fold-sneaker"],
+  },
+  {
+    id: "0101-genesis",
+    name: "0101 Genesis",
+    role: "Everyday footwear",
+    line: "Sculptural lifestyle runner",
+    body: "A gathered upper on a sculptural wave sole, made for everyday movement. Offered in leather and textile editions.",
+    editions: ["0101-genesis-leather", "0101-genesis-textile"],
+  },
+];
+
+export const categoryAnchor = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-");

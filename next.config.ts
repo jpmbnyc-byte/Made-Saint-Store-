@@ -2,11 +2,23 @@ import type { NextConfig } from "next";
 
 const staticExport = process.env.STATIC_EXPORT === "1";
 
+const SECURITY_HEADERS = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+];
+
 const nextConfig: NextConfig = {
   // Apex → www is handled in the Vercel domain settings. Do not bounce the other way.
   ...(staticExport
     ? {}
     : {
+        poweredByHeader: false,
+        async headers() {
+          return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+        },
         async redirects() {
           return [
             { source: "/shop/1213/:slug", destination: "/shop/ms-runner-1213-:slug", permanent: true },

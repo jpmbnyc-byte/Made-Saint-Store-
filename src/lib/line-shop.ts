@@ -1,3 +1,4 @@
+import { ARCHIVE_LABEL } from "@/lib/business";
 import { studioImage } from "./studio-image";
 import { FRAMES, LINE, frameSrc, lineByRef, usd, type LineProduct } from "@/lib/line";
 import { FRAME_PX, frameLarge, listedLine } from "@/lib/imagery";
@@ -43,11 +44,12 @@ const piece = (ref: string, role: string, color?: string): LookPiece => {
   return { ref, role, color: product?.colors ?? "Color not confirmed" };
 };
 
-const runnerOffer = (id: string, name: string, price = "$550"): LookOffer => ({
+/** Runners worn in a look belong to the archived series: shown as studies, never priced. */
+const runnerOffer = (id: string, name: string): LookOffer => ({
   href: `/shop/${id}#gallery`,
   name,
-  price,
-  detail: "Delivery is confirmed with your quotation.",
+  price: ARCHIVE_LABEL,
+  detail: "From the footwear archive. Not currently offered.",
   kind: "runner",
 });
 
@@ -162,7 +164,7 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
     alt: "Malik in a navy zip jacket, white layer, and matching trouser, worn full length",
     frames: [35].map((n) => FRAMES.find((frame) => frame.n === n)!),
     pieces: [piece("N005", "Jacket", "Midnight"), piece("N006", "Trouser", "Midnight")],
-    styling: ["The navy set is made to order. The shoes are brown mules, not a founding runner."],
+    styling: ["The navy set is made to order. The shoes are brown mules, not a MADE SAiNT runner."],
   },
   {
     slug: "velvet",
@@ -217,7 +219,7 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
     alt: "Ren in a taupe velour zip set with yellow piping, in the charcoal studio",
     frames: [],
     pieces: [],
-    styling: ["The velour set is made to order. The cream and yellow shoes in the photograph are not a founding runner."],
+    styling: ["The velour set is made to order. The cream and yellow shoes in the photograph are not a MADE SAiNT runner."],
     series: "courtyard",
     offers: [enquireOffer("Stone velour set")],
   },
@@ -230,7 +232,7 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
     alt: "Malik in a navy zip jacket and matching trouser, with a grey and red runner, in the limestone arcade",
     frames: [],
     pieces: [piece("N005", "Jacket", "Midnight"), piece("N006", "Trouser", "Midnight")],
-    styling: ["The shoes in the photograph are not a founding runner."],
+    styling: ["The shoes in the photograph are not a MADE SAiNT runner."],
     series: "courtyard",
     offers: [enquireOffer("Midnight Arrival set")],
   },
@@ -373,7 +375,7 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
     frames: [],
     pieces: [piece("N003", "Trouser", "Mauve")],
     styling: [],
-    offers: [runnerOffer("ms-runner-chalk-navy", "0929 Runner — Navy / Ivory", "$490")],
+    offers: [runnerOffer("ms-runner-chalk-navy", "0929 Runner — Navy / Ivory")],
   },
   {
     slug: "butter-mock",
@@ -441,7 +443,7 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
       "The $390 enquiry is for the printed jersey only.",
       "The shirt, the tie, and the jeans are styling. They are not included with the jersey.",
     ],
-    offers: [runnerOffer("ms-runner-washed-denim", "0929 Runner — Washed / Indigo", "$490")],
+    offers: [runnerOffer("ms-runner-washed-denim", "0929 Runner — Washed / Indigo")],
   },
   {
     slug: "sand-jersey-denim",
@@ -456,7 +458,7 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
       "The $390 enquiry is for the sand printed jersey only.",
       "The shirt, the tie, and the jeans are styling. They are not included with the jersey.",
     ],
-    offers: [runnerOffer("ms-runner-navy-intrecciato", "0929 Runner — Navy / Sand", "$490")],
+    offers: [runnerOffer("ms-runner-navy-intrecciato", "0929 Runner — Navy / Sand")],
   },
 ];
 
@@ -621,7 +623,7 @@ export const CAMPAIGN_BLOCKS: EditorialBlock[] = [
   { kind: "look", slug: "black-tee" },
   { kind: "still", src: "/collection/tee-black.webp", alt: "Black acid-wash oversized t-shirt with a red MADE SAiNT collar mark", href: "/wardrobe#introduction", name: "Acid-wash tee, black", cta: "Enquire" },
   { kind: "still", src: "/knit/turtleneck-iconic.webp", alt: "Fine cashmere turtleneck — iconic Cast frame", href: "/line/n014", name: "Cashmere turtleneck", price: "$995", cta: "Enquire" },
-  { kind: "still", src: "/runners/navy-ivory-worn.webp", alt: "MADE SAiNT 0929 Runner — Navy / Ivory, worn on foot", wide: true, href: "/shop/ms-runner-chalk-navy#gallery", name: "0929 Runner — Navy / Ivory", price: "$490" },
+  { kind: "still", src: "/runners/navy-ivory-worn.webp", alt: "MADE SAiNT 0929 Runner — Navy / Ivory, worn on foot", wide: true, href: "/shop/ms-runner-chalk-navy#gallery", name: "0929 Runner — Navy / Ivory", price: ARCHIVE_LABEL },
   { kind: "still", src: "/world/coastline.webp", alt: "Campaign 001 study — MADE SAiNT product branding on the north coast", wide: true, href: "/shop#1101", name: "Coastline, Campaign 001", cta: "Enquire about 1101" },
   { kind: "still", src: "/collection/malik.webp", alt: "Malik seated in a navy turtleneck and sand trousers with teal 1101 runners", href: "/line/looks/malik", name: "Malik, chair", cta: "View look" },
   { kind: "still", src: "/collection/ines-burgundy.webp", alt: "Inès on a stool with brown mesh 1101 runners", wide: true, href: "/line/looks/rust", name: "Inès, burgundy stool", cta: "View look" },

@@ -1,21 +1,16 @@
-import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PRODUCTS, SERIES_ORDER, SIZES, productById, runnerHref, seriesHref } from "@/lib/business";
+import { PRODUCTS, SERIES_ORDER, productById, runnerHref, seriesHref } from "@/lib/business";
 import { viewsFor } from "@/lib/catalog";
 import { withPublished } from "@/lib/atelier/publish";
-import { stripeEnabled } from "@/lib/stripe";
 import { ShopFooter, ShopHeader } from "@/components/shop/chrome";
 import { ProductGallery } from "@/components/shop/gallery";
-import { ReserveForm } from "@/components/shop/reserve";
-import { SaveRunner } from "@/components/shop/save-runner";
-import { AddRunnerBag } from "@/components/shop/add-runner-bag";
+import { ArchiveNotice } from "@/components/shop/archive-notice";
 import { HashScroll } from "@/components/shop/hash-scroll";
 import { ProductBreakdown, SeriesStoryPanel } from "@/components/shop/series-story";
 import { breakdownForProduct, seriesStory } from "@/lib/series-story";
-import { runnerStatusCopy } from "@/lib/image-status";
 
 export function generateStaticParams() {
   return PRODUCTS.filter((p) => p.launch).map((p) => ({ id: p.id }));
@@ -23,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const p = productById((await params).id);
-  return { title: p?.launch ? p.name : "0929" };
+  return { title: p?.launch ? `${p.name} · Archive` : "Footwear archive" };
 }
 
 const short = (name: string) => name.replace("Runner, ", "");
@@ -35,7 +30,6 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   if (!product?.launch) notFound();
   const views = await withPublished(product.id, viewsFor(product));
   const siblings = PRODUCTS.filter((p) => p.launch && p.series === product.series && p.id !== product.id);
-  const statusCopy = runnerStatusCopy();
   const story = seriesStory(product.series);
   const leadColorway = product.id === story.leadProductId;
   const editorialHero = leadColorway ? story.editorialHero : null;
@@ -61,18 +55,13 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
               </h1>
             </div>
 
-            <p className="mt-6 text-[11px] tracking-[0.18em] text-[#352a23] uppercase">{statusCopy.mark}</p>
+            <p className="mt-6 text-[11px] tracking-[0.18em] text-[#352a23] uppercase">Archive study</p>
             <p className="mt-3 max-w-md text-[16px] leading-relaxed text-[#352a23] md:text-[17px]">
               {leadColorway ? product.line : `${colourway} · Series ${product.series}`}
             </p>
             {product.notice ? (
               <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#75695d]">{product.notice}</p>
             ) : null}
-            <p className="mt-6 font-serif text-[clamp(2rem,3vw,2.6rem)] tabular-nums tracking-[-0.02em]">
-              ${product.usd}
-            </p>
-            <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#75695d]">{statusCopy.line}</p>
-
             <div className="mt-9">
               <p className="text-[11px] tracking-[0.18em] uppercase">
                 Colour <span className="tracking-[0.08em] text-[#75695d]">/ {colourway}</span>
@@ -103,49 +92,11 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             </div>
 
             <div className="mt-9 border-t border-[#dfd6ca] pt-8">
-              <Suspense fallback={null}>
-                <ReserveForm
-                  productId={product.id}
-                  priceUsd={product.usd}
-                  payments={stripeEnabled() ? "stripe" : "mock"}
-                  sizes={SIZES}
-                />
-              </Suspense>
-              {product.launch ? <AddRunnerBag productId={product.id} launch={product.launch} /> : null}
-              {product.launch ? <SaveRunner productId={product.id} color={product.line} /> : null}
+              <ArchiveNotice productName={product.name} />
             </div>
 
             <div className="mt-10 divide-y divide-[#dfd6ca] border-y border-[#dfd6ca]">
               <details open className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] tracking-[0.16em] uppercase">
-                  Fit &amp; sizing
-                  <span className="text-base leading-none text-[#75695d]">▾</span>
-                </summary>
-                <p className="mt-4 text-[15px] leading-relaxed text-[#75695d]">
-                  Choose your usual US men&apos;s size as your preferred size. Tell us about your current shoes and any
-                  fit concerns in your enquiry. Fit and availability will be discussed before you order.
-                </p>
-              </details>
-              <details className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] tracking-[0.16em] uppercase">
-                  Ordering &amp; delivery
-                  <span className="text-base leading-none text-[#75695d]">▾</span>
-                </summary>
-                <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-[#75695d]">
-                  <p>
-                    Send your preferred style, colour and size. Availability, final price and delivery are confirmed with
-                    your quotation. No payment is taken with an enquiry.
-                  </p>
-                  <p>
-                    Prefer a wardrobe around this pair?{" "}
-                    <Link href="/wardrobe" className="underline underline-offset-4">
-                      Plan your wardrobe
-                    </Link>
-                    .
-                  </p>
-                </div>
-              </details>
-              <details className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] tracking-[0.16em] uppercase">
                   Materials
                   <span className="text-base leading-none text-[#75695d]">▾</span>

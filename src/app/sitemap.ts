@@ -6,6 +6,7 @@ import { ARCHIVE_CHAPTERS } from "@/lib/archive-chapters";
 import { COLLECTION_LOOKS } from "@/lib/line-shop";
 import { LINE } from "@/lib/line";
 import { WARDROBE_LOOKS, WARDROBE_PIECES } from "@/lib/pieces";
+import { HOUSE_PRODUCTS, catalogueHref } from "@/lib/house-catalogue";
 
 export const dynamic = "force-static";
 
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1),
     entry("/collection", 0.9),
+    ...HOUSE_PRODUCTS.map((p) => entry(catalogueHref(p.id), 0.8)),
     entry("/wardrobe", 0.9),
     entry("/brand", 0.7),
     entry("/wardrobe/capsules", 0.6),

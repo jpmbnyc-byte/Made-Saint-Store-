@@ -1,25 +1,45 @@
-export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; status:"enquiry"|"development"};
+export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string}[]; status:"enquiry"|"development"};
 export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
-{id:"saint-fold-sneaker",name:"Saint Fold Sneaker",category:"Footwear",colors:["Santorini Navy","Espresso"],description:"A low-profile silhouette with layered wave detailing.",status:"development"},
-{id:"0101-genesis-leather",name:"0101 Genesis — Leather Edition",category:"Footwear",colors:["Butter Yellow","Vintage Black","Oxblood","Midnight Navy"],description:"Gathered collar and sculptural sole.",status:"development"},
-{id:"0101-genesis-textile",name:"0101 Genesis — Textile Edition",category:"Footwear",colors:["Onyx / Ivory"],description:"A textile interpretation of the sculptural Genesis silhouette.",status:"development"},
-{id:"carrot-trouser",name:"Carrot Trouser",category:"Trousers",colors:["Black","Muted Mauve"],description:"Room through the thigh with a controlled taper.",status:"development"},
+{id:"saint-fold-sneaker",name:"Saint Fold Sneaker",category:"Footwear",colors:["Santorini Navy","Espresso"],description:"A low-profile silhouette with layered wave detailing.",image:"/house-products/saint-fold-sneaker-santorini-navy.webp",gallery:[{"src":"/house-products/saint-fold-sneaker-santorini-navy.webp","label":"Annotated profile","color":"Santorini Navy"},{"src":"/house-products/saint-fold-sneaker-espresso.webp","label":"Annotated profile","color":"Espresso"}],status:"development"},
+{id:"0101-genesis-leather",name:"0101 Genesis — Leather Edition",category:"Footwear",colors:["Butter Yellow","Vintage Black","Oxblood","Midnight Navy"],description:"Gathered collar and sculptural sole.",image:"/house-products/0101-genesis-leather-butter-yellow.webp",gallery:[{"src":"/house-products/0101-genesis-leather-butter-yellow.webp","label":"Profile","color":"Butter Yellow"},{"src":"/house-products/0101-genesis-leather-vintage-black.webp","label":"Profile","color":"Vintage Black"},{"src":"/house-products/0101-genesis-leather-oxblood.webp","label":"Profile","color":"Oxblood"},{"src":"/house-products/0101-genesis-leather-midnight-navy.webp","label":"Profile","color":"Midnight Navy"}],status:"development"},
+{id:"0101-genesis-textile",name:"0101 Genesis — Textile Edition",category:"Footwear",colors:["Onyx / Ivory"],description:"A textile interpretation of the sculptural Genesis silhouette.",image:"/house-products/genesis-textile-onyx.png",status:"development"},
+{id:"carrot-trouser",name:"Carrot Trouser",category:"Trousers",colors:["Black","Muted Mauve"],description:"Room through the thigh with a controlled taper.",image:"/wardrobe/look-crushed-nylon.webp",status:"development"},
 {id:"column-trouser",name:"Column Trouser",category:"Trousers",colors:["Black","Forest"],description:"A long, composed leg line.",image:"/looks/set12/ivory-forest.webp",status:"enquiry"},
 {id:"relaxed-trouser",name:"Relaxed Trouser",category:"Trousers",colors:["Dusty Rose","Mauve"],description:"An easy silhouette for everyday dressing.",image:"/looks/set12/polo-mauve.webp",status:"enquiry"},
 {id:"saint-fold-trouser",name:"Saint Fold Trouser",category:"Trousers",colors:["Ivory","Ink"],description:"A coordinated leisure silhouette.",image:"/saint-fold/assets/pants-front.webp",status:"enquiry"},
 {id:"saint-fold-jacket",name:"Saint Fold Jacket",category:"Leisure & Tailoring",colors:["Ivory","Ink"],description:"A structured leisure layer.",image:"/saint-fold/assets/jacket-front.webp",status:"enquiry"},
-{id:"cable-turtleneck",name:"Cable Turtleneck",category:"Knitwear",colors:["Black","Muted Mauve"],description:"All-over cable and diamond texture.",status:"development"},
-{id:"smooth-turtleneck",name:"Smooth Turtleneck",category:"Knitwear",colors:["Butter Yellow","Petrol Teal","Light Grey"],description:"A restrained layering piece.",status:"development"},
-{id:"textured-blouson",name:"Textured Blouson",category:"Leisure & Tailoring",colors:["Dusty Rose","Black"],description:"Relaxed volume and a point collar.",status:"development"},
-{id:"saint-art-suit",name:"Saint Editions",category:"Leisure & Tailoring",colors:["Dusty Blue","Olive","Camel"],description:"Artwork-led coordinated leisure tailoring.",status:"development"},
-{id:"gabriel-denim",name:"St Gabriel Zip Denim Jacket",category:"Outerwear",colors:["Washed Indigo"],description:"Boxy zip jacket with a saint artwork back.",status:"development"},
-{id:"oversized-jacket",name:"Oversized Jacket",category:"Outerwear",colors:["Black","Muted Mauve"],description:"Dropped shoulders and a straight hem.",status:"development"},
-{id:"mantle-cap",name:"Mantle Cap",category:"Accessories",colors:[],description:"An adjustable reversible headwear concept.",status:"development"},
+{id:"cable-turtleneck",name:"Cable Turtleneck",category:"Knitwear",colors:["Black","Muted Mauve"],description:"All-over cable and diamond texture.",image:"/wardrobe/cable-knit-black.webp",status:"development"},
+{id:"smooth-turtleneck",name:"Smooth Turtleneck",category:"Knitwear",colors:["Butter Yellow","Petrol Teal","Light Grey"],description:"A restrained layering piece.",image:"/wardrobe/turtleneck-grey.webp",status:"development"},
+{id:"textured-blouson",name:"Textured Blouson",category:"Leisure & Tailoring",colors:["Dusty Rose","Black"],description:"Relaxed volume and a point collar.",image:"/wardrobe/blouson-dusty-rose.webp",status:"development"},
+{id:"saint-art-suit",name:"Saint Editions",category:"Leisure & Tailoring",colors:["Dusty Blue","Olive","Camel"],description:"Artwork-led coordinated leisure tailoring.",image:"/wardrobe/arrival-art-suit-blue.webp",status:"development"},
+{id:"gabriel-denim",name:"St Gabriel Zip Denim Jacket",category:"Outerwear",colors:["Washed Indigo"],description:"Boxy zip jacket with a saint artwork back.",image:"/wardrobe/gabriel-seven.webp",status:"development"},
+{id:"oversized-jacket",name:"Oversized Jacket",category:"Outerwear",colors:["Black","Muted Mauve"],description:"Dropped shoulders and a straight hem.",image:"/wardrobe/jacket-mauve-denim.webp",status:"development"},
+{
+  id:"mantle-cap", name:"Mantle Cap", category:"Accessories", status:"development",
+  description:"An adjustable, reversible scarf cap with a sheer overlay and a gathered back.",
+  image:"/house-products/mantle-cap.webp",
+  film:"/house-products/mantle-cap-film.mp4",
+  colors:["Sand", "Oxblood", "Chocolate", "Olive Botanical", "Chocolate / Butter", "Dusty Rose Floral", "Teal / Chocolate"],
+  gallery:[
+    {"src": "/house-products/mantle-cap.webp", "label": "On model, rear view", "color": "Sand"},
+    {"src": "/house-products/mantle-oxblood.webp", "label": "Product view", "color": "Oxblood"},
+    {"src": "/house-products/mantle-chocolate.webp", "label": "Product view", "color": "Chocolate"},
+    {"src": "/house-products/mantle-olive.webp", "label": "Product view", "color": "Olive Botanical"},
+    {"src": "/house-products/mantle-chocolate-butter.webp", "label": "Product view", "color": "Chocolate / Butter"},
+    {"src": "/house-products/mantle-rose.webp", "label": "Product view", "color": "Dusty Rose Floral"},
+    {"src": "/house-products/mantle-teal-front.webp", "label": "Front view", "color": "Teal / Chocolate"},
+    {"src": "/house-products/mantle-teal-side.webp", "label": "Side view", "color": "Teal / Chocolate"},
+    {"src": "/house-products/mantle-teal-back.webp", "label": "Rear opening and clasp", "color": "Teal / Chocolate"},
+    {"src": "/house-products/mantle-teal-model.webp", "label": "On model", "color": "Teal / Chocolate"},
+  ],
+},
 ];
 export const HOUSE_CATEGORIES=["Footwear","Trousers","Knitwear","Leisure & Tailoring","Outerwear","Accessories"] as const;
 export const MADE_TO_ORDER="Each accepted order is made for you. Size, colour, total price, estimated delivery and applicable cancellation and return terms are confirmed before payment.";
-export const catalogueHref=(id:string)=>"/collection#"+id;
-export const enquiryHref=(p:HouseProduct)=>"/wardrobe?"+new URLSearchParams({note:p.name,ref:p.id}).toString()+"#introduction";
+export const catalogueHref=(id:string)=>"/collection/"+encodeURIComponent(id);
+export const houseProductById=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id);
+export const productImages=(p:HouseProduct)=>p.gallery?.length?p.gallery:p.image?[{src:p.image,label:"Design reference"}]:[];
+export const enquiryHref=(p:HouseProduct,color="",size="")=>"/wardrobe?"+new URLSearchParams({house:p.id,...(p.colors.includes(color)?{color}:{}),...(size.trim()?{size:size.trim().slice(0,80)}:{})}).toString()+"#introduction";
 
 /** Illustrative swatch tones for colour studies. Not production colour standards. */
 export const COLOR_SWATCH: Record<string, readonly string[]> = {
@@ -54,5 +74,4 @@ export const SILHOUETTES: readonly Silhouette[] = [
   },
 ];
 
-export const productById = (id: string) => HOUSE_PRODUCTS.find((p) => p.id === id);
 export const categoryAnchor = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-");

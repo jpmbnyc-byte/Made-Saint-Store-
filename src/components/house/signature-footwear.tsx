@@ -1,18 +1,25 @@
+import Image from "next/image";
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { COLOR_SWATCH, SILHOUETTES, catalogueHref, enquiryHref, productById, type HouseProduct } from "@/lib/house-catalogue";
+import { COLOR_SWATCH, SILHOUETTES, catalogueHref, enquiryHref, houseProductById, type HouseProduct } from "@/lib/house-catalogue";
 
-const tones = (colors: readonly string[]) => colors.flatMap((c) => COLOR_SWATCH[c] ?? []);
-
-/** Colour study: an honest stand-in until approved sample photography exists. */
-function ColourStudy({ editions, name }: { editions: HouseProduct[]; name: string }) {
-  const bands = editions.flatMap((p) => tones(p.colors));
+/** The edition's design reference from the catalogue, or a colour study when none exists yet. */
+function Reference({ editions, name }: { editions: HouseProduct[]; name: string }) {
+  const lead = editions.find((p) => p.image);
+  if (lead?.image) {
+    return (
+      <Link href={catalogueHref(lead.id)} className="relative block aspect-[4/3] overflow-hidden bg-[#efe9df]">
+        <Image src={lead.image} alt={`${name} — design reference`} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-contain" />
+        <span className="absolute bottom-2 left-3 text-[10px] tracking-[0.2em] text-[#1c1a17]/55 uppercase">Design reference</span>
+      </Link>
+    );
+  }
+  const bands = editions.flatMap((p) => p.colors.flatMap((c) => COLOR_SWATCH[c] ?? []));
   return (
     <div className="relative flex aspect-[4/1] overflow-hidden bg-[#e9e3d8]" role="img" aria-label={`${name} colour study`}>
       {bands.map((hex, i) => (
         <span key={hex + i} className="h-full flex-1" style={{ backgroundColor: hex }} />
       ))}
-      <span className="absolute bottom-2 left-3 text-[10px] tracking-[0.2em] text-white/80 uppercase mix-blend-difference">Colour study</span>
     </div>
   );
 }
@@ -45,10 +52,10 @@ export function SignatureFootwear() {
         </div>
         <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-10">
           {SILHOUETTES.map((s, index) => {
-            const editions = s.editions.map(productById).filter((p): p is HouseProduct => Boolean(p));
+            const editions = s.editions.map(houseProductById).filter((p): p is HouseProduct => Boolean(p));
             return (
               <article key={s.id} aria-labelledby={`${s.id}-name`} className="flex flex-col">
-                <ColourStudy editions={editions} name={s.name} />
+                <Reference editions={editions} name={s.name} />
                 <p className="mt-6 text-[11px] tracking-[0.18em] text-[#1c1a17]/55 uppercase">
                   {String(index + 1).padStart(2, "0")} · {s.role} · {t.status}
                 </p>

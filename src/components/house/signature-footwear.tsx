@@ -8,9 +8,13 @@ function Reference({ editions, name }: { editions: HouseProduct[]; name: string 
   const lead = editions.find((p) => p.image);
   if (lead?.image) {
     return (
-      <Link href={catalogueHref(lead.id)} className="relative block aspect-[4/3] overflow-hidden bg-[#efe9df]">
-        <Image src={lead.image} alt={`${name} — design reference`} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-contain" />
-        <span className="absolute bottom-2 left-3 text-[10px] tracking-[0.2em] text-[#1c1a17]/55 uppercase">Design reference</span>
+      <Link href={catalogueHref(lead.id)} className="block">
+        <span className="relative block aspect-[4/3] overflow-hidden bg-[#efe9df]">
+          {/* Blurred fill from the same image, so any aspect ratio sits without bars. */}
+          <Image src={lead.image} alt="" aria-hidden fill sizes="(min-width: 768px) 45vw, 100vw" className="scale-110 object-cover opacity-80 blur-2xl" />
+          <Image src={lead.image} alt={`${name} — design reference`} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-contain" />
+        </span>
+        <span className="mt-2 block text-[10px] tracking-[0.2em] text-[#1c1a17]/50 uppercase">Design reference</span>
       </Link>
     );
   }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { HOUSE_PRODUCTS } from "@/lib/house-catalogue";
 import Link from "next/link";
 import { visiblePieces, type FitInput, type LifestyleId } from "@/lib/private-client";
 import type { CommissionScope } from "@/lib/commission";
@@ -248,6 +249,18 @@ export function PrivateHouse() {
         setMatchingPieces(brief.completeSet ? ["Saint Fold jacket", "Saint Fold track pant"] : ["Saint Fold " + brief.name]);
         return;
       }
+    }
+    const houseProduct = HOUSE_PRODUCTS.find((product) => product.id === params.get("ref"));
+    if (houseProduct) {
+      const colour = params.get("color") ?? "";
+      const size = (params.get("size") ?? "").slice(0, 80);
+      const selection = [houseProduct.name, houseProduct.colors.includes(colour) ? colour : "", size ? "Preferred size: " + size : ""].filter(Boolean).join(" · ");
+      setScope("piece");
+      setRoster([]);
+      setSelected([]);
+      setMatchingPieces([selection]);
+      setNote(selection);
+      return;
     }
     const lookParam = params.get("look") ?? "";
     const wardrobeLook = lookById(lookParam);

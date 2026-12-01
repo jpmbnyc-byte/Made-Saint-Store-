@@ -12,6 +12,8 @@ export type ArchiveView = {
   label: string;
   width?: number;
   height?: number;
+  /** CSS object-position for cover crops, e.g. "82% 50%" to keep a subject in frame. */
+  position?: string;
 };
 
 export type ArchiveChapter = {
@@ -65,22 +67,28 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     slug: "brooklyn-after-dark",
     title: "Brooklyn After Dark",
     number: "02",
-    palette: "Black / Grey / Ivory",
-    line: "Black outerwear, grey at the neck and a generous trouser line.",
+    palette: "Black / Butter / Denim",
+    line: "Black wool zip jacket, a butter turtleneck and a generous black trouser. The denim duffel in hand.",
     action: "Explore Brooklyn After Dark",
     primary: {
-      src: "/wardrobe/archive/brooklyn-after-dark-primary.webp",
-      alt: "Black outerwear with grey at the neck and a generous trouser, full length",
+      src: "/wardrobe/archive/brooklyn-after-dark-corridor.webp",
+      alt: "A woman walks a backstage corridor in a black wool zip jacket, butter turtleneck and wide black trouser, carrying a MADE SAiNT denim-trim duffel",
       label: "Primary look",
+      position: "79% 50%",
     },
     alternates: [
+      {
+        src: "/wardrobe/archive/brooklyn-after-dark-primary.webp",
+        alt: "Black outerwear with grey at the neck and a generous trouser, full length",
+        label: "Earlier styling",
+      },
       {
         src: "/wardrobe/archive/brooklyn-after-dark-alt.webp",
         alt: "Alternate view from the Brooklyn After Dark archive chapter",
         label: "Alternate styling",
       },
     ],
-    pieceNotes: ["Black outerwear", "Grey neck layer", "Generous trouser", "Runner as pictured"],
+    pieceNotes: ["Black wool zip jacket", "Butter turtleneck", "Generous black trouser", "Denim-trim duffel"],
     featured: true,
   },
   {

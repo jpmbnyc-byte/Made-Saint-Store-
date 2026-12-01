@@ -26,6 +26,7 @@ export function HomeArchive() {
                     alt={chapter.primary.alt}
                     fill
                     sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 90vw"
+                    style={chapter.primary.position ? { objectPosition: chapter.primary.position } : undefined}
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </span>

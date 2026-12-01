@@ -11,6 +11,10 @@ const root = process.cwd();
 const api = path.join(root, "src/app/api");
 const apiBak = path.join(root, "src/app/_api.static-bak");
 const icon = path.join(root, "src/app/icon.tsx");
+const middleware = path.join(root, "src/middleware.ts");
+const middlewareBak = path.join(root, "src/_middleware.static-bak.ts");
+// House-only tools must never be written into public/: static hosting cannot password-protect them.
+const INTERNAL_ROUTES = ["launch", "studio", "package", "admin", path.join("wardrobe", "study")];
 const iconBak = path.join(root, "src/app/_icon.static-bak.tsx");
 const outDir = path.join(root, ".next-export");
 const publicDir = path.join(root, "public");
@@ -30,7 +34,7 @@ async function cleanSnapshot() {
   }
   await rm(path.join(publicDir, "_next"), { recursive: true, force: true });
   await rm(path.join(publicDir, "ms-static"), { recursive: true, force: true });
-  for (const route of ["shop", "launch", "studio", "brand", "wardrobe", "admin", "line"]) {
+  for (const route of ["shop", "launch", "studio", "package", "brand", "wardrobe", "admin", "line", "collection", "pieces", "closet", "bag"]) {
     const dir = path.join(publicDir, route);
     if (!(await exists(dir))) continue;
     await rm(path.join(dir, "index.html"), { force: true });
@@ -82,6 +86,7 @@ async function copyHtmlTree(from, to) {
 
 let movedApi = false;
 let movedIcon = false;
+let movedMiddleware = false;
 let exitCode = 0;
 try {
   await cleanSnapshot();
@@ -96,6 +101,12 @@ try {
     movedIcon = true;
   }
 
+  if (await exists(middleware)) {
+    await rm(middlewareBak, { force: true });
+    await rename(middleware, middlewareBak);
+    movedMiddleware = true;
+  }
+
   const build = spawnSync("npx", ["next", "build"], {
     cwd: root,
     stdio: "inherit",
@@ -107,6 +118,7 @@ try {
     console.error("next build did not produce out/");
     exitCode = 1;
   } else {
+    for (const route of INTERNAL_ROUTES) await rm(path.join(outDir, route), { recursive: true, force: true });
     await copyHtmlTree(outDir, publicDir);
   const nextDir = path.join(publicDir, "_next");
   const staticDir = path.join(publicDir, "ms-static");
@@ -118,6 +130,10 @@ try {
   console.log("Copied prerendered HTML into public/ (assets at /ms-static)");
   }
 } finally {
+  if (movedMiddleware && (await exists(middlewareBak))) {
+    await rm(middleware, { force: true });
+    await rename(middlewareBak, middleware);
+  }
   if (movedApi && (await exists(apiBak))) {
     await rm(api, { recursive: true, force: true });
     await rename(apiBak, api);

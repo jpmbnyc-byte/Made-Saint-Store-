@@ -14,7 +14,7 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {id:"saint-art-suit",name:"Saint Editions",category:"Leisure & Tailoring",colors:["Dusty Blue","Olive","Camel"],description:"Artwork-led coordinated leisure tailoring.",image:"/wardrobe/arrival-art-suit-blue.webp",status:"development"},
 {id:"gabriel-denim",name:"St Gabriel Zip Denim Jacket",category:"Outerwear",colors:["Washed Indigo"],description:"Boxy zip jacket with a saint artwork back.",image:"/wardrobe/gabriel-seven.webp",status:"development"},
 {id:"oversized-jacket",name:"Oversized Jacket",category:"Outerwear",colors:["Black","Muted Mauve"],description:"Dropped shoulders and a straight hem.",image:"/wardrobe/jacket-mauve-denim.webp",status:"development"},
-{id:"mantle-cap",name:"Mantle Cap",category:"Accessories",colors:[],description:"An adjustable reversible headwear concept.",status:"development"},
+{id:"mantle-cap",name:"Mantle Cap",category:"Accessories",colors:[],description:"An adjustable reversible headwear concept.",image:"/house-products/mantle-cap.webp",status:"development"},
 ];
 export const HOUSE_CATEGORIES=["Footwear","Trousers","Knitwear","Leisure & Tailoring","Outerwear","Accessories"] as const;
 export const MADE_TO_ORDER="Each accepted order is made for you. Size, colour, total price, estimated delivery and applicable cancellation and return terms are confirmed before payment.";

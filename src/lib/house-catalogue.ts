@@ -1,4 +1,4 @@
-export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; gallery?:readonly {src:string; label:string; color?:string}[]; status:"enquiry"|"development"};
+export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string}[]; status:"enquiry"|"development"};
 export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {id:"saint-fold-sneaker",name:"Saint Fold Sneaker",category:"Footwear",colors:["Santorini Navy","Espresso"],description:"A low-profile silhouette with layered wave detailing.",image:"/house-products/saint-fold-sneaker-santorini-navy.webp",gallery:[{"src":"/house-products/saint-fold-sneaker-santorini-navy.webp","label":"Annotated profile","color":"Santorini Navy"},{"src":"/house-products/saint-fold-sneaker-espresso.webp","label":"Annotated profile","color":"Espresso"}],status:"development"},
 {id:"0101-genesis-leather",name:"0101 Genesis — Leather Edition",category:"Footwear",colors:["Butter Yellow","Vintage Black","Oxblood","Midnight Navy"],description:"Gathered collar and sculptural sole.",image:"/house-products/0101-genesis-leather-butter-yellow.webp",gallery:[{"src":"/house-products/0101-genesis-leather-butter-yellow.webp","label":"Profile","color":"Butter Yellow"},{"src":"/house-products/0101-genesis-leather-vintage-black.webp","label":"Profile","color":"Vintage Black"},{"src":"/house-products/0101-genesis-leather-oxblood.webp","label":"Profile","color":"Oxblood"},{"src":"/house-products/0101-genesis-leather-midnight-navy.webp","label":"Profile","color":"Midnight Navy"}],status:"development"},
@@ -14,7 +14,25 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {id:"saint-art-suit",name:"Saint Editions",category:"Leisure & Tailoring",colors:["Dusty Blue","Olive","Camel"],description:"Artwork-led coordinated leisure tailoring.",image:"/wardrobe/arrival-art-suit-blue.webp",status:"development"},
 {id:"gabriel-denim",name:"St Gabriel Zip Denim Jacket",category:"Outerwear",colors:["Washed Indigo"],description:"Boxy zip jacket with a saint artwork back.",image:"/wardrobe/gabriel-seven.webp",status:"development"},
 {id:"oversized-jacket",name:"Oversized Jacket",category:"Outerwear",colors:["Black","Muted Mauve"],description:"Dropped shoulders and a straight hem.",image:"/wardrobe/jacket-mauve-denim.webp",status:"development"},
-{id:"mantle-cap",name:"Mantle Cap",category:"Accessories",colors:[],description:"An adjustable reversible headwear concept.",image:"/house-products/mantle-cap.webp",status:"development"},
+{
+  id:"mantle-cap", name:"Mantle Cap", category:"Accessories", status:"development",
+  description:"An adjustable, reversible scarf cap with a sheer overlay and a gathered back.",
+  image:"/house-products/mantle-cap.webp",
+  film:"/house-products/mantle-cap-film.mp4",
+  colors:["Sand", "Oxblood", "Chocolate", "Olive Botanical", "Chocolate / Butter", "Dusty Rose Floral", "Teal / Chocolate"],
+  gallery:[
+    {"src": "/house-products/mantle-cap.webp", "label": "On model, rear view", "color": "Sand"},
+    {"src": "/house-products/mantle-oxblood.webp", "label": "Product view", "color": "Oxblood"},
+    {"src": "/house-products/mantle-chocolate.webp", "label": "Product view", "color": "Chocolate"},
+    {"src": "/house-products/mantle-olive.webp", "label": "Product view", "color": "Olive Botanical"},
+    {"src": "/house-products/mantle-chocolate-butter.webp", "label": "Product view", "color": "Chocolate / Butter"},
+    {"src": "/house-products/mantle-rose.webp", "label": "Product view", "color": "Dusty Rose Floral"},
+    {"src": "/house-products/mantle-teal-front.webp", "label": "Front view", "color": "Teal / Chocolate"},
+    {"src": "/house-products/mantle-teal-side.webp", "label": "Side view", "color": "Teal / Chocolate"},
+    {"src": "/house-products/mantle-teal-back.webp", "label": "Rear opening and clasp", "color": "Teal / Chocolate"},
+    {"src": "/house-products/mantle-teal-model.webp", "label": "On model", "color": "Teal / Chocolate"},
+  ],
+},
 ];
 export const HOUSE_CATEGORIES=["Footwear","Trousers","Knitwear","Leisure & Tailoring","Outerwear","Accessories"] as const;
 export const MADE_TO_ORDER="Each accepted order is made for you. Size, colour, total price, estimated delivery and applicable cancellation and return terms are confirmed before payment.";

@@ -107,7 +107,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 <ReserveForm
                   productId={product.id}
                   priceUsd={product.usd}
-                  payments={stripeEnabled() ? "stripe" : "mock"}
+                  payments={stripeEnabled() && process.env.LEGACY_CHECKOUT_ENABLED === "1" ? "stripe" : "mock"}
                   sizes={SIZES}
                 />
               </Suspense>

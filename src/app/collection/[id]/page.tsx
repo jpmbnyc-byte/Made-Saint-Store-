@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SiteHeader, SiteFooter } from "@/components/house/site-chrome";
+import { HOUSE_PRODUCTS, houseProduct, productHref, MADE_TO_ORDER } from "@/lib/house-catalogue";
+import { HouseProductDetail } from "@/components/house/product-detail";
+export function generateStaticParams(){return HOUSE_PRODUCTS.map(p=>({id:p.id}));}
+export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{const p=houseProduct((await params).id);return p?{title:p.name,description:p.description}:{title:"Collection"};}
+export default async function ProductPage({params}:{params:Promise<{id:string}>}){const p=houseProduct((await params).id);if(!p)notFound();return <div className="min-h-screen bg-[#f5f0e8] text-[#1c1a17]"><SiteHeader active="collection"/><main className="mx-auto max-w-[1440px] px-5 py-8 md:px-10"><nav aria-label="Breadcrumb" className="mb-8 text-sm"><Link href="/collection">Collection</Link> / <Link href={"/collection#"+p.category.toLowerCase().replace(/[^a-z]+/g,"-")}>{p.category}</Link> / {p.name}</nav><HouseProductDetail product={p}/><section className="my-16 border-t border-black/10 py-10"><p className="text-xs uppercase tracking-[.2em]">Made to order</p><h2 className="mt-4 font-serif text-4xl">In your own measure.</h2><p className="mt-4 max-w-xl text-sm leading-relaxed">{MADE_TO_ORDER}</p></section><section className="border-t border-black/10 py-12"><h2 className="font-serif text-3xl">Explore the collection</h2><div className="mt-6 flex flex-wrap gap-6">{HOUSE_PRODUCTS.filter(x=>x.category===p.category&&x.id!==p.id).map(x=><Link key={x.id} className="underline underline-offset-4" href={productHref(x.id)}>{x.name}</Link>)}</div></section></main><SiteFooter/></div>;}

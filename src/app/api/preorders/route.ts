@@ -23,9 +23,10 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Send the reservation as JSON." }, { status: 400 });
   }
-  const product = productById(input.productId ?? "");
-  const email = (input.email ?? "").trim().toLowerCase();
-  const name = (input.name ?? "").trim().slice(0, 120) || undefined;
+  if (!input || typeof input !== "object") return NextResponse.json({error:"Invalid request."},{status:400});
+  const product = productById(typeof input.productId === "string" ? input.productId : "");
+  const email = typeof input.email === "string" ? input.email.trim().toLowerCase().slice(0,160) : "";
+  const name = typeof input.name === "string" ? input.name.trim().slice(0,120) || undefined : undefined;
   const note = typeof input.note === "string" ? input.note.trim().slice(0, 400) || undefined : undefined;
   if (!product) return NextResponse.json({ error: "That colorway does not exist." }, { status: 400 });
   if (!EMAIL.test(email)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
@@ -66,6 +67,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, mode: "stripe", id: r.id, redirect: session.url });
   } catch (e) {
     await updateReservation(r.id, { status: "cancelled" });
-    return NextResponse.json({ error: e instanceof Error ? e.message : "Checkout could not start." }, { status: 502 });
+    return NextResponse.json({ error: "Checkout could not start. Please contact Client Services." }, { status: 502 });
   }
 }

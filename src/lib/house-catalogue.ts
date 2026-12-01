@@ -1,8 +1,9 @@
-export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string}[]; status:"enquiry"|"development"};
+export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string}[]; status:"enquiry"|"development"; /** Orderable pieces that live on their own pages (e.g. the 1101 runner). */ href?:string; priceUsd?:number};
 export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {id:"saint-fold-sneaker",name:"Saint Fold Sneaker",category:"Footwear",colors:["Santorini Navy","Espresso"],description:"A low-profile silhouette with layered wave detailing.",image:"/house-products/saint-fold-sneaker-santorini-navy.webp",gallery:[{"src":"/house-products/saint-fold-sneaker-santorini-navy.webp","label":"Annotated profile","color":"Santorini Navy"},{"src":"/house-products/saint-fold-sneaker-espresso.webp","label":"Annotated profile","color":"Espresso"}],status:"development"},
 {id:"0101-genesis-leather",name:"0101 Genesis — Leather Edition",category:"Footwear",colors:["Butter Yellow","Vintage Black","Oxblood","Midnight Navy"],description:"Gathered collar and sculptural sole.",image:"/house-products/0101-genesis-leather-butter-yellow.webp",gallery:[{"src":"/house-products/0101-genesis-leather-butter-yellow.webp","label":"Profile","color":"Butter Yellow"},{"src":"/house-products/0101-genesis-leather-vintage-black.webp","label":"Profile","color":"Vintage Black"},{"src":"/house-products/0101-genesis-leather-oxblood.webp","label":"Profile","color":"Oxblood"},{"src":"/house-products/0101-genesis-leather-midnight-navy.webp","label":"Profile","color":"Midnight Navy"}],status:"development"},
 {id:"0101-genesis-textile",name:"0101 Genesis — Textile Edition",category:"Footwear",colors:["Onyx / Ivory"],description:"A textile interpretation of the sculptural Genesis silhouette.",image:"/house-products/genesis-textile-onyx.png",status:"development"},
+{id:"1101-runner",name:"1101 Runner",category:"Footwear",colors:["Brown Mesh","Teal","Navy","Blush","Onyx"],description:"A sculptural runner with wave panels. Available to order, made to order.",image:"/runners/1213/1101-navy-pair.webp",status:"enquiry",href:"/shop#1101",priceUsd:550},
 {id:"carrot-trouser",name:"Carrot Trouser",category:"Trousers",colors:["Black","Muted Mauve"],description:"Room through the thigh with a controlled taper.",image:"/wardrobe/look-crushed-nylon.webp",status:"development"},
 {id:"column-trouser",name:"Column Trouser",category:"Trousers",colors:["Black","Forest"],description:"A long, composed leg line.",image:"/looks/set12/ivory-forest.webp",status:"enquiry"},
 {id:"relaxed-trouser",name:"Relaxed Trouser",category:"Trousers",colors:["Dusty Rose","Mauve"],description:"An easy silhouette for everyday dressing.",image:"/looks/set12/polo-mauve.webp",status:"enquiry"},
@@ -36,7 +37,7 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 ];
 export const HOUSE_CATEGORIES=["Footwear","Trousers","Knitwear","Leisure & Tailoring","Outerwear","Accessories"] as const;
 export const MADE_TO_ORDER="Each accepted order is made for you. Size, colour, total price, estimated delivery and applicable cancellation and return terms are confirmed before payment.";
-export const catalogueHref=(id:string)=>"/collection/"+encodeURIComponent(id);
+export const catalogueHref=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id)?.href??"/collection/"+encodeURIComponent(id);
 export const houseProductById=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id);
 export const productImages=(p:HouseProduct)=>p.gallery?.length?p.gallery:p.image?[{src:p.image,label:"Design reference"}]:[];
 export const enquiryHref=(p:HouseProduct,color="",size="")=>"/wardrobe?"+new URLSearchParams({house:p.id,...(p.colors.includes(color)?{color}:{}),...(size.trim()?{size:size.trim().slice(0,80)}:{})}).toString()+"#introduction";
@@ -53,6 +54,18 @@ export const COLOR_SWATCH: Record<string, readonly string[]> = {
 };
 
 export type Silhouette = { id: string; name: string; role: string; line: string; body: string; editions: readonly string[] };
+
+/** Footwear available to order now. Shown above the new silhouettes on the home page. */
+export const AVAILABLE_FOOTWEAR: readonly Silhouette[] = [
+  {
+    id: "1101",
+    name: "1101 Runner",
+    role: "Available to order",
+    line: "Sculptural runner",
+    body: "Leather and open mesh with ivory wave panels on a sculpted sole. Made to order in Brown Mesh, Teal, Navy, Blush and Onyx.",
+    editions: ["1101-runner"],
+  },
+];
 
 /** The two signature footwear silhouettes and the catalogue entries (editions) that belong to each. */
 export const SILHOUETTES: readonly Silhouette[] = [

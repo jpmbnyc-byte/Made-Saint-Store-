@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PRODUCTS, SERIES_ORDER, productById, runnerHref, seriesHref } from "@/lib/business";
+import { PRODUCTS, SERIES_ORDER, SIZES, isArchived, productById, runnerHref, seriesHref } from "@/lib/business";
 import { viewsFor } from "@/lib/catalog";
 import { withPublished } from "@/lib/atelier/publish";
 import { ShopFooter, ShopHeader } from "@/components/shop/chrome";
 import { ProductGallery } from "@/components/shop/gallery";
 import { ArchiveNotice } from "@/components/shop/archive-notice";
+import { OrderRequestForm } from "@/components/shop/order-request";
+import { MadeToOrderNote } from "@/components/house/disclosures";
 import { HashScroll } from "@/components/shop/hash-scroll";
 import { ProductBreakdown, SeriesStoryPanel } from "@/components/shop/series-story";
 import { breakdownForProduct, seriesStory } from "@/lib/series-story";
@@ -18,7 +20,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const p = productById((await params).id);
-  return { title: p?.launch ? `${p.name} · Archive` : "Footwear archive" };
+  if (!p?.launch) return { title: "Footwear" };
+  return { title: isArchived(p) ? `${p.name} · Archive` : p.name };
 }
 
 const short = (name: string) => name.replace("Runner, ", "");
@@ -34,6 +37,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const leadColorway = product.id === story.leadProductId;
   const editorialHero = leadColorway ? story.editorialHero : null;
   const colourway = color(product.name);
+  const archived = isArchived(product);
   const breakdown = breakdownForProduct(story, product.id, product.materials, colourway);
 
   return (
@@ -55,13 +59,18 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
               </h1>
             </div>
 
-            <p className="mt-6 text-[11px] tracking-[0.18em] text-[#352a23] uppercase">Archive study</p>
+            <p className="mt-6 text-[11px] tracking-[0.18em] text-[#352a23] uppercase">{archived ? "Archive study" : "Made to Order"}</p>
             <p className="mt-3 max-w-md text-[16px] leading-relaxed text-[#352a23] md:text-[17px]">
               {leadColorway ? product.line : `${colourway} · Series ${product.series}`}
             </p>
             {product.notice ? (
               <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#75695d]">{product.notice}</p>
             ) : null}
+            {archived ? null : (
+              <p className="mt-6 font-serif text-[clamp(2rem,3vw,2.6rem)] tabular-nums tracking-[-0.02em]">
+                {"$" + product.usd.toLocaleString("en-US")}
+              </p>
+            )}
             <div className="mt-9">
               <p className="text-[11px] tracking-[0.18em] uppercase">
                 Colour <span className="tracking-[0.08em] text-[#75695d]">/ {colourway}</span>
@@ -92,7 +101,14 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             </div>
 
             <div className="mt-9 border-t border-[#dfd6ca] pt-8">
-              <ArchiveNotice productName={product.name} />
+              {archived ? (
+                <ArchiveNotice productName={product.name} />
+              ) : (
+                <>
+                  <OrderRequestForm productId={product.id} colourway={colourway} priceUsd={product.usd} sizes={SIZES} />
+                  <MadeToOrderNote className="mt-10 border-t border-[#dfd6ca] pt-8" />
+                </>
+              )}
             </div>
 
             <div className="mt-10 divide-y divide-[#dfd6ca] border-y border-[#dfd6ca]">

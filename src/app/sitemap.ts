@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1),
     entry("/collection", 0.9),
-    ...HOUSE_PRODUCTS.map((p) => entry(catalogueHref(p.id), 0.8)),
+    ...HOUSE_PRODUCTS.filter((p) => !p.href).map((p) => entry(catalogueHref(p.id), 0.8)),
     entry("/wardrobe", 0.9),
     entry("/brand", 0.7),
     entry("/wardrobe/capsules", 0.6),

@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/api-store";
 import { NextResponse, type NextRequest } from "next/server";
 import { markPaid, updateReservation } from "@/lib/preorders";
 import { verifyWebhook } from "@/lib/stripe";
@@ -6,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 type Event = { type: string; data: { object: { id: string; payment_status?: string; metadata?: { reservation?: string } } } };
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret) return NextResponse.json({ error: "STRIPE_WEBHOOK_SECRET is not set." }, { status: 501 });
   const payload = await req.text();
@@ -22,3 +23,5 @@ export async function POST(req: NextRequest) {
   }
   return NextResponse.json({ received: true });
 }
+
+export const POST = withStore(handlePOST);

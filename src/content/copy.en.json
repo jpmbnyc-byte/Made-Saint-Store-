@@ -63,13 +63,14 @@
       "action": "View all twelve chapters"
     },
     "footwear": {
-      "eyebrow": "Signature footwear",
-      "heading": "Two silhouettes.",
-      "body": "Saint Fold and 0101 Genesis open the new footwear collection. Each pair will be made individually once production is confirmed.",
+      "eyebrow": "Footwear",
+      "heading": "Made to order.",
+      "body": "The 1101 runner is available to order now. Saint Fold and 0101 Genesis open the new collection; each pair will be made individually once production is confirmed.",
       "note": "Images are design references. Swatch tones are illustrative. Product photography follows approved samples.",
       "status": "Design preview",
       "action": "Register interest",
-      "secondary": "View in the collection"
+      "secondary": "View in the collection",
+      "newHeading": "The new collection · Design preview"
     },
     "collection": {
       "eyebrow": "The Collection",
@@ -86,7 +87,7 @@
   },
   "footwearCollection": {
     "heading": "Footwear",
-    "intro": "The 0106, 1101, 1213 and 0929 runner series.",
+    "intro": "The 0106, 1213 and 0929 runner series.",
     "seriesLabels": {
       "1101": "1101",
       "1213": "1213",
@@ -302,8 +303,8 @@
       "description": "MADE SAiNT is a house of considered pieces, made to order: Saint Fold and 0101 Genesis footwear, leisure tailoring and the Private Wardrobe service."
     },
     "shop": {
-      "title": "Footwear archive | MADE SAiNT",
-      "description": "The previous MADE SAiNT runner series, kept as archive studies. The current footwear collection is Saint Fold and 0101 Genesis."
+      "title": "Footwear | MADE SAiNT",
+      "description": "Order the MADE SAiNT 1101 runner, made to order. Earlier runner series are kept as archive studies."
     },
     "wardrobe": {
       "title": "Private Wardrobe | MADE SAiNT",

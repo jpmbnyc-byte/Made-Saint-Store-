@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { productsIn, runnerHref, statusLine, type Product } from "@/lib/business";
+import { isArchived, productsIn, runnerHref, statusLine, type Product } from "@/lib/business";
 import { QUESTIONS } from "@/lib/questions";
 import { SeriesPlate } from "@/components/shop/series-plate";
 import { ShopFooter, ShopHeader } from "@/components/shop/chrome";
@@ -19,7 +19,8 @@ function Listing({ product, frame }: { product: Product; frame: string }) {
       </span>
       <SeriesPlate series={product.series} size="sm" className="mt-3" />
       <span className="mt-2 block font-serif text-2xl leading-none">{colorOf(product.name)}</span>
-      <span className="mt-2 block text-[11px] tracking-[0.14em] uppercase">{copy.footwearCollection.cardAction}</span>
+      {isArchived(product) ? null : <span className="mt-2 block text-sm tabular-nums">{"$" + product.usd.toLocaleString("en-US")} · Made to Order</span>}
+      <span className="mt-2 block text-[11px] tracking-[0.14em] uppercase">{isArchived(product) ? copy.footwearCollection.cardAction : "Order"}</span>
     </Link>
   );
 }
@@ -40,9 +41,35 @@ export default async function ShopPage() {
       <HashScroll />
 
       <section className="mx-auto max-w-[1100px] px-5 pt-12 md:px-8 md:pt-16">
-        <h1 className="font-serif text-[44px] leading-[0.95] text-[#1c1a17] md:text-[64px]">Footwear archive</h1>
-        <p className="mt-4 max-w-xl text-sm">Previous design series, kept for their history. They are not currently offered. Explore the <Link href="/collection#footwear" className="underline underline-offset-4">current footwear collection</Link>: Saint Fold and 0101 Genesis.</p>
-        <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">{copy.footwearCollection.intro}</p>
+        <h1 className="font-serif text-[44px] leading-[0.95] text-[#1c1a17] md:text-[64px]">Footwear</h1>
+        <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">
+          The 1101 runner is available to order, made to order for you. Saint Fold and 0101 Genesis are in the{" "}
+          <Link href="/collection#footwear" className="underline underline-offset-4">collection</Link>. Earlier series are kept below as archive studies.
+        </p>
+      </section>
+
+      <section id="1101" className="scroll-mt-36 border-t border-[#1c1a17]/10 bg-[#f6f4ef] md:scroll-mt-28">
+        <div className="mx-auto max-w-[1100px] px-5 py-12 md:px-8 md:py-16">
+          <SeriesPlate series="1101" size="md" />
+          <p className="mt-4 max-w-xl font-serif text-[22px] italic">{seriesStory("1101").quote}</p>
+          <p className="mt-2 text-[13px] uppercase tracking-[0.08em] text-[#1c1a17]/60">{seriesStory("1101").date} · {seriesStory("1101").feast}</p>
+          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">
+            Brown Mesh, Teal, Navy, Blush and Onyx. $550, made to order.
+          </p>
+          <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {lead.map((p) => (
+              <li key={p.id}>
+                <Listing product={p} frame="aspect-square" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="archive-heading" className="mx-auto max-w-[1100px] px-5 pt-16 md:px-8">
+        <p className="text-[11px] tracking-[0.2em] text-[#1c1a17]/55 uppercase">Archive</p>
+        <h2 id="archive-heading" className="mt-2 font-serif text-4xl">Earlier series</h2>
+        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#1c1a17]/70">{copy.footwearCollection.intro} Kept for their design history; not currently offered.</p>
       </section>
 
       <section id="0106" className="mx-auto max-w-[1100px] scroll-mt-36 px-5 py-12 md:scroll-mt-28 md:px-8 md:py-16">
@@ -57,24 +84,6 @@ export default async function ShopPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section id="1101" className="scroll-mt-36 border-t border-[#1c1a17]/10 bg-[#f6f4ef] md:scroll-mt-28">
-        <div className="mx-auto max-w-[1100px] px-5 py-12 md:px-8 md:py-16">
-          <SeriesPlate series="1101" size="md" />
-          <p className="mt-4 max-w-xl font-serif text-[22px] italic">{seriesStory("1101").quote}</p>
-          <p className="mt-2 text-[13px] uppercase tracking-[0.08em] text-[#1c1a17]/60">{seriesStory("1101").date} · {seriesStory("1101").feast}</p>
-          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">
-            Brown Mesh, Teal, Navy, Blush and Onyx.
-          </p>
-          <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {lead.map((p) => (
-              <li key={p.id}>
-                <Listing product={p} frame="aspect-square" />
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       <section id="1213" className="mx-auto max-w-[1100px] scroll-mt-36 border-t border-[#1c1a17]/10 px-5 py-16 md:scroll-mt-28 md:px-8">

@@ -35,6 +35,7 @@ test("a webhook-confirmed reservation is paid; interest and unknown records are 
   assert.equal(await confirmationState({ reservationId: "r1" }, deps({ findReservation: async () => ({ kind: "preorder", status: "paid" }) })), "paid");
   assert.equal(await confirmationState({ reservationId: "r1" }, deps({ findReservation: async () => ({ kind: "waitlist", status: "reserved" }) })), "interest");
   assert.equal(await confirmationState({ reservationId: "r1" }, deps({ findReservation: async () => ({ kind: "preorder", status: "pending" }) })), "unpaid");
+  assert.equal(await confirmationState({ reservationId: "r1" }, deps({ findReservation: async () => ({ kind: "request", status: "reserved" }) })), "requested");
   assert.equal(await confirmationState({ reservationId: "nope" }, deps()), "unknown");
   assert.equal(await confirmationState({}, deps()), "unknown");
 });

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { COLOR_SWATCH, SILHOUETTES, catalogueHref, enquiryHref, houseProductById, type HouseProduct } from "@/lib/house-catalogue";
+import { AVAILABLE_FOOTWEAR, COLOR_SWATCH, SILHOUETTES, catalogueHref, enquiryHref, houseProductById, type HouseProduct, type Silhouette } from "@/lib/house-catalogue";
 
 /** The edition's design reference from the catalogue, or a colour study when none exists yet. */
 function Reference({ editions, name }: { editions: HouseProduct[]; name: string }) {
@@ -38,6 +38,41 @@ function Swatch({ color }: { color: string }) {
   );
 }
 
+const editionsOf = (s: Silhouette) => s.editions.map(houseProductById).filter((p): p is HouseProduct => Boolean(p));
+
+/** A runner available to order now: image, price and a direct route to ordering. */
+function Available({ silhouette }: { silhouette: Silhouette }) {
+  const [product] = editionsOf(silhouette);
+  if (!product) return null;
+  const href = catalogueHref(product.id);
+  return (
+    <article aria-labelledby={`${silhouette.id}-name`} className="mt-12 grid items-center gap-8 border-y border-[#1c1a17]/10 py-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-12">
+      <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-[#efe9df]">
+        {product.image ? (
+          <Image src={product.image} alt={`${silhouette.name}, ${product.colors.join(", ")}`} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-contain" />
+        ) : null}
+      </Link>
+      <div>
+        <p className="text-[11px] tracking-[0.18em] text-[#B03236] uppercase">{silhouette.role}</p>
+        <h3 id={`${silhouette.id}-name`} className="ms-title mt-3">
+          {silhouette.name}
+        </h3>
+        <p className="mt-1 font-serif text-lg text-[#1c1a17]/80">{silhouette.line}</p>
+        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#1c1a17]/70">{silhouette.body}</p>
+        {product.priceUsd ? (
+          <p className="mt-5 font-serif text-3xl tabular-nums">
+            {"$" + product.priceUsd.toLocaleString("en-US")}
+            <span className="ml-3 align-middle font-sans text-[12px] tracking-[0.12em] text-[#1c1a17]/55 uppercase">Made to Order</span>
+          </p>
+        ) : null}
+        <Link href={href} className="ms-cta mt-7 bg-[#1c1a17] text-[#f5f0e8] transition-opacity hover:opacity-85">
+          Order the 1101
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 export function SignatureFootwear() {
   const t = copy.home.footwear;
   return (
@@ -50,9 +85,13 @@ export function SignatureFootwear() {
           </h2>
           <p className="ms-lede mt-5">{t.body}</p>
         </div>
-        <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-10">
+        {AVAILABLE_FOOTWEAR.map((s) => (
+          <Available key={s.id} silhouette={s} />
+        ))}
+        <p className="mt-12 text-[11px] tracking-[0.18em] text-[#1c1a17]/55 uppercase">{t.newHeading}</p>
+        <div className="mt-6 grid gap-12 md:grid-cols-2 md:gap-10">
           {SILHOUETTES.map((s, index) => {
-            const editions = s.editions.map(houseProductById).filter((p): p is HouseProduct => Boolean(p));
+            const editions = editionsOf(s);
             return (
               <article key={s.id} aria-labelledby={`${s.id}-name`} className="flex flex-col">
                 <Reference editions={editions} name={s.name} />

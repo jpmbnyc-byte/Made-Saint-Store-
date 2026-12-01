@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/api-store";
 import { NextResponse, type NextRequest } from "next/server";
 import { CAMPAIGN, SIZES, isArchived, offerLine, productById } from "@/lib/business";
 import { createReservation, listReservations, tally, updateReservation } from "@/lib/preorders";
@@ -10,7 +11,7 @@ export const dynamic = "force-dynamic";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** House-only: counts and records. Production tallies are not published. */
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   if (!isAdmin(req.nextUrl.searchParams.get("token"))) {
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
@@ -18,7 +19,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ ...tally(rows), reservations: rows });
 }
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   let input: { kind?: string; productId?: string; size?: string; email?: string; name?: string; note?: string };
   try {
     input = await req.json();
@@ -40,10 +41,11 @@ export async function POST(req: NextRequest) {
 
   if (!SIZES.includes(input.size as (typeof SIZES)[number])) return NextResponse.json({ error: "Choose a size." }, { status: 400 });
 
-  // Legacy products require an individually confirmed quotation; no direct payment until production is approved.
+  // Order by request: Client Services confirms size, total price and delivery, then sends a
+  // secure payment link. No card is charged on the site unless LEGACY_CHECKOUT_ENABLED is set.
   if (process.env.LEGACY_CHECKOUT_ENABLED !== "1") {
-    const r = await createReservation({ kind: "waitlist", productId: product.id, size: input.size, email, name, note, amountUsd: 0, status: "reserved" });
-    return NextResponse.json({ ok: true, mode: "enquiry", id: r.id, redirect: `/shop/confirmed?r=${r.id}&product=${encodeURIComponent(product.id)}&size=${encodeURIComponent(input.size ?? "")}` });
+    const r = await createReservation({ kind: "request", productId: product.id, size: input.size, email, name, note, amountUsd: product.usd, status: "reserved" });
+    return NextResponse.json({ ok: true, mode: "request", id: r.id, redirect: `/shop/confirmed?r=${r.id}` });
   }
   const amountUsd = product.usd * CAMPAIGN.depositShare;
 
@@ -72,3 +74,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: e instanceof Error ? e.message : "Checkout could not start." }, { status: 502 });
   }
 }
+
+export const GET = withStore(handleGET);
+
+export const POST = withStore(handlePOST);

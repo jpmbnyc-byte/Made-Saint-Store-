@@ -29,6 +29,12 @@ const STATE_COPY: Record<Exclude<ConfirmationState, "unknown">, { kicker: string
     payment: "Not yet verified",
     body: "We could not verify this payment just now, so it is not confirmed on this page. Your Stripe receipt and our confirmation email are the record. Client Services can help with any question.",
   },
+  requested: {
+    kicker: "Order request received",
+    heading: "Thank you.",
+    payment: "Not yet requested",
+    body: "Client Services will confirm your size, total price and estimated delivery window, then send a secure payment link. Nothing has been charged. Production begins once payment is confirmed.",
+  },
   interest: {
     kicker: "Interest recorded",
     heading: "Thank you.",

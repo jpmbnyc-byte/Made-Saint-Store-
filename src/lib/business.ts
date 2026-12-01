@@ -265,10 +265,18 @@ export const productById = (id: string) => PRODUCTS.find((p) => p.id === id);
  * existing customer records are kept, but they are not offered for sale: no price is
  * shown and no payment is taken. To reactivate a series, remove it from this list.
  */
-export const ARCHIVED_SERIES: readonly SeriesId[] = ["0106", "1101", "1213", "0929"];
+/** 1101 is live (order by request). */
+export const ARCHIVED_SERIES: readonly SeriesId[] = ["0106", "1213", "0929"];
 export const isArchived = (product: Pick<Product, "series">) => ARCHIVED_SERIES.includes(product.series);
 /** Shown wherever an archived runner would otherwise carry a price. */
 export const ARCHIVE_LABEL = "Archive study";
+
+/** "$550" for a live runner, "Archive study" for an archived one. */
+export function runnerPriceLabel(productId: string) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product || isArchived(product)) return ARCHIVE_LABEL;
+  return `$${product.usd.toLocaleString("en-US")}`;
+}
 
 /** Product pages open on the shoe image (`#gallery`) so mobile does not land below the hero. */
 export function runnerHref(id: string, opts?: { size?: string }) {
@@ -285,7 +293,7 @@ export function offerLine(series: SeriesId) {
 }
 
 export function statusLine() {
-  return "Footwear archive · previous design series";
+  return "1101 available to order · earlier series in the archive";
 }
 
 export type FundingId = "owner" | "lean" | "render" | "crowd";

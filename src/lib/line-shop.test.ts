@@ -54,7 +54,7 @@ test("published looks only list pieces already named on the frames", () => {
     for (const offer of look.offers ?? []) {
       if (offer.kind === "runner") {
         assert.match(offer.href, /^\/shop\/ms-runner-/);
-        assert.equal(offer.price, "Archive study");
+        assert.equal(offer.price, offer.href.includes("-1101-") ? "$550" : "Archive study");
       } else {
         assert.equal(offer.href, "/wardrobe#introduction");
         assert.equal(offer.price, "Enquire");

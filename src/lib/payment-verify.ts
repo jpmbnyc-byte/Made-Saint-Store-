@@ -6,7 +6,7 @@
  * reservation, or when the signed webhook has already marked the reservation paid.
  * A `session_id` in the URL proves nothing on its own.
  */
-export type ConfirmationState = "paid" | "unpaid" | "unverified" | "interest" | "unknown";
+export type ConfirmationState = "paid" | "unpaid" | "unverified" | "requested" | "interest" | "unknown";
 
 export type ConfirmationDeps = {
   stripeEnabled: () => boolean;
@@ -35,6 +35,9 @@ export async function confirmationState(
     }
   }
 
-  if (reservation) return reservation.kind === "waitlist" ? "interest" : "unpaid";
+  if (reservation) {
+    if (reservation.kind === "request") return "requested";
+    return reservation.kind === "waitlist" ? "interest" : "unpaid";
+  }
   return "unknown";
 }

@@ -3,7 +3,7 @@ import { ShopFooter } from "@/components/shop/chrome";
 import { Mast } from "@/components/house/mast";
 import { HomeHero } from "@/components/house/home-hero";
 import { SignatureFootwear } from "@/components/house/signature-footwear";
-import { HomeCollection } from "@/components/house/home-collection";
+import { CategoryBand, ColourEdit, MakeItYourLook, PiecesTogether } from "@/components/house/home-sections";
 import { WardrobeChapter } from "@/components/house/wardrobe-chapter";
 import { HomeArchive } from "@/components/house/home-archive";
 import { TheHouse } from "@/components/house/the-house";
@@ -27,15 +27,18 @@ export const metadata: Metadata = {
 
 /**
  * Home sequence:
- * hero → signature footwear → collection → Private Wardrobe → archive chapters → The House → client services.
+ * hero → categories → signature footwear → colour edit → pieces → make it your look → Private Wardrobe → archive chapters → The House → client services.
  */
 export default function Home() {
   return (
     <div className="bg-[#f7f7f5] text-[#1c1a17]">
       <Mast />
       <HomeHero />
+      <CategoryBand />
       <SignatureFootwear />
-      <HomeCollection />
+      <ColourEdit />
+      <PiecesTogether />
+      <MakeItYourLook />
       <WardrobeChapter />
       <HomeArchive />
       <TheHouse />

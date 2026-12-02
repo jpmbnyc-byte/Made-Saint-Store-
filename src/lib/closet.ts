@@ -8,7 +8,8 @@ export type Store = {
 
 export type PieceSelection = {
   productRef: string;
-  kind: "line" | "runner";
+  /** line: /line catalogue. runner: footwear. house: the collection (house-catalogue). */
+  kind: "line" | "runner" | "house";
   color: string;
   size: string;
   qty: number;

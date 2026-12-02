@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { customerStatus, lookBySlug } from "@/lib/line-shop";
 import { lineByRef, usd } from "@/lib/line";
+import { catalogueHref, houseProductById } from "@/lib/house-catalogue";
 import { PRODUCTS, SIZES as RUNNER_SIZES } from "@/lib/business";
 import { createGroup, removePiece, renameGroup, restorePiece, setPieceSize, type PieceSelection } from "@/lib/closet";
 import { useCloset } from "@/components/line/store";
@@ -24,11 +25,12 @@ export function ClosetWorkspace() {
   }
 
   function label(ref: string) {
-    return lineByRef(ref)?.name ?? PRODUCTS.find((item) => item.id === ref)?.name ?? ref;
+    return lineByRef(ref)?.name ?? PRODUCTS.find((item) => item.id === ref)?.name ?? houseProductById(ref)?.name ?? ref;
   }
 
   function hrefOf(piece: PieceSelection) {
     if (piece.kind === "runner") return `/shop/${piece.productRef}`;
+    if (piece.kind === "house") return catalogueHref(piece.productRef);
     return `/line/${piece.productRef.toLowerCase()}`;
   }
 
@@ -36,6 +38,11 @@ export function ClosetWorkspace() {
     if (piece.kind === "runner") {
       const product = PRODUCTS.find((item) => item.id === piece.productRef);
       return product ? { text: usd(product.usd), lead: "Delivery is confirmed with your quotation.", buyable: product.launch } : { text: "Unavailable", lead: "", buyable: false };
+    }
+    if (piece.kind === "house") {
+      const house = houseProductById(piece.productRef);
+      if (!house) return { text: "Unavailable", lead: "", buyable: false };
+      return { text: house.priceUsd ? usd(house.priceUsd) : "Price on request", lead: house.status === "development" ? "Design preview" : "Made to order", buyable: false };
     }
     const product = lineByRef(piece.productRef);
     if (!product) return { text: "Unavailable", lead: "", buyable: false };
@@ -132,8 +139,8 @@ export function ClosetWorkspace() {
                           {(piece.kind === "runner" ? ["", ...RUNNER_SIZES] : SIZES).map((size) => <option key={size || "none"} value={size}>{size || "Not chosen"}</option>)}
                         </select>
                       </label>
-                      {piece.kind === "line" && (
-                        <Link href={`/wardrobe?ref=${piece.productRef}#introduction`} className="mt-3 inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">Enquire</Link>
+                      {piece.kind !== "runner" && (
+                        <Link href={piece.kind === "house" ? `/wardrobe?house=${encodeURIComponent(piece.productRef)}${piece.color ? `&color=${encodeURIComponent(piece.color)}` : ""}#introduction` : `/wardrobe?ref=${piece.productRef}#introduction`} className="mt-3 inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">Enquire</Link>
                       )}
                       {piece.kind === "runner" && piece.size && (
                         <Link href={`/shop/${piece.productRef}?size=${piece.size}#gallery`} className="mt-3 inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">Request this pair</Link>

@@ -12,6 +12,8 @@ export type ArchiveView = {
   label: string;
   width?: number;
   height?: number;
+  /** CSS object-position for cover crops, e.g. "82% 50%" to keep a subject in frame. */
+  position?: string;
 };
 
 export type ArchiveChapter = {
@@ -32,6 +34,8 @@ export type ArchiveChapter = {
   featured?: boolean;
   /** Single look used on the homepage wardrobe invitation (not repeated in home archive strip) */
   homeInvite?: boolean;
+  /** Current footwear pictured in the look, linked from the chapter page. */
+  footwear?: { label: string; href: string };
 };
 
 export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
@@ -43,21 +47,43 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     line: "Pale sage, a butter layer and a clean, full-length silhouette.",
     action: "Explore Miami Arrival",
     primary: {
-      src: "/wardrobe/archive/miami-arrival-primary.webp",
-      alt: "Pale sage zip set over a butter turtleneck with sculptural runners, full length",
+      src: "/wardrobe/archive/miami-arrival-travertine.webp",
+      alt: "A man walks past a travertine arcade by the sea in a pale sage zip jacket and trouser, butter turtleneck and butter 0101 Genesis, carrying an ivory and tan holdall",
       label: "Primary look",
+      position: "70% 40%",
     },
     alternates: [
       {
-        src: studioImage("/wardrobe/archive/miami-arrival-alt.webp"),
+        src: "/wardrobe/archive/miami-arrival-afternoon.webp",
         width: 1672,
         height: 941,
-        alt: "Alternate view from the Miami Arrival archive chapter",
-        label: "Alternate styling",
+        alt: "Afternoon: ivory open-knit polo, chocolate pleated trousers and butter 0101 Genesis, with the ivory and tan holdall",
+        label: "Afternoon",
+      },
+      {
+        src: "/wardrobe/archive/miami-arrival-evening.webp",
+        width: 2576,
+        height: 1449,
+        alt: "Evening: navy half-zip knit, stone drawstring trousers and butter 0101 Genesis, leaning on a travertine wall above the sea",
+        label: "Evening",
+      },
+      {
+        src: "/wardrobe/archive/miami-arrival-genesis-detail.webp",
+        width: 1672,
+        height: 941,
+        alt: "0101 Genesis in Butter Yellow, close up: gathered collar and sculpted wave sole",
+        label: "0101 Genesis · Butter Yellow",
+      },
+      {
+        src: "/wardrobe/archive/miami-arrival-label-detail.webp",
+        width: 1479,
+        height: 1063,
+        alt: "The woven MADE SAiNT label at the hem of the navy half-zip knit",
+        label: "The house label",
       },
     ],
-    pieceNotes: ["Pale sage zip jacket", "Matching trouser", "Butter turtleneck", "Sculptural runner as pictured"],
-    runnerId: "ms-runner-1101-butter",
+    pieceNotes: ["Pale sage zip jacket", "Matching pleated trouser", "Butter turtleneck", "0101 Genesis, Butter Yellow"],
+    footwear: { label: "View 0101 Genesis, Butter Yellow", href: "/collection/0101-genesis-leather" },
     featured: true,
     homeInvite: true,
   },
@@ -65,22 +91,28 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     slug: "brooklyn-after-dark",
     title: "Brooklyn After Dark",
     number: "02",
-    palette: "Black / Grey / Ivory",
-    line: "Black outerwear, grey at the neck and a generous trouser line.",
+    palette: "Black / Butter / Denim",
+    line: "Black wool zip jacket, a butter turtleneck and a generous black trouser. The denim duffel in hand.",
     action: "Explore Brooklyn After Dark",
     primary: {
-      src: "/wardrobe/archive/brooklyn-after-dark-primary.webp",
-      alt: "Black outerwear with grey at the neck and a generous trouser, full length",
+      src: "/wardrobe/archive/brooklyn-after-dark-corridor.webp",
+      alt: "A woman walks a backstage corridor in a black wool zip jacket, butter turtleneck and wide black trouser, carrying a MADE SAiNT denim-trim duffel",
       label: "Primary look",
+      position: "79% 50%",
     },
     alternates: [
+      {
+        src: "/wardrobe/archive/brooklyn-after-dark-primary.webp",
+        alt: "Black outerwear with grey at the neck and a generous trouser, full length",
+        label: "Earlier styling",
+      },
       {
         src: "/wardrobe/archive/brooklyn-after-dark-alt.webp",
         alt: "Alternate view from the Brooklyn After Dark archive chapter",
         label: "Alternate styling",
       },
     ],
-    pieceNotes: ["Black outerwear", "Grey neck layer", "Generous trouser", "Runner as pictured"],
+    pieceNotes: ["Black wool zip jacket", "Butter turtleneck", "Generous black trouser", "Denim-trim duffel"],
     featured: true,
   },
   {

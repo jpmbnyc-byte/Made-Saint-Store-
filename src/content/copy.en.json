@@ -61,9 +61,9 @@
       "action": "Explore Private Wardrobe"
     },
     "archive": {
-      "eyebrow": "THE ARCHIVE",
-      "heading": "Selected chapters.",
-      "action": "View all twelve chapters"
+      "eyebrow": "Capsules",
+      "heading": "Selected capsules.",
+      "action": "View all twelve capsules"
     },
     "footwear": {
       "eyebrow": "Footwear",
@@ -191,7 +191,7 @@
   "wardrobe": {
     "eyebrow": "PRIVATE WARDROBE",
     "heading": "A wardrobe for the way you live.",
-    "intro": "A journey, an evening, the days between. Begin with a capsule or an archive look and tell us what feels like you. We will discuss the pieces, proportions and details together.",
+    "intro": "A journey, an evening, the days between. Begin with a capsule and tell us what feels like you. We will discuss the pieces, proportions and details together.",
     "primaryAction": "Explore the capsules",
     "secondaryAction": "Begin an enquiry",
     "selectionHeading": "Choose your pieces",
@@ -215,15 +215,13 @@
         "body": "Materials, price and delivery are confirmed before you order."
       }
     ],
-    "capsulesHeading": "Texture-matched capsules",
-    "capsulesIntro": "Twelve paired plates. Each shows a men's look beside a women's look — shared palette, shared texture, distinct proportion.",
+    "capsulesHeading": "Twelve capsules",
+    "capsulesIntro": "Each capsule is one look for him and for her: the campaign photographs, a paired plate, one palette and one texture.",
     "capsulesAllAction": "View all twelve capsules",
     "capsulesBackAction": "All capsules",
     "capsuleMenLabel": "Men",
     "capsuleWomenLabel": "Women",
     "capsuleEnquireAction": "Enquire about this capsule",
-    "archiveHeading": "Archive chapters",
-    "archiveAllAction": "View all twelve chapters",
     "enquireLookAction": "Enquire about this look",
     "saveLookAction": "Save look to Closet",
     "piecesHeading": "Pieces available to discuss"
@@ -311,7 +309,7 @@
     },
     "wardrobe": {
       "title": "Private Wardrobe | MADE SAiNT",
-      "description": "Begin with a look from the MADE SAiNT archive. Discuss fit, materials and the occasions you are dressing for."
+      "description": "Begin with a look from the MADE SAiNT capsules. Discuss fit, materials and the occasions you are dressing for."
     },
     "house": {
       "title": "The House | MADE SAiNT",

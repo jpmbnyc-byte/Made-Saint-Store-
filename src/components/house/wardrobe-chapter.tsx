@@ -22,6 +22,7 @@ export function WardrobeChapter() {
               alt={look.primary.alt}
               fill
               sizes="(min-width: 768px) 45vw, 100vw"
+              style={look.primary.position ? { objectPosition: look.primary.position } : undefined}
               className="object-cover object-top"
             />
           </div>
@@ -49,7 +50,7 @@ export function WardrobeChapter() {
                 {action}
               </Link>
               <Link
-                href={`/wardrobe/archive/${look.slug}`}
+                href={`/wardrobe/capsules/${look.slug}`}
                 className="ms-cta inline-flex border border-[#1c1a17]/25"
               >
                 {look.action}

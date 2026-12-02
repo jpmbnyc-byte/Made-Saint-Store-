@@ -76,31 +76,6 @@
         "all_usages": false
       }
     },
-    "/wardrobe/archive/miami-arrival-alt.webp": {
-      "status": "approved",
-      "target": "/art/studio-v1/miami-arrival.webp",
-      "sourceSha256": "af7399f3f659bc674d08c0e7b0295ff88a93746f051529765b0d10699104e507",
-      "masterSource": "/art/studio-v1/masters/miami-arrival.webp",
-      "masterSha256": "f1315d3d701aeb04e52746fcc46e00957585eda49df94b7a60f3db0215708e9d",
-      "archiveSha256": "bdd39bb36fcd0bf881517b03a01d7683b581960c7b599f6cd73e2fbe319064ef",
-      "outputSha256": "7cd4e42605959ebfe3f65bb2f66d536c03e79bee0a63b6a5b5164544f25f9ae1",
-      "editor": "OpenAI image generation, background and lighting edit",
-      "reviewedBy": "Codex",
-      "reviewedAt": "2026-11-17",
-      "width": 1672,
-      "height": 941,
-      "maxRenderWidth": 1672,
-      "maxRenderHeight": 941,
-      "sourceResolution": "Recovered matching archive image. Exported at original-supported dimensions.",
-      "qa": {
-        "geometry": true,
-        "identity": true,
-        "color": true,
-        "texture": true,
-        "background": true,
-        "all_usages": false
-      }
-    },
     "/runners/1213/1101-brown-pair.webp": {
       "status": "approved",
       "target": "/art/studio-v1/brown-mesh.webp",

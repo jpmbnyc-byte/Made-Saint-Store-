@@ -13,6 +13,7 @@ type NavKey = "collection" | "pieces" | "wardrobe" | "closet" | "checkout" | "en
 const PRIMARY: readonly { href: string; label: string; key: NavKey }[] = [
   { href: "/collection", label: "Collection", key: "collection" },
   { href: "/collection#footwear", label: "Footwear", key: "shop" },
+  { href: "/pieces", label: "The Looks", key: "pieces" },
   { href: "/wardrobe", label: "Private Wardrobe", key: "wardrobe" },
   { href: "/brand", label: "The House", key: "house" },
 ];
@@ -82,7 +83,8 @@ export function SiteHeader({
     <header ref={rootRef} className="sticky top-0 z-40 border-b border-[#1c1a17]/08 bg-[#f5f0e8]/95 backdrop-blur-md">
       {showBanner ? <SiteBanner /> : null}
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 md:px-8 md:py-4">
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+        {/* Five items plus a centred wordmark need ~1100px; below that the Menu button is used. */}
+        <nav className="hidden items-center gap-6 whitespace-nowrap min-[1100px]:flex" aria-label="Primary">
           {PRIMARY.map((item) => (
             <Link key={item.href} href={item.href} className={linkClass(item.key)}>
               {item.label}
@@ -90,12 +92,12 @@ export function SiteHeader({
           ))}
         </nav>
 
-        <Link href="/" className="justify-self-start md:justify-self-center" aria-label="MADE Saint — home" onClick={() => setOpen(false)}>
+        <Link href="/" className="justify-self-start min-[1100px]:justify-self-center" aria-label="MADE Saint — home" onClick={() => setOpen(false)}>
           <Wordmark className="h-7 w-auto sm:h-9" />
         </Link>
 
         <div className="flex items-center justify-end gap-4 md:gap-6">
-          <nav className="hidden items-center gap-5 md:flex" aria-label="Account">
+          <nav className="hidden items-center gap-5 whitespace-nowrap min-[1100px]:flex" aria-label="Account">
             {SECONDARY.map((item) => (
               <Link key={item.href} href={item.href} className={linkClass(item.key)}>
                 {item.label}
@@ -105,7 +107,7 @@ export function SiteHeader({
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex h-10 items-center gap-2 text-[12px] tracking-[0.14em] uppercase md:hidden"
+            className="inline-flex h-10 items-center gap-2 text-[12px] tracking-[0.14em] uppercase min-[1100px]:hidden"
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => setOpen((value) => !value)}
@@ -118,7 +120,7 @@ export function SiteHeader({
       <div
         id={panelId}
         hidden={!open}
-        className="border-t border-[#1c1a17]/10 bg-[#f5f0e8] px-4 py-6 md:hidden"
+        className="border-t border-[#1c1a17]/10 bg-[#f5f0e8] px-4 py-6 min-[1100px]:hidden"
       >
         <ul className="space-y-4 text-[14px]">
           {[...PRIMARY, ...SECONDARY, { href: "/line/lookbook", label: "Lookbook" }].map(

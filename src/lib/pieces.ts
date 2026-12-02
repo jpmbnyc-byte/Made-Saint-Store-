@@ -1,7 +1,7 @@
 /**
- * SET12 wardrobe pieces from approved look photography.
- * Apparel is enquire-only — these styles are not named on the 17 Nov 2026 working price sheet.
- * Runner links point at live 0106 shop products.
+ * The Looks: SET12 complete looks from approved photography, and the pieces in each.
+ * Apparel is made to order by request; no prices are published for these styles.
+ * The runners in the photographs are from the archived 0106 series.
  */
 
 export type PieceCategory = "knit" | "trouser" | "layer" | "top";
@@ -258,6 +258,25 @@ export function pieceHref(slug: string) {
 
 export function lookHref(slug: string) {
   return `/pieces/looks/${slug}`;
+}
+
+export const lookNumber = (look: WardrobeLook) => String(WARDROBE_LOOKS.indexOf(look) + 1).padStart(2, "0");
+
+/** The look that shows a piece (each piece belongs to exactly one look). */
+export function lookForPiece(slug: string) {
+  return WARDROBE_LOOKS.find((look) => look.pieceSlugs.includes(slug));
+}
+
+/** Private Wardrobe request prefilled with the whole look. */
+export function lookRequestHref(look: WardrobeLook) {
+  const pieces = piecesForLook(look);
+  const params = new URLSearchParams({
+    note: `The Looks ${lookNumber(look)}: ${look.title}. ${pieces.map((p) => `${p.name} (${p.color})`).join(", ")}.`,
+    match: pieces.map((p) => `${p.name} — ${p.color}`).join("|"),
+    image: look.image,
+    scope: "look",
+  });
+  return `/wardrobe?${params.toString()}#introduction`;
 }
 
 export function enquireHrefForPiece(piece: WardrobePiece) {

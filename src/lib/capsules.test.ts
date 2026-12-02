@@ -35,3 +35,13 @@ test("public capsule copy keeps internal source metadata out", () => {
   assert.equal(blob.includes("source_archive"), false);
   assert.equal(blob.includes("clothing_source"), false);
 });
+
+test("every capsule has its campaign chapter with the same number, and no chapter stands alone", async () => {
+  const { ARCHIVE_CHAPTERS } = await import("./archive-chapters");
+  for (const capsule of CAPSULES) {
+    const chapter = ARCHIVE_CHAPTERS.find((c) => c.slug === capsule.slug);
+    assert.ok(chapter, `${capsule.slug} has no campaign chapter`);
+    assert.equal(chapter.number, capsule.number, capsule.slug);
+  }
+  assert.equal(ARCHIVE_CHAPTERS.filter((c) => !CAPSULES.some((k) => k.slug === c.slug)).length, 0);
+});

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CAPSULES } from "@/lib/capsules";
+import { archiveChapterBySlug } from "@/lib/archive-chapters";
 import { copy } from "@/lib/copy";
 
 export function CapsuleGrid({ limit }: { limit?: number }) {
@@ -20,25 +21,28 @@ export function CapsuleGrid({ limit }: { limit?: number }) {
         </h2>
         <p className="mt-4 max-w-[38rem] text-[15px] leading-relaxed text-[#1c1a17]/65">{capsulesIntro}</p>
 
-        <ul className="mt-12 grid gap-12 md:mt-16 md:grid-cols-2 md:gap-x-10 md:gap-y-16">
-          {capsules.map((capsule, index) => (
+        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-16 lg:grid-cols-4 lg:gap-x-6">
+          {capsules.map((capsule, index) => {
+            // The campaign photograph is the look's face everywhere; the paired plate is inside.
+            const lead = archiveChapterBySlug(capsule.slug)?.primary;
+            return (
             <li key={capsule.slug}>
               <Link href={`/wardrobe/capsules/${capsule.slug}`} className="group block">
-                <span className="relative block aspect-[3/2] overflow-hidden bg-[#efefed]">
+                <span className="relative block aspect-[3/4] overflow-hidden bg-[#efefed]">
                   <Image
-                    src={capsule.cardImage}
-                    alt={capsule.alt}
-                    width={capsule.width}
-                    height={capsule.height}
+                    src={lead?.src ?? capsule.cardImage}
+                    alt={lead?.alt ?? capsule.alt}
+                    fill
                     priority={index < 2}
-                    sizes="(min-width: 768px) 44vw, 92vw"
-                    className="h-full w-full object-contain transition-opacity duration-500 group-hover:opacity-95"
+                    sizes="(min-width: 1024px) 23vw, 46vw"
+                    style={lead?.position ? { objectPosition: lead.position } : undefined}
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </span>
                 <span className="mt-5 block text-[11px] tracking-[0.16em] text-[#1c1a17]/45 uppercase">
                   {capsule.number} · {capsule.palette.map((swatch) => swatch.name).join(" / ")}
                 </span>
-                <span className="mt-2 block font-serif text-[1.75rem] leading-tight tracking-[-0.02em] md:text-[2rem]">
+                <span className="mt-2 block font-serif text-[1.4rem] leading-tight tracking-[-0.02em] md:text-[1.6rem]">
                   {capsule.title}
                 </span>
                 <span className="mt-2 block max-w-[36ch] text-[14px] leading-relaxed text-[#1c1a17]/65">
@@ -46,7 +50,8 @@ export function CapsuleGrid({ limit }: { limit?: number }) {
                 </span>
               </Link>
             </li>
-          ))}
+            );
+          })}
         </ul>
 
         {typeof limit === "number" && limit < CAPSULES.length && (

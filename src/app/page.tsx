@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ShopFooter } from "@/components/shop/chrome";
 import { Mast } from "@/components/house/mast";
 import { HomeHero } from "@/components/house/home-hero";
-import { MiamiEdit } from "@/components/house/miami-edit";
 import { SignatureFootwear } from "@/components/house/signature-footwear";
 import { HomeCollection } from "@/components/house/home-collection";
 import { WardrobeChapter } from "@/components/house/wardrobe-chapter";
@@ -28,14 +27,13 @@ export const metadata: Metadata = {
 
 /**
  * Home sequence:
- * hero → Miami edit → signature footwear → collection → Private Wardrobe → archive chapters → The House → client services.
+ * hero → signature footwear → collection → Private Wardrobe → archive chapters → The House → client services.
  */
 export default function Home() {
   return (
     <div className="bg-[#f7f7f5] text-[#1c1a17]">
       <Mast />
       <HomeHero />
-      <MiamiEdit />
       <SignatureFootwear />
       <HomeCollection />
       <WardrobeChapter />

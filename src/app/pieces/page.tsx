@@ -2,108 +2,112 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
-import { WARDROBE_LOOKS, WARDROBE_PIECES, lookHref, pieceHref } from "@/lib/pieces";
-import { runnerHref } from "@/lib/business";
+import { WARDROBE_LOOKS, lookHref, lookNumber, lookRequestHref, piecesForLook } from "@/lib/pieces";
 
 export const metadata: Metadata = {
-  title: "Pieces",
-  description: "Wardrobe pieces that work together — knits, columns, and the 0106 Runner. Enquire to begin.",
+  title: "The Looks",
+  description: "Eight complete MADE SAiNT looks, photographed as worn. Request a look as shown, or make it your own through Private Wardrobe.",
 };
 
-export default function PiecesPage() {
+/** The Looks: one photograph per complete look, in sequence, each with its pieces and a request. */
+export default function TheLooksPage() {
   return (
     <div className="min-h-screen bg-[#f5f0e8] text-[#1c1a17]">
       <SiteHeader active="pieces" />
 
-      <section className="relative min-h-[70vh] overflow-hidden bg-[#1c1a17] text-[#f5f0e8]">
-        <Image
-          src="/looks/set12/hero-set12.webp"
-          alt="MADE SAiNT wardrobe look"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-80"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1c1a17]/85 via-[#1c1a17]/25 to-transparent" />
-        <div className="relative mx-auto flex min-h-[70vh] max-w-[1100px] flex-col justify-end px-5 pb-14 pt-28 md:px-8 md:pb-20">
-          <p className="text-[11px] tracking-[0.22em] uppercase text-[#f5f0e8]/70">Wardrobe</p>
-          <h1 className="mt-3 font-serif text-[44px] leading-[0.95] md:text-[68px]">Pieces that work together.</h1>
-          <p className="mt-5 max-w-md text-[16px] leading-relaxed text-[#f5f0e8]/80">
-            Knits, columns, and the 0106 Runner — photographed as worn. Apparel is made to order by enquiry.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4 text-[12px] tracking-[0.16em] uppercase">
-            <Link href="/shop#0106" className="border border-[#f5f0e8]/40 px-5 py-3 hover:bg-[#f5f0e8] hover:text-[#1c1a17]">
-              0106 Runner
-            </Link>
-            <Link href="#looks" className="px-5 py-3 underline underline-offset-4">
-              The looks
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section id="looks" className="mx-auto max-w-[1100px] scroll-mt-28 px-5 py-16 md:px-8 md:py-20">
-        <h2 className="font-serif text-4xl md:text-5xl">Looks</h2>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#1c1a17]/70">
-          Each look is a starting point. Open a piece to enquire, or open the runner on the shop.
+      <header className="mx-auto max-w-[1200px] px-5 pt-14 pb-10 md:px-8 md:pt-20 md:pb-14">
+        <p className="ms-kicker">The Looks</p>
+        <h1 className="ms-display mt-4 max-w-3xl">Complete looks, as worn.</h1>
+        <p className="ms-lede mt-5 max-w-xl">
+          Eight looks from the house. Each is a starting point: request it as shown, or bring it into Private Wardrobe
+          and make it yours in fit, colour and fabric.
         </p>
-        <ul className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2">
+        <nav aria-label="Looks" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
           {WARDROBE_LOOKS.map((look) => (
-            <li key={look.slug}>
-              <Link href={lookHref(look.slug)} className="group block">
-                <span className="relative block aspect-[3/4] overflow-hidden bg-[#ebe6dc]">
-                  <Image
-                    src={look.image}
-                    alt={look.alt}
-                    fill
-                    sizes="(min-width: 640px) 45vw, 100vw"
-                    className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
-                  />
-                </span>
-                <span className="mt-4 block font-serif text-2xl leading-none">{look.title}</span>
-                <span className="mt-2 block text-[11px] tracking-[0.14em] uppercase text-[#1c1a17]/55">Open look</span>
-              </Link>
-            </li>
+            <a key={look.slug} href={`#${look.slug}`} className="border-b border-[#1c1a17]/25 pb-0.5 transition-colors hover:border-[#1c1a17]">
+              <span className="tabular-nums text-[#1c1a17]/45">{lookNumber(look)}</span> {look.title}
+            </a>
           ))}
-        </ul>
-      </section>
+        </nav>
+      </header>
 
-      <section id="pieces" className="border-t border-[#1c1a17]/10 bg-[#f6f4ef]">
-        <div className="mx-auto max-w-[1100px] px-5 py-16 md:px-8 md:py-20">
-          <h2 className="font-serif text-4xl md:text-5xl">The pieces</h2>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#1c1a17]/70">
-            Listed without invented prices. Confirm material, size, and timing with the house.
-          </p>
-          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3">
-            {WARDROBE_PIECES.map((piece) => (
-              <li key={piece.slug}>
-                <Link href={pieceHref(piece.slug)} className="group block">
+      <ol className="border-t border-[#1c1a17]/10">
+        {WARDROBE_LOOKS.map((look, index) => {
+          const pieces = piecesForLook(look);
+          const flip = index % 2 === 1;
+          return (
+            <li key={look.slug} id={look.slug} className="scroll-mt-24 border-b border-[#1c1a17]/10">
+              <article
+                aria-labelledby={`${look.slug}-title`}
+                className="mx-auto grid max-w-[1200px] items-center gap-8 px-5 py-12 md:grid-cols-2 md:gap-14 md:px-8 md:py-16"
+              >
+                <Link href={lookHref(look.slug)} className={`group block ${flip ? "md:order-2" : ""}`}>
                   <span className="relative block aspect-[3/4] overflow-hidden bg-[#ebe6dc]">
                     <Image
-                      src={piece.image}
-                      alt={piece.alt}
+                      src={look.image}
+                      alt={look.alt}
                       fill
-                      sizes="(min-width: 1024px) 28vw, 45vw"
-                      className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                      sizes="(min-width: 768px) 46vw, 100vw"
+                      priority={index === 0}
+                      className="object-cover object-top transition duration-700 group-hover:scale-[1.02]"
                     />
                   </span>
-                  <span className="mt-3 block text-[13px] tracking-[-0.01em]">
-                    {piece.name}
-                  </span>
-                  <span className="mt-1 block text-[12px] text-[#1c1a17]/55">{piece.color}</span>
-                  <span className="mt-2 block text-[11px] tracking-[0.14em] uppercase">Enquire</span>
                 </Link>
-                {piece.runnerId ? (
-                  <Link
-                    href={runnerHref(piece.runnerId)}
-                    className="mt-2 inline-block text-[11px] tracking-[0.12em] text-[#1c1a17]/50 uppercase underline-offset-4 hover:underline"
-                  >
-                    Matching 0106
-                  </Link>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+                <div className={flip ? "md:order-1" : ""}>
+                  <p className="text-[11px] tracking-[0.2em] text-[#1c1a17]/50 uppercase tabular-nums">Look {lookNumber(look)}</p>
+                  <h2 id={`${look.slug}-title`} className="ms-title mt-3">
+                    <Link href={lookHref(look.slug)} className="hover:opacity-75">
+                      {look.title}
+                    </Link>
+                  </h2>
+                  <ul className="mt-6 divide-y divide-[#1c1a17]/10 border-y border-[#1c1a17]/10">
+                    {pieces.map((piece) => (
+                      <li key={piece.slug} className="py-3">
+                        <p className="text-[15px]">
+                          {piece.name} <span className="text-[#1c1a17]/55">· {piece.color}</span>
+                        </p>
+                        <p className="mt-0.5 text-[13px] text-[#1c1a17]/60">{piece.line}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-[13px] text-[#1c1a17]/55">Made to order. Price and delivery are confirmed in your proposal.</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Link href={lookRequestHref(look)} className="ms-cta bg-[#1c1a17] text-[#f5f0e8] transition-opacity hover:opacity-85">
+                      Request this look
+                    </Link>
+                    <Link href={lookHref(look.slug)} className="border-b border-[#1c1a17]/40 pb-1 text-[14px]">
+                      View the look
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ol>
+
+      <section className="mx-auto max-w-[1200px] px-5 py-14 md:px-8 md:py-20">
+        <div className="grid gap-10 md:grid-cols-2">
+          <div>
+            <p className="ms-kicker">Footwear</p>
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#1c1a17]/70">
+              The runners in these photographs are from the archive. For the current footwear, see Saint Fold and
+              0101 Genesis in the collection.
+            </p>
+            <Link href="/collection#footwear" className="mt-5 inline-block border-b border-[#1c1a17]/40 pb-1 text-[14px]">
+              Current footwear
+            </Link>
+          </div>
+          <div>
+            <p className="ms-kicker">Private Wardrobe</p>
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#1c1a17]/70">
+              Prefer a different colour, fit or fabric, or several looks together? Begin with one and we will compose
+              the rest around you.
+            </p>
+            <Link href="/wardrobe" className="mt-5 inline-block border-b border-[#1c1a17]/40 pb-1 text-[14px]">
+              Explore Private Wardrobe
+            </Link>
+          </div>
         </div>
       </section>
 

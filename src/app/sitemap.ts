@@ -5,7 +5,7 @@ import { CAPSULES } from "@/lib/capsules";
 import { ARCHIVE_CHAPTERS } from "@/lib/archive-chapters";
 import { COLLECTION_LOOKS } from "@/lib/line-shop";
 import { LINE } from "@/lib/line";
-import { WARDROBE_LOOKS, WARDROBE_PIECES } from "@/lib/pieces";
+import { WARDROBE_LOOKS } from "@/lib/pieces";
 import { HOUSE_PRODUCTS, catalogueHref } from "@/lib/house-catalogue";
 
 export const dynamic = "force-static";
@@ -33,9 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/line/campaign", 0.4),
     ...COLLECTION_LOOKS.map((l) => entry(`/line/looks/${l.slug}`, 0.4)),
     ...LINE.map((item) => entry(`/line/${item.ref.toLowerCase()}`, 0.3)),
-    entry("/pieces", 0.4),
-    ...WARDROBE_PIECES.map((p) => entry(`/pieces/${p.slug}`, 0.3)),
-    ...WARDROBE_LOOKS.map((l) => entry(`/pieces/looks/${l.slug}`, 0.3)),
+    entry("/pieces", 0.7),
+    ...WARDROBE_LOOKS.map((l) => entry(`/pieces/looks/${l.slug}`, 0.5)),
     entry("/shop", 0.3),
     ...PRODUCTS.filter((p) => p.launch).map((p) => entry(`/shop/${p.id}`, isArchived(p) ? 0.2 : 0.6)),
   ];

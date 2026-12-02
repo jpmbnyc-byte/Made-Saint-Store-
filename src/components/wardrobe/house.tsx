@@ -328,6 +328,12 @@ export function PrivateHouse() {
       setScope("piece");
       if (color) setNote((current) => current || `${customerName(line)}${color ? ` — ${color}` : ""}.`);
     }
+    // A plain note from another page (The Looks, archive interest, the selection bag).
+    const noteParam = (params.get("note") ?? "").trim().slice(0, 600);
+    if (noteParam) {
+      setNote((current) => current || noteParam);
+      if (params.get("scope") === "look") setScope("look");
+    }
   }, []);
 
   function applyLook(ids: string[], nextLifestyle: LifestyleId, lookId: string) {

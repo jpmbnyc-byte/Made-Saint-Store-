@@ -32,7 +32,7 @@ export function ShopHeader({ status }: { status?: string }) {
             0929
           </Link>
           <Link href="/pieces" className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
-            Pieces
+            The Looks
           </Link>
           <Link href="/shop#faq" className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
             Care

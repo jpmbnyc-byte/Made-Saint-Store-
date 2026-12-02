@@ -13,7 +13,7 @@ export function HomeHero() {
     <section className="relative bg-[#efe6d8] text-[#1c1a17]" aria-labelledby="home-hero-heading">
       <div className="relative aspect-[4/5] sm:aspect-[16/9] lg:aspect-auto lg:h-[min(88vh,900px)] lg:min-h-[620px]">
         <Image
-          src="/hero/miami-arrival-sage-portrait.webp"
+          src="/hero/miami-arrival-sage-portrait-v2.webp"
           alt={imageAlt}
           fill
           priority
@@ -21,7 +21,7 @@ export function HomeHero() {
           className="object-cover object-[50%_30%] sm:hidden"
         />
         <Image
-          src="/hero/miami-arrival-sage.webp"
+          src="/hero/miami-arrival-sage-v2.webp"
           alt={imageAlt}
           fill
           priority

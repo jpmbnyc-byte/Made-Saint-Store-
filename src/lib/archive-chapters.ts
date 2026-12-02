@@ -61,7 +61,7 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     pieceNotes: ["Pale sage zip jacket", "Matching trouser", "Butter turtleneck", "Sculptural runner as pictured"],
     runnerId: "ms-runner-1101-butter",
     featured: true,
-    homeInvite: true,
+    
   },
   {
     slug: "brooklyn-after-dark",
@@ -308,6 +308,7 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
       },
     ],
     pieceNotes: ["Petrol teal layer", "Chocolate pieces", "Charcoal accents as pictured"],
+    homeInvite: true,
   },
 ];
 
@@ -317,8 +318,13 @@ export const FEATURED_ARCHIVE_CHAPTERS = ARCHIVE_CHAPTERS.filter((chapter) => ch
 export const HOME_INVITE_CHAPTER =
   ARCHIVE_CHAPTERS.find((chapter) => chapter.homeInvite) ?? FEATURED_ARCHIVE_CHAPTERS[0]!;
 
-/** Selected chapters on the homepage strip — excludes the invite look so it is not duplicated. */
-export const HOME_ARCHIVE_CHAPTERS = FEATURED_ARCHIVE_CHAPTERS.filter((chapter) => !chapter.homeInvite).concat(
+/** Chapter featured as the homepage hero (kept out of the strip so it is not repeated). */
+export const HOME_HERO_CHAPTER_SLUG = "miami-arrival";
+
+/** Selected chapters on the homepage strip — excludes the invite look and the hero chapter. */
+export const HOME_ARCHIVE_CHAPTERS = FEATURED_ARCHIVE_CHAPTERS.filter(
+  (chapter) => !chapter.homeInvite && chapter.slug !== HOME_HERO_CHAPTER_SLUG,
+).concat(
   ARCHIVE_CHAPTERS.filter((chapter) => chapter.slug === "camel-residence"),
 ).slice(0, 4);
 

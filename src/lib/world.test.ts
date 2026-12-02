@@ -45,8 +45,9 @@ test("research references stay out of the site and campaign frames are marked as
   }
 });
 
-test("every previous runner series is an archive study, not an offer", () => {
-  for (const series of ["0106", "1101", "1213", "0929"] as const) {
+test("1101 is live; the other previous runner series are archive studies", () => {
+  assert.match(offerLine("1101"), /Made to order/);
+  for (const series of ["0106", "1213", "0929"] as const) {
     assert.match(offerLine(series), /Archive study · not currently offered/);
   }
 });

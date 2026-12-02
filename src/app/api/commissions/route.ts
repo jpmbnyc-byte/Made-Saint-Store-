@@ -1,3 +1,4 @@
+import { withStore } from "@/lib/api-store";
 import { NextResponse, type NextRequest } from "next/server";
 import { isAdmin } from "@/lib/admin";
 import { parseCommission, reviewCommission } from "@/lib/commission";
@@ -10,14 +11,14 @@ import { pieceById } from "@/lib/private-client";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   if (!isAdmin(req.nextUrl.searchParams.get("token"))) {
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
   return NextResponse.json({ commissions: await listCommissions() });
 }
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   let body: unknown;
   try {
     body = await req.json();
@@ -55,3 +56,7 @@ export async function POST(req: NextRequest) {
   });
   return NextResponse.json({ ok: true, id: record.id });
 }
+
+export const GET = withStore(handleGET);
+
+export const POST = withStore(handlePOST);

@@ -1,4 +1,4 @@
-import { ARCHIVE_LABEL } from "@/lib/business";
+import { isArchived, productById as runnerById, runnerPriceLabel } from "@/lib/business";
 import { studioImage } from "./studio-image";
 import { FRAMES, LINE, frameSrc, lineByRef, usd, type LineProduct } from "@/lib/line";
 import { FRAME_PX, frameLarge, listedLine } from "@/lib/imagery";
@@ -44,14 +44,18 @@ const piece = (ref: string, role: string, color?: string): LookPiece => {
   return { ref, role, color: product?.colors ?? "Color not confirmed" };
 };
 
-/** Runners worn in a look belong to the archived series: shown as studies, never priced. */
-const runnerOffer = (id: string, name: string): LookOffer => ({
-  href: `/shop/${id}#gallery`,
-  name,
-  price: ARCHIVE_LABEL,
-  detail: "From the footwear archive. Not currently offered.",
-  kind: "runner",
-});
+/** A runner worn in a look: priced when its series is live, an archive study otherwise. */
+const runnerOffer = (id: string, name: string): LookOffer => {
+  const product = runnerById(id);
+  const live = Boolean(product && !isArchived(product));
+  return {
+    href: `/shop/${id}#gallery`,
+    name,
+    price: runnerPriceLabel(id),
+    detail: live ? "Made to order. Size, total price and delivery are confirmed before payment." : "From the footwear archive. Not currently offered.",
+    kind: "runner",
+  };
+};
 
 const enquireOffer = (name: string): LookOffer => ({
   href: "/wardrobe#introduction",
@@ -623,7 +627,7 @@ export const CAMPAIGN_BLOCKS: EditorialBlock[] = [
   { kind: "look", slug: "black-tee" },
   { kind: "still", src: "/collection/tee-black.webp", alt: "Black acid-wash oversized t-shirt with a red MADE SAiNT collar mark", href: "/wardrobe#introduction", name: "Acid-wash tee, black", cta: "Enquire" },
   { kind: "still", src: "/knit/turtleneck-iconic.webp", alt: "Fine cashmere turtleneck — iconic Cast frame", href: "/line/n014", name: "Cashmere turtleneck", price: "$995", cta: "Enquire" },
-  { kind: "still", src: "/runners/navy-ivory-worn.webp", alt: "MADE SAiNT 0929 Runner — Navy / Ivory, worn on foot", wide: true, href: "/shop/ms-runner-chalk-navy#gallery", name: "0929 Runner — Navy / Ivory", price: ARCHIVE_LABEL },
+  { kind: "still", src: "/runners/navy-ivory-worn.webp", alt: "MADE SAiNT 0929 Runner — Navy / Ivory, worn on foot", wide: true, href: "/shop/ms-runner-chalk-navy#gallery", name: "0929 Runner — Navy / Ivory", price: runnerPriceLabel("ms-runner-chalk-navy") },
   { kind: "still", src: "/world/coastline.webp", alt: "Campaign 001 study — MADE SAiNT product branding on the north coast", wide: true, href: "/shop#1101", name: "Coastline, Campaign 001", cta: "Enquire about 1101" },
   { kind: "still", src: "/collection/malik.webp", alt: "Malik seated in a navy turtleneck and sand trousers with teal 1101 runners", href: "/line/looks/malik", name: "Malik, chair", cta: "View look" },
   { kind: "still", src: "/collection/ines-burgundy.webp", alt: "Inès on a stool with brown mesh 1101 runners", wide: true, href: "/line/looks/rust", name: "Inès, burgundy stool", cta: "View look" },

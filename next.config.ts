@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
         },
         async redirects() {
           return [
+            // Archive chapters and capsules were the same twelve looks; one page per look now.
+            { source: "/wardrobe/archive", destination: "/wardrobe/capsules", permanent: true },
+            // Page slugs only: the chapter photographs still live under /wardrobe/archive/*.webp.
+            { source: "/wardrobe/archive/:slug([a-z0-9-]+)", destination: "/wardrobe/capsules/:slug", permanent: true },
             { source: "/shop/1213/:slug", destination: "/shop/ms-runner-1213-:slug", permanent: true },
             { source: "/shop/ms-runner-1223-sacred-light", destination: "/shop/ms-runner-1213-sacred-light", permanent: true },
             { source: "/shop/ms-runner-1101-espresso", destination: "/shop/ms-runner-1213-espresso", permanent: true },

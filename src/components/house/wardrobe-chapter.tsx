@@ -50,7 +50,7 @@ export function WardrobeChapter() {
                 {action}
               </Link>
               <Link
-                href={`/wardrobe/archive/${look.slug}`}
+                href={`/wardrobe/capsules/${look.slug}`}
                 className="ms-cta inline-flex border border-[#1c1a17]/25"
               >
                 {look.action}

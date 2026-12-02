@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type GalleryImage = { src: string; alt: string; label?: string };
+export type GalleryImage = { src: string; alt: string; label?: string; /** Per-image aspect ratio, e.g. "16 / 9"; defaults to the gallery aspect. */ aspect?: string };
 
 const ZOOM = 2.5;
 
@@ -39,7 +39,7 @@ export function ZoomGallery({
               onClick={() => setOpen(index)}
               aria-label={`View ${image.label ?? image.alt} full screen`}
               className="group relative block w-full cursor-zoom-in overflow-hidden"
-              style={{ aspectRatio: aspect, background }}
+              style={{ aspectRatio: image.aspect ?? aspect, background }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

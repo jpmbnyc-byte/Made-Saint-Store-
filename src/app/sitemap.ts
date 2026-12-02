@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { PRODUCTION_ORIGIN } from "@/lib/site";
 import { PRODUCTS, isArchived } from "@/lib/business";
 import { CAPSULES } from "@/lib/capsules";
-import { ARCHIVE_CHAPTERS } from "@/lib/archive-chapters";
 import { COLLECTION_LOOKS } from "@/lib/line-shop";
 import { LINE } from "@/lib/line";
 import { WARDROBE_LOOKS } from "@/lib/pieces";
@@ -26,8 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/brand", 0.7),
     entry("/wardrobe/capsules", 0.6),
     ...CAPSULES.map((c) => entry(`/wardrobe/capsules/${c.slug}`, 0.5)),
-    entry("/wardrobe/archive", 0.5),
-    ...ARCHIVE_CHAPTERS.map((c) => entry(`/wardrobe/archive/${c.slug}`, 0.4)),
     entry("/line", 0.5),
     entry("/line/lookbook", 0.5),
     entry("/line/campaign", 0.4),

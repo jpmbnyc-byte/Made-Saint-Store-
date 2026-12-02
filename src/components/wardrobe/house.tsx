@@ -11,7 +11,6 @@ import { PIECES, type WardrobePiece } from "@/lib/wardrobe";
 import { StatusMark } from "@/components/house/status-mark";
 import { WardrobeIntro } from "@/components/wardrobe/intro";
 import { CapsuleGrid } from "@/components/wardrobe/capsule-grid";
-import { ArchiveGrid } from "@/components/wardrobe/archive-grid";
 import { PreviewTrigger, WardrobePreview, type PreviewFrame } from "@/components/wardrobe/preview";
 import { TONAL_COLORS, TonalSlideshow } from "@/components/wardrobe/tonal";
 import { IMAGE_STATUS_LABEL, IMAGE_STATUS_MARK, statusFromNote } from "@/lib/image-status";
@@ -485,14 +484,13 @@ export function PrivateHouse() {
         <a href="/saint-fold/index.html" className="text-sm underline underline-offset-4">Explore the fit map →</a>
       </section>
       <CapsuleGrid limit={4} />
-      <ArchiveGrid featuredOnly />
 
       <section id="build" className="scroll-mt-28">
         <div className="mx-auto max-w-[1100px] px-5 py-10 md:px-8 md:py-12">
           <p className="text-[11px] tracking-[0.22em] text-[#8d7349] uppercase">Step 01 · {copy.wardrobe.selectionHeading}</p>
           <h2 className="mt-3 max-w-2xl font-serif text-4xl leading-[0.95] md:text-5xl">Choose a look or a selection of pieces.</h2>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#1c1a17]/70">
-            {copy.wardrobe.selectionBody} Open an archive chapter above, or keep building from individual pieces below.
+            {copy.wardrobe.selectionBody} Open a capsule above, or keep building from individual pieces below.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a href="#pieces" className="inline-flex h-12 items-center bg-[#1c1a17] px-5 text-[14px] text-[#f5f0e8]">

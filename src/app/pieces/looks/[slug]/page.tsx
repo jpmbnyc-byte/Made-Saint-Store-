@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
-import { PRODUCTS, runnerHref } from "@/lib/business";
+import { ZoomGallery } from "@/components/shop/zoom-gallery";
+import { MadeToOrderNote } from "@/components/house/disclosures";
 import {
   WARDROBE_LOOKS,
   enquireHrefForPiece,
   lookBySlug,
-  pieceHref,
+  lookHref,
+  lookNumber,
+  lookRequestHref,
   piecesForLook,
 } from "@/lib/pieces";
 
@@ -19,100 +21,88 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const look = lookBySlug(slug);
-  if (!look) return { title: "Look" };
-  return {
-    title: look.title,
-    description: look.alt,
-  };
+  const look = lookBySlug((await params).slug);
+  if (!look) return { title: "The Looks" };
+  return { title: `${look.title} · The Looks`, description: look.alt };
 }
 
 export default async function LookPage({ params }: Props) {
-  const { slug } = await params;
-  const look = lookBySlug(slug);
+  const look = lookBySlug((await params).slug);
   if (!look) notFound();
 
   const pieces = piecesForLook(look);
-  const runner = look.runnerId ? PRODUCTS.find((product) => product.id === look.runnerId) : null;
+  const index = WARDROBE_LOOKS.indexOf(look);
+  const prev = WARDROBE_LOOKS[(index - 1 + WARDROBE_LOOKS.length) % WARDROBE_LOOKS.length];
+  const next = WARDROBE_LOOKS[(index + 1) % WARDROBE_LOOKS.length];
 
   return (
     <div className="min-h-screen bg-[#f5f0e8] text-[#1c1a17]">
       <SiteHeader active="pieces" />
 
-      <article>
-        <div className="relative min-h-[75vh] bg-[#1c1a17]">
-          <Image
-            src={look.image}
-            alt={look.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-top"
-          />
-        </div>
+      <main className="mx-auto max-w-[1440px] px-5 py-8 md:px-10 md:py-12">
+        <nav aria-label="Breadcrumb" className="mb-8 text-xs">
+          <Link href="/pieces" className="underline underline-offset-4">
+            The Looks
+          </Link>{" "}
+          / {look.title}
+        </nav>
 
-        <div className="mx-auto max-w-[900px] px-5 py-14 md:px-8 md:py-20">
-          <p className="text-[11px] tracking-[0.2em] uppercase text-[#1c1a17]/55">Look</p>
-          <h1 className="mt-3 font-serif text-[40px] leading-[0.95] md:text-[56px]">{look.title}</h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#1c1a17]/70">{look.alt}</p>
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+          <ZoomGallery images={[{ src: look.image, alt: look.alt, label: look.title }]} productName={look.title} aspect="3 / 4" fit="cover" background="#ebe6dc" />
 
-          <section className="mt-12 border-t border-[#1c1a17]/10 pt-10">
-            <h2 className="font-serif text-3xl">Pieces in this look</h2>
-            <ul className="mt-8 grid gap-8 sm:grid-cols-2">
+          <section className="lg:sticky lg:top-24 lg:self-start">
+            <p className="text-[11px] tracking-[0.2em] text-[#1c1a17]/50 uppercase tabular-nums">Look {lookNumber(look)}</p>
+            <h1 className="mt-3 font-serif text-4xl md:text-5xl">{look.title}</h1>
+
+            <h2 className="mt-10 text-[11px] tracking-[0.16em] uppercase">In this look</h2>
+            <ul className="mt-3 divide-y divide-[#1c1a17]/10 border-y border-[#1c1a17]/10">
               {pieces.map((piece) => (
-                <li key={piece.slug}>
-                  <Link href={pieceHref(piece.slug)} className="group block">
-                    <span className="relative block aspect-[3/4] overflow-hidden bg-[#ebe6dc]">
-                      <Image
-                        src={piece.image}
-                        alt={piece.alt}
-                        fill
-                        sizes="(min-width: 640px) 40vw, 100vw"
-                        className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
-                      />
-                    </span>
-                    <span className="mt-3 block text-[15px]">
-                      {piece.name} — {piece.color}
-                    </span>
-                    <span className="mt-1 block text-[11px] tracking-[0.14em] uppercase">Enquire</span>
-                  </Link>
-                  <Link
-                    href={enquireHrefForPiece(piece)}
-                    className="mt-3 inline-flex h-11 items-center bg-[#1c1a17] px-5 text-[11px] tracking-[0.16em] text-[#f5f0e8] uppercase"
-                  >
-                    Enquire for this piece
+                <li key={piece.slug} className="flex items-start justify-between gap-4 py-4">
+                  <div>
+                    <p className="text-[15px]">
+                      {piece.name} <span className="text-[#1c1a17]/55">· {piece.color}</span>
+                    </p>
+                    <p className="mt-0.5 text-[13px] text-[#1c1a17]/60">{piece.line}</p>
+                  </div>
+                  <Link href={enquireHrefForPiece(piece)} className="shrink-0 border-b border-[#1c1a17]/35 pb-0.5 text-[12px]">
+                    Just this piece
                   </Link>
                 </li>
               ))}
             </ul>
-          </section>
 
-          {runner ? (
-            <section className="mt-12 border-t border-[#1c1a17]/10 pt-10">
-              <h2 className="font-serif text-3xl">0106 Runner</h2>
-              <Link href={runnerHref(runner.id)} className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
-                <span className="relative block aspect-[2/1] w-full max-w-md bg-[#ebe6dc] sm:w-72">
-                  <Image src={runner.image} alt={runner.name} fill sizes="320px" className="object-contain p-2" />
-                </span>
-                <span>
-                  <span className="block font-serif text-2xl leading-none">{runner.name.split("—").pop()?.trim()}</span>
-                  <span className="mt-3 block text-sm tabular-nums">${runner.usd}</span>
-                  <span className="mt-3 block text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">
-                    Open on the shop
-                  </span>
-                </span>
-              </Link>
-            </section>
-          ) : null}
-
-          <p className="mt-14">
-            <Link href="/pieces" className="text-[12px] tracking-[0.16em] uppercase underline underline-offset-4">
-              All pieces
+            <Link
+              href={lookRequestHref(look)}
+              className="mt-8 flex min-h-14 items-center justify-center bg-[#1c1a17] px-4 text-center text-xs tracking-[.15em] text-[#f5f0e8] uppercase transition-opacity hover:opacity-90"
+            >
+              Request this look
             </Link>
-          </p>
+            <p className="mt-3 text-center text-xs text-[#1c1a17]/60">No payment is taken with a request.</p>
+
+            <MadeToOrderNote general className="mt-10 border-t border-[#1c1a17]/10 pt-8" />
+
+            <p className="mt-8 text-[13px] leading-relaxed text-[#1c1a17]/60">
+              The runners in the photograph are from the archive. For current footwear, see{" "}
+              <Link href="/collection#footwear" className="underline underline-offset-4">
+                Saint Fold and 0101 Genesis
+              </Link>
+              .
+            </p>
+          </section>
         </div>
-      </article>
+
+        <nav aria-label="More looks" className="mt-16 flex items-center justify-between border-t border-[#1c1a17]/10 pt-6 text-[13px]">
+          <Link href={lookHref(prev.slug)} className="hover:opacity-70">
+            ← {prev.title}
+          </Link>
+          <Link href="/pieces" className="text-[11px] tracking-[0.16em] uppercase underline underline-offset-4">
+            All looks
+          </Link>
+          <Link href={lookHref(next.slug)} className="hover:opacity-70">
+            {next.title} →
+          </Link>
+        </nav>
+      </main>
 
       <SiteFooter />
     </div>

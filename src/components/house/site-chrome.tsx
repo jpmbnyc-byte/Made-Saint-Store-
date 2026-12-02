@@ -13,6 +13,7 @@ type NavKey = "collection" | "pieces" | "wardrobe" | "closet" | "checkout" | "en
 const PRIMARY: readonly { href: string; label: string; key: NavKey }[] = [
   { href: "/collection", label: "Collection", key: "collection" },
   { href: "/collection#footwear", label: "Footwear", key: "shop" },
+  { href: "/pieces", label: "The Looks", key: "pieces" },
   { href: "/wardrobe", label: "Private Wardrobe", key: "wardrobe" },
   { href: "/brand", label: "The House", key: "house" },
 ];

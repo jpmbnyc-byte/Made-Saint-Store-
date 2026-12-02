@@ -81,13 +81,6 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
         alt: "The woven MADE SAiNT label at the hem of the navy half-zip knit",
         label: "The house label",
       },
-      {
-        src: studioImage("/wardrobe/archive/miami-arrival-alt.webp"),
-        width: 1672,
-        height: 941,
-        alt: "Alternate view from the Miami Arrival archive chapter",
-        label: "Alternate styling",
-      },
     ],
     pieceNotes: ["Pale sage zip jacket", "Matching pleated trouser", "Butter turtleneck", "0101 Genesis, Butter Yellow"],
     footwear: { label: "View 0101 Genesis, Butter Yellow", href: "/collection/0101-genesis-leather" },

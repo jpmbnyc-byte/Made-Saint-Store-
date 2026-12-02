@@ -24,15 +24,14 @@
   },
   "home": {
     "hero": {
-      "heading": "Open Texture.",
-      "kicker": [
-        "Rugby Knit",
-        "Collection 001"
-      ],
-      "primaryAction": "Discover",
-      "primaryHref": "/line/n008",
-      "secondaryAction": "Private Wardrobe",
-      "imageAlt": "A man seated against a sunlit stone arcade in a navy rugby knit striped in red, teal and ecru, with ivory trousers"
+      "kicker": "Private Wardrobe",
+      "heading": "Miami Arrival.",
+      "body": "Pale sage, a butter layer, and 0101 Genesis.",
+      "primaryAction": "Discover the look",
+      "primaryHref": "/wardrobe/archive/miami-arrival",
+      "secondaryAction": "0101 Genesis, Butter Yellow →",
+      "secondaryHref": "/collection/0101-genesis-leather",
+      "imageAlt": "A man walks past a travertine arcade by the sea in a pale sage zip jacket and trouser, butter turtleneck and butter 0101 Genesis sneakers, carrying an ivory and tan holdall"
     },
     "signature": {
       "heading": "Once sinner. Made Saint.",

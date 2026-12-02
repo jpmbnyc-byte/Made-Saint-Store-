@@ -81,7 +81,13 @@ export default async function ArchiveChapterPage({
                 </Link>
               </div>
 
-              {chapter.runnerId ? (
+              {chapter.footwear ? (
+                <p className="mt-6">
+                  <Link href={chapter.footwear.href} className="inline-flex border-b border-[#1c1a17]/40 pb-0.5 text-[14px]">
+                    {chapter.footwear.label}
+                  </Link>
+                </p>
+              ) : chapter.runnerId ? (
                 <p className="mt-6">
                   <Link
                     href={runnerHref(chapter.runnerId)}

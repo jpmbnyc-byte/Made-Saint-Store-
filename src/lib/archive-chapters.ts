@@ -34,6 +34,8 @@ export type ArchiveChapter = {
   featured?: boolean;
   /** Single look used on the homepage wardrobe invitation (not repeated in home archive strip) */
   homeInvite?: boolean;
+  /** Current footwear pictured in the look, linked from the chapter page. */
+  footwear?: { label: string; href: string };
 };
 
 export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
@@ -45,11 +47,40 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     line: "Pale sage, a butter layer and a clean, full-length silhouette.",
     action: "Explore Miami Arrival",
     primary: {
-      src: "/wardrobe/archive/miami-arrival-primary.webp",
-      alt: "Pale sage zip set over a butter turtleneck with sculptural runners, full length",
+      src: "/wardrobe/archive/miami-arrival-travertine.webp",
+      alt: "A man walks past a travertine arcade by the sea in a pale sage zip jacket and trouser, butter turtleneck and butter 0101 Genesis, carrying an ivory and tan holdall",
       label: "Primary look",
+      position: "70% 40%",
     },
     alternates: [
+      {
+        src: "/wardrobe/archive/miami-arrival-afternoon.webp",
+        width: 1672,
+        height: 941,
+        alt: "Afternoon: ivory open-knit polo, chocolate pleated trousers and butter 0101 Genesis, with the ivory and tan holdall",
+        label: "Afternoon",
+      },
+      {
+        src: "/wardrobe/archive/miami-arrival-evening.webp",
+        width: 2576,
+        height: 1449,
+        alt: "Evening: navy half-zip knit, stone drawstring trousers and butter 0101 Genesis, leaning on a travertine wall above the sea",
+        label: "Evening",
+      },
+      {
+        src: "/wardrobe/archive/miami-arrival-genesis-detail.webp",
+        width: 1672,
+        height: 941,
+        alt: "0101 Genesis in Butter Yellow, close up: gathered collar and sculpted wave sole",
+        label: "0101 Genesis · Butter Yellow",
+      },
+      {
+        src: "/wardrobe/archive/miami-arrival-label-detail.webp",
+        width: 1479,
+        height: 1063,
+        alt: "The woven MADE SAiNT label at the hem of the navy half-zip knit",
+        label: "The house label",
+      },
       {
         src: studioImage("/wardrobe/archive/miami-arrival-alt.webp"),
         width: 1672,
@@ -58,8 +89,8 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
         label: "Alternate styling",
       },
     ],
-    pieceNotes: ["Pale sage zip jacket", "Matching trouser", "Butter turtleneck", "Sculptural runner as pictured"],
-    runnerId: "ms-runner-1101-butter",
+    pieceNotes: ["Pale sage zip jacket", "Matching pleated trouser", "Butter turtleneck", "0101 Genesis, Butter Yellow"],
+    footwear: { label: "View 0101 Genesis, Butter Yellow", href: "/collection/0101-genesis-leather" },
     featured: true,
     homeInvite: true,
   },

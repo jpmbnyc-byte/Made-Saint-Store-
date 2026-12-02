@@ -19,7 +19,7 @@ export function HomeArchive() {
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {HOME_ARCHIVE_CHAPTERS.map((chapter) => (
             <li key={chapter.slug}>
-              <Link href={`/wardrobe/archive/${chapter.slug}`} className="group block">
+              <Link href={`/wardrobe/capsules/${chapter.slug}`} className="group block">
                 <span className="relative block aspect-[3/4] overflow-hidden bg-[#efefed]">
                   <Image
                     src={chapter.primary.src}
@@ -44,7 +44,7 @@ export function HomeArchive() {
           ))}
         </ul>
         <Link
-          href="/wardrobe#archive"
+          href="/wardrobe/capsules"
           className="mt-10 inline-flex border-b border-[#1c1a17] pb-1 text-[14px] text-[#1c1a17]"
         >
           {copy.home.archive.action}

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
@@ -7,8 +8,13 @@ export function ProductPresentation({product:p}:{product:HouseProduct}){
 const [color,setColor]=useState(p.colors[0]??"");const [size,setSize]=useState("");
 const all=productImages(p);const matched=all.filter(f=>!f.color||f.color===color);const frames=matched.length?matched:all;const frame=frames[0];
 return <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-<section aria-label="Product imagery">{frames.length?<ZoomGallery key={color} images={frames.map(f=>({src:f.src,alt:p.name+" — "+f.label,label:f.label}))} productName={p.name} background="#e9e3d8"/>:<div className="flex aspect-[4/5] items-center justify-center bg-[#e9e3d8] p-10 text-center font-serif text-3xl">Imagery in development</div>}
+<section aria-label="Product imagery">{frames.length?<ZoomGallery key={color} images={frames.map(f=>({src:f.src,alt:p.name+" — "+(f.color?f.color+", ":"")+f.label.toLowerCase(),label:f.label,aspect:"aspect" in f?f.aspect:undefined}))} productName={p.name} background="#e9e3d8"/>:<div className="flex aspect-[4/5] items-center justify-center bg-[#e9e3d8] p-10 text-center font-serif text-3xl">Imagery in development</div>}
 {frame&&<p className="mt-3 text-xs text-black/65">Design reference, not a photograph of a finished production sample. {frame.color?"Shown: "+frame.color+". ":""}{!matched.length?"Selected colour is not pictured.":""}</p>}
+{p.looks&&p.looks.length>0&&<section aria-labelledby="worn-heading" className="mt-14 border-t border-black/10 pt-10">
+  <h2 id="worn-heading" className="font-serif text-3xl">{p.looks.length} washes, worn</h2>
+  <p className="mt-2 text-sm text-black/65">Choose a look to see that wash.</p>
+  <ul className="mt-6 grid grid-cols-3 gap-3">{p.looks.map(l=><li key={l.color}><button type="button" aria-pressed={l.color===color} onClick={()=>{setColor(l.color);document.querySelector('[aria-label="Product imagery"]')?.scrollIntoView({behavior:"smooth",block:"start"})}} className="group block w-full text-left"><span className={"relative block aspect-[2/5] overflow-hidden bg-[#6b4a3c] "+(l.color===color?"ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]":"")}><Image src={l.src} alt={l.alt} fill sizes="(min-width:1024px) 18vw, 30vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"/></span><span className="mt-2 block text-sm">{l.color}</span><span className="block text-xs text-black/55">{l.styling}</span></button></li>)}</ul>
+</section>}
 {p.film && <figure className="mt-8">
   <figcaption className="mb-2 text-sm">{p.name} film</figcaption>
   <video controls playsInline preload="none" aria-label={p.name+" film"} className="aspect-video w-full bg-black" src={p.film}/>

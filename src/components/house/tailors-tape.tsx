@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export const TAILORS_TAPE = {
   src: "/house/tailors-tape.webp",
@@ -23,6 +24,7 @@ export function TailorsTape({ variant = "card" }: { variant?: "card" | "band" })
           <p className="text-[11px] tracking-[0.2em] text-[#a3262b] uppercase">{t.line}</p>
           <p className="mt-1 font-serif text-xl">{t.name}</p>
           <p className="mt-2 text-sm leading-relaxed text-black/65">{t.body}</p>
+          <OxbloodLink />
         </div>
       </aside>
     );
@@ -40,8 +42,20 @@ export function TailorsTape({ variant = "card" }: { variant?: "card" | "band" })
           </h2>
           <span className="mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#1c1a17]/70">{t.body}</p>
+          <OxbloodLink />
         </div>
       </div>
     </section>
+  );
+}
+
+/** The Oxblood edition is sold on its own, as an object. */
+function OxbloodLink() {
+  return (
+    <Link href="/collection/tailors-tape" className="group mt-4 inline-flex items-center gap-3 text-sm">
+      <span aria-hidden className="h-4 w-4 rounded-full border border-black/20 bg-[#5b2124]" />
+      <span className="border-b border-black/30 pb-0.5 transition-colors group-hover:border-black">Also as an object: the Oxblood edition, $250</span>
+      <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+    </Link>
   );
 }

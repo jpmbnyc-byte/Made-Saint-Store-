@@ -212,6 +212,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           </fieldset>
         ) : null}
 
+        {p.id !== "tailors-tape" ? (
+          <>
         <div className="mt-8 flex items-baseline justify-between gap-4">
           <label htmlFor="fit-pref" className="text-xs tracking-[.14em] uppercase">
             Size or fit preference <span className="normal-case tracking-normal text-black/55">(optional)</span>
@@ -230,6 +232,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           placeholder={p.category === "Footwear" ? "e.g. US men’s 12" : p.category === "Accessories" ? "e.g. a looser fit" : "e.g. waist 34, longer inseam"}
           className="mt-3 block h-12 w-full border border-black/20 bg-transparent px-3 text-base"
         />
+          </>
+        ) : null}
 
         <Link ref={ctaRef} href={href} className="mt-8 flex min-h-14 items-center justify-center bg-[#a3262b] px-4 text-center text-xs tracking-[.15em] text-white uppercase transition-opacity hover:opacity-90">
           {action}
@@ -292,7 +296,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           </details>
         </div>
 
-        <TailorsTape />
+        {p.id !== "tailors-tape" ? <TailorsTape /> : null}
       </section>
 
       {/* Phone action bar: appears once the main request button has scrolled away */}

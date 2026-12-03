@@ -39,3 +39,12 @@ test("reset returns to the default look, which stays the Ivory and Forest set", 
   assert.equal(DEFAULT_STATE.start, "ivory-forest");
   assert.deepEqual(decodeState(encodeState(DEFAULT_STATE)), DEFAULT_STATE);
 });
+
+test("every builder option shows the chosen colour", () => {
+  for (const slot of SLOTS) {
+    for (const p of optionsFor(slot.id)) {
+      const srcs = new Set(p.colors.map((c) => imageFor(p, c)));
+      if (p.colors.length > 1) assert.equal(srcs.size, p.colors.length, `${p.id} repeats an image across colours`);
+    }
+  }
+});

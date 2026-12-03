@@ -22,6 +22,7 @@ import {
   type SlotId,
 } from "@/lib/look-builder";
 import { WARDROBE_LOOKS, lookHref, lookNumber } from "@/lib/pieces";
+import { OutfitBoard } from "@/components/look/outfit-board";
 
 type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => unknown };
 
@@ -139,14 +140,11 @@ export function LookBuilder() {
 
       <div className="mx-auto mt-10 grid max-w-[1440px] grid-cols-[minmax(0,1fr)] gap-10 px-5 md:px-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
         {/* Editorial image: sticky, cross-fades between starting looks */}
-        <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-          <figure className="relative aspect-[3/4] overflow-hidden bg-[#e2d9cb]" style={{ viewTransitionName: "look-figure" }}>
-            <Image key={look.slug} src={look.image} alt={look.alt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="animate-[msfade_700ms_ease] object-cover object-top" />
-            <figcaption className="absolute bottom-0 left-0 bg-[#f3ede4]/90 px-4 py-2 text-[11px] tracking-[0.24em] uppercase backdrop-blur-sm">
-              Starting from · {look.title}
-            </figcaption>
-          </figure>
-          <p className="mt-6 text-[11px] tracking-[0.24em] text-[#1c1a17]/60 uppercase">Choose a starting look</p>
+        <div className="min-w-0 lg:sticky lg:top-[7.5rem] lg:self-start">
+          <div style={{ viewTransitionName: "look-figure" }}>
+            <OutfitBoard pieces={pieces} title={`SET12 — ${lookNumber(look)}`} onPick={openTab} active={tab} />
+          </div>
+          <p className="mt-8 text-[11px] tracking-[0.24em] text-[#1c1a17]/60 uppercase">Inspired by · {look.title}</p>
           <ul className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]" aria-label="Starting looks">
             {WARDROBE_LOOKS.map((l) => (
               <li key={l.slug} className="snap-start">
@@ -188,43 +186,9 @@ export function LookBuilder() {
             <ResetButton onReset={reset} disabled={isDefault} />
           </div>
 
-          {/* Your look, live: one tile per slot, redrawn the moment a choice changes */}
-          <div className="mt-5 bg-[#ebe3d6] p-3 md:p-4" role="region" aria-label="Your look, live">
-            <div className="flex items-baseline justify-between gap-3 px-1 pb-3">
-              <p className="flex items-center gap-2 text-[11px] tracking-[0.24em] uppercase">
-                <span className="relative flex h-2 w-2" aria-hidden>
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#a3262b] opacity-50 motion-reduce:hidden" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#a3262b]" />
-                </span>
-                Your look, live
-              </p>
-              <p className="text-[13px] tabular-nums" aria-live="polite">
-                {pieces.length ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")}` : ""}
-              </p>
-            </div>
-            <ul className="grid grid-cols-4 gap-2">
-              {SLOTS.map((s) => {
-                const c = state.slots[s.id];
-                const product = c && optionsFor(s.id).find((p) => p.id === c.id);
-                const img = product ? imageFor(product, c!.color) : undefined;
-                return (
-                  <li key={s.id} className="min-w-0">
-                    <button type="button" onClick={() => openTab(s.id)} className="group block w-full text-left" aria-label={product ? `${s.label}: ${product.name}, ${c!.color}. Change` : `Add a ${s.label.toLowerCase()}`}>
-                      <span className={`relative block aspect-[4/5] overflow-hidden bg-[#f3ede4] transition-shadow ${tab === s.id ? "shadow-[inset_0_0_0_1px_#a3262b]" : ""}`}>
-                        {img ? (
-                          <Image key={`${c!.id}-${c!.color}`} src={img} alt="" fill sizes="(min-width: 1024px) 12vw, 24vw" className={`animate-[msfade_450ms_ease] transition-transform duration-500 group-hover:scale-105 ${img.includes("/forerunner/") ? "object-cover object-top" : "object-contain p-1.5"}`} />
-                        ) : (
-                          <span className="flex h-full items-center justify-center font-serif text-2xl text-[#1c1a17]/25">+</span>
-                        )}
-                      </span>
-                      <span className="mt-1.5 block text-[10px] tracking-[0.2em] text-[#1c1a17]/60 uppercase">{s.label}</span>
-                      <span className="block truncate text-[12px]">{product ? c!.color : s.optional ? "Optional" : "Choose"}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <p className="mt-1 text-[14px] text-[#1c1a17]/70 tabular-nums" aria-live="polite">
+            {pieces.length ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")} · Made to order` : "Nothing chosen yet"}
+          </p>
 
           <ul className="mt-4 divide-y divide-[#1c1a17]/12 border-y border-[#1c1a17]/12">
             {SLOTS.map((s) => {

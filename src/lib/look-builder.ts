@@ -1,6 +1,7 @@
 import { HOUSE_PRODUCTS, houseProductById, type HouseProduct } from "@/lib/house-catalogue";
 import { PRODUCTS } from "@/lib/business";
 import { WARDROBE_LOOKS } from "@/lib/pieces";
+import { garmentView } from "@/lib/garment-views";
 
 /**
  * Make it your look: four slots filled from the collection. Pure data and URL
@@ -54,6 +55,8 @@ const CUTOUTS: Record<string, { src: string; color: string }> = {
 
 /** The best image for a product in a colour: its own photograph, then a cut-out, then the product image. */
 export function imageFor(product: HouseProduct, color: string): string | undefined {
+  const view = garmentView(product.id, color);
+  if (view) return view.src;
   if (product.id === "1101-runner") {
     const runner = PRODUCTS.find((p) => p.id === RUNNER_1101[color]);
     if (runner) return runner.image;
@@ -67,6 +70,7 @@ export function imageFor(product: HouseProduct, color: string): string | undefin
 
 /** When the image shows a different colour from the one chosen, the colour it shows. */
 export function picturedColor(product: HouseProduct, color: string): string | null {
+  if (garmentView(product.id, color)) return null;
   if (product.id === "1101-runner" && RUNNER_1101[color]) return null;
   if (product.gallery?.some((f) => f.color === color && f.label !== "Worn")) return null;
   const cut = CUTOUTS[product.id];
@@ -124,8 +128,18 @@ export function enquiryHrefFor(state: LookState): string {
   return `/wardrobe?${params.toString()}#introduction`;
 }
 
+/** The builder slot a collection product fills, if any. */
+export function slotOf(productId: string): SlotId | undefined {
+  return SLOTS.find((s) => s.options.includes(productId))?.id;
+}
+
 export const ALL_OPTION_IDS = new Set(SLOTS.flatMap((s) => s.options));
 export const builderCatalogueComplete = () => [...ALL_OPTION_IDS].every((id) => HOUSE_PRODUCTS.some((p) => p.id === id));
+
+/** True when the chosen colour is shown digitally rather than photographed. */
+export function isRendered(product: HouseProduct, color: string): boolean {
+  return Boolean(garmentView(product.id, color)?.rendered);
+}
 
 /** Display tones for swatch chips. Illustrative, not production colour standards. */
 export const SWATCH: Record<string, string> = {

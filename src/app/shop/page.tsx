@@ -54,7 +54,7 @@ export default async function ShopPage() {
           <p className="mt-4 max-w-xl font-serif text-[22px] italic">{seriesStory("1101").quote}</p>
           <p className="mt-2 text-[13px] uppercase tracking-[0.08em] text-[#1c1a17]/60">{seriesStory("1101").date} · {seriesStory("1101").feast}</p>
           <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">
-            Brown Mesh, Teal, Navy, Blush and Onyx. $550, made to order.
+            Taupe, Brown Mesh, Teal, Navy, Blush and Onyx. $550, made to order.
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
             {lead.map((p) => (

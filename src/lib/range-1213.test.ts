@@ -11,7 +11,7 @@ test("runner and series links open on the title or series plate", () => {
 test("the runner series keep the handoff colorways and the price order", () => {
   assert.deepEqual(SERIES_ORDER, ["0106", "1101", "1213", "0929"]);
   assert.equal(productsIn("0106").length, 7);
-  assert.equal(productsIn("1101").length, 5);
+  assert.equal(productsIn("1101").length, 6);
   assert.equal(productsIn("1213").length, 7);
   assert.equal(productsIn("0929").length, 3);
   const names = productsIn("1213").map((product) => product.name.split("—").pop()?.trim());

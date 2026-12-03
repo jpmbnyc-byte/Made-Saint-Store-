@@ -32,3 +32,21 @@ test("jeans: six washes, each pictured at least once", () => {
   assert.equal(jeans.colors.length, 6);
   for (const wash of jeans.colors) assert.ok(jeans.gallery!.some((f) => f.color === wash), wash);
 });
+
+test("paired pieces point at each other and share their colours", () => {
+  for (const p of HOUSE_PRODUCTS) {
+    if (!p.pairWith) continue;
+    const pair = HOUSE_PRODUCTS.find((q) => q.id === p.pairWith);
+    assert.ok(pair, `${p.id} pairs with missing ${p.pairWith}`);
+    assert.equal(pair!.pairWith, p.id, `${pair!.id} does not pair back`);
+    assert.deepEqual([...pair!.colors], [...p.colors], `${p.id} and ${pair!.id} colours differ`);
+  }
+});
+
+test("Saint Fold: three colourways, each with its own front view", () => {
+  for (const id of ["saint-fold-jacket", "saint-fold-trouser"]) {
+    const p = HOUSE_PRODUCTS.find((q) => q.id === id)!;
+    assert.deepEqual([...p.colors], ["Ivory Oxblood", "Ink Slate", "Olive Cacao"]);
+    for (const c of p.colors) assert.ok(p.gallery!.some((f) => f.color === c && f.label === "Front"), `${id} ${c}`);
+  }
+});

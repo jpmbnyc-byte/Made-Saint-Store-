@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CollectionChrome } from "@/components/line/chrome";
+import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { ClosetWorkspace } from "@/components/closet/workspace";
 
 export const metadata: Metadata = {
@@ -9,9 +9,12 @@ export const metadata: Metadata = {
 
 export default function ClosetPage() {
   return (
-    <div className="min-h-screen bg-[#f7f7f5] text-[#111]">
-      <CollectionChrome view="account" />
-      <ClosetWorkspace />
+    <div className="min-h-screen bg-[#f3ede4] text-[#1c1a17]">
+      <SiteHeader active="closet" />
+      <main>
+        <ClosetWorkspace />
+      </main>
+      <SiteFooter />
     </div>
   );
 }

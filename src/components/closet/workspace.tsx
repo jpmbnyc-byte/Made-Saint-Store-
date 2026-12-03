@@ -1,228 +1,288 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { customerStatus, lookBySlug } from "@/lib/line-shop";
-import { lineByRef, usd } from "@/lib/line";
+import { lookBySlug as lineLookBySlug } from "@/lib/line-shop";
+import { framesFor, frameSrc, lineByRef } from "@/lib/line";
 import { catalogueHref, houseProductById } from "@/lib/house-catalogue";
 import { PRODUCTS, SIZES as RUNNER_SIZES } from "@/lib/business";
-import { createGroup, removePiece, renameGroup, restorePiece, setPieceSize, type PieceSelection } from "@/lib/closet";
+import { imageFor } from "@/lib/look-builder";
+import { lookBySlug as wardrobeLookBySlug } from "@/lib/pieces";
+import { removePiece, renameGroup, restorePiece, setPieceSize, type OutfitGroup, type PieceSelection } from "@/lib/closet";
 import { useCloset } from "@/components/line/store";
-import { copy } from "@/lib/copy";
+import { AddToLook } from "@/components/house/add-to-look";
 
-const SIZES = ["", "S", "M", "L", "XL"];
+const keyOf = (p: PieceSelection) => `${p.productRef}|${p.color}|${p.size}|${p.lookId}`;
+
+function nameOf(p: PieceSelection) {
+  if (p.kind === "house") return houseProductById(p.productRef)?.name ?? p.productRef;
+  if (p.kind === "runner") return PRODUCTS.find((x) => x.id === p.productRef)?.name.replace("MADE SAiNT ", "") ?? p.productRef;
+  return lineByRef(p.productRef)?.name ?? p.productRef;
+}
+function hrefOf(p: PieceSelection) {
+  if (p.kind === "house") return catalogueHref(p.productRef);
+  if (p.kind === "runner") return `/shop/${p.productRef}#gallery`;
+  return `/line/${p.productRef.toLowerCase()}`;
+}
+function imageOf(p: PieceSelection) {
+  if (p.kind === "house") {
+    const product = houseProductById(p.productRef);
+    return product ? imageFor(product, p.color) : undefined;
+  }
+  if (p.kind === "runner") return PRODUCTS.find((x) => x.id === p.productRef)?.image;
+  const frame = framesFor(lineByRef(p.productRef)?.ref ?? "")[0];
+  return frame ? frameSrc(frame.n) : undefined;
+}
+
+/** The look photograph and builder link for a saved group, when it came from a starting look. */
+function groupLook(group: OutfitGroup, pieces: PieceSelection[]) {
+  const buildSlug = pieces.find((p) => p.lookId.startsWith("build-"))?.lookId.slice(6);
+  const wardrobe = buildSlug ? wardrobeLookBySlug(buildSlug) : undefined;
+  if (wardrobe) {
+    const params = new URLSearchParams({ look: wardrobe.slug });
+    for (const p of pieces.filter((x) => x.kind === "house")) {
+      const slot = ["trouser", "knit", "runner", "layer"].find((s) => ({ trouser: ["Trousers", "Denim"], knit: ["Knitwear"], runner: ["Footwear"], layer: ["Leisure & Tailoring", "Outerwear"] })[s as "trouser"].includes(houseProductById(p.productRef)?.category ?? ""));
+      if (slot) params.set(slot, `${p.productRef}~${p.color}`);
+    }
+    return { image: wardrobe.image, alt: wardrobe.alt, edit: `/look?${params.toString()}` };
+  }
+  const line = group.lookId ? lineLookBySlug(group.lookId) : undefined;
+  return line ? { image: line.image, alt: line.alt, edit: `/line/looks/${line.slug}` } : null;
+}
+
+function enquiryFor(pieces: PieceSelection[], title = "My Closet") {
+  const note = `${title}: ${pieces.map((p) => `${nameOf(p)}${p.color ? `, ${p.color}` : ""}${p.size ? `, size ${p.size}` : ""}`).join("; ")}.`;
+  return `/wardrobe?${new URLSearchParams({ note, scope: "look" }).toString()}#introduction`;
+}
+
+const label = "text-[11px] tracking-[0.3em] uppercase";
 
 export function ClosetWorkspace() {
   const closet = useCloset();
   const [tab, setTab] = useState<"pieces" | "looks">("pieces");
-  const [selected, setSelected] = useState<string[]>([]);
   const [undo, setUndo] = useState<PieceSelection | null>(null);
-  const [report, setReport] = useState("");
-  const [name, setName] = useState("");
+  const pieces = closet.data.pieces;
+  const groups = closet.data.groups;
+  const groupPieces = useMemo(
+    () => new Map(groups.map((g) => [g.id, pieces.filter((p) => p.groupIds.includes(g.id) || (g.lookId && p.lookId === g.lookId))])),
+    [groups, pieces],
+  );
 
-  function keyOf(piece: PieceSelection) {
-    return `${piece.productRef}|${piece.color}|${piece.size}|${piece.lookId}`;
-  }
-
-  function label(ref: string) {
-    return lineByRef(ref)?.name ?? PRODUCTS.find((item) => item.id === ref)?.name ?? houseProductById(ref)?.name ?? ref;
-  }
-
-  function hrefOf(piece: PieceSelection) {
-    if (piece.kind === "runner") return `/shop/${piece.productRef}`;
-    if (piece.kind === "house") return catalogueHref(piece.productRef);
-    return `/line/${piece.productRef.toLowerCase()}`;
-  }
-
-  function priceOf(piece: PieceSelection) {
-    if (piece.kind === "runner") {
-      const product = PRODUCTS.find((item) => item.id === piece.productRef);
-      return product ? { text: usd(product.usd), lead: "Delivery is confirmed with your quotation.", buyable: product.launch } : { text: "Unavailable", lead: "", buyable: false };
-    }
-    if (piece.kind === "house") {
-      const house = houseProductById(piece.productRef);
-      if (!house) return { text: "Unavailable", lead: "", buyable: false };
-      return { text: house.priceUsd ? usd(house.priceUsd) : "Price on request", lead: house.status === "development" ? "Design preview" : "Made to order", buyable: false };
-    }
-    const product = lineByRef(piece.productRef);
-    if (!product) return { text: "Unavailable", lead: "", buyable: false };
-    const status = customerStatus(product);
-    return { text: status.price ?? "Enquire", lead: status.label, buyable: false };
-  }
-
-  function chosenPieces() {
-    return closet.data.pieces.filter((piece) => selected.includes(keyOf(piece)));
-  }
-
-  function makeGroup() {
-    const trimmed = name.trim();
-    if (!trimmed) {
-      setReport("Name the group before creating it.");
-      return;
-    }
-    const chosen = chosenPieces();
-    if (tab === "pieces" && chosen.length === 0) {
-      setReport("Select at least one saved piece, then create the group.");
-      return;
-    }
-    closet.commit(createGroup(closet.data, trimmed, new Date().toISOString(), chosen));
-    setSelected([]);
-    setName("");
-    setTab("looks");
-    setReport(chosen.length ? `${trimmed} now holds ${chosen.length} piece${chosen.length === 1 ? "" : "s"}.` : `${trimmed} is in My Closet.`);
-  }
-
-  if (closet.data.pieces.length === 0 && closet.data.groups.length === 0) {
-    return (
-      <div className="mx-auto max-w-[720px] px-5 py-20">
-        <h1 className="text-[12px] tracking-[0.22em] uppercase">My Closet</h1>
-        <p className="mt-6 text-[15px] leading-relaxed">Nothing is saved yet. A saved piece stays on this browser. It does not reserve stock, and it does not follow you to another device.</p>
-        <div className="mt-8 flex flex-wrap gap-4 text-[11px] tracking-[0.16em] uppercase">
-          <Link href="/line/lookbook" className="inline-flex h-11 items-center underline underline-offset-4">Lookbook</Link>
-          <Link href="/line" className="inline-flex h-11 items-center underline underline-offset-4">The line</Link>
-          <Link href="/shop#1101" className="inline-flex h-11 items-center underline underline-offset-4">The runners</Link>
-        </div>
-      </div>
-    );
+  function remove(p: PieceSelection) {
+    const result = removePiece(closet.data, p.productRef, p.color, p.size, p.lookId);
+    closet.commit(result.data);
+    setUndo(result.removed);
   }
 
   return (
-    <div className="mx-auto max-w-[980px] px-5 py-12">
-      <h1 className="text-[12px] tracking-[0.22em] uppercase">My Closet</h1>
-      <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-[#111]/70">Saving does not reserve stock or lock a price. Selections stay on this browser. Cross-device sync needs an account, and this house does not keep one here.</p>
-      {closet.warning && <p className="mt-3 text-sm">{closet.warning}</p>}
-      <div className="mt-6 flex gap-4">
-        <button type="button" aria-pressed={tab === "pieces"} onClick={() => setTab("pieces")} className={`h-11 text-[11px] tracking-[0.16em] uppercase ${tab === "pieces" ? "border-b border-[#111]" : "text-[#111]/50"}`}>Saved pieces</button>
-        <button type="button" aria-pressed={tab === "looks"} onClick={() => setTab("looks")} className={`h-11 text-[11px] tracking-[0.16em] uppercase ${tab === "looks" ? "border-b border-[#111]" : "text-[#111]/50"}`}>Saved looks</button>
-      </div>
+    <div className="bg-[#f3ede4] text-[#1c1a17]">
+      {/* Masthead */}
+      <header className="relative overflow-hidden border-b border-[#1c1a17]/10">
+        <div className="mx-auto grid max-w-[1440px] items-end md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <div className="px-5 pt-12 pb-10 md:px-10 md:pt-20 md:pb-16">
+            <p className={label}>My Closet / SET12 — 05</p>
+            <span className="mt-4 block h-px w-12 bg-[#1c1a17]" aria-hidden />
+            <h1 className="mt-6 font-serif text-[clamp(2.8rem,1.9rem+4vw,6rem)] leading-[0.98] tracking-[-0.035em]">
+              Your wardrobe,
+              <br />
+              <span className="text-[#a3262b]">taking shape.</span>
+            </h1>
+            <p className="mt-6 font-serif text-[1.25rem] italic text-[#1c1a17]/80">Keep the pieces and looks you return to.</p>
+          </div>
+          <div className="relative hidden aspect-[31/25] md:block">
+            <Image src="/house-page/closet-ines.webp" alt="Inès in a butter knit and ivory trousers" fill priority sizes="45vw" className="object-cover" />
+          </div>
+        </div>
+      </header>
 
-      {tab === "pieces" && (
-        <>
-          {closet.data.pieces.length === 0 ? (
-            <p className="mt-8 text-sm">No pieces yet. Save a look, or add a style from the line.</p>
+      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+        <div role="tablist" aria-label="My Closet" className="mt-8 flex gap-8 border-b border-[#1c1a17]/15">
+          {(
+            [
+              ["pieces", `Saved pieces${pieces.length ? ` (${pieces.length})` : ""}`],
+              ["looks", `Saved looks${groups.length ? ` (${groups.length})` : ""}`],
+            ] as const
+          ).map(([id, text]) => (
+            <button
+              key={id}
+              role="tab"
+              type="button"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              className={`-mb-px border-b-2 pb-3 font-serif text-[1.35rem] transition-colors ${tab === id ? "border-[#a3262b] text-[#a3262b]" : "border-transparent hover:text-[#a3262b]"}`}
+            >
+              {text}
+            </button>
+          ))}
+        </div>
+        {closet.warning ? <p className="mt-3 text-sm">{closet.warning}</p> : null}
+
+        {tab === "pieces" ? (
+          pieces.length === 0 ? (
+            <div className="py-16">
+              <p className="max-w-lg font-serif text-[1.6rem] leading-snug">Nothing saved yet. Save a piece from the collection, or build a look and keep it here.</p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href="/look" className="inline-flex h-12 items-center bg-[#a3262b] px-6 text-[14px] text-[#f5f0e8]">Make it your look →</Link>
+                <Link href="/collection" className="inline-flex h-12 items-center border border-[#1c1a17] px-6 text-[14px]">Explore the collection</Link>
+              </div>
+            </div>
           ) : (
-            <ul className="mt-8 divide-y divide-[#111]/10 border-y border-[#111]/10">
-              {closet.data.pieces.map((piece) => {
-                const offer = priceOf(piece);
-                const id = keyOf(piece);
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-10 py-10 lg:grid-cols-4">
+              {pieces.map((p) => {
+                const img = imageOf(p);
                 return (
-                  <li key={id} className="py-5">
-                    <div className="flex items-start justify-between gap-4">
-                      <label className="flex min-h-11 items-center gap-3">
-                        <input type="checkbox" className="size-4" checked={selected.includes(id)} onChange={() => setSelected((cur) => cur.includes(id) ? cur.filter((item) => item !== id) : [...cur, id])} />
-                        <Link href={hrefOf(piece)} className="text-[15px] underline underline-offset-4">{label(piece.productRef)}</Link>
-                      </label>
-                      <button
-                        type="button"
-                        className="inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase"
-                        onClick={() => {
-                          const result = removePiece(closet.data, piece.productRef, piece.color, piece.size, piece.lookId);
-                          closet.commit(result.data);
-                          setUndo(result.removed);
-                          setReport("Removed. Undo is below.");
-                        }}
-                      >
-                        Remove
-                      </button>
-                    </div>
-                    <div className="mt-2 pl-7 text-[13px] text-[#111]/70">
-                      <p>{piece.color || "Color not confirmed"}</p>
-                      <p className="mt-1">{offer.text}. {offer.lead}</p>
-                      {!piece.size && <p className="mt-1">Choose a size before purchase.</p>}
-                      <label className="mt-3 block text-[11px] tracking-[0.12em] uppercase">
+                  <li key={keyOf(p)} className="flex flex-col">
+                    <Link href={hrefOf(p)} className="group relative block aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
+                      {img ? <Image src={img} alt={`${nameOf(p)}${p.color ? ` in ${p.color}` : ""}`} fill sizes="(min-width: 1024px) 23vw, 46vw" className={`transition-transform duration-700 group-hover:scale-[1.04] ${/cutouts|\/home\/card|\/jeans\//.test(img) ? "object-contain p-[8%]" : "object-cover object-top"}`} /> : null}
+                      <svg aria-hidden viewBox="0 0 24 24" className="absolute top-3 right-3 h-5 w-5 fill-[#a3262b]">
+                        <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.1 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.8 0 6 3.8 4.5 7.2C19.5 16.4 12 21 12 21z" />
+                      </svg>
+                    </Link>
+                    <p className="mt-3 font-serif text-[1.3rem] leading-tight">{nameOf(p)}</p>
+                    <p className="mt-1 text-[13px] text-[#1c1a17]/65">{[p.color, p.size && `Size ${p.size}`].filter(Boolean).join(" · ") || "Colour to confirm"}</p>
+                    {p.kind === "runner" ? (
+                      <label className="mt-2 text-[11px] tracking-[0.14em] uppercase">
                         Size
                         <select
-                          value={piece.size}
-                          onChange={(event) => closet.commit(setPieceSize(closet.data, piece.productRef, piece.color, piece.size, piece.lookId, event.target.value, new Date().toISOString()))}
-                          className="mt-1 h-11 w-full border border-[#111]/15 bg-white px-2 text-base normal-case tracking-normal md:w-36"
+                          value={p.size}
+                          onChange={(e) => closet.commit(setPieceSize(closet.data, p.productRef, p.color, p.size, p.lookId, e.target.value, new Date().toISOString()))}
+                          className="mt-1 block h-10 w-full border border-[#1c1a17]/20 bg-transparent px-2 text-[14px] normal-case tracking-normal"
                         >
-                          {(piece.kind === "runner" ? ["", ...RUNNER_SIZES] : SIZES).map((size) => <option key={size || "none"} value={size}>{size || "Not chosen"}</option>)}
+                          {["", ...RUNNER_SIZES].map((s) => (
+                            <option key={s || "none"} value={s}>{s || "Not chosen"}</option>
+                          ))}
                         </select>
                       </label>
-                      {piece.kind !== "runner" && (
-                        <Link href={piece.kind === "house" ? `/wardrobe?house=${encodeURIComponent(piece.productRef)}${piece.color ? `&color=${encodeURIComponent(piece.color)}` : ""}#introduction` : `/wardrobe?ref=${piece.productRef}#introduction`} className="mt-3 inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">Enquire</Link>
-                      )}
-                      {piece.kind === "runner" && piece.size && (
-                        <Link href={`/shop/${piece.productRef}?size=${piece.size}#gallery`} className="mt-3 inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">Request this pair</Link>
-                      )}
+                    ) : null}
+                    <div className="mt-auto flex items-center justify-between pt-3 text-[13px]">
+                      <button type="button" onClick={() => remove(p)} className="border-b border-[#1c1a17]/40 pb-0.5 hover:border-[#1c1a17]">
+                        Remove
+                      </button>
+                      <Link href={hrefOf(p)} className="border-b border-[#a3262b] pb-0.5 text-[#a3262b]">View piece →</Link>
                     </div>
                   </li>
                 );
               })}
             </ul>
-          )}
-          <form
-            className="mt-8 flex flex-wrap items-end gap-3"
-            onSubmit={(event) => {
-              event.preventDefault();
-              makeGroup();
-            }}
-          >
-            <label className="text-[11px] tracking-[0.14em] uppercase">
-              New group from selected
-              <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Travel week" className="mt-2 h-11 w-56 border border-[#111]/15 bg-white px-3 text-base normal-case tracking-normal" />
-            </label>
-            <button type="submit" className="inline-flex h-11 items-center border border-[#111] px-4 text-[11px] tracking-[0.14em] uppercase">Create group</button>
-          </form>
-        </>
-      )}
-
-      {tab === "looks" && (
-        <div className="mt-8 space-y-8">
-          {closet.data.groups.length === 0 && <p className="text-sm">No looks yet. Save a look from the lookbook, or create a group from selected pieces.</p>}
-          {closet.data.groups.map((group) => {
-            const look = group.lookId ? lookBySlug(group.lookId) : null;
-            const pieces = closet.data.pieces.filter((piece) => piece.groupIds.includes(group.id) || (group.lookId && piece.lookId === group.lookId));
-            return (
-              <article key={group.id} className="border-t border-[#111]/10 pt-6">
-                <label className="block text-[11px] tracking-[0.14em] uppercase">
-                  Name
+          )
+        ) : groups.length === 0 ? (
+          <div className="py-16">
+            <p className="max-w-lg font-serif text-[1.6rem] leading-snug">No saved looks yet. Build one and it will wait for you here.</p>
+            <Link href="/look" className="mt-8 inline-flex h-12 items-center bg-[#a3262b] px-6 text-[14px] text-[#f5f0e8]">Make it your look →</Link>
+          </div>
+        ) : (
+          <ul className="grid gap-x-6 gap-y-12 py-10 sm:grid-cols-2 lg:grid-cols-3">
+            {groups.map((g) => {
+              const gp = groupPieces.get(g.id) ?? [];
+              const look = groupLook(g, gp);
+              return (
+                <li key={g.id} className="flex flex-col">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
+                    {look ? (
+                      <Image src={look.image} alt={look.alt} fill sizes="(min-width: 1024px) 30vw, 46vw" className="object-cover object-top" />
+                    ) : (
+                      <ul className="grid h-full grid-cols-2 gap-1 p-1">
+                        {gp.slice(0, 4).map((p) => {
+                          const img = imageOf(p);
+                          return <li key={keyOf(p)} className="relative bg-[#ebe3d6]">{img ? <Image src={img} alt="" fill sizes="15vw" className="object-contain p-3" /> : null}</li>;
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                  <label className="sr-only" htmlFor={`name-${g.id}`}>Look name</label>
                   <input
-                    value={group.name}
-                    onChange={(event) => closet.commit(renameGroup(closet.data, group.id, event.target.value))}
-                    className="mt-2 h-11 w-full border border-[#111]/15 bg-white px-3 text-base normal-case tracking-normal"
+                    id={`name-${g.id}`}
+                    value={g.name}
+                    onChange={(e) => closet.commit(renameGroup(closet.data, g.id, e.target.value))}
+                    className="mt-3 w-full border-b border-transparent bg-transparent font-serif text-[1.3rem] focus:border-[#1c1a17]/30 focus:outline-none"
                   />
-                </label>
-                {look && (
-                  <Link href={`/line/looks/${look.slug}`} className="mt-4 block max-w-sm">
-                    <img src={look.image} alt={look.alt} className="h-72 w-full bg-[#f3f3f1] object-contain" />
-                  </Link>
-                )}
-                <ul className="mt-4 space-y-2 text-sm">
-                  {pieces.map((piece) => (
-                    <li key={keyOf(piece)}>
-                      <Link href={hrefOf(piece)} className="underline underline-offset-4">{label(piece.productRef)}</Link>
-                      {" · "}
-                      {piece.size || "Size not chosen"}
-                    </li>
-                  ))}
-                  {pieces.length === 0 && <li className="text-[#111]/55">{look ? "A season look. Enquire to have it made." : "No pieces in this group."}</li>}
-                </ul>
-                {look && (
-                  <Link href={`/line/looks/${look.slug}`} className="mt-3 inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">
-                    Open look
-                  </Link>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      )}
-
-      <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Link href="/wardrobe#introduction" className="inline-flex h-12 items-center bg-[#111] px-5 text-[11px] tracking-[0.16em] text-[#f7f7f5] uppercase">
-          {copy.closet.enquiryAction}
-        </Link>
-        {undo && (
-          <button type="button" className="inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase underline underline-offset-4" onClick={() => { closet.commit(restorePiece(closet.data, undo)); setUndo(null); setReport("Restored."); }}>
-            Undo remove
-          </button>
+                  <p className="mt-1 text-[13px] text-[#1c1a17]/65">{gp.map(nameOf).join(" · ") || "No pieces yet"}</p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    {look ? <Link href={look.edit} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">Edit look</Link> : null}
+                    <Link href={enquiryFor(gp, g.name)} className="inline-flex h-10 items-center bg-[#a3262b] px-4 text-[13px] text-[#f5f0e8]">Enquire about look →</Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         )}
-        <Link href="/shop#1101" className="text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">Explore footwear</Link>
-        <Link href="/line" className="text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">Explore the collection</Link>
+
+        {undo ? (
+          <p role="status" className="pb-6 text-[14px]">
+            Removed {nameOf(undo)}.{" "}
+            <button type="button" className="text-[#a3262b] underline underline-offset-4" onClick={() => { closet.commit(restorePiece(closet.data, undo)); setUndo(null); }}>
+              Undo
+            </button>
+          </p>
+        ) : null}
+
+        {/* Selection summary */}
+        {pieces.length > 0 ? (
+          <aside className="mb-16 grid gap-8 border border-[#1c1a17]/15 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-10" aria-labelledby="summary-heading">
+            <div>
+              <h2 id="summary-heading" className="font-serif text-[2rem] leading-tight">
+                {pieces.length} {pieces.length === 1 ? "piece" : "pieces"} selected.
+              </h2>
+              <ul className="mt-5 flex flex-wrap gap-3">
+                {pieces.slice(0, 6).map((p) => {
+                  const img = imageOf(p);
+                  return (
+                    <li key={keyOf(p)} className="flex items-center gap-3 pr-3">
+                      <span className="relative block h-14 w-14 bg-[#e6ddd0]">{img ? <Image src={img} alt="" fill sizes="56px" className="object-contain p-1" /> : null}</span>
+                      <span className="text-[14px]">{nameOf(p)}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-4 text-[13px] text-[#1c1a17]/55">Saved on this browser. Nothing is reserved or charged until you enquire.</p>
+            </div>
+            <div className="grid gap-3 md:w-72">
+              <Link href={enquiryFor(pieces)} className="flex h-12 items-center justify-center bg-[#a3262b] text-[15px] text-[#f5f0e8]">Discuss this selection →</Link>
+              <Link href="/collection" className="flex h-12 items-center justify-center border border-[#1c1a17] text-[15px]">Continue exploring →</Link>
+            </div>
+          </aside>
+        ) : null}
       </div>
-      <p className="sr-only" aria-live="polite">{report}</p>
-      {report && <p className="mt-4 max-w-xl text-sm leading-relaxed">{report}</p>}
+
+      {/* A piece to bring it together */}
+      <section className="border-t border-[#1c1a17]/10 bg-[#ebe3d6]" aria-labelledby="together-heading">
+        <div className="mx-auto max-w-[1440px] px-5 py-14 md:px-10 md:py-20">
+          <h2 id="together-heading" className="font-serif text-[clamp(2.2rem,1.6rem+2.6vw,4rem)] tracking-[-0.03em]">A piece to bring it together.</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-[1.4fr_1fr_1fr] md:items-center">
+            <div className="relative aspect-[16/10] bg-[#e2d8c9]">
+              <Image src="/home/card-1101.webp" alt="1101 Runner in Navy" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-contain p-[6%]" />
+            </div>
+            <div className="relative aspect-[4/5] bg-[#e2d8c9]">
+              <Image src="/house-products/cutouts/cable-turtleneck.webp" alt="Cable Turtleneck in Black" fill sizes="(min-width: 768px) 25vw, 100vw" className="object-contain p-[10%]" />
+            </div>
+            <div>
+              <p className="font-serif text-[2rem] leading-tight">Navy runner,
+                <br />refined layers.</p>
+              <p className="mt-3 text-[15px] text-[#1c1a17]/70">A considered colour moment that adds depth to your wardrobe.</p>
+              <div className="mt-6 flex flex-col items-start gap-2">
+                <AddToLook productId="1101-runner" color="Navy" />
+                <AddToLook productId="cable-turtleneck" color="Black" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Private Wardrobe band */}
+      <section className="bg-[#1c1a17] text-[#f3ede4]" aria-labelledby="wardrobe-band">
+        <div className="mx-auto grid max-w-[1440px] md:grid-cols-2">
+          <div className="relative aspect-[16/10] md:aspect-auto">
+            <Image src="/home/colour-petrol-velour.webp" alt="Petrol velour track jacket with rust piping" fill sizes="50vw" className="object-cover object-[50%_20%] opacity-90" />
+          </div>
+          <div className="px-5 py-14 md:px-14 md:py-20">
+            <h2 id="wardrobe-band" className="font-serif text-[clamp(2.2rem,1.6rem+2.6vw,3.75rem)] leading-[1.02]">A wardrobe
+              <br />around your life.</h2>
+            <p className="mt-5 max-w-sm text-[15px] text-[#f3ede4]/80">Begin with a conversation about how you dress.</p>
+            <Link href="/wardrobe" className="mt-8 inline-flex h-12 items-center bg-[#a3262b] px-6 text-[12px] tracking-[0.2em] uppercase">Discover Private Wardrobe</Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

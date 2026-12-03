@@ -8,6 +8,7 @@ import { useCloset } from "@/components/line/store";
 import { addPiece, createGroup } from "@/lib/closet";
 import { catalogueHref, type HouseProduct } from "@/lib/house-catalogue";
 import {
+  DEFAULT_STATE,
   SLOTS,
   SWATCH,
   decodeState,
@@ -84,6 +85,14 @@ export function LookBuilder() {
   const pieces = useMemo(() => selected(state), [state]);
   const others = WARDROBE_LOOKS.filter((l) => l.slug !== look.slug).slice(0, 2);
   const tabDef = SLOTS.find((s) => s.id === tab)!;
+  const total = pieces.reduce((sum, p) => sum + (p.product.priceUsd ?? 0), 0);
+  const priced = pieces.every((p) => p.product.priceUsd);
+  const isDefault = encodeState(state) === encodeState(DEFAULT_STATE);
+
+  function reset() {
+    setTab("trouser");
+    update(() => DEFAULT_STATE);
+  }
 
   function choose(slot: SlotId, product: HouseProduct, color: string) {
     update((s) => ({ ...s, slots: { ...s.slots, [slot]: { id: product.id, color } } }));
@@ -114,7 +123,7 @@ export function LookBuilder() {
   }
 
   return (
-    <div className="bg-[#f3ede4] text-[#1c1a17]">
+    <div className="bg-[#f3ede4] pb-24 text-[#1c1a17] lg:pb-0">
       {/* Masthead */}
       <header className="mx-auto max-w-[1440px] px-5 pt-8 md:px-10 md:pt-12">
         <nav aria-label="Breadcrumb" className="text-[12px] text-[#1c1a17]/70">
@@ -172,9 +181,50 @@ export function LookBuilder() {
             ))}
           </div>
 
-          <h2 id="slots-heading" className="mt-7 font-serif text-[1.9rem] tracking-[-0.01em]" aria-live="polite">
-            {pieces.length} {pieces.length === 1 ? "piece" : "pieces"} selected
-          </h2>
+          <div className="mt-7 flex items-end justify-between gap-4">
+            <h2 id="slots-heading" className="font-serif text-[1.9rem] tracking-[-0.01em]" aria-live="polite">
+              {pieces.length} {pieces.length === 1 ? "piece" : "pieces"} selected
+            </h2>
+            <ResetButton onReset={reset} disabled={isDefault} />
+          </div>
+
+          {/* Your look, live: one tile per slot, redrawn the moment a choice changes */}
+          <div className="mt-5 bg-[#ebe3d6] p-3 md:p-4" role="region" aria-label="Your look, live">
+            <div className="flex items-baseline justify-between gap-3 px-1 pb-3">
+              <p className="flex items-center gap-2 text-[11px] tracking-[0.24em] uppercase">
+                <span className="relative flex h-2 w-2" aria-hidden>
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#a3262b] opacity-50 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#a3262b]" />
+                </span>
+                Your look, live
+              </p>
+              <p className="text-[13px] tabular-nums" aria-live="polite">
+                {pieces.length ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")}` : ""}
+              </p>
+            </div>
+            <ul className="grid grid-cols-4 gap-2">
+              {SLOTS.map((s) => {
+                const c = state.slots[s.id];
+                const product = c && optionsFor(s.id).find((p) => p.id === c.id);
+                const img = product ? imageFor(product, c!.color) : undefined;
+                return (
+                  <li key={s.id} className="min-w-0">
+                    <button type="button" onClick={() => openTab(s.id)} className="group block w-full text-left" aria-label={product ? `${s.label}: ${product.name}, ${c!.color}. Change` : `Add a ${s.label.toLowerCase()}`}>
+                      <span className={`relative block aspect-[4/5] overflow-hidden bg-[#f3ede4] transition-shadow ${tab === s.id ? "shadow-[inset_0_0_0_1px_#a3262b]" : ""}`}>
+                        {img ? (
+                          <Image key={`${c!.id}-${c!.color}`} src={img} alt="" fill sizes="(min-width: 1024px) 12vw, 24vw" className={`animate-[msfade_450ms_ease] transition-transform duration-500 group-hover:scale-105 ${img.includes("/forerunner/") ? "object-cover object-top" : "object-contain p-1.5"}`} />
+                        ) : (
+                          <span className="flex h-full items-center justify-center font-serif text-2xl text-[#1c1a17]/25">+</span>
+                        )}
+                      </span>
+                      <span className="mt-1.5 block text-[10px] tracking-[0.2em] text-[#1c1a17]/60 uppercase">{s.label}</span>
+                      <span className="block truncate text-[12px]">{product ? c!.color : s.optional ? "Optional" : "Choose"}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
 
           <ul className="mt-4 divide-y divide-[#1c1a17]/12 border-y border-[#1c1a17]/12">
             {SLOTS.map((s) => {
@@ -356,6 +406,48 @@ export function LookBuilder() {
           </Link>
         </div>
       </section>
+
+      {/* Phones: the live look stays in view while choosing, with a one-tap reset */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#1c1a17]/15 bg-[#f3ede4]/95 px-4 py-2.5 backdrop-blur-md lg:hidden" role="region" aria-label="Your look, live (summary)">
+        <div className="mx-auto flex max-w-[640px] items-center gap-3">
+          <ul className="flex min-w-0 flex-1 gap-1.5">
+            {SLOTS.map((s) => {
+              const c = state.slots[s.id];
+              const product = c && optionsFor(s.id).find((p) => p.id === c.id);
+              const img = product ? imageFor(product, c!.color) : undefined;
+              return (
+                <li key={s.id}>
+                  <button type="button" onClick={() => openTab(s.id)} aria-label={product ? `${s.label}: ${product.name}, ${c!.color}` : `Add a ${s.label.toLowerCase()}`} className={`relative block h-12 w-10 overflow-hidden bg-[#e6ddd0] ${tab === s.id ? "outline outline-1 outline-offset-1 outline-[#a3262b]" : ""}`}>
+                    {img ? <Image key={`${c!.id}-${c!.color}`} src={img} alt="" fill sizes="40px" className="animate-[msfade_450ms_ease] object-contain p-0.5" /> : <span className="flex h-full items-center justify-center text-[#1c1a17]/30">+</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="shrink-0 text-right text-[12px] leading-tight tabular-nums">
+            <span className="block text-[10px] tracking-[0.2em] text-[#1c1a17]/60 uppercase">{pieces.length} {pieces.length === 1 ? "piece" : "pieces"}</span>
+            {pieces.length ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")}` : "None yet"}
+          </p>
+          <ResetButton onReset={reset} disabled={isDefault} compact />
+        </div>
+      </div>
     </div>
+  );
+}
+
+function ResetButton({ onReset, disabled, compact }: { onReset: () => void; disabled: boolean; compact?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onReset}
+      disabled={disabled}
+      aria-label="Reset to the starting look"
+      className={`inline-flex shrink-0 items-center gap-1.5 border border-[#1c1a17]/30 text-[12px] tracking-[0.12em] uppercase transition-colors hover:border-[#a3262b] hover:text-[#a3262b] disabled:pointer-events-none disabled:opacity-35 ${compact ? "h-10 px-3" : "mb-1 h-9 px-3.5"}`}
+    >
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+        <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" />
+      </svg>
+      Reset
+    </button>
   );
 }

@@ -125,7 +125,7 @@ export function SiteHeader({
         className="border-t border-[#1c1a17]/10 bg-[#f5f0e8] px-4 py-6 min-[1100px]:hidden"
       >
         <ul className="space-y-4 text-[14px]">
-          {[...PRIMARY, ...SECONDARY, { href: "/line/lookbook", label: "Lookbook" }].map(
+          {[...PRIMARY, ...SECONDARY, { href: "/campaign", label: "Campaign" }].map(
             (item) => (
               <li key={item.href}>
                 <Link href={item.href} className="block py-1" onClick={() => setOpen(false)}>
@@ -149,10 +149,10 @@ export function SiteFooter() {
           <Link href="/brand" className="hover:opacity-70">
             About
           </Link>
-          <Link href="/line/lookbook" className="hover:opacity-70">
-            Lookbook
+          <Link href="/pieces" className="hover:opacity-70">
+            The Looks
           </Link>
-          <Link href="/line/campaign" className="hover:opacity-70">
+          <Link href="/campaign" className="hover:opacity-70">
             Campaign
           </Link>
           <Link href="/wardrobe#introduction" className="hover:opacity-70">

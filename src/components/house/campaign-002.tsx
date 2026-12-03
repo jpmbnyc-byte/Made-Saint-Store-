@@ -52,7 +52,7 @@ export function Campaign002() {
         </ul>
 
         <div className="mt-12 flex flex-wrap justify-center gap-3">
-          <Link href="/line/lookbook" className="ms-cta border border-[#1c1a17]/30">
+          <Link href="/pieces" className="ms-cta border border-[#1c1a17]/30">
             View the lookbook
           </Link>
           <Link href="/shop#1101" className="ms-cta bg-[#1c1a17] text-[#f5f0e8]">

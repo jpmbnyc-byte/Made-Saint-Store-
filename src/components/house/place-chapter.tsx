@@ -8,7 +8,7 @@ const FRAMES = [
     title: "Milot",
     alt: "Cast 003 standing in the ruins at Milot — Campaign 001 study of Sans-Souci",
     caption: "Campaign 001 study of the ruins at Sans-Souci. Not a location shoot, and not Portugal.",
-    href: "/line/lookbook",
+    href: "/pieces",
     wide: true,
   },
   {

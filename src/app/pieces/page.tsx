@@ -6,7 +6,7 @@ import { WARDROBE_LOOKS, lookHref, lookNumber, lookRequestHref, piecesForLook } 
 
 export const metadata: Metadata = {
   title: "The Looks",
-  description: "Eight complete MADE SAiNT looks, photographed as worn. Request a look as shown, or make it your own through Private Wardrobe.",
+  description: `${WARDROBE_LOOKS.length} complete MADE SAiNT looks, photographed as worn. Request a look as shown, or make it your own through Private Wardrobe.`,
 };
 
 /** The Looks: one photograph per complete look, in sequence, each with its pieces and a request. */
@@ -19,7 +19,7 @@ export default function TheLooksPage() {
         <p className="ms-kicker">The Looks</p>
         <h1 className="ms-display mt-4 max-w-3xl">Complete looks, as worn.</h1>
         <p className="ms-lede mt-5 max-w-xl">
-          Eight looks from the house. Each is a starting point: request it as shown, or bring it into Private Wardrobe
+          {WARDROBE_LOOKS.length} looks from the house. Each is a starting point: request it as shown, or bring it into Private Wardrobe
           and make it yours in fit, colour and fabric.
         </p>
         <Link href="/look" className="ms-cta mt-8 bg-[#a3262b] text-[#f5f0e8] transition-opacity hover:opacity-90">
@@ -67,7 +67,14 @@ export default function TheLooksPage() {
                     {pieces.map((piece) => (
                       <li key={piece.slug} className="py-3">
                         <p className="text-[15px]">
-                          {piece.name} <span className="text-[#1c1a17]/55">· {piece.color}</span>
+                          {piece.href ? (
+                            <Link href={piece.href} className="border-b border-[#1c1a17]/25 transition-colors hover:border-[#1c1a17]">
+                              {piece.name}
+                            </Link>
+                          ) : (
+                            piece.name
+                          )}{" "}
+                          <span className="text-[#1c1a17]/55">· {piece.color}</span>
                         </p>
                         <p className="mt-0.5 text-[13px] text-[#1c1a17]/60">{piece.line}</p>
                       </li>
@@ -94,8 +101,8 @@ export default function TheLooksPage() {
           <div>
             <p className="ms-kicker">Footwear</p>
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#1c1a17]/70">
-              The runners in these photographs are from the archive. For the current footwear, see Saint Fold and
-              0101 Genesis in the collection.
+              The runners are the 1101 in Taupe and the Saint Fold Sneaker in Espresso; some earlier photographs show
+              archive pairs. All current footwear is in the collection.
             </p>
             <Link href="/collection#footwear" className="mt-5 inline-block border-b border-[#1c1a17]/40 pb-1 text-[14px]">
               Current footwear

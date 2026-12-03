@@ -28,3 +28,14 @@ test("the enquiry carries every selected piece and colour", () => {
   for (const p of selected(DEFAULT_STATE)) assert.ok(note.includes(`${p.product.name}, ${p.color}`), note);
   assert.ok(href.endsWith("#introduction"));
 });
+
+test("the campaign's Forerunner link opens the builder with all four pieces", () => {
+  const state = decodeState("look=forerunner-set&trouser=forerunner-trouser~Camel&knit=smooth-turtleneck~Light+Grey&runner=saint-fold-sneaker~Espresso&layer=forerunner-jacket~Camel");
+  assert.equal(state.start, "forerunner-set");
+  assert.deepEqual(selected(state).map((p) => p.id), ["forerunner-trouser", "smooth-turtleneck", "saint-fold-sneaker", "forerunner-jacket"]);
+});
+
+test("reset returns to the default look, which stays the Ivory and Forest set", () => {
+  assert.equal(DEFAULT_STATE.start, "ivory-forest");
+  assert.deepEqual(decodeState(encodeState(DEFAULT_STATE)), DEFAULT_STATE);
+});

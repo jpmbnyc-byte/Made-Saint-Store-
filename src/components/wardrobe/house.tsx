@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { visiblePieces, type FitInput, type LifestyleId } from "@/lib/private-client";
-import type { CommissionScope } from "@/lib/commission";
+import { COMMISSION_SCOPES, type CommissionScope } from "@/lib/commission";
 import { lineByRef } from "@/lib/line";
 import { customerName, lookBySlug } from "@/lib/line-shop";
 import { lookById, lookForLifestyle, offerFor } from "@/lib/looks";
@@ -331,7 +331,8 @@ export function PrivateHouse() {
     const noteParam = (params.get("note") ?? "").trim().slice(0, 600);
     if (noteParam) {
       setNote((current) => current || noteParam);
-      if (params.get("scope") === "look") setScope("look");
+      const scopeParam = params.get("scope") ?? "";
+      if ((COMMISSION_SCOPES as readonly string[]).includes(scopeParam)) setScope(scopeParam as CommissionScope);
     }
   }, []);
 

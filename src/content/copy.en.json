@@ -29,10 +29,11 @@
         "Rugby Knit",
         "Collection 001"
       ],
-      "primaryAction": "Discover",
-      "primaryHref": "/line/n008",
-      "secondaryAction": "Private Wardrobe",
-      "imageAlt": "A man seated against a sunlit stone arcade in a navy rugby knit striped in red, teal and ecru, with ivory trousers"
+      "primaryAction": "Explore the collection",
+      "primaryHref": "/collection",
+      "secondaryAction": "Discover the 1101 Runner",
+      "secondaryHref": "/shop#1101",
+      "imageAlt": "A man seated in a navy open-knit rugby striped in red, teal and ecru, with ivory trousers"
     },
     "signature": {
       "heading": "Once sinner. Made Saint.",

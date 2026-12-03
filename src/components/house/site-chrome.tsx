@@ -10,15 +10,17 @@ type NavKey = "collection" | "pieces" | "wardrobe" | "closet" | "checkout" | "en
  * Checkout and My Closet stay out of the navigation until a product is orderable
  * (see docs/house-commerce-release.md). Their routes remain reachable directly.
  */
+/** Shopping on the left; the client's own space and the house on the right. */
 const PRIMARY: readonly { href: string; label: string; key: NavKey }[] = [
   { href: "/collection", label: "Collection", key: "collection" },
   { href: "/collection#footwear", label: "Footwear", key: "shop" },
   { href: "/pieces", label: "The Looks", key: "pieces" },
   { href: "/wardrobe", label: "Private Wardrobe", key: "wardrobe" },
-  { href: "/brand", label: "The House", key: "house" },
 ];
 
 const SECONDARY: readonly { href: string; label: string; key: NavKey }[] = [
+  { href: "/brand", label: "The House", key: "house" },
+  { href: "/closet", label: "My Closet", key: "closet" },
   { href: "/wardrobe#introduction", label: "Enquire", key: "enquire" },
 ];
 

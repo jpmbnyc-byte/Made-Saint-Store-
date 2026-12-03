@@ -4,7 +4,7 @@ import { LINE } from "./line";
 import { LOOKS } from "./looks";
 import { EDITORIAL_HEROES, MIN_EDGE, UNRESOLVED, lineAssignments, listedLine, publicFrames } from "./imagery";
 
-import { productById } from "./business";
+import { PRODUCTS, productById } from "./business";
 import { viewsFor } from "./catalog";
 import { studioImage } from "./studio-image";
 import { TONAL_RUNNERS } from "./tonal-runners";
@@ -15,9 +15,20 @@ test("Brown Mesh uses one studio master across listing, gallery and tonal pairin
   assert.equal(target, "/art/studio-v1/brown-mesh.webp");
   assert.equal(studioImage("/runners/1213/1101-butter-pair.webp"), target);
   assert.equal(product.image, target);
-  assert.ok(viewsFor(product).every((view) => view.src === target));
+  assert.equal(viewsFor(product)[0]?.src, target);
   assert.equal(TONAL_RUNNERS.camel.image, target);
   assert.equal(studioImage("/collection/solene.webp"), "/collection/solene.webp");
+});
+
+test("every live 1101 colourway has the same four distinct views", () => {
+  const live = PRODUCTS.filter((p) => p.launch && p.series === "1101");
+  assert.equal(live.length, 6);
+  for (const p of live) {
+    const views = viewsFor(p);
+    assert.deepEqual(views.map((v) => v.id), ["hero", "product", "detail", "study"], p.id);
+    assert.equal(new Set(views.map((v) => v.src)).size, 4, p.id);
+    assert.equal(views[0]?.src, p.image, p.id);
+  }
 });
 
 test("public line cards use a large linked photograph", () => {

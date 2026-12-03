@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { HOUSE_CATEGORIES, HOUSE_PRODUCTS, productImages } from "@/lib/house-catalogue";
+import { HOUSE_CATEGORIES, HOUSE_PRODUCTS, framesForColor, productImages } from "@/lib/house-catalogue";
 
 const exists = (src: string) => existsSync(path.join(process.cwd(), "public", src));
 
@@ -48,5 +48,12 @@ test("Saint Fold: three colourways, each with its own front view", () => {
     const p = HOUSE_PRODUCTS.find((q) => q.id === id)!;
     assert.deepEqual([...p.colors], ["Ivory Oxblood", "Ink Slate", "Olive Cacao"]);
     for (const c of p.colors) assert.ok(p.gallery!.some((f) => f.color === c && f.label === "Front"), `${id} ${c}`);
+  }
+});
+
+test("every colour of every multi-colour product has its own image", () => {
+  for (const p of HOUSE_PRODUCTS) {
+    if (p.colors.length < 2) continue;
+    for (const c of p.colors) assert.equal(framesForColor(p, c)[0]?.color, c, `${p.id} ${c}`);
   }
 });

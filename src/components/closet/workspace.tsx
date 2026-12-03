@@ -7,7 +7,8 @@ import { lookBySlug as lineLookBySlug } from "@/lib/line-shop";
 import { framesFor, frameSrc, lineByRef } from "@/lib/line";
 import { catalogueHref, houseProductById } from "@/lib/house-catalogue";
 import { PRODUCTS, SIZES as RUNNER_SIZES } from "@/lib/business";
-import { imageFor } from "@/lib/look-builder";
+import { imageFor, slotOf } from "@/lib/look-builder";
+import { OutfitBoard, type BoardPiece } from "@/components/look/outfit-board";
 import { lookBySlug as wardrobeLookBySlug } from "@/lib/pieces";
 import { removePiece, renameGroup, restorePiece, setPieceSize, type OutfitGroup, type PieceSelection } from "@/lib/closet";
 import { useCloset } from "@/components/line/store";
@@ -49,6 +50,18 @@ function groupLook(group: OutfitGroup, pieces: PieceSelection[]) {
   }
   const line = group.lookId ? lineLookBySlug(group.lookId) : undefined;
   return line ? { image: line.image, alt: line.alt, edit: `/line/looks/${line.slug}` } : null;
+}
+
+/** A saved look's own garments, in the colours chosen, one per slot. */
+function boardOf(pieces: PieceSelection[]): BoardPiece[] {
+  const out: BoardPiece[] = [];
+  for (const p of pieces) {
+    if (p.kind !== "house") continue;
+    const product = houseProductById(p.productRef);
+    const slot = slotOf(p.productRef);
+    if (product && slot && !out.some((b) => b.slot === slot)) out.push({ slot, product, color: p.color });
+  }
+  return out;
 }
 
 function enquiryFor(pieces: PieceSelection[], title = "My Closet") {
@@ -176,10 +189,13 @@ export function ClosetWorkspace() {
             {groups.map((g) => {
               const gp = groupPieces.get(g.id) ?? [];
               const look = groupLook(g, gp);
+              const board = boardOf(gp);
               return (
                 <li key={g.id} className="flex flex-col">
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
-                    {look ? (
+                    {board.length ? (
+                      <OutfitBoard pieces={board} variant="card" />
+                    ) : look ? (
                       <Image src={look.image} alt={look.alt} fill sizes="(min-width: 1024px) 30vw, 46vw" className="object-cover object-top" />
                     ) : (
                       <ul className="grid h-full grid-cols-2 gap-1 p-1">
@@ -197,7 +213,11 @@ export function ClosetWorkspace() {
                     onChange={(e) => closet.commit(renameGroup(closet.data, g.id, e.target.value))}
                     className="mt-3 w-full border-b border-transparent bg-transparent font-serif text-[1.3rem] focus:border-[#1c1a17]/30 focus:outline-none"
                   />
-                  <p className="mt-1 text-[13px] text-[#1c1a17]/65">{gp.map(nameOf).join(" · ") || "No pieces yet"}</p>
+                  <ol className="mt-2 space-y-0.5 text-[13px] text-[#1c1a17]/70">
+                    {gp.length ? gp.map((p) => (
+                      <li key={keyOf(p)}>{nameOf(p)}{p.color ? <span className="text-[#1c1a17]/50"> · {p.color}</span> : null}</li>
+                    )) : <li>No pieces yet</li>}
+                  </ol>
                   <div className="mt-4 flex flex-wrap gap-3">
                     {look ? <Link href={look.edit} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">Edit look</Link> : null}
                     <Link href={enquiryFor(gp, g.name)} className="inline-flex h-10 items-center bg-[#a3262b] px-4 text-[13px] text-[#f5f0e8]">Enquire about look →</Link>

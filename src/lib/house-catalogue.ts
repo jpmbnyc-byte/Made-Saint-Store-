@@ -1,3 +1,4 @@
+import { garmentView } from "@/lib/garment-views";
 export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string; /** CSS aspect ratio, e.g. "3 / 4"; defaults to 4 / 5. */ aspect?:string}[]; /** Editorial frames, one per colour, shown as "Worn" on the product page. */ looks?:readonly {color:string; src:string; alt:string; styling:string}[]; status:"enquiry"|"development"; /** Orderable pieces that live on their own pages (e.g. the 1101 runner). */ href?:string; priceUsd?:number; /** The matching piece that completes the set. */ pairWith?:string; /** Product-specific fit guide. */ fitHref?:string; /** Design specification from the founder's product deck (in development; may change). */ details?:readonly string[]; /** Named tones within each colourway. */ colorNotes?:Readonly<Record<string,string>>};
 export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {id:"saint-fold-sneaker",name:"Saint Fold Sneaker",category:"Footwear",colors:["Santorini Navy","Espresso"],description:"A low-profile silhouette with layered wave detailing.",image:"/house-products/saint-fold-santorini-navy-pair-above.webp",gallery:[{"src":"/house-products/saint-fold-santorini-navy-pair-above.webp","label":"Pair from above","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-side.webp","label":"Side profile","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-three-quarter.webp","label":"Three-quarter from above","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-front.webp","label":"Front","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-toe-detail.webp","label":"Toe and wave detail","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-heel.webp","label":"Heel","color":"Santorini Navy"},{"src":"/house-products/saint-fold-sneaker-espresso.webp","label":"Annotated profile","color":"Espresso"}],status:"development"},
@@ -50,7 +51,23 @@ export const HOUSE_CATEGORIES=["Footwear","Trousers","Denim","Knitwear","Leisure
 export const MADE_TO_ORDER="Each accepted order is made for you. Size, colour, total price, estimated delivery and applicable cancellation and return terms are confirmed before payment.";
 export const catalogueHref=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id)?.href??"/collection/"+encodeURIComponent(id);
 export const houseProductById=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id);
-export const productImages=(p:HouseProduct)=>p.gallery?.length?p.gallery:p.image?[{src:p.image,label:"Design reference"}]:[];
+/** Every frame for a product: its gallery (or main image), then a garment cut-out for each colour the gallery does not picture. */
+export const productImages=(p:HouseProduct):NonNullable<HouseProduct["gallery"]>=>{
+  const base:NonNullable<HouseProduct["gallery"]>=p.gallery?.length?p.gallery:p.image?[{src:p.image,label:"Design reference"}]:[];
+  const extra=p.colors.flatMap(c=>{
+    if(base.some(f=>f.color===c))return [];
+    const v=garmentView(p.id,c);
+    return v?[{src:v.src,label:v.rendered?"Colour rendered digitally":"Product view",color:c}]:[];
+  });
+  return [...base,...extra];
+};
+/** Frames for one colour: that colour's own frames first, then frames that picture no particular colour. */
+export const framesForColor=(p:HouseProduct,color:string)=>{
+  const all=productImages(p);
+  const own=all.filter(f=>f.color===color);
+  const neutral=all.filter(f=>!f.color);
+  return own.length?[...own,...neutral]:neutral.length?neutral:all;
+};
 export const enquiryHref=(p:HouseProduct,color="",size="")=>"/wardrobe?"+new URLSearchParams({house:p.id,...(p.colors.includes(color)?{color}:{}),...(size.trim()?{size:size.trim().slice(0,80)}:{})}).toString()+"#introduction";
 
 /** Illustrative swatch tones for colour studies. Not production colour standards. */

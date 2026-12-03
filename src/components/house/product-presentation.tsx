@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { TailorsTape } from "@/components/house/tailors-tape";
+import { garmentView } from "@/lib/garment-views";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
 import { AddToLook } from "@/components/house/add-to-look";
 import { SWATCH } from "@/lib/look-builder";
-import { type HouseProduct, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER } from "@/lib/house-catalogue";
+import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER } from "@/lib/house-catalogue";
 
 /** Tones for colours the look builder does not carry; two-tone colourways are split. */
 const EXTRA_TONES: Record<string, string | [string, string]> = {
@@ -91,10 +92,10 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
     };
   }, []);
 
-  const all = productImages(p);
-  const matched = all.filter((f) => !f.color || f.color === color);
-  const frames = matched.length ? matched : all;
+  const frames = framesForColor(p, color);
   const frame = frames[0];
+  const pictured = frames.some((f) => f.color === color);
+  const rendered = garmentView(p.id, color)?.rendered && frame?.color === color;
   const pair = p.pairWith ? houseProductById(p.pairWith) : undefined;
   const pairColor = pair && pair.colors.includes(color) ? color : pair?.colors[0];
   const pairImage = pair ? productImages(pair).find((f) => f.color === pairColor)?.src ?? pair.image : undefined;
@@ -143,8 +144,10 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         )}
         {frame ? (
           <p className="mt-3 text-xs text-black/65">
-            Design reference, not a photograph of a finished production sample. {frame.color ? `Shown: ${frame.color}. ` : ""}
-            {!matched.length ? "Selected colour is not pictured." : ""}
+            {rendered
+              ? `${color} is rendered digitally from the house photograph; the finished colour is confirmed with a fabric swatch before you order.`
+              : <>Design reference, not a photograph of a finished production sample. {frame.color ? `Shown: ${frame.color}. ` : ""}</>}
+            {!pictured && p.colors.length > 1 ? "Selected colour is not pictured." : ""}
           </p>
         ) : null}
 

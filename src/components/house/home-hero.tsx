@@ -31,29 +31,35 @@ export function HomeHero() {
           SAINT
         </p>
 
-        <div className="absolute inset-x-0 bottom-0 flex justify-center md:left-[24%] md:right-auto md:w-[60%]">
-          <Image
-            src="/home/hero-cutout.webp"
-            alt={imageAlt}
-            width={2244}
-            height={1500}
-            priority
-            sizes="(min-width: 768px) 60vw, 130vw"
-            className="h-auto w-[132%] max-w-none md:w-full"
-          />
-        </div>
+        {/* The photograph is cropped at the crown, so the figure fills the full height and the
+            crop meets the top edge of the frame. Face kept near 58–60% across. */}
+        <Image
+          src="/home/hero-cutout.webp"
+          alt={imageAlt}
+          width={2244}
+          height={1500}
+          priority
+          sizes="(min-width: 768px) 85vw, 195vw"
+          className="absolute top-0 left-[64%] h-full w-auto max-w-none -translate-x-[60.5%] md:left-[60%]"
+        />
 
         <div className="absolute top-8 left-5 md:top-12 md:left-10">
           <h1
             id="home-hero-heading"
             className="font-serif text-[clamp(2.4rem,1.6rem+3vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#a3262b]"
           >
-            {heading}
+            {heading.split(" ").map((word, i) => (
+              <span key={i}>
+                {i > 0 ? <br className="md:hidden" /> : null}
+                {i > 0 ? <span className="hidden md:inline"> </span> : null}
+                {word}
+              </span>
+            ))}
           </h1>
           <span className="mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
         </div>
 
-        <p className="absolute top-9 right-5 text-right text-[10px] leading-[2] tracking-[0.34em] uppercase md:top-14 md:right-10 md:text-[11px]">
+        <p className="absolute top-14 right-10 hidden text-right text-[11px] leading-[2] tracking-[0.34em] uppercase md:block">
           {kicker.map((line) => (
             <span key={line} className="block">
               {line}
@@ -65,7 +71,8 @@ export function HomeHero() {
           />
         </p>
       </div>
-      <div className="px-5 pt-6 pb-10 md:absolute md:bottom-12 md:left-10 md:p-0">
+      <div className="px-5 pt-6 pb-10 md:px-10 lg:absolute lg:bottom-12 lg:left-10 lg:p-0">
+        <p className="mb-5 text-[10px] leading-[2] tracking-[0.34em] uppercase md:hidden">{kicker.join(" · ")}</p>
         <Link
           href={primaryHref}
           className="inline-flex h-12 items-center bg-[#a3262b] px-7 text-[12px] tracking-[0.2em] text-[#f5f0e8] uppercase shadow-sm transition-opacity hover:opacity-90"

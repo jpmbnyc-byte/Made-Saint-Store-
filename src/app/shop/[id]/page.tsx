@@ -35,7 +35,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const siblings = PRODUCTS.filter((p) => p.launch && p.series === product.series && p.id !== product.id);
   const story = seriesStory(product.series);
   const leadColorway = product.id === story.leadProductId;
-  const editorialHero = leadColorway ? story.editorialHero : null;
+  // A colourway with its own image set does not take the series hero on top of it.
+  const editorialHero = leadColorway && !views.some((v) => v.src === story.editorialHero) && views.length < 2 ? story.editorialHero : null;
   const colourway = color(product.name);
   const archived = isArchived(product);
   const breakdown = breakdownForProduct(story, product.id, product.materials, colourway);

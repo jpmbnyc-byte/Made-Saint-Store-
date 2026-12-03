@@ -105,7 +105,7 @@ export const PRODUCTS: Product[] = [
   { id: "ms-runner-1101-bronze", series: "1101", name: "MADE SAiNT 1101 Runner — Bronze", line: "Dark chocolate leather with bronze open-mesh panels", usd: PRICE_1101, image: "/runners/1213/1101-bronze-pair.webp", launch: false, materials: ["Dark chocolate leather", "Bronze open-mesh panels", "Cream laces", ...CONSTRUCTION_BASE], costUsd: 0 },
   { id: "ms-runner-1101-blush", series: "1101", name: "MADE SAiNT 1101 Runner — Blush", line: "Dark chocolate leather with blush open-mesh panels", usd: PRICE_1101, image: studioImage("/runners/1213/1101-blush-pair.webp"), launch: true, materials: ["Dark chocolate leather", "Blush open-mesh panels", "Cream laces", ...CONSTRUCTION_BASE], costUsd: 0 },
   { id: "ms-runner-1101-onyx", series: "1101", name: "MADE SAiNT 1101 Runner — Onyx", line: "Onyx leather and gunmetal wave panels", usd: PRICE_1101, image: studioImage("/runners/1213/1101-onyx-pair.webp"), launch: true, materials: ["Onyx leather", "Gunmetal wave panels", "Braided laces", ...CONSTRUCTION_GRIS], costUsd: 0 },
-  { id: "ms-runner-1101-taupe", series: "1101", name: "MADE SAiNT 1101 Runner — Taupe", line: "Taupe nubuck and sand open mesh with ivory wave panels on a sculpted sole", usd: PRICE_1101, image: "/runners/1213/1101-taupe-pair.webp", launch: true, materials: ["Taupe nubuck", "Sand open mesh", "Ivory wave panels", "Satin-champagne heel cage and sole trims", "Rope pull loop with metal cuff", "Speckled cream laces", "Dark brown lugged outsole"], costUsd: 0 },
+  { id: "ms-runner-1101-taupe", series: "1101", name: "MADE SAiNT 1101 Runner — Taupe", line: "Taupe nubuck and sand open mesh with ivory wave panels on a sculpted sole", usd: PRICE_1101, image: "/art/studio-v1/1101-taupe-pair.webp", launch: true, materials: ["Taupe nubuck", "Sand open mesh", "Ivory wave panels", "Satin-champagne heel cage and sole trims", "Rope pull loop with metal cuff", "Speckled cream laces", "Dark brown lugged outsole"], costUsd: 0 },
   { id: "ms-runner-1213-espresso", series: "1213", name: "MADE SAiNT 1213 Runner — Espresso", line: "Deep chocolate leather, taupe accents, and cream laces", usd: PRICE_SCULPTED, image: "/runners/1213/espresso.webp", launch: true, materials: ["Deep chocolate leather", "Taupe accents", "Cream laces", ...CONSTRUCTION_GRIS], costUsd: 0 },
   { id: "ms-runner-1213-olive", series: "1213", name: "MADE SAiNT 1213 Runner — Olive", line: "Olive leather, sage overlays, and an ivory signature", usd: PRICE_SCULPTED, image: "/runners/1213/olive.webp", launch: true, materials: ["Olive leather", "Sage overlays", "Ivory signature", ...CONSTRUCTION_GRIS], costUsd: 0 },
   { id: "ms-runner-1213-mineral-blue", series: "1213", name: "MADE SAiNT 1213 Runner — Mineral Blue", line: "Mineral blue leather, a pale signature, and a muted red heel accent", usd: PRICE_SCULPTED, image: "/runners/1213/mineral-blue.webp", launch: true, materials: ["Mineral blue leather", "Pale signature", "Muted red heel accent", ...CONSTRUCTION_GRIS], costUsd: 0 },
@@ -294,7 +294,7 @@ export function offerLine(series: SeriesId) {
 }
 
 export function statusLine() {
-  return "1101 available to order · earlier series in the archive";
+  return "1101 available to order · made for you";
 }
 
 export type FundingId = "owner" | "lean" | "render" | "crowd";

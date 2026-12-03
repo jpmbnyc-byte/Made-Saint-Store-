@@ -94,6 +94,15 @@ const EXTRA: Record<string, CatalogView[]> = {
     { id: "threequarter", src: studioImage("/runners/1213/1101-blush-pair.webp"), label: "Pair", alt: "MADE SAiNT 1101 Runner — Blush, the pair" },
     { id: "reverse", src: studioImage("/runners/1213/1101-blush-lateral.webp"), label: "Lateral", alt: "MADE SAiNT 1101 Runner — Blush, lateral" },
   ],
+  "ms-runner-1101-taupe": [
+    { id: "hero", src: "/runners/1213/1101-taupe-pair.webp", label: "Pair", alt: "MADE SAiNT 1101 Runner — Taupe, the pair" },
+    { id: "product", src: "/runners/1213/1101-taupe-lateral.webp", label: "Lateral", alt: "MADE SAiNT 1101 Runner — Taupe, lateral" },
+    { id: "threequarter", src: "/runners/1213/1101-taupe-pair-stone.webp", label: "Studio", alt: "MADE SAiNT 1101 Runner — Taupe, the pair on stone" },
+    { id: "reverse", src: "/runners/1213/1101-taupe-above.webp", label: "From above", alt: "MADE SAiNT 1101 Runner — Taupe, from above" },
+    { id: "detail", src: "/runners/1213/1101-taupe-heel.webp", label: "Heel and pull loop", alt: "MADE SAiNT 1101 Runner — Taupe, heel cage, pull loop and embossed wordmark" },
+    { id: "study", src: "/runners/1213/1101-taupe-worn.webp", label: "Worn", alt: "MADE SAiNT 1101 Runner — Taupe, worn with charcoal trousers" },
+    { id: "study", src: "/runners/1213/1101-taupe-worn-denim.webp", label: "With rinse denim", alt: "MADE SAiNT 1101 Runner — Taupe, worn with MADE SAiNT Jeans in Rinse Indigo" },
+  ],
   "ms-runner-1101-onyx": [
     { id: "threequarter", src: studioImage("/runners/1213/1101-onyx-pair.webp"), label: "Pair", alt: "MADE SAiNT 1101 Runner — Onyx, the pair" },
     { id: "reverse", src: studioImage("/runners/1213/1101-onyx-lateral.webp"), label: "Lateral", alt: "MADE SAiNT 1101 Runner — Onyx, lateral" },

@@ -141,6 +141,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                 </button>
               ))}
             </div>
+            {p.colorNotes?.[color] ? <p className="mt-3 text-[13px] text-black/60">{p.colorNotes[color]}</p> : null}
           </fieldset>
         ) : null}
 
@@ -186,7 +187,21 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         ) : null}
 
         <div className="mt-8 border-y border-black/15">
-          <details className="py-5" open>
+          {p.details?.length ? (
+            <details className="border-b border-black/15 py-5" open>
+              <summary className="cursor-pointer text-sm">Design details</summary>
+              <ul className="mt-3 space-y-1.5 text-sm leading-relaxed">
+                {p.details.map((d) => (
+                  <li key={d} className="flex gap-2">
+                    <span aria-hidden className="text-[#a3262b]">·</span>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-black/55">In development. Specifications may change.</p>
+            </details>
+          ) : null}
+          <details className="py-5">
             <summary className="cursor-pointer text-sm">Made to order</summary>
             <p className="mt-3 text-sm leading-relaxed">
               {MADE_TO_ORDER} {p.status === "development" ? "This design is not yet confirmed for production." : ""}

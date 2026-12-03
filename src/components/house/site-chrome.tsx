@@ -158,7 +158,7 @@ export function SiteFooter() {
           <Link href="/wardrobe#introduction" className="hover:opacity-70">
             Client Care
           </Link>
-          <Link href="/shop#faq" className="hover:opacity-70">
+          <Link href="/saint-fold/index.html#fit-map" className="hover:opacity-70">
             Fit
           </Link>
           <Link href="/wardrobe#introduction" className="hover:opacity-70">

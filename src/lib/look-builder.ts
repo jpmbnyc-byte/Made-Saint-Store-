@@ -47,7 +47,7 @@ const CUTOUTS: Record<string, { src: string; color: string }> = {
   "cable-turtleneck": { src: "/house-products/cutouts/cable-turtleneck.webp", color: "Black" },
   "textured-blouson": { src: "/house-products/cutouts/textured-blouson.webp", color: "Dusty Rose" },
   "oversized-jacket": { src: "/house-products/cutouts/oversized-jacket.webp", color: "Muted Mauve" },
-  "saint-fold-jacket": { src: "/home/card-saint-fold-jacket.webp", color: "Ivory" },
+  
   "made-saint-jeans": { src: "/home/card-jeans.webp", color: "Oxblood" },
 };
 

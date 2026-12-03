@@ -1,27 +1,231 @@
 "use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
-import { type HouseProduct, productImages, enquiryHref, MADE_TO_ORDER } from "@/lib/house-catalogue";
-export function ProductPresentation({product:p}:{product:HouseProduct}){
-const [color,setColor]=useState(p.colors[0]??"");const [size,setSize]=useState("");
-const all=productImages(p);const matched=all.filter(f=>!f.color||f.color===color);const frames=matched.length?matched:all;const frame=frames[0];
-return <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-<section aria-label="Product imagery">{frames.length?<ZoomGallery key={color} images={frames.map(f=>({src:f.src,alt:p.name+" — "+(f.color?f.color+", ":"")+f.label.toLowerCase(),label:f.label,aspect:"aspect" in f?f.aspect:undefined}))} productName={p.name} background="#e9e3d8"/>:<div className="flex aspect-[4/5] items-center justify-center bg-[#e9e3d8] p-10 text-center font-serif text-3xl">Imagery in development</div>}
-{frame&&<p className="mt-3 text-xs text-black/65">Design reference, not a photograph of a finished production sample. {frame.color?"Shown: "+frame.color+". ":""}{!matched.length?"Selected colour is not pictured.":""}</p>}
-{p.looks&&p.looks.length>0&&<section aria-labelledby="worn-heading" className="mt-14 border-t border-black/10 pt-10">
-  <h2 id="worn-heading" className="font-serif text-3xl">{p.looks.length} washes, worn</h2>
-  <p className="mt-2 text-sm text-black/65">Choose a look to see that wash.</p>
-  <ul className="mt-6 grid grid-cols-3 gap-3">{p.looks.map(l=><li key={l.color}><button type="button" aria-pressed={l.color===color} onClick={()=>{setColor(l.color);document.querySelector('[aria-label="Product imagery"]')?.scrollIntoView({behavior:"smooth",block:"start"})}} className="group block w-full text-left"><span className={"relative block aspect-[2/5] overflow-hidden bg-[#6b4a3c] "+(l.color===color?"ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]":"")}><Image src={l.src} alt={l.alt} fill sizes="(min-width:1024px) 18vw, 30vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"/></span><span className="mt-2 block text-sm">{l.color}</span><span className="block text-xs text-black/55">{l.styling}</span></button></li>)}</ul>
-</section>}
-{p.film && <figure className="mt-8">
-  <figcaption className="mb-2 text-sm">{p.name} film</figcaption>
-  <video controls playsInline preload="none" aria-label={p.name+" film"} className="aspect-video w-full bg-black" src={p.film}/>
-</figure>}</section>
-<section className="lg:sticky lg:top-24 lg:self-start"><p className="text-xs uppercase tracking-[.18em] text-black/60">{p.status==="development"?"Design preview":"Made to order · Enquiry"}</p><h1 className="mt-4 font-serif text-4xl md:text-5xl">{p.name}</h1><p className="mt-5 leading-relaxed">{p.description}</p><p className="mt-4 text-sm">Price and availability confirmed by Client Services.</p>
-{p.colors.length>0&&<fieldset className="mt-8"><legend className="text-xs uppercase tracking-[.14em]">Preferred colour</legend><div className="mt-3 flex flex-wrap gap-2">{p.colors.map(c=><button key={c} type="button" aria-pressed={c===color} onClick={()=>setColor(c)} className={"min-h-11 border px-4 text-sm "+(c===color?"border-[#1c1a17] bg-[#1c1a17] text-white":"border-black/20")}>{c}</button>)}</div></fieldset>}
-<label className="mt-8 block text-xs uppercase tracking-[.14em]">Size or fit preference (optional)<input value={size} maxLength={80} onChange={e=>setSize(e.target.value)} placeholder={p.category==="Footwear"?"e.g. US men’s 12":p.category==="Accessories"?"e.g. a looser fit":"e.g. waist 34, longer inseam"} className="mt-3 block h-12 w-full border border-black/20 bg-transparent px-3 text-base normal-case tracking-normal"/></label>
-<Link href={enquiryHref(p,color,size)} className="mt-8 flex min-h-14 items-center justify-center bg-[#B03236] px-4 text-center text-xs uppercase tracking-[.15em] text-white">{p.status==="development"?"Register interest":"Request this piece"}</Link><p className="mt-3 text-center text-xs text-black/60">No payment is taken with this request.</p>
-<div className="mt-8 border-y border-black/15"><details className="py-5" open><summary className="cursor-pointer text-sm">Made to order</summary><p className="mt-3 text-sm leading-relaxed">{MADE_TO_ORDER} {p.status==="development"?"This design is not yet confirmed for production.":""}</p></details><details className="border-t border-black/15 py-5"><summary className="cursor-pointer text-sm">Fit and client care</summary><p className="mt-3 text-sm leading-relaxed">Share your usual size and preferences. The house will discuss fit options and confirm the specification before you accept an order.</p></details></div></section></div>
+import { AddToLook } from "@/components/house/add-to-look";
+import { type HouseProduct, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER } from "@/lib/house-catalogue";
+
+/**
+ * Collection product page: gallery left, selection and request right. The selected colour
+ * is kept in the URL (?color=) so a shared link opens the intended variant. On phones a
+ * compact action bar appears once the main request button scrolls out of view.
+ */
+export function ProductPresentation({ product: p }: { product: HouseProduct }) {
+  const [color, setColor] = useState(p.colors[0] ?? "");
+  const [size, setSize] = useState("");
+  const [barVisible, setBarVisible] = useState(false);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
+
+  // Open on the colour named in the URL; keep the URL in step with the selection.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("color");
+    if (wanted && p.colors.includes(wanted)) setColor(wanted);
+  }, [p.colors]);
+  useEffect(() => {
+    if (!color) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("color") === color) return;
+    url.searchParams.set("color", color);
+    window.history.replaceState(null, "", url.toString());
+  }, [color]);
+
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const el = ctaRef.current;
+      if (el) setBarVisible(el.getBoundingClientRect().bottom < 0);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const all = productImages(p);
+  const matched = all.filter((f) => !f.color || f.color === color);
+  const frames = matched.length ? matched : all;
+  const frame = frames[0];
+  const pair = p.pairWith ? houseProductById(p.pairWith) : undefined;
+  const pairColor = pair && pair.colors.includes(color) ? color : pair?.colors[0];
+  const pairImage = pair ? productImages(pair).find((f) => f.color === pairColor)?.src ?? pair.image : undefined;
+  const action = p.status === "development" ? "Register interest" : "Request this piece";
+  const href = enquiryHref(p, color, size);
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <section aria-label="Product imagery">
+        {frames.length ? (
+          <ZoomGallery
+            key={color}
+            images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: "aspect" in f ? f.aspect : undefined }))}
+            productName={p.name}
+            background="#e9e3d8"
+          />
+        ) : (
+          <div className="flex aspect-[4/5] items-center justify-center bg-[#e9e3d8] p-10 text-center font-serif text-3xl">Imagery in development</div>
+        )}
+        {frame ? (
+          <p className="mt-3 text-xs text-black/65">
+            Design reference, not a photograph of a finished production sample. {frame.color ? `Shown: ${frame.color}. ` : ""}
+            {!matched.length ? "Selected colour is not pictured." : ""}
+          </p>
+        ) : null}
+
+        {p.looks && p.looks.length > 0 ? (
+          <section aria-labelledby="worn-heading" className="mt-14 border-t border-black/10 pt-10">
+            <h2 id="worn-heading" className="font-serif text-3xl">{p.looks.length} washes, worn</h2>
+            <p className="mt-2 text-sm text-black/65">Choose a look to see that wash.</p>
+            <ul className="mt-6 grid grid-cols-3 gap-3">
+              {p.looks.map((l) => (
+                <li key={l.color}>
+                  <button
+                    type="button"
+                    aria-pressed={l.color === color}
+                    onClick={() => {
+                      setColor(l.color);
+                      document.querySelector('[aria-label="Product imagery"]')?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                    className="group block w-full text-left"
+                  >
+                    <span className={`relative block aspect-[2/5] overflow-hidden bg-[#6b4a3c] ${l.color === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}>
+                      <Image src={l.src} alt={l.alt} fill sizes="(min-width:1024px) 18vw, 30vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
+                    </span>
+                    <span className="mt-2 block text-sm">{l.color}</span>
+                    <span className="block text-xs text-black/55">{l.styling}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {p.film ? (
+          <figure className="mt-8">
+            <figcaption className="mb-2 text-sm">{p.name} film</figcaption>
+            <video controls playsInline preload="none" aria-label={`${p.name} film`} className="aspect-video w-full bg-black" src={p.film} />
+          </figure>
+        ) : null}
+      </section>
+
+      <section className="lg:sticky lg:top-24 lg:self-start">
+        <p className="text-xs tracking-[.18em] text-black/60 uppercase">{p.status === "development" ? "Design preview" : "Made to order · Enquiry"}</p>
+        <h1 className="mt-4 font-serif text-4xl md:text-5xl">{p.name}</h1>
+        <p className="mt-5 leading-relaxed">{p.description}</p>
+        <p className="mt-4 text-sm">{p.priceUsd ? `$${p.priceUsd.toLocaleString("en-US")} · made to order` : "Price and availability confirmed by Client Services."}</p>
+
+        {p.colors.length > 0 ? (
+          <fieldset className="mt-8">
+            <legend className="text-xs tracking-[.14em] uppercase">
+              Colour <span className="normal-case tracking-normal text-black/60">· {color}</span>
+            </legend>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {p.colors.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-pressed={c === color}
+                  onClick={() => setColor(c)}
+                  className={`min-h-11 border px-4 text-sm transition-colors ${c === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20 hover:border-black/60"}`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        ) : null}
+
+        <div className="mt-8 flex items-baseline justify-between gap-4">
+          <label htmlFor="fit-pref" className="text-xs tracking-[.14em] uppercase">
+            Size or fit preference <span className="normal-case tracking-normal text-black/55">(optional)</span>
+          </label>
+          {p.fitHref ? (
+            <a href={p.fitHref} className="shrink-0 border-b border-[#a3262b] pb-0.5 text-[13px] text-[#a3262b]">
+              Fit guide →
+            </a>
+          ) : null}
+        </div>
+        <input
+          id="fit-pref"
+          value={size}
+          maxLength={80}
+          onChange={(e) => setSize(e.target.value)}
+          placeholder={p.category === "Footwear" ? "e.g. US men’s 12" : p.category === "Accessories" ? "e.g. a looser fit" : "e.g. waist 34, longer inseam"}
+          className="mt-3 block h-12 w-full border border-black/20 bg-transparent px-3 text-base"
+        />
+
+        <Link ref={ctaRef} href={href} className="mt-8 flex min-h-14 items-center justify-center bg-[#a3262b] px-4 text-center text-xs tracking-[.15em] text-white uppercase transition-opacity hover:opacity-90">
+          {action}
+        </Link>
+        <div className="mt-3 flex items-center justify-between text-xs text-black/60">
+          <span>No payment is taken with this request.</span>
+          <AddToLook productId={p.id} color={color} />
+        </div>
+
+        {pair && pairColor ? (
+          <Link href={`${catalogueHref(pair.id)}?color=${encodeURIComponent(pairColor)}`} className="group mt-8 flex items-center gap-4 border border-black/15 p-3 transition-colors hover:border-black/40">
+            <span className="relative block h-24 w-20 shrink-0 bg-[#e9e3d8]">
+              {pairImage ? <Image src={pairImage} alt="" fill sizes="80px" className="object-contain p-1.5" /> : null}
+            </span>
+            <span>
+              <span className="block text-[11px] tracking-[0.2em] text-black/55 uppercase">Complete the set</span>
+              <span className="mt-1 block font-serif text-xl">{pair.name}</span>
+              <span className="block text-sm text-black/60">{pairColor}</span>
+            </span>
+            <span aria-hidden className="ml-auto pr-2 transition-transform group-hover:translate-x-1">→</span>
+          </Link>
+        ) : null}
+
+        <div className="mt-8 border-y border-black/15">
+          <details className="py-5" open>
+            <summary className="cursor-pointer text-sm">Made to order</summary>
+            <p className="mt-3 text-sm leading-relaxed">
+              {MADE_TO_ORDER} {p.status === "development" ? "This design is not yet confirmed for production." : ""}
+            </p>
+          </details>
+          <details className="border-t border-black/15 py-5">
+            <summary className="cursor-pointer text-sm">Fit and client care</summary>
+            <p className="mt-3 text-sm leading-relaxed">
+              Share your usual size and preferences. The house will discuss fit options and confirm the specification before you accept an order.
+              {p.fitHref ? (
+                <>
+                  {" "}
+                  <a href={p.fitHref} className="underline underline-offset-4">Open the fit guide</a> to record measurements for a private fitting.
+                </>
+              ) : null}
+            </p>
+          </details>
+          <details className="border-t border-black/15 py-5">
+            <summary className="cursor-pointer text-sm">Delivery and returns</summary>
+            <p className="mt-3 text-sm leading-relaxed">Delivery estimate, shipping and the cancellation and return terms for a made-to-order piece are set out in your proposal before you pay.</p>
+          </details>
+        </div>
+      </section>
+
+      {/* Phone action bar: appears once the main request button has scrolled away */}
+      <div
+        aria-hidden={!barVisible}
+        className={`fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-[#f5f0e8]/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md transition-transform duration-300 lg:hidden ${barVisible ? "translate-y-0" : "translate-y-full"}`}
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-serif text-[1.05rem] leading-tight">{p.name}</p>
+            <p className="truncate text-xs text-black/60">{color}</p>
+          </div>
+          <Link href={href} tabIndex={barVisible ? 0 : -1} className="flex h-11 shrink-0 items-center bg-[#a3262b] px-5 text-[11px] tracking-[.15em] text-white uppercase">
+            {action}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
 }

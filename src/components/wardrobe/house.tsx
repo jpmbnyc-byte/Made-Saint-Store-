@@ -1,5 +1,6 @@
 "use client";
 
+import { TailorsTape } from "@/components/house/tailors-tape";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { visiblePieces, type FitInput, type LifestyleId } from "@/lib/private-client";
@@ -699,6 +700,8 @@ export function PrivateHouse() {
       </section>
 
       <TonalSlideshow onIndex={setToneAt} onRequest={requestTone} />
+
+      <TailorsTape variant="band" />
 
       <div className="border-t border-[#1c1a17]/10 bg-[#f6f4ef]">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-4 px-5 py-8 md:px-8">

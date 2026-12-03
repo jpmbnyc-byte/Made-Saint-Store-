@@ -19,6 +19,14 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {id:"gabriel-denim",name:"St Gabriel Zip Denim Jacket",category:"Outerwear",colors:["Washed Indigo"],description:"Boxy zip jacket with a saint artwork back.",image:"/wardrobe/gabriel-seven.webp",status:"development"},
 {id:"oversized-jacket",name:"Oversized Jacket",category:"Outerwear",colors:["Black","Muted Mauve"],description:"Dropped shoulders and a straight hem.",image:"/wardrobe/jacket-mauve-denim.webp",status:"development"},
 {
+  id:"tailors-tape", name:"Tailor’s Tape", category:"Accessories", status:"enquiry", priceUsd:250,
+  colors:["Oxblood / Ivory"],
+  description:"An oxblood PVC-coated tailor’s tape with ivory markings, folded flat into a glossy oxblood keeper. The MADE SAiNT wordmark sits in ivory above a slim metal loop: an object for the desk, the dressing room or the travel bag.",
+  image:"/house-products/tailors-tape-oxblood.webp",
+  gallery:[{"src": "/house-products/tailors-tape-oxblood.webp", "label": "Folded in its keeper", "color": "Oxblood / Ivory"}],
+  details:["Oxblood PVC-coated tape with ivory markings","Glossy oxblood keeper with the MADE SAiNT wordmark in ivory","Slim metal loop","Brass end tip","Folds flat"],
+},
+{
   id:"mantle-cap", name:"Mantle Cap", category:"Accessories", status:"development",
   description:"An adjustable, reversible scarf cap with a sheer overlay and a gathered back.",
   image:"/house-products/mantle-cap.webp",

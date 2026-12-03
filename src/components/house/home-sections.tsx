@@ -9,26 +9,28 @@ const CATEGORIES = [
   { title: "1101 Runner", action: "Explore the colours", href: "/shop#1101", src: "/home/tile-1101.webp", alt: "Navy leather 1101 runner with ivory wave panels" },
 ];
 
-/** Three entry points on a dark band: detail photograph, red rule, title and action. */
+/** Three visual entry points into the collection. */
 export function CategoryBand() {
   return (
-    <section className="bg-[#1c1a17] text-[#f3ede4]" aria-label="Shop by category">
-      <ul className="mx-auto grid max-w-[1440px] gap-6 px-5 py-8 sm:grid-cols-3 md:px-8 md:py-10">
-        {CATEGORIES.map((c) => (
-          <li key={c.title}>
-            <Link href={c.href} className="group block">
-              <span className="relative block aspect-[45/32] overflow-hidden bg-[#2a2622]">
-                <Image src={c.src} alt={c.alt} fill sizes="(min-width: 640px) 31vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-              </span>
-              <span className="mt-4 block h-[2px] w-10 bg-[#a3262b]" aria-hidden />
-              <span className="mt-3 block font-serif text-[1.75rem] leading-none">{c.title}</span>
-              <span className="mt-2 block text-[14px] text-[#f3ede4]/80">
-                {c.action} <span aria-hidden>→</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <section id="shop-by-category" className="scroll-mt-24 border-b border-[#ddd6ce]" aria-labelledby="category-heading">
+      <div className="mx-auto max-w-[1320px] px-5 py-10 sm:px-8 md:py-16 xl:px-12">
+        <h2 id="category-heading" className="font-serif text-4xl tracking-tight">Shop by category</h2>
+        <ul className="mt-6 grid gap-6 sm:grid-cols-3">
+          {CATEGORIES.map((c) => (
+            <li key={c.title}>
+              <Link href={c.href} className="group block border border-[#ddd6ce] bg-[#fffdfa]">
+                <span className="relative block aspect-[45/32] overflow-hidden bg-[#e9e1d5]">
+                  <Image src={c.src} alt={c.alt} fill sizes="(min-width: 640px) 31vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                </span>
+                <span className="block border-t border-[#ddd6ce] p-5">
+                  <span className="block font-serif text-[1.75rem] leading-none">{c.title}</span>
+                  <span className="mt-2 block text-sm text-[#812427] group-hover:underline">{c.action}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

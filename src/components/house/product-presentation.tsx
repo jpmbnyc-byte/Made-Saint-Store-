@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { TailorsTape } from "@/components/house/tailors-tape";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
@@ -290,6 +291,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             <p className="mt-3 text-sm leading-relaxed">Delivery estimate, shipping and the cancellation and return terms for a made-to-order piece are set out in your proposal before you pay.</p>
           </details>
         </div>
+
+        <TailorsTape />
       </section>
 
       {/* Phone action bar: appears once the main request button has scrolled away */}

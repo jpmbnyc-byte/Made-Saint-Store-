@@ -602,7 +602,7 @@ export const FEATURED_CHAPTERS: FeaturedChapter[] = [
 export const FEATURED: EditorialBlock[] = FEATURED_CHAPTERS.flatMap((chapter) => chapter.blocks);
 
 export const CAMPAIGN_BLOCKS: EditorialBlock[] = [
-  { kind: "still", src: "/world/milot.webp", alt: "Campaign 001 study — Cast 003 in the ruins at Milot", wide: true, href: "/line/lookbook", name: "Milot, Campaign 001", cta: "View the lookbook" },
+  { kind: "still", src: "/world/milot.webp", alt: "Campaign 001 study — Cast 003 in the ruins at Milot", wide: true, href: "/pieces", name: "Milot, Campaign 001", cta: "View the lookbook" },
   { kind: "still", src: "/collection/solene.webp", alt: "Solène in the printed jersey — Cast 003 look", wide: true, href: "/line/looks/solene", name: "Solène jersey", cta: "View look" },
   { kind: "look", slug: "sand-jersey", wide: true },
   { kind: "look", slug: "sand-jersey-denim" },

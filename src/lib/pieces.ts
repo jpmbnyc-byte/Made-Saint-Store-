@@ -17,6 +17,8 @@ export type WardrobePiece = {
   line: string;
   /** Compatible 0106 runner product id, when the look shows one. */
   runnerId?: string;
+  /** Collection page for the piece, when it is in the collection. */
+  href?: string;
 };
 
 export type WardrobeLook = {
@@ -29,6 +31,12 @@ export type WardrobeLook = {
 };
 
 export const WARDROBE_PIECES: WardrobePiece[] = [
+  {"slug": "forerunner-jacket-set", "name": "Saint John the Forerunner Jacket", "color": "Camel", "category": "layer", "image": "/house-products/forerunner/stoop-front.webp", "alt": "The camel Forerunner jacket worn open over an ivory mock neck", "line": "Cashmere and wool blouson. The saint across the back.", "href": "/collection/forerunner-jacket"},
+  {"slug": "forerunner-trouser-set", "name": "Saint John the Forerunner Trouser", "color": "Camel", "category": "trouser", "image": "/house-products/forerunner/stoop-front.webp", "alt": "Camel Forerunner trousers on a brownstone stoop", "line": "Double pleats, a pressed crease, a full straight leg.", "href": "/collection/forerunner-trouser"},
+  {"slug": "forerunner-jacket-city", "name": "Saint John the Forerunner Jacket", "color": "Camel", "category": "layer", "image": "/house-products/forerunner/city-walk.webp", "alt": "The Forerunner jacket from behind, the saint across the back, on a city street", "line": "Cashmere and wool blouson. The saint across the back.", "href": "/collection/forerunner-jacket", "runnerId": "ms-runner-1101-taupe"},
+  {"slug": "forerunner-jacket-coast", "name": "Saint John the Forerunner Jacket", "color": "Camel", "category": "layer", "image": "/house-products/forerunner/coast-portrait.webp", "alt": "The camel Forerunner jacket on a rocky coast", "line": "Cashmere and wool blouson. The saint across the back.", "href": "/collection/forerunner-jacket", "runnerId": "ms-runner-1101-taupe"},
+  {"slug": "forerunner-trouser-coast", "name": "Saint John the Forerunner Trouser", "color": "Camel", "category": "trouser", "image": "/house-products/forerunner/coast-portrait.webp", "alt": "Camel Forerunner trousers on a rocky coast", "line": "Double pleats, a pressed crease, a full straight leg.", "href": "/collection/forerunner-trouser", "runnerId": "ms-runner-1101-taupe"},
+  {"slug": "forerunner-trouser-hotel", "name": "Saint John the Forerunner Trouser", "color": "Camel", "category": "trouser", "image": "/house-products/forerunner/hotel.webp", "alt": "Camel Forerunner trousers with a black blazer outside a hotel", "line": "Double pleats, a pressed crease, a full straight leg.", "href": "/collection/forerunner-trouser"},
   {
     slug: "crew-knit-forest",
     name: "Fine-gauge crew knit",
@@ -172,6 +180,10 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
 ];
 
 export const WARDROBE_LOOKS: WardrobeLook[] = [
+  {"slug": "forerunner-set", "title": "The Forerunner, as a set", "image": "/house-products/forerunner/stoop-front.webp", "alt": "Camel Forerunner jacket and trousers over an ivory mock neck, with Saint Fold sneakers in Espresso, on a brownstone stoop", "pieceSlugs": ["forerunner-jacket-set", "forerunner-trouser-set"]},
+  {"slug": "forerunner-city", "title": "The Forerunner, in the city", "image": "/house-products/forerunner/city-walk.webp", "alt": "The Forerunner jacket from behind with charcoal trousers, a brown leather holdall and 1101 runners in Taupe", "pieceSlugs": ["forerunner-jacket-city"], "runnerId": "ms-runner-1101-taupe"},
+  {"slug": "forerunner-coast", "title": "The Forerunner, on the coast", "image": "/house-products/forerunner/coast-portrait.webp", "alt": "The camel Forerunner set on a rocky coast with 1101 runners in Taupe", "pieceSlugs": ["forerunner-jacket-coast", "forerunner-trouser-coast"], "runnerId": "ms-runner-1101-taupe"},
+  {"slug": "forerunner-camel-black", "title": "Camel and black", "image": "/house-products/forerunner/hotel.webp", "alt": "Camel Forerunner trousers with a black blazer, a chocolate knit and Saint Fold sneakers in Espresso", "pieceSlugs": ["forerunner-trouser-hotel"]},
   {
     slug: "forest-mustard",
     title: "Forest and mustard",

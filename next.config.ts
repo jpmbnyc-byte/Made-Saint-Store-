@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
         },
         async redirects() {
           return [
+            // The Line is retired: the Collection is the one catalogue, The Looks hold outfits, Campaign holds editorial.
+            { source: "/line", destination: "/collection", permanent: true },
+            { source: "/line/lookbook", destination: "/pieces", permanent: true },
+            { source: "/line/campaign", destination: "/campaign", permanent: true },
             // Archive chapters and capsules were the same twelve looks; one page per look now.
             { source: "/wardrobe/archive", destination: "/wardrobe/capsules", permanent: true },
             // Page slugs only: the chapter photographs still live under /wardrobe/archive/*.webp.

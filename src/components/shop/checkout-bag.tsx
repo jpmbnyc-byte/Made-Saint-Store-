@@ -17,7 +17,7 @@ export function CheckoutBag() {
       const runner = kind === "runner" ? productById(item.productId) : null;
       const line = kind === "line" ? lineByRef(item.productId) : null;
       const label = runner?.name ?? (line ? customerName(line) : item.productId);
-      const href = runner ? runnerHref(runner.id) : line ? `/line/${line.ref.toLowerCase()}` : "/line";
+      const href = runner ? runnerHref(runner.id) : line ? `/line/${line.ref.toLowerCase()}` : "/collection";
       const archived = runner ? isArchived(runner) : false;
       return { item, kind, label, href, archived, image: runner?.image ?? null };
     });

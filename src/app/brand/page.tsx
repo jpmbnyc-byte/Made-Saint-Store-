@@ -120,7 +120,7 @@ export default function BrandPage() {
           <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <h2 id="people-heading" className="font-serif text-[clamp(1.9rem,1.4rem+2vw,3rem)] tracking-[-0.02em]">The people give the clothes their presence.</h2>
-              <Link href="/line/lookbook" className="border-b border-[#a3262b] pb-0.5 font-serif text-[16px] text-[#a3262b]">Explore the lookbook →</Link>
+              <Link href="/pieces" className="border-b border-[#a3262b] pb-0.5 font-serif text-[16px] text-[#a3262b]">Explore the looks →</Link>
             </div>
             <ul className="mt-10 grid gap-4 sm:grid-cols-3">
               {PEOPLE.map((p) => (

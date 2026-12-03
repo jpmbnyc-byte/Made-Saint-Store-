@@ -37,7 +37,7 @@ export function LookStage({ slug }: { slug: string }) {
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") router.push("/line/lookbook");
+      if (event.key === "Escape") router.push("/pieces");
       if (event.key !== "Tab" || !node) return;
       const items = [...node.querySelectorAll<HTMLElement>("a,button,select")];
       const first = items[0];
@@ -87,7 +87,7 @@ export function LookStage({ slug }: { slug: string }) {
             <div className="flex items-center gap-2">
               <Link href={`/line/looks/${prev.slug}`} className="ms-link px-2">Previous</Link>
               <Link href={`/line/looks/${next.slug}`} className="ms-link px-2">Next</Link>
-              <Link data-close href="/line/lookbook" className="ms-link px-2">Close</Link>
+              <Link data-close href="/pieces" className="ms-link px-2">Close</Link>
             </div>
           </div>
           <h1 className="ms-title mt-6">{look.title}</h1>

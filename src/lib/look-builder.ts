@@ -9,17 +9,17 @@ import { WARDROBE_LOOKS } from "@/lib/pieces";
 export type SlotId = "trouser" | "knit" | "runner" | "layer";
 
 export const SLOTS: readonly { id: SlotId; number: string; label: string; plural: string; options: readonly string[]; optional?: boolean }[] = [
-  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", "made-saint-jeans"] },
+  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", "made-saint-jeans"] },
   { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["smooth-turtleneck", "cable-turtleneck"] },
   { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather"] },
-  { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
+  { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
 ];
 
 export type Choice = { id: string; color: string };
 export type LookState = { start: string; slots: Partial<Record<SlotId, Choice>> };
 
 export const DEFAULT_STATE: LookState = {
-  start: WARDROBE_LOOKS[1]?.slug ?? WARDROBE_LOOKS[0]!.slug,
+  start: WARDROBE_LOOKS.find((l) => l.slug === "ivory-forest")?.slug ?? WARDROBE_LOOKS[0]!.slug,
   slots: {
     trouser: { id: "column-trouser", color: "Forest" },
     knit: { id: "smooth-turtleneck", color: "Light Grey" },
@@ -131,7 +131,7 @@ export const builderCatalogueComplete = () => [...ALL_OPTION_IDS].every((id) => 
 export const SWATCH: Record<string, string> = {
   Forest: "#2f4a3a", Black: "#1c1a17", Ivory: "#efe8da", Ink: "#1e2433", "Dusty Rose": "#c9a0a4", Mauve: "#8e6f7d",
   "Muted Mauve": "#9a8290", "Light Grey": "#b9b8b4", "Butter Yellow": "#e8d08c", "Petrol Teal": "#23494f",
-  Taupe: "#8a7562", "Brown Mesh": "#5b4230", Teal: "#1f5458", Navy: "#1d2a44", Blush: "#d7a9a6", Onyx: "#1a1a1a",
+  Taupe: "#8a7562", Camel: "#b08a5e", "Brown Mesh": "#5b4230", Teal: "#1f5458", Navy: "#1d2a44", Blush: "#d7a9a6", Onyx: "#1a1a1a",
   "Santorini Navy": "#26364f", Espresso: "#3d2b22", "Vintage Black": "#262422", Oxblood: "#5b2124", "Midnight Navy": "#1d2537",
   Olive: "#6b7a3a", "Rinse Indigo": "#1f2b44", "Light Blue": "#a9bfd6", Plum: "#4a2a45", "Washed Black": "#2b2b2b", "Washed Indigo": "#4a6587",
 };

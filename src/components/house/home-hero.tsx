@@ -2,90 +2,55 @@ import Image from "next/image";
 import Link from "next/link";
 import { copy } from "@/lib/copy";
 
-/**
- * Open Texture in the house frame: an outsized SAINT wordmark set behind the cut-out
- * figure, the headline top left, the collection label top right and the actions
- * bottom left. All type is live text; the photograph is a transparent cut-out.
- */
 export function HomeHero() {
-  const {
-    heading,
-    kicker,
-    primaryAction,
-    primaryHref,
-    secondaryAction,
-    secondaryHref,
-    imageAlt,
-  } = copy.home.hero;
+  const { heading, kicker, primaryAction, primaryHref, secondaryAction, secondaryHref, imageAlt } = copy.home.hero;
+  const [firstWord, ...remainingWords] = heading.split(" ");
+
   return (
-    <section
-      className="relative isolate mx-auto max-w-[1440px] overflow-hidden bg-[#e9e1d5] text-[#1c1a17] md:max-w-none"
-      aria-labelledby="home-hero-heading"
-    >
-      <div className="relative mx-auto h-[clamp(480px,128vw,560px)] max-w-[1440px] md:h-[min(88vh,860px)] md:min-h-[620px]">
-        {/* Wordmark behind the figure */}
-        <p
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-[34%] -z-10 text-center font-sans text-[27vw] leading-none font-black tracking-[-0.06em] text-[#1c1a17] select-none md:top-[30%] md:text-[23vw] xl:text-[330px]"
-        >
-          SAINT
-        </p>
-
-        {/* The photograph is cropped at the crown, so the figure fills the full height and the
-            crop meets the top edge of the frame. Face kept near 58–60% across. */}
-        <Image
-          src="/home/hero-cutout.webp"
-          alt={imageAlt}
-          width={2244}
-          height={1500}
-          priority
-          sizes="(min-width: 768px) 85vw, 195vw"
-          className="absolute top-0 left-[64%] h-full w-auto max-w-none -translate-x-[60.5%] md:left-[60%]"
-        />
-
-        <div className="absolute top-8 left-5 md:top-12 md:left-10">
-          <h1
-            id="home-hero-heading"
-            className="font-serif text-[clamp(2.4rem,1.6rem+3vw,4rem)] leading-[1.02] tracking-[-0.02em] text-[#a3262b]"
-          >
-            {heading.split(" ").map((word, i) => (
-              <span key={i}>
-                {i > 0 ? <br className="md:hidden" /> : null}
-                {i > 0 ? <span className="hidden md:inline"> </span> : null}
-                {word}
-              </span>
-            ))}
+    <section className="border-b border-[#ddd6ce]" aria-labelledby="home-hero-heading">
+      <div className="mx-auto grid max-w-[1320px] gap-8 px-5 pt-10 pb-8 sm:px-8 md:grid-cols-[0.82fr_1.18fr] md:items-center md:gap-12 md:py-18 xl:px-12">
+        <div>
+          <p className="font-mono text-xs tracking-[0.15em] text-[#62594f] uppercase">
+            {kicker.join(" / ")}
+          </p>
+          <h1 id="home-hero-heading" className="mt-4 font-serif text-[clamp(4rem,10vw,9rem)] leading-[0.86] tracking-[-0.045em]">
+            {firstWord}{" "}
+            <span className="block text-[#B03236] italic">{remainingWords.join(" ")}</span>
           </h1>
-          <span className="mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
+          <p className="mt-6 max-w-sm text-base leading-relaxed text-[#544c43]">
+            The open-knit rugby, in navy with red, teal and ecru stripes.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href={primaryHref} className="inline-flex min-h-12 items-center bg-[#1c1a17] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#812427]">
+              {primaryAction}
+            </Link>
+            <Link href={secondaryHref} className="inline-flex min-h-12 items-center border border-[#a79d91] px-5 py-3 text-sm font-medium transition-colors hover:border-[#B03236] hover:text-[#8a2529]">
+              {secondaryAction}
+            </Link>
+          </div>
         </div>
 
-        <p className="absolute top-14 right-10 hidden text-right text-[11px] leading-[2] tracking-[0.34em] uppercase md:block">
-          {kicker.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
-          <span
-            className="mt-2 ml-auto block h-px w-10 bg-[#1c1a17]"
-            aria-hidden
+        <figure className="relative isolate m-0 aspect-[5/4] overflow-hidden bg-[#e9e1d5] sm:aspect-[6/5]">
+          <span className="absolute inset-y-0 right-0 w-[30%] bg-[#B03236]" aria-hidden />
+          <Image
+            src="/home/hero-cutout.webp"
+            alt={imageAlt}
+            width={2244}
+            height={1500}
+            priority
+            sizes="(min-width: 1320px) 700px, (min-width: 768px) 57vw, 100vw"
+            className="absolute inset-0 h-full w-full object-cover object-[62%_top]"
           />
-        </p>
+        </figure>
       </div>
-      <div className="px-5 pt-6 pb-10 md:px-10 lg:absolute lg:bottom-12 lg:left-10 lg:p-0">
-        <p className="mb-5 text-[10px] leading-[2] tracking-[0.34em] uppercase md:hidden">{kicker.join(" · ")}</p>
-        <Link
-          href={primaryHref}
-          className="inline-flex h-12 items-center bg-[#a3262b] px-7 text-[12px] tracking-[0.2em] text-[#f5f0e8] uppercase shadow-sm transition-opacity hover:opacity-90"
-        >
-          {primaryAction}
-        </Link>
-        <Link
-          href={secondaryHref}
-          className="mt-3 flex items-center gap-2 font-serif text-[15px] italic drop-shadow-[0_1px_0_rgba(233,225,213,0.9)]"
-        >
-          {secondaryAction} <span aria-hidden>→</span>
-        </Link>
-      </div>
+      <nav aria-label="On this page" className="border-t border-[#ddd6ce]">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap gap-x-6 gap-y-1 px-5 py-2 text-sm sm:px-8 xl:px-12">
+          <a className="py-2 hover:text-[#8a2529] hover:underline" href="#shop-by-category">Shop by category</a>
+          <a className="py-2 hover:text-[#8a2529] hover:underline" href="#footwear">Footwear</a>
+          <a className="py-2 hover:text-[#8a2529] hover:underline" href="#private-wardrobe">Private Wardrobe</a>
+          <a className="py-2 hover:text-[#8a2529] hover:underline" href="#archive">Capsules</a>
+        </div>
+      </nav>
     </section>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ShopFooter } from "@/components/shop/chrome";
-import { Mast } from "@/components/house/mast";
+import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { PrivateHouse } from "@/components/wardrobe/house";
 import { copy } from "@/lib/copy";
 
@@ -11,10 +10,12 @@ export const metadata: Metadata = {
 
 export default function WardrobePage() {
   return (
-    <div className="min-h-screen bg-[#f5f0e8] text-[#1c1a17]">
-      <Mast />
-      <PrivateHouse />
-      <ShopFooter />
+    <div className="min-h-screen bg-[#f3ede4] text-[#1c1a17]">
+      <SiteHeader active="wardrobe" />
+      <main>
+        <PrivateHouse />
+      </main>
+      <SiteFooter />
     </div>
   );
 }

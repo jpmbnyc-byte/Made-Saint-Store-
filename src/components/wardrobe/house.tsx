@@ -17,7 +17,7 @@ import { IMAGE_STATUS_LABEL, IMAGE_STATUS_MARK, statusFromNote } from "@/lib/ima
 import { tonalRunner } from "@/lib/tonal-runners";
 import { capsuleBySlug, capsuleOutfit, type CapsuleSide } from "@/lib/capsules";
 import { copy } from "@/lib/copy";
-import { houseProductById } from "@/lib/house-catalogue";
+import { houseProductById, matchingFoldPiece, productImages } from "@/lib/house-catalogue";
 
 const CATALOG = PIECES.filter((piece) => {
   if (!piece.image || offerFor(piece.id).kind === "archive") return false;
@@ -256,10 +256,16 @@ export function PrivateHouse() {
       const color = houseProduct.colors.includes(preferred) ? preferred : "";
       const size = (params.get("size") ?? "").trim().slice(0,80);
       const label = [houseProduct.name,color,size ? "Fit preference: "+size : ""].filter(Boolean).join(" · ");
-      setScope("piece");
-      setNote(label);
-      setMatchingPieces([houseProduct.name]);
-      if (houseProduct.image) setLineImage(houseProduct.image);
+      const matching = params.get("set") === "saint-fold" ? matchingFoldPiece(houseProduct) : undefined;
+      const matchingSize = (params.get("matchingSize") ?? "").trim().slice(0, 80);
+      const matchingLabel = matching
+        ? [matching.name, color, matchingSize ? "Fit preference: " + matchingSize : ""].filter(Boolean).join(" · ")
+        : "";
+      setScope(matching ? "look" : "piece");
+      setNote([label, matchingLabel].filter(Boolean).join("\n"));
+      setMatchingPieces(matching ? [houseProduct.name, matching.name] : [houseProduct.name]);
+      const image = productImages(houseProduct).find((frame) => frame.color === color)?.src ?? houseProduct.image;
+      if (image) setLineImage(image);
       return;
     }
     const lookParam = params.get("look") ?? "";

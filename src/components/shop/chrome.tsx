@@ -19,17 +19,11 @@ export function ShopHeader({ status }: { status?: string }) {
           <Link href="/shop" className="inline-flex h-10 shrink-0 items-center text-[#1c1a17]/50 hover:text-[#B03236]">
             Runners
           </Link>
-          <Link href={seriesHref("0106")} className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
-            0106
-          </Link>
           <Link href={seriesHref("1101")} className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
             1101
           </Link>
-          <Link href={seriesHref("1213")} className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
-            1213
-          </Link>
-          <Link href={seriesHref("0929")} className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
-            0929
+          <Link href="/collection#footwear" className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
+            Saint Fold · 0101 Genesis
           </Link>
           <Link href="/pieces" className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
             The Looks

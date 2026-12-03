@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PRODUCTS, SERIES_ORDER, SIZES, isArchived, productById, runnerHref, seriesHref } from "@/lib/business";
+import { ARCHIVED_SERIES, PRODUCTS, SERIES_ORDER, SIZES, isArchived, productById, runnerHref, seriesHref } from "@/lib/business";
 import { viewsFor } from "@/lib/catalog";
 import { withPublished } from "@/lib/atelier/publish";
 import { ShopFooter, ShopHeader } from "@/components/shop/chrome";
@@ -137,7 +137,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         >
           <p className="text-[11px] tracking-[0.18em] uppercase">Continue in the house</p>
           <div className="flex flex-wrap gap-6">
-            {SERIES_ORDER.map((series) => (
+            {SERIES_ORDER.filter((series) => series === product.series || !ARCHIVED_SERIES.includes(series)).map((series) => (
               <Link
                 key={series}
                 href={series === product.series ? runnerHref(product.id) : seriesHref(series)}
@@ -149,6 +149,9 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 {series}
               </Link>
             ))}
+            <Link href="/collection#footwear" className="text-[13px] tracking-[0.16em] text-[#75695d] uppercase hover:text-[#352a23]">
+              Saint Fold · 0101 Genesis
+            </Link>
           </div>
         </nav>
       </main>

@@ -5,7 +5,29 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
 import { AddToLook } from "@/components/house/add-to-look";
+import { SWATCH } from "@/lib/look-builder";
 import { type HouseProduct, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER } from "@/lib/house-catalogue";
+
+/** Tones for colours the look builder does not carry; two-tone colourways are split. */
+const EXTRA_TONES: Record<string, string | [string, string]> = {
+  Camel: "#b08a5e",
+  Chocolate: "#4a2f23",
+  Sand: "#cdb892",
+  "Dusty Blue": "#8fa4ba",
+  "Ivory Oxblood": ["#efe8da", "#5b2124"],
+  "Ink Slate": ["#1e2433", "#5f6f80"],
+  "Olive Cacao": ["#6b7a3a", "#4a2f23"],
+  "Olive Botanical": ["#6b7a3a", "#c9b98f"],
+  "Dusty Rose Floral": ["#c9a0a4", "#efe8da"],
+  "Chocolate / Butter": ["#4a2f23", "#e8d08c"],
+  "Onyx / Ivory": ["#1a1a1a", "#efe8da"],
+  "Teal / Chocolate": ["#1f5458", "#4a2f23"],
+};
+
+function toneStyle(c: string): React.CSSProperties {
+  const t = SWATCH[c] ?? EXTRA_TONES[c] ?? "#d8d0c4";
+  return Array.isArray(t) ? { background: `linear-gradient(135deg, ${t[0]} 50%, ${t[1]} 50%)` } : { background: t };
+}
 
 /**
  * Collection product page: gallery left, selection and request right. The selected colour
@@ -16,7 +38,24 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const [color, setColor] = useState(p.colors[0] ?? "");
   const [size, setSize] = useState("");
   const [barVisible, setBarVisible] = useState(false);
+  const [headerH, setHeaderH] = useState(64);
   const ctaRef = useRef<HTMLAnchorElement>(null);
+  const galleryRef = useRef<HTMLElement>(null);
+
+  // The phone colour rail sits just under the sticky site header.
+  useEffect(() => {
+    const measure = () => setHeaderH(Math.round(document.querySelector("header")?.getBoundingClientRect().height ?? 64));
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
+  /** Change colour from the phone rail and bring the first image of that colour into view. */
+  const pickFromRail = (c: string) => {
+    setColor(c);
+    const top = galleryRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) window.scrollBy({ top: top - headerH, behavior: "smooth" });
+  };
 
   // Open on the colour named in the URL; keep the URL in step with the selection.
   useEffect(() => {
@@ -63,7 +102,34 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-      <section aria-label="Product imagery">
+      <section ref={galleryRef} aria-label="Product imagery" className="min-w-0">
+        {p.colors.length > 1 ? (
+          <div
+            className="sticky z-20 -mt-2 mb-3 border-b border-black/10 bg-[#f5f0e8]/95 py-2.5 backdrop-blur-md lg:hidden"
+            style={{ top: headerH }}
+          >
+            <div>
+              <p className="text-[10px] tracking-[0.16em] text-black/70 uppercase" aria-live="polite">
+                Colour <span className="text-black">· {color}</span>
+              </p>
+              <div role="radiogroup" aria-label="Colour" className="mt-1.5 flex min-w-0 gap-2.5 overflow-x-auto py-1 pl-1 pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {p.colors.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    role="radio"
+                    aria-checked={c === color}
+                    aria-label={c}
+                    title={c}
+                    onClick={() => pickFromRail(c)}
+                    className={`relative h-8 w-8 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
+                    style={toneStyle(c)}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : null}
         {frames.length ? (
           <ZoomGallery
             key={color}

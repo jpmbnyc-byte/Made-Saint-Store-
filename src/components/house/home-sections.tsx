@@ -130,9 +130,12 @@ export function MakeItYourLook() {
           <br />
           Build your wardrobe.
         </p>
-        <Link href="/closet" className="inline-flex h-12 items-center self-start border border-[#f5f0e8] px-6 text-[12px] tracking-[0.2em] uppercase transition-colors hover:bg-[#f5f0e8] hover:text-[#a3262b] md:self-auto">
-          Explore My Closet <span aria-hidden className="ml-2">→</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-5 self-start md:self-auto">
+          <Link href="/look" className="inline-flex h-12 items-center border border-[#f5f0e8] px-6 text-[12px] tracking-[0.2em] uppercase transition-colors hover:bg-[#f5f0e8] hover:text-[#a3262b]">
+            Build your look <span aria-hidden className="ml-2">→</span>
+          </Link>
+          <Link href="/closet" className="border-b border-[#f5f0e8]/60 pb-0.5 text-[14px]">My Closet</Link>
+        </div>
       </div>
     </section>
   );

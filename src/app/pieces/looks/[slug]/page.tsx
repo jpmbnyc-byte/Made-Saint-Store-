@@ -78,6 +78,9 @@ export default async function LookPage({ params }: Props) {
               Request this look
             </Link>
             <p className="mt-3 text-center text-xs text-[#1c1a17]/60">No payment is taken with a request.</p>
+            <Link href={`/look?look=${look.slug}`} className="mt-4 flex min-h-12 items-center justify-center border border-[#1c1a17] text-xs tracking-[.15em] uppercase transition-colors hover:bg-[#1c1a17] hover:text-[#f5f0e8]">
+              Make it your own →
+            </Link>
 
             <MadeToOrderNote general className="mt-10 border-t border-[#1c1a17]/10 pt-8" />
 

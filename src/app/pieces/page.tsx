@@ -22,6 +22,9 @@ export default function TheLooksPage() {
           Eight looks from the house. Each is a starting point: request it as shown, or bring it into Private Wardrobe
           and make it yours in fit, colour and fabric.
         </p>
+        <Link href="/look" className="ms-cta mt-8 bg-[#a3262b] text-[#f5f0e8] transition-opacity hover:opacity-90">
+          Make it your look <span aria-hidden className="ml-2">→</span>
+        </Link>
         <nav aria-label="Looks" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
           {WARDROBE_LOOKS.map((look) => (
             <a key={look.slug} href={`#${look.slug}`} className="border-b border-[#1c1a17]/25 pb-0.5 transition-colors hover:border-[#1c1a17]">

@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...COLLECTION_LOOKS.map((l) => entry(`/line/looks/${l.slug}`, 0.4)),
     ...LINE.map((item) => entry(`/line/${item.ref.toLowerCase()}`, 0.3)),
     entry("/pieces", 0.7),
+    entry("/look", 0.7),
     ...WARDROBE_LOOKS.map((l) => entry(`/pieces/looks/${l.slug}`, 0.5)),
     entry("/shop", 0.3),
     ...PRODUCTS.filter((p) => p.launch).map((p) => entry(`/shop/${p.id}`, isArchived(p) ? 0.2 : 0.6)),

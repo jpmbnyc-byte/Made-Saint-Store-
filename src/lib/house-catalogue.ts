@@ -1,4 +1,15 @@
 export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string; /** CSS aspect ratio, e.g. "3 / 4"; defaults to 4 / 5. */ aspect?:string}[]; /** Editorial frames, one per colour, shown as "Worn" on the product page. */ looks?:readonly {color:string; src:string; alt:string; styling:string}[]; status:"enquiry"|"development"; /** Orderable pieces that live on their own pages (e.g. the 1101 runner). */ href?:string; priceUsd?:number};
+const SAINT_FOLD_COLORS = ["Ivory", "Ink", "Olive Cacao"] as const;
+const foldGallery = (piece: "jacket" | "pants") =>
+  SAINT_FOLD_COLORS.flatMap((color, index) => {
+    const prefix = ["", "ink-", "olive-"][index];
+    return ["Front", "Back", "Side"].map((label) => ({
+      src: `/saint-fold/assets/${prefix}${piece}-${label.toLowerCase()}.webp`,
+      color,
+      label,
+    }));
+  });
+
 export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {id:"saint-fold-sneaker",name:"Saint Fold Sneaker",category:"Footwear",colors:["Santorini Navy","Espresso"],description:"A low-profile silhouette with layered wave detailing.",image:"/house-products/saint-fold-santorini-navy-pair-above.webp",gallery:[{"src":"/house-products/saint-fold-santorini-navy-pair-above.webp","label":"Pair from above","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-side.webp","label":"Side profile","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-three-quarter.webp","label":"Three-quarter from above","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-front.webp","label":"Front","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-toe-detail.webp","label":"Toe and wave detail","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-heel.webp","label":"Heel","color":"Santorini Navy"},{"src":"/house-products/saint-fold-sneaker-espresso.webp","label":"Annotated profile","color":"Espresso"}],status:"development"},
 {id:"0101-genesis-leather",name:"0101 Genesis — Leather Edition",category:"Footwear",colors:["Butter Yellow","Vintage Black","Oxblood","Midnight Navy"],description:"Gathered collar and sculptural sole.",image:"/house-products/0101-genesis-leather-butter-yellow.webp",gallery:[{"src":"/house-products/0101-genesis-leather-butter-yellow.webp","label":"Profile","color":"Butter Yellow"},{"src":"/house-products/0101-genesis-leather-vintage-black.webp","label":"Profile","color":"Vintage Black"},{"src":"/house-products/0101-genesis-leather-oxblood.webp","label":"Profile","color":"Oxblood"},{"src":"/house-products/0101-genesis-leather-midnight-navy.webp","label":"Profile","color":"Midnight Navy"}],status:"development"},
@@ -7,8 +18,8 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {id:"carrot-trouser",name:"Carrot Trouser",category:"Trousers",colors:["Black","Muted Mauve"],description:"Room through the thigh with a controlled taper.",image:"/wardrobe/look-crushed-nylon.webp",status:"development"},
 {id:"column-trouser",name:"Column Trouser",category:"Trousers",colors:["Black","Forest"],description:"A long, composed leg line.",image:"/looks/set12/ivory-forest.webp",status:"enquiry"},
 {id:"relaxed-trouser",name:"Relaxed Trouser",category:"Trousers",colors:["Dusty Rose","Mauve"],description:"An easy silhouette for everyday dressing.",image:"/looks/set12/polo-mauve.webp",status:"enquiry"},
-{id:"saint-fold-trouser",name:"Saint Fold Trouser",category:"Trousers",colors:["Ivory","Ink"],description:"A coordinated leisure silhouette.",image:"/saint-fold/assets/pants-front.webp",status:"enquiry"},
-{id:"saint-fold-jacket",name:"Saint Fold Jacket",category:"Leisure & Tailoring",colors:["Ivory","Ink"],description:"A structured leisure layer.",image:"/saint-fold/assets/jacket-front.webp",status:"enquiry"},
+{id:"saint-fold-trouser",name:"Saint Fold Trouser",category:"Trousers",colors:SAINT_FOLD_COLORS,description:"A coordinated leisure silhouette.",image:"/saint-fold/assets/pants-front.webp",gallery:foldGallery("pants"),status:"enquiry"},
+{id:"saint-fold-jacket",name:"Saint Fold Jacket",category:"Leisure & Tailoring",colors:SAINT_FOLD_COLORS,description:"A structured leisure layer.",image:"/saint-fold/assets/jacket-front.webp",gallery:foldGallery("jacket"),status:"enquiry"},
 {id:"made-saint-jeans",name:"MADE SAiNT Jeans",category:"Denim",colors:["Oxblood","Olive","Rinse Indigo","Light Blue","Plum","Washed Black"],description:"A five-pocket jean with a straight leg, in six washes. Contrast stitching, a house button and a woven label at the back.",image:"/house-products/jeans/oxblood-front.webp",gallery:[{src:"/house-products/jeans/rinse-indigo-worn.webp",label:"Worn",color:"Rinse Indigo",aspect:"512 / 1170"},{src:"/house-products/jeans/light-blue-worn.webp",label:"Worn",color:"Light Blue",aspect:"512 / 1170"},{src:"/house-products/jeans/olive-front.webp",label:"Front",color:"Olive",aspect:"3 / 4"},{src:"/house-products/jeans/olive-flat.webp",label:"Flat, full length",color:"Olive",aspect:"1 / 1"},{src:"/house-products/jeans/olive-back-pocket.webp",label:"Back pocket and label",color:"Olive",aspect:"1 / 1"},{src:"/house-products/jeans/olive-waistband.webp",label:"Waistband and button",color:"Olive",aspect:"1 / 1"},{src:"/house-products/jeans/olive-fabric.webp",label:"Twill",color:"Olive",aspect:"1 / 1"},{src:"/house-products/jeans/olive-worn.webp",label:"Worn",color:"Olive",aspect:"512 / 1245"},{src:"/house-products/jeans/oxblood-front.webp",label:"Front",color:"Oxblood",aspect:"3 / 4"},{src:"/house-products/jeans/oxblood-flat.webp",label:"Flat, full length",color:"Oxblood",aspect:"1 / 1"},{src:"/house-products/jeans/oxblood-back-pocket.webp",label:"Back pocket and label",color:"Oxblood",aspect:"1 / 1"},{src:"/house-products/jeans/oxblood-waistband.webp",label:"Waistband and button",color:"Oxblood",aspect:"1 / 1"},{src:"/house-products/jeans/oxblood-fabric.webp",label:"Twill",color:"Oxblood",aspect:"1 / 1"},{src:"/house-products/jeans/oxblood-worn.webp",label:"Worn",color:"Oxblood",aspect:"512 / 1245"},{src:"/house-products/jeans/plum-worn.webp",label:"Worn",color:"Plum",aspect:"543 / 1270"},{src:"/house-products/jeans/washed-black-worn.webp",label:"Worn",color:"Washed Black",aspect:"543 / 1270"}],looks:[{color:"Oxblood",src:"/house-products/jeans/oxblood-worn.webp",alt:"MADE SAiNT Jeans in Oxblood, worn with an oxblood angel-print jersey over an ivory shirt",styling:"With an oxblood angel-print jersey over an ivory shirt."},{color:"Olive",src:"/house-products/jeans/olive-worn.webp",alt:"MADE SAiNT Jeans in Olive, worn with a sage angel-print jersey over a pink shirt and burgundy tie",styling:"With a sage angel-print jersey over a pink shirt and burgundy tie."},{color:"Rinse Indigo",src:"/house-products/jeans/rinse-indigo-worn.webp",alt:"MADE SAiNT Jeans in Rinse Indigo, worn with a camel angel-print jersey over a light blue shirt and brown tie",styling:"With a camel angel-print jersey over a light blue shirt and brown tie."},{color:"Light Blue",src:"/house-products/jeans/light-blue-worn.webp",alt:"MADE SAiNT Jeans in Light Blue, worn with a blue angel-print jersey over a white shirt and navy tie",styling:"With a blue angel-print jersey over a white shirt and navy tie."},{color:"Plum",src:"/house-products/jeans/plum-worn.webp",alt:"MADE SAiNT Jeans in Plum, worn with a plum angel-print jersey over a green striped shirt",styling:"With a plum angel-print jersey over a green striped shirt."},{color:"Washed Black",src:"/house-products/jeans/washed-black-worn.webp",alt:"MADE SAiNT Jeans in Washed Black, worn with a black and red angel-print jersey over a pink shirt",styling:"With a black and red angel-print jersey over a pink shirt."}],status:"development"},
 {id:"cable-turtleneck",name:"Cable Turtleneck",category:"Knitwear",colors:["Black","Muted Mauve"],description:"All-over cable and diamond texture.",image:"/wardrobe/cable-knit-black.webp",status:"development"},
 {id:"smooth-turtleneck",name:"Smooth Turtleneck",category:"Knitwear",colors:["Butter Yellow","Petrol Teal","Light Grey"],description:"A restrained layering piece.",image:"/wardrobe/turtleneck-grey.webp",status:"development"},
@@ -41,7 +52,22 @@ export const MADE_TO_ORDER="Each accepted order is made for you. Size, colour, t
 export const catalogueHref=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id)?.href??"/collection/"+encodeURIComponent(id);
 export const houseProductById=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id);
 export const productImages=(p:HouseProduct)=>p.gallery?.length?p.gallery:p.image?[{src:p.image,label:"Design reference"}]:[];
-export const enquiryHref=(p:HouseProduct,color="",size="")=>"/wardrobe?"+new URLSearchParams({house:p.id,...(p.colors.includes(color)?{color}:{}),...(size.trim()?{size:size.trim().slice(0,80)}:{})}).toString()+"#introduction";
+export function matchingFoldPiece(product: HouseProduct) {
+  if (product.id === "saint-fold-jacket") return houseProductById("saint-fold-trouser");
+  if (product.id === "saint-fold-trouser") return houseProductById("saint-fold-jacket");
+}
+
+export function enquiryHref(product: HouseProduct, color = "", size = "", matchingSize?: string) {
+  const params = new URLSearchParams({ house: product.id });
+  if (product.colors.includes(color)) params.set("color", color);
+  if (size.trim()) params.set("size", size.trim().slice(0, 80));
+  if (matchingSize !== undefined && matchingFoldPiece(product)) {
+    params.set("set", "saint-fold");
+    if (matchingSize.trim()) params.set("matchingSize", matchingSize.trim().slice(0, 80));
+  }
+  return `/wardrobe?${params}#introduction`;
+}
+
 
 /** Illustrative swatch tones for colour studies. Not production colour standards. */
 export const COLOR_SWATCH: Record<string, readonly string[]> = {

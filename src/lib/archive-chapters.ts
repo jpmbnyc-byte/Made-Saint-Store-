@@ -83,7 +83,7 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
       },
     ],
     pieceNotes: ["Pale sage zip jacket", "Matching pleated trouser", "Butter turtleneck", "0101 Genesis, Butter Yellow"],
-    footwear: { label: "View 0101 Genesis, Butter Yellow", href: "/collection/0101-genesis-leather" },
+    footwear: { label: "View 0101 Genesis, Butter Yellow", href: "/collection/0101-genesis-leather?color=Butter+Yellow" },
     featured: true,
     homeInvite: true,
   },

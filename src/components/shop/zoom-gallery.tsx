@@ -18,6 +18,7 @@ export function ZoomGallery({
   fit = "contain",
   background = "#ece3d5",
   id,
+  featuredIndex,
 }: {
   images: GalleryImage[];
   productName: string;
@@ -25,6 +26,7 @@ export function ZoomGallery({
   fit?: "contain" | "cover";
   background?: string;
   id?: string;
+  featuredIndex?: number;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   if (images.length === 0) return null;
@@ -32,7 +34,7 @@ export function ZoomGallery({
   return (
     <div id={id} className="min-w-0 scroll-mt-36 md:scroll-mt-28">
       <ul className="space-y-2" aria-label={`${productName} images`}>
-        {images.map((image, index) => (
+        {images.map((image, index) => (featuredIndex === undefined || index === featuredIndex) && (
           <li key={`${image.src}-${index}`}>
             <button
               type="button"
@@ -45,8 +47,8 @@ export function ZoomGallery({
               <img
                 src={image.src}
                 alt={image.alt}
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : undefined}
+                loading={index === (featuredIndex ?? 0) ? "eager" : "lazy"}
+                fetchPriority={index === (featuredIndex ?? 0) ? "high" : undefined}
                 className={`h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"}`}
               />
               <span className="pointer-events-none absolute right-3 bottom-3 bg-[#f6f2eb]/90 px-2 py-1.5 text-[10px] tracking-[0.16em] text-[#352a23] uppercase opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">

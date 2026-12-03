@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { HOUSE_CATEGORIES, HOUSE_PRODUCTS, productImages } from "@/lib/house-catalogue";
+import { HOUSE_CATEGORIES, HOUSE_PRODUCTS, productImages, enquiryHref, matchingFoldPiece } from "@/lib/house-catalogue";
 
 const exists = (src: string) => existsSync(path.join(process.cwd(), "public", src));
 
@@ -31,4 +31,24 @@ test("jeans: six washes, each pictured at least once", () => {
   assert.equal(jeans.category, "Denim");
   assert.equal(jeans.colors.length, 6);
   for (const wash of jeans.colors) assert.ok(jeans.gallery!.some((f) => f.color === wash), wash);
+});
+
+test("Saint Fold uses the same three colours and product views for both pieces", () => {
+  const jacket = HOUSE_PRODUCTS.find((product) => product.id === "saint-fold-jacket")!;
+  const trouser = matchingFoldPiece(jacket)!;
+  assert.equal(trouser.id, "saint-fold-trouser");
+  assert.deepEqual(jacket.colors, trouser.colors);
+  assert.equal(jacket.colors.length, 3);
+  for (const product of [jacket, trouser]) {
+    for (const color of product.colors) {
+      assert.deepEqual(productImages(product).filter((frame) => frame.color === color).map((frame) => frame.label), ["Front", "Back", "Side"]);
+    }
+  }
+  const query = new URL(enquiryHref(jacket, "Ink", "Longer sleeves", "32 waist"), "https://www.madesaint.store").searchParams;
+  assert.equal(query.get("color"), "Ink");
+  assert.equal(query.get("size"), "Longer sleeves");
+  assert.equal(query.get("matchingSize"), "32 waist");
+  assert.equal(query.get("set"), "saint-fold");
+  const jeans = HOUSE_PRODUCTS.find((product) => product.id === "made-saint-jeans")!;
+  assert.ok(!new URL(enquiryHref(jeans, "Olive", "", "32 waist"), "https://www.madesaint.store").searchParams.has("set"));
 });

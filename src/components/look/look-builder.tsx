@@ -187,7 +187,7 @@ export function LookBuilder() {
           </div>
 
           <p className="mt-1 text-[14px] text-[#1c1a17]/70 tabular-nums" aria-live="polite">
-            {pieces.length ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")} · Made to order` : "Nothing chosen yet"}
+            {pieces.length ? `${total ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")}` : "Price on request"} · Made to order` : "Nothing chosen yet"}
           </p>
 
           <ul className="mt-4 divide-y divide-[#1c1a17]/12 border-y border-[#1c1a17]/12">
@@ -390,7 +390,7 @@ export function LookBuilder() {
           </ul>
           <p className="shrink-0 text-right text-[12px] leading-tight tabular-nums">
             <span className="block text-[10px] tracking-[0.2em] text-[#1c1a17]/60 uppercase">{pieces.length} {pieces.length === 1 ? "piece" : "pieces"}</span>
-            {pieces.length ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")}` : "None yet"}
+            {pieces.length ? (total ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")}` : "On request") : "None yet"}
           </p>
           <ResetButton onReset={reset} disabled={isDefault} compact />
         </div>

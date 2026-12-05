@@ -92,6 +92,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
     };
   }, []);
 
+  const isMantle = p.id === "mantle-cap";
   const frames = framesForColor(p, color);
   const frame = frames[0];
   const pictured = frames.some((f) => f.color === color);
@@ -105,7 +106,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
       <section ref={galleryRef} aria-label="Product imagery" className="min-w-0">
-        {p.colors.length > 1 ? (
+        {p.colors.length > 1 && !isMantle ? (
           <div
             className="sticky z-20 -mt-2 mb-3 border-b border-black/10 bg-[#f5f0e8]/95 py-2.5 backdrop-blur-md lg:hidden"
             style={{ top: headerH }}
@@ -135,7 +136,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         {frames.length ? (
           <ZoomGallery
             key={color}
-            compact={p.id === "mantle-cap"}
+            singlePreview={isMantle}
             images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={p.name}
             background="#e9e3d8"
@@ -194,7 +195,28 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         <p className="mt-5 leading-relaxed">{p.description}</p>
         <p className="mt-4 text-sm">{p.priceUsd ? `$${p.priceUsd.toLocaleString("en-US")} · made to order` : "Price and availability confirmed by Client Services."}</p>
 
-        {p.colors.length > 0 ? (
+        {isMantle ? (
+          <div className="mt-8 space-y-5">
+            <fieldset>
+              <legend className="text-xs uppercase tracking-[.14em]">Main look</legend>
+              <button type="button" aria-pressed={color === p.colors[0]} onClick={() => setColor(p.colors[0])}
+                className={`mt-3 min-h-11 border px-4 text-sm ${color === p.colors[0] ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20"}`}>
+                {p.colors[0]}
+              </button>
+            </fieldset>
+            <fieldset>
+              <legend className="text-xs uppercase tracking-[.14em]">Additional colorways</legend>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {p.colors.slice(1).map((option) => (
+                  <button key={option} type="button" aria-pressed={option === color} onClick={() => setColor(option)}
+                    className={`min-h-11 border px-4 text-sm ${option === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20"}`}>
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+        ) : p.colors.length > 0 ? (
           <fieldset className="mt-8">
             <legend className="text-xs tracking-[.14em] uppercase">
               Colour <span className="normal-case tracking-normal text-black/60">· {color}</span>

@@ -19,6 +19,7 @@ export function ZoomGallery({
   background = "#ece3d5",
   id,
   compact = false,
+  singlePreview = false,
 }: {
   images: GalleryImage[];
   productName: string;
@@ -27,6 +28,7 @@ export function ZoomGallery({
   background?: string;
   id?: string;
   compact?: boolean;
+  singlePreview?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const [selected, setSelected] = useState(0);
@@ -37,7 +39,7 @@ export function ZoomGallery({
   return (
     <div id={id} className="min-w-0 scroll-mt-36 md:scroll-mt-28">
       <ul className="space-y-2" aria-label={`${productName} images`}>
-        {images.map((image, index) => (!compact || selected === index) && (
+        {images.map((image, index) => (singlePreview ? index === 0 : !compact || selected === index) && (
           <li key={`${image.src}-${index}`} className="relative">
             <button
               type="button"
@@ -79,7 +81,7 @@ export function ZoomGallery({
           </li>
         ))}
       </ul>
-      {compact && images.length > 1 ? (
+      {compact && !singlePreview && images.length > 1 ? (
         <div ref={viewControls} className="mt-3 flex flex-wrap gap-2" aria-label="Product views" role="group">
           {images.map((image, index) => (
             <button

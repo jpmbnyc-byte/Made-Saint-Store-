@@ -30,9 +30,9 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {
   id:"mantle-cap", name:"Mantle Cap", category:"Accessories", status:"development",
   description:"An adjustable, reversible scarf cap with a sheer overlay and a gathered back.",
-  image:"/house-products/mantle-cap.webp",
+  image:"/house-products/mantle-teal-worn.webp",
   film:"/house-products/mantle-cap-film.mp4",
-  colors:["Sand", "Oxblood", "Chocolate", "Olive Botanical", "Chocolate / Butter", "Dusty Rose Floral", "Teal / Chocolate"],
+  colors:["Teal / Chocolate", "Sand", "Oxblood", "Chocolate", "Olive Botanical", "Chocolate / Butter", "Dusty Rose Floral"],
   gallery:[
     {"src": "/house-products/mantle-cap.webp", "label": "On model, rear view", "color": "Sand"},
     {"src": "/house-products/mantle-oxblood.webp", "label": "Product view", "color": "Oxblood"},

@@ -31,6 +31,24 @@ export type WardrobeLook = {
 };
 
 export const WARDROBE_PIECES: WardrobePiece[] = [
+  {
+    slug: "city-in-stride-jacket",
+    name: "Collared jacket",
+    color: "Muted plum",
+    category: "layer",
+    image: "/looks/city-in-stride.webp",
+    alt: "Muted plum collared jacket layered over a tonal turtleneck",
+    line: "A tonal turtleneck under a softly structured jacket.",
+  },
+  {
+    slug: "city-in-stride-trouser",
+    name: "Straight-leg trouser",
+    color: "Tobacco",
+    category: "trouser",
+    image: "/looks/city-in-stride.webp",
+    alt: "Tobacco trousers worn with warm-toned runners",
+    line: "A clean straight leg, finished just above the runner.",
+  },
   {"slug": "forerunner-jacket-set", "name": "Saint John the Forerunner Jacket", "color": "Camel", "category": "layer", "image": "/house-products/forerunner/stoop-front.webp", "alt": "The camel Forerunner jacket worn open over an ivory mock neck", "line": "Cashmere and wool blouson. The saint across the back.", "href": "/collection/forerunner-jacket"},
   {"slug": "forerunner-trouser-set", "name": "Saint John the Forerunner Trouser", "color": "Camel", "category": "trouser", "image": "/house-products/forerunner/stoop-front.webp", "alt": "Camel Forerunner trousers on a brownstone stoop", "line": "Double pleats, a pressed crease, a full straight leg.", "href": "/collection/forerunner-trouser"},
   {"slug": "forerunner-jacket-city", "name": "Saint John the Forerunner Jacket", "color": "Camel", "category": "layer", "image": "/house-products/forerunner/city-walk.webp", "alt": "The Forerunner jacket from behind, the saint across the back, on a city street", "line": "Cashmere and wool blouson. The saint across the back.", "href": "/collection/forerunner-jacket", "runnerId": "ms-runner-1101-taupe"},
@@ -180,6 +198,13 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
 ];
 
 export const WARDROBE_LOOKS: WardrobeLook[] = [
+  {
+    slug: "city-in-stride",
+    title: "City in Stride",
+    image: "/looks/city-in-stride.webp",
+    alt: "A man in a muted plum jacket, tobacco trousers and rust-toned runners crossing a stone plaza",
+    pieceSlugs: ["city-in-stride-jacket", "city-in-stride-trouser"],
+  },
   {"slug": "forerunner-set", "title": "The Forerunner, as a set", "image": "/house-products/forerunner/stoop-front.webp", "alt": "Camel Forerunner jacket and trousers over an ivory mock neck, with Saint Fold sneakers in Espresso, on a brownstone stoop", "pieceSlugs": ["forerunner-jacket-set", "forerunner-trouser-set"]},
   {"slug": "forerunner-city", "title": "The Forerunner, in the city", "image": "/house-products/forerunner/city-walk.webp", "alt": "The Forerunner jacket from behind with charcoal trousers, a brown leather holdall and 1101 runners in Taupe", "pieceSlugs": ["forerunner-jacket-city"], "runnerId": "ms-runner-1101-taupe"},
   {"slug": "forerunner-coast", "title": "The Forerunner, on the coast", "image": "/house-products/forerunner/coast-portrait.webp", "alt": "The camel Forerunner set on a rocky coast with 1101 runners in Taupe", "pieceSlugs": ["forerunner-jacket-coast", "forerunner-trouser-coast"], "runnerId": "ms-runner-1101-taupe"},

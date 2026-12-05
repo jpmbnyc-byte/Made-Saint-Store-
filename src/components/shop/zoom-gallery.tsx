@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type GalleryImage = { src: string; alt: string; label?: string; /** Per-image aspect ratio, e.g. "16 / 9"; defaults to the gallery aspect. */ aspect?: string };
+export type GalleryImage = { src: string; alt: string; label?: string; /** Per-image aspect ratio, e.g. "16 / 9"; defaults to the gallery aspect. */ aspect?: string; detail?: { src: string; x: number; y: number } };
 
 const ZOOM = 2.5;
 
@@ -18,6 +18,7 @@ export function ZoomGallery({
   fit = "contain",
   background = "#ece3d5",
   id,
+  compact = false,
 }: {
   images: GalleryImage[];
   productName: string;
@@ -25,18 +26,22 @@ export function ZoomGallery({
   fit?: "contain" | "cover";
   background?: string;
   id?: string;
+  compact?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
+  const [selected, setSelected] = useState(0);
+  const viewControls = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
   if (images.length === 0) return null;
 
   return (
     <div id={id} className="min-w-0 scroll-mt-36 md:scroll-mt-28">
       <ul className="space-y-2" aria-label={`${productName} images`}>
-        {images.map((image, index) => (
-          <li key={`${image.src}-${index}`}>
+        {images.map((image, index) => (!compact || selected === index) && (
+          <li key={`${image.src}-${index}`} className="relative">
             <button
               type="button"
-              onClick={() => setOpen(index)}
+              onClick={(event) => { opener.current = event.currentTarget; setOpen(index); }}
               aria-label={`View ${image.label ?? image.alt} full screen`}
               className="group relative block w-full cursor-zoom-in overflow-hidden"
               style={{ aspectRatio: image.aspect ?? aspect, background }}
@@ -45,7 +50,7 @@ export function ZoomGallery({
               <img
                 src={image.src}
                 alt={image.alt}
-                loading={index === 0 ? "eager" : "lazy"}
+                loading={compact || index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : undefined}
                 className={`h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"}`}
               />
@@ -53,10 +58,43 @@ export function ZoomGallery({
                 Zoom
               </span>
             </button>
+            {image.detail ? (
+              <button
+                type="button"
+                aria-label="Explore the rear detail"
+                title="Explore the rear detail"
+                style={{ left: `${image.detail.x}%`, top: `${image.detail.y}%` }}
+                onClick={() => {
+                  const detail = images.findIndex((frame) => frame.src === image.detail?.src);
+                  if (detail >= 0) {
+                    setSelected(detail);
+                    viewControls.current?.querySelectorAll("button")[detail]?.focus({ preventScroll: true });
+                  }
+                }}
+                className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3262b]"
+              >
+                <span aria-hidden="true" className="grid size-6 place-items-center rounded-full bg-[#f5f0e8] text-[#1c1a17] ring-1 ring-black/25">+</span>
+              </button>
+            ) : null}
           </li>
         ))}
       </ul>
-      {open !== null ? <ZoomViewer images={images} start={open} productName={productName} onClose={() => setOpen(null)} /> : null}
+      {compact && images.length > 1 ? (
+        <div ref={viewControls} className="mt-3 flex flex-wrap gap-2" aria-label="Product views" role="group">
+          {images.map((image, index) => (
+            <button
+              key={image.src}
+              type="button"
+              aria-pressed={selected === index}
+              onClick={() => setSelected(index)}
+              className={`min-h-11 border px-3 text-xs transition-colors ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
+            >
+              {image.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {open !== null ? <ZoomViewer images={images} start={open} productName={productName} onClose={() => { setOpen(null); opener.current?.focus({ preventScroll: true }); }} /> : null}
     </div>
   );
 }

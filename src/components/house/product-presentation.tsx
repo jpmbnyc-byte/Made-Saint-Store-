@@ -135,7 +135,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         {frames.length ? (
           <ZoomGallery
             key={color}
-            images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: "aspect" in f ? f.aspect : undefined }))}
+            compact={p.id === "mantle-cap"}
+            images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={p.name}
             background="#e9e3d8"
           />

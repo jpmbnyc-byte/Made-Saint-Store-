@@ -75,10 +75,10 @@ export default function BrandPage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="relative aspect-[4/5] overflow-hidden">
-              <Image src="/home/tile-knit.webp" alt="Open-knit texture in navy, red and teal" fill sizes="(min-width: 768px) 28vw, 50vw" className="object-cover" />
+              <Image src="/home/tile-knit.webp" alt="Open-knit texture in navy, red and teal" fill sizes="(min-width: 768px) 48vw, 85vw" className="object-cover" />
             </div>
             <div className="relative aspect-[4/5] overflow-hidden">
-              <Image src="/home/tile-trousers.webp" alt="Pleats of a forest wool column trouser" fill sizes="(min-width: 768px) 28vw, 50vw" className="object-cover" />
+              <Image src="/home/tile-trousers.webp" alt="Pleats of a forest wool column trouser" fill sizes="(min-width: 768px) 48vw, 85vw" className="object-cover" />
             </div>
           </div>
         </section>

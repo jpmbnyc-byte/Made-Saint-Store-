@@ -21,7 +21,7 @@ export function WardrobeChapter() {
               src={look.primary.src}
               alt={look.primary.alt}
               fill
-              sizes="(min-width: 768px) 45vw, 100vw"
+              sizes="(min-width: 768px) 90vw, 180vw"
               style={look.primary.position ? { objectPosition: look.primary.position } : undefined}
               className="object-cover object-top"
             />

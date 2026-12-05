@@ -171,7 +171,7 @@ export const UNRESOLVED: ImageAssignment[] = [
     name: "MADE SAiNT 0929 Runner — Washed / Indigo",
     primary: "/stories/washed-denim.webp",
     alternates: [],
-    lifestyle: ["/line/f28.webp", "/wardrobe/look-knit-mauve.webp"],
+    lifestyle: ["/line/f28.webp"],
     width: 1080,
     height: 1440,
     status: "product-render",

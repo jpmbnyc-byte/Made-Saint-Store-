@@ -127,8 +127,8 @@ export const PIECES: WardrobePiece[] = [
     id: "p02", code: "MS-P02", name: "Arrival Trouser", category: "trousers",
     palettes: ["blue-hour"], chips: [{ name: "Midnight", hex: "#1b2838" }],
     material: "Premium wool / wool-silk direction",
-    tier: "private", image: "/wardrobe/arrival-trouser-look.webp", register: "R037", klass: "C",
-    note: "Campaign look, not a factory sample. Matching slack to the Arrival jacket family.",
+    tier: "private", register: "R037", klass: "C",
+    note: "Image match pending. The campaign look survives only as a low-resolution screenshot. Matching slack to the Arrival jacket family.",
   },
   {
     id: "p03", code: "MS-P03", name: "Fine-Gauge Knit Polo", category: "knitwear",
@@ -176,7 +176,8 @@ export const PIECES: WardrobePiece[] = [
     id: "p09", code: "MS-P09", name: "Washed Denim Jacket", category: "denim",
     palettes: ["after-dark"], chips: [{ name: "Carbon", hex: "#161618" }],
     material: "Premium cotton denim",
-    tier: "private", image: "/wardrobe/jacket-black-denim.webp", klass: "D",
+    tier: "private", image: "/house-products/garments/oversized-jacket--black.webp", klass: "D",
+    note: "Digital colour reconstruction from the house's Muted Mauve photograph.",
   },
   {
     id: "p10", code: "MS-P10", name: "Athletic-Fit Denim", category: "denim",
@@ -235,7 +236,8 @@ export const PIECES: WardrobePiece[] = [
     id: "s04", code: "MS-S04", name: "Black Minimal Zip Blouson", category: "outerwear",
     palettes: ["after-dark"], chips: [{ name: "Carbon", hex: "#161618" }],
     material: "Luxury wool / blended textile",
-    tier: "signature", image: "/wardrobe/blouson-black-zip.webp", klass: "D",
+    tier: "signature", image: "/house-products/garments/textured-blouson--black.webp", klass: "D",
+    note: "Digital colour reconstruction from the house's Dusty Rose photograph.",
   },
   {
     id: "s05", code: "MS-S05", name: "Art Jacket — Magdalene", category: "outerwear",
@@ -255,7 +257,8 @@ export const PIECES: WardrobePiece[] = [
     id: "a03", code: "MS-A03", name: "Black Knit & Mauve Trouser Look", category: "knitwear",
     palettes: ["earth-sky", "after-dark"], chips: [{ name: "Carbon", hex: "#161618" }, { name: "Mauve", hex: "#8d7380" }],
     material: "Soft knit + tailored trouser",
-    tier: "atelier", image: "/wardrobe/look-knit-mauve.webp", klass: "B",
+    tier: "atelier", klass: "B",
+    note: "Image match pending. The look survives only as a low-resolution screenshot.",
   },
   {
     id: "rn01", code: "MS-RN-01", name: "MADE SAiNT 0929 Runner — Navy / Sand", category: "footwear",

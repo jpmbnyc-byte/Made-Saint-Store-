@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
         },
         async redirects() {
           return [
+            { source: "/collection/object-tailors-tape", destination: "/collection/tailors-tape", permanent: true },
             // The Line is retired: the Collection is the one catalogue, The Looks hold outfits, Campaign holds editorial.
             { source: "/line", destination: "/collection", permanent: true },
             { source: "/line/lookbook", destination: "/pieces", permanent: true },

@@ -64,7 +64,7 @@ export default async function LineProductPage({
             {isJersey && heroImage && (
               <img
                 src={heroImage}
-                alt={selectedColorway ? `${selectedColorway.label} printed jersey` : fromLook?.alt ?? "Printed jersey"}
+                alt={selectedColorway ? `${selectedColorway.label} Integrated Dress Shirt Jersey` : fromLook?.alt ?? "Integrated Dress Shirt Jersey"}
                 className="w-full bg-[#efefed] object-contain"
               />
             )}
@@ -109,7 +109,7 @@ export default async function LineProductPage({
             <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#111]/70">{status.detail}</p>
             {isJersey && (
               <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#111]/70">
-                The list price is for the printed jersey only. Shirt, tie, and trousers in the photographs are styling and are not included.
+                The list price is for the jersey with its dress shirt and tie built in. Trousers in the photographs are styling and are not included.
               </p>
             )}
             <p className="mt-3 text-[13px]">{status.label}</p>
@@ -147,7 +147,7 @@ export default async function LineProductPage({
                 <dt className="text-[11px] tracking-[0.14em] uppercase text-[#111]/45">Included</dt>
                 <dd className="mt-1 leading-relaxed">
                   {isJersey
-                    ? "Printed jersey body with ribbed collar and cuffs. Shirt, tie, and trousers in photographs are not included."
+                    ? "The jersey with its dress shirt and tie built in, and an embroidered shirt sleeve. Trousers in photographs are not included."
                     : "Confirmed with the enquiry."}
                 </dd>
               </div>

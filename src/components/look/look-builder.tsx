@@ -252,7 +252,7 @@ export function LookBuilder() {
                         {img ? <Image src={img} alt={`${product.name} in ${color}`} fill sizes="(min-width: 1024px) 15vw, 45vw" className="object-contain p-3 transition-transform duration-700 group-hover:scale-[1.04]" /> : null}
                       </span>
                       <span className="mt-3 block font-serif text-[1.1rem] leading-tight">{product.name}</span>
-                      <span className="mt-0.5 block text-[12px] text-[#1c1a17]/60">{product.status === "development" ? "Design preview" : product.priceUsd ? `$${product.priceUsd} · Made to order` : "Made to order"}</span>
+                      <span className="mt-0.5 block text-[12px] text-[#1c1a17]/60">{`${product.status === "development" ? "Design preview" : "Made to order"}${product.priceUsd ? ` · $${product.priceUsd.toLocaleString("en-US")}` : ""}`}</span>
                     </button>
                     <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={`${product.name} colours`}>
                       {product.colors.map((col) => (

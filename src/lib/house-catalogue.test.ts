@@ -57,3 +57,17 @@ test("every colour of every multi-colour product has its own image", () => {
     for (const c of p.colors) assert.equal(framesForColor(p, c)[0]?.color, c, `${p.id} ${c}`);
   }
 });
+
+test("collection prices follow the Revision E price list (5 Dec 2026)", () => {
+  const list: Record<string, number> = {
+    "1101-runner": 550, "saint-fold-sneaker": 450, "0101-genesis-leather": 550, "0101-genesis-textile": 420,
+    "made-saint-jeans": 320, "carrot-trouser": 350, "column-trouser": 390, "relaxed-trouser": 320,
+    "smooth-turtleneck": 350, "cable-turtleneck": 620, "gabriel-denim": 790, "textured-blouson": 850, "oversized-jacket": 890,
+    "saint-fold-jacket": 790, "saint-fold-trouser": 350, "forerunner-jacket": 1450, "forerunner-trouser": 1095, "saint-art-suit": 1250,
+    "mantle-cap": 195, "tailors-tape": 250,
+  };
+  for (const p of HOUSE_PRODUCTS) assert.equal(p.priceUsd, list[p.id], p.id);
+  const price = (id: string) => HOUSE_PRODUCTS.find((p) => p.id === id)!.priceUsd!;
+  assert.equal(price("saint-fold-jacket") + price("saint-fold-trouser"), 1140);
+  assert.equal(price("forerunner-jacket") + price("forerunner-trouser"), 2545);
+});

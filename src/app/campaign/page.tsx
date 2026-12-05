@@ -55,7 +55,7 @@ export default function CampaignPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={catalogueHref("forerunner-jacket")} className="ms-cta bg-[#a3262b] text-[#f5f0e8] transition-opacity hover:opacity-90">
-                The jacket · $1,950
+                The jacket · $1,450
               </Link>
               <Link href={catalogueHref("forerunner-trouser")} className="ms-cta border border-[#1c1a17]/30 transition-colors hover:border-[#1c1a17]">
                 The trouser · $1,095

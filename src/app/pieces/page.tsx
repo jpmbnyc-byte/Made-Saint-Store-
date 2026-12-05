@@ -34,6 +34,19 @@ export default function TheLooksPage() {
         </nav>
       </header>
 
+      <section className="mx-auto max-w-[1200px] px-5 pb-12 md:px-8">
+        <Link href="/collection/mantle-cap?color=Teal%20%2F%20Chocolate" className="group grid items-center gap-6 border border-black/10 md:grid-cols-[minmax(0,240px)_1fr]">
+          <span className="relative block aspect-[4/5] w-full">
+            <Image src="/house-products/mantle-teal-worn.webp" alt="Mantle Cap in Teal / Chocolate, worn over a teal turtleneck" fill sizes="(min-width: 768px) 240px, 100vw" className="object-cover" />
+          </span>
+          <span className="block px-6 pb-6 md:p-6">
+            <span className="block font-serif text-3xl">Mantle Cap</span>
+            <span className="mt-2 block text-sm text-black/65">Teal / Chocolate</span>
+            <span className="mt-5 inline-block text-sm underline underline-offset-4">Explore this colour →</span>
+          </span>
+        </Link>
+      </section>
+
       <ol className="border-t border-[#1c1a17]/10">
         {WARDROBE_LOOKS.map((look, index) => {
           const pieces = piecesForLook(look);

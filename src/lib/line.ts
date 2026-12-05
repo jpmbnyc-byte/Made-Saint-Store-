@@ -62,7 +62,7 @@ export const LINE: LineProduct[] = [
   { ref: "N016", name: "Leather-Free Technical Slip-On", tier: "VELOCITY", category: "Footwear", colors: "Black; stone; olive", material: "Ripstop polyester upper with TPU and PU structure; sole compound TBC", retail: 495, status: "held" },
   { ref: "N001", name: "Suede Runner — Plum / Ivory", tier: "VELOCITY", category: "Footwear", colors: "Plum; ivory; blush", material: "Goatskin suede overlays, open ivory mesh, textile lining, rounded rubber lug outsole. Swatch pending", retail: 695, status: "proposed" },
   { ref: "R046", name: "Trail Mule", tier: "VELOCITY", category: "Footwear", colors: "Carbon; stone; taupe; midnight; olive; cocoa; powder blue", material: "DWR nylon ripstop upper. A wide rugged sole is intended; compound TBC", retail: 450, status: "held" },
-  { ref: "R010", name: "Printed jersey", tier: "VELOCITY", category: "Jerseys", colors: "Sand and brown; blue, white, and navy; sage, burgundy, and pink", material: "Polyester jersey body with ribbed collar and cuffs. Printed MADE SAiNT graphics. Fiber percentages and weight TBC", retail: 390, status: "proposed" },
+  { ref: "R010", name: "Integrated Dress Shirt Jersey", tier: "VELOCITY", category: "Jerseys", colors: "Sand and brown; blue, white, and navy; sage, burgundy, and pink", material: "Printed polyester jersey body with the dress shirt and tie built in, and an embroidered shirt sleeve. Printed MADE SAiNT graphics. Fiber percentages and weight TBC", retail: 390, status: "proposed" },
   { ref: "R011", name: "Integrated turtleneck jersey", tier: "VELOCITY", category: "Jerseys", colors: "Ochre and chocolate; city variants TBC", material: "Polyester jersey body and a bamboo-viscose blend layer. Design brief", retail: 350, status: "proposed" },
   { ref: "R035", name: "Camel twill short jacket", tier: "VELOCITY", category: "Outerwear", colors: "Camel", material: "Stretch cotton denim or twill. The reference cloth is inspiration, not the sourced cloth", retail: 1450, status: "proposed" },
   { ref: "R034", name: "Garage/Harrington jacket", tier: "VELOCITY", category: "Outerwear", colors: "Carbon; chambray blue; sand", material: "Dense cotton twill or chambray; cloth selection TBC", retail: 1295, status: "proposed" },
@@ -180,6 +180,13 @@ export const FRAMES: Frame[] = [
   { n: 63, alt: "Trail Mule — carbon grid, product views", refs: ["R046"] },
   { n: 64, alt: "Mauve mohair turtleneck, product front", refs: ["N002"] },
   { n: 65, alt: "Mauve mohair turtleneck, front back and details", refs: ["N002"] },
+  { n: 69, alt: "Integrated Dress Shirt Jersey in navy, with the integrated necktie and embroidered cuff, design sketch", refs: ["R010"] },
+  { n: 70, alt: "Fine Cashmere Turtleneck in navy, rolled collar, flat", refs: ["N014"] },
+  { n: 71, alt: "Chevron Mohair-Cashmere Mock Neck in mauve, chevron and cable detail with ribbed hem and cuff", refs: ["N002"] },
+  { n: 72, alt: "Camel Leather Private Backpack, three-quarter, with the MADE SAINT flap", refs: ["N013"] },
+  { n: 73, alt: "Arrival Silk-Cashmere Zip Jacket in midnight pinstripe, front, with the tonal monogram", refs: ["N005"] },
+  { n: 74, alt: "Crushed Nylon Tailored Trouser in mauve, the leg and hem", refs: ["N003"] },
+  { n: 75, alt: "Grouped-Stripe Zip Jacket, front", refs: ["R031"] },
 ];
 
 export const frameSrc = (n: number) => `/line/f${String(n).padStart(2, "0")}.webp`;

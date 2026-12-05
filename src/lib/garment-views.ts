@@ -6,8 +6,8 @@
 export type GarmentView = { src: string; rendered?: boolean };
 
 export const GARMENT_VIEWS: Readonly<Record<string, Readonly<Record<string, GarmentView>>>> = {
-  "column-trouser": { "Forest": { src: "/house-products/garments/column-trouser--forest.webp" }, "Black": { src: "/house-products/garments/column-trouser--black.webp", rendered: true } },
-  "relaxed-trouser": { "Mauve": { src: "/house-products/garments/relaxed-trouser--mauve.webp" }, "Dusty Rose": { src: "/house-products/garments/relaxed-trouser--dusty-rose.webp", rendered: true } },
+  "column-trouser": { "Forest": { src: "/house-products/garments/column-trouser--forest.webp" }, "Black": { src: "/house-products/garments/column-trouser--black.webp" } },
+  "relaxed-trouser": { "Mauve": { src: "/house-products/garments/relaxed-trouser--mauve.webp" }, "Dusty Rose": { src: "/house-products/garments/relaxed-trouser--dusty-rose.webp" } },
   "carrot-trouser": { "Black": { src: "/house-products/garments/carrot-trouser--black.webp" }, "Muted Mauve": { src: "/house-products/garments/carrot-trouser--muted-mauve.webp", rendered: true } },
   "forerunner-trouser": { "Camel": { src: "/house-products/garments/forerunner-trouser--camel.webp" } },
   "forerunner-jacket": { "Camel": { src: "/house-products/garments/forerunner-jacket--camel.webp" } },

@@ -1,16 +1,6 @@
 import { garmentView } from "@/lib/garment-views";
 export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string; /** CSS aspect ratio, e.g. "3 / 4"; defaults to 4 / 5. */ aspect?:string}[]; /** Editorial frames, one per colour, shown as "Worn" on the product page. */ looks?:readonly {color:string; src:string; alt:string; styling:string}[]; status:"enquiry"|"development"; /** Orderable pieces that live on their own pages (e.g. the 1101 runner). */ href?:string; priceUsd?:number; /** The matching piece that completes the set. */ pairWith?:string; /** Product-specific fit guide. */ fitHref?:string; /** Design specification from the founder's product deck (in development; may change). */ details?:readonly string[]; /** Named tones within each colourway. */ colorNotes?:Readonly<Record<string,string>>};
 export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
-{
-  id: "object-tailors-tape",
-  name: "Object — Tailor’s Tape",
-  category: "Accessories",
-  colors: ["Oxblood"],
-  priceUsd: 250,
-  description: "An oxblood PVC-coated tailor’s tape with white numerals and graduations folds into a matching keeper. The white MADE SAINT wordmark sits above a slim metal loop.",
-  image: "/house-products/object-tailors-tape.webp",
-  status: "enquiry",
-},
 {id:"saint-fold-sneaker",name:"Saint Fold Sneaker",category:"Footwear",colors:["Santorini Navy","Espresso"],description:"A low-profile silhouette with layered wave detailing.",image:"/house-products/saint-fold-santorini-navy-side.webp",gallery:[{"src":"/house-products/saint-fold-santorini-navy-side.webp","label":"Side profile","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-three-quarter.webp","label":"Three-quarter from above","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-front.webp","label":"Front","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-heel.webp","label":"Heel","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-toe-detail.webp","label":"Toe and wave detail","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-pair-above.webp","label":"Pair from above","color":"Santorini Navy"},{"src":"/house-products/saint-fold-sneaker-espresso.webp","label":"Side profile","color":"Espresso"},{"src":"/house-products/saint-fold-sneaker-espresso-three-quarter.webp","label":"Three-quarter from above","color":"Espresso"},{"src":"/house-products/saint-fold-sneaker-espresso-front.webp","label":"Front","color":"Espresso"},{"src":"/house-products/saint-fold-sneaker-espresso-heel.webp","label":"Heel","color":"Espresso"},{"src":"/house-products/saint-fold-sneaker-espresso-toe.webp","label":"Toe detail","color":"Espresso"}],status:"development"},
 {id:"0101-genesis-leather",name:"0101 Genesis — Leather Edition",category:"Footwear",colors:["Butter Yellow","Vintage Black","Oxblood","Midnight Navy"],description:"Gathered collar and sculptural sole.",image:"/house-products/0101-genesis-leather-butter-yellow.webp",gallery:[{"src":"/house-products/0101-genesis-leather-butter-yellow.webp","label":"Profile","color":"Butter Yellow"},{"src":"/house-products/0101-genesis-leather-vintage-black.webp","label":"Profile","color":"Vintage Black"},{"src":"/house-products/0101-genesis-leather-oxblood.webp","label":"Profile","color":"Oxblood"},{"src":"/house-products/0101-genesis-leather-midnight-navy.webp","label":"Profile","color":"Midnight Navy"}],status:"development"},
 {id:"0101-genesis-textile",name:"0101 Genesis — Textile Edition",category:"Footwear",colors:["Onyx / Ivory"],description:"A textile interpretation of the sculptural Genesis silhouette.",image:"/house-products/genesis-textile-onyx.webp",status:"development"},
@@ -30,12 +20,12 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {id:"gabriel-denim",name:"St Gabriel Zip Denim Jacket",category:"Outerwear",colors:["Washed Indigo"],description:"Boxy zip jacket with a saint artwork back.",image:"/wardrobe/gabriel-seven.webp",status:"development"},
 {id:"oversized-jacket",name:"Oversized Jacket",category:"Outerwear",colors:["Black","Muted Mauve"],description:"Dropped shoulders and a straight hem.",image:"/wardrobe/jacket-mauve-denim.webp",status:"development"},
 {
-  id:"tailors-tape", name:"Tailor’s Tape", category:"Accessories", status:"enquiry", priceUsd:250,
-  colors:["Oxblood / Ivory"],
-  description:"An oxblood PVC-coated tailor’s tape with ivory markings, folded flat into a glossy oxblood keeper. The MADE SAiNT wordmark sits in ivory above a slim metal loop: an object for the desk, the dressing room or the travel bag.",
-  image:"/house-products/tailors-tape-oxblood.webp",
-  gallery:[{"src": "/house-products/tailors-tape-oxblood.webp", "label": "Folded in its keeper", "color": "Oxblood / Ivory"}],
-  details:["Oxblood PVC-coated tape with ivory markings","Glossy oxblood keeper with the MADE SAiNT wordmark in ivory","Slim metal loop","Brass end tip","Folds flat"],
+  id:"tailors-tape", name:"Object — Tailor’s Tape", category:"Accessories", status:"enquiry", priceUsd:250,
+  colors:["Oxblood"],
+  description:"An oxblood PVC-coated tailor’s tape with white markings, folded flat into a glossy oxblood keeper. The MADE SAiNT wordmark sits in white above a slim metal loop: an object for the desk, the dressing room or the travel bag.",
+  image:"/house-products/object-tailors-tape.webp",
+  gallery:[{"src": "/house-products/object-tailors-tape.webp", "label": "Folded in its keeper", "color": "Oxblood"}],
+  details:["Oxblood PVC-coated tape with white markings","Glossy oxblood keeper with the MADE SAiNT wordmark in white","Slim metal loop","Brass end tip","Folds flat"],
 },
 {
   id:"mantle-cap", name:"Mantle Cap", category:"Accessories", status:"development",

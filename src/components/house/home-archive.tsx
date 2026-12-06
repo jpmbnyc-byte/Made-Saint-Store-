@@ -25,7 +25,7 @@ export function HomeArchive() {
                     src={chapter.primary.src}
                     alt={chapter.primary.alt}
                     fill
-                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 90vw"
+                    sizes="(min-width: 1024px) 44vw, (min-width: 640px) 80vw, 180vw"
                     style={chapter.primary.position ? { objectPosition: chapter.primary.position } : undefined}
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />

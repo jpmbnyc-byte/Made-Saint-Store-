@@ -18,7 +18,7 @@ export function TailorsTape({ variant = "card" }: { variant?: "card" | "band" })
     return (
       <aside aria-label={t.name} className="mt-8 border border-black/15 bg-[#efe9df]">
         <div className="relative aspect-[2/1] w-full overflow-hidden">
-          <Image src={t.src} alt={t.alt} fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover" />
+          <Image src={t.src} alt={t.alt} fill sizes="(min-width: 1024px) 42vw, 120vw" className="object-cover" />
         </div>
         <div className="p-4">
           <p className="text-[11px] tracking-[0.2em] text-[#a3262b] uppercase">{t.line}</p>

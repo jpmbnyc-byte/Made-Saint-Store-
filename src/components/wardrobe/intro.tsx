@@ -73,7 +73,7 @@ export function WardrobeIntro() {
             src="/wardrobe/hero-private-landscape.webp"
             alt="A private appointment: the Saint Fold jacket and track pant presented while a client considers a runner from its box"
             fill
-            sizes="(min-width: 1440px) 1360px, 100vw"
+            sizes="(min-width: 1440px) 1650px, 120vw"
             className="object-cover object-[50%_45%] transition-transform duration-[1600ms] hover:scale-[1.02]"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1c1a17]/70 to-transparent px-6 pt-16 pb-6 md:px-10 md:pb-9">
@@ -95,7 +95,7 @@ export function WardrobeIntro() {
           <span className="mt-6 block h-px w-12 bg-[#a3262b]" aria-hidden />
         </div>
         <div className="relative aspect-[4/5] overflow-hidden">
-          <Image src="/home/tile-knit.webp" alt="Open-knit texture in navy with red and teal stripes" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
+          <Image src="/home/tile-knit.webp" alt="Open-knit texture in navy with red and teal stripes" fill sizes="(min-width: 768px) 55vw, 180vw" className="object-cover" />
         </div>
         <div className="relative aspect-[4/5] overflow-hidden">
           <Image src="/collection/malik-chair.webp" alt="Malik seated in a navy turtleneck, camel trousers and 1101 runners" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover object-top" />

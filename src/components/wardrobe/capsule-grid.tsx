@@ -34,7 +34,7 @@ export function CapsuleGrid({ limit }: { limit?: number }) {
                     alt={lead?.alt ?? capsule.alt}
                     fill
                     priority={index < 2}
-                    sizes="(min-width: 1024px) 23vw, 46vw"
+                    sizes="(min-width: 1024px) 46vw, 92vw"
                     style={lead?.position ? { objectPosition: lead.position } : undefined}
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />

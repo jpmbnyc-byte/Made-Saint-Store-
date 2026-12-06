@@ -11,7 +11,7 @@ export type SlotId = "trouser" | "knit" | "runner" | "layer";
 
 export const SLOTS: readonly { id: SlotId; number: string; label: string; plural: string; options: readonly string[]; optional?: boolean }[] = [
   { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", "made-saint-jeans"] },
-  { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["smooth-turtleneck", "cable-turtleneck"] },
+  { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["smooth-turtleneck", "cable-turtleneck", "open-weave-polo"] },
   { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather"] },
   { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
 ];

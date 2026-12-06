@@ -6,6 +6,7 @@
 export type GarmentView = { src: string; rendered?: boolean };
 
 export const GARMENT_VIEWS: Readonly<Record<string, Readonly<Record<string, GarmentView>>>> = {
+  "open-weave-polo": { "Navy": { src: "/house-products/garments/open-weave-polo--navy.webp" } },
   "column-trouser": { "Forest": { src: "/house-products/garments/column-trouser--forest.webp" }, "Black": { src: "/house-products/garments/column-trouser--black.webp" } },
   "relaxed-trouser": { "Mauve": { src: "/house-products/garments/relaxed-trouser--mauve.webp" }, "Dusty Rose": { src: "/house-products/garments/relaxed-trouser--dusty-rose.webp" } },
   "carrot-trouser": { "Black": { src: "/house-products/garments/carrot-trouser--black.webp" }, "Muted Mauve": { src: "/house-products/garments/carrot-trouser--muted-mauve.webp", rendered: true } },

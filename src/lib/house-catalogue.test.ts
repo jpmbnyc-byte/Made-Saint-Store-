@@ -62,7 +62,7 @@ test("collection prices follow the Revision E price list (5 Dec 2026)", () => {
   const list: Record<string, number> = {
     "1101-runner": 550, "saint-fold-sneaker": 450, "0101-genesis-leather": 550, "0101-genesis-textile": 420,
     "made-saint-jeans": 320, "carrot-trouser": 350, "column-trouser": 390, "relaxed-trouser": 320,
-    "smooth-turtleneck": 350, "cable-turtleneck": 620, "gabriel-denim": 790, "textured-blouson": 850, "oversized-jacket": 890,
+    "smooth-turtleneck": 350, "cable-turtleneck": 620, "open-weave-polo": 650, "gabriel-denim": 790, "textured-blouson": 850, "oversized-jacket": 890,
     "saint-fold-jacket": 790, "saint-fold-trouser": 350, "forerunner-jacket": 1450, "forerunner-trouser": 1095, "saint-art-suit": 1250,
     "mantle-cap": 195, "tailors-tape": 250,
   };

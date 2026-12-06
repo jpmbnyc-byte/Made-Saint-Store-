@@ -71,7 +71,7 @@ export function ColourEdit() {
 
 const PIECES = [
   { id: "made-saint-jeans", color: "Oxblood", label: "MADE SAiNT Jeans / Oxblood", src: "/home/card-jeans.webp" },
-  { id: "smooth-turtleneck", color: "Light Grey", label: "Smooth Turtleneck / Light Grey", src: "/home/card-turtleneck.webp" },
+  { id: "open-weave-polo", color: "Navy", label: "Open Weave Polo / Navy", src: "/house-products/garments/open-weave-polo--navy.webp" },
   { id: "1101-runner", color: "Navy", label: "1101 Runner / Navy", src: "/home/card-1101.webp" },
   { id: "saint-fold-jacket", color: "Ivory Oxblood", label: "Saint Fold Jacket / Ivory Oxblood", src: "/home/card-saint-fold-jacket.webp" },
 ];

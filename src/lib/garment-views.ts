@@ -9,7 +9,6 @@ export const GARMENT_VIEWS: Readonly<Record<string, Readonly<Record<string, Garm
   "open-weave-polo": { "Navy": { src: "/house-products/garments/open-weave-polo--navy.webp" } },
   "column-trouser": { "Forest": { src: "/house-products/garments/column-trouser--forest.webp" }, "Black": { src: "/house-products/garments/column-trouser--black.webp" } },
   "relaxed-trouser": { "Mauve": { src: "/house-products/garments/relaxed-trouser--mauve.webp" }, "Dusty Rose": { src: "/house-products/garments/relaxed-trouser--dusty-rose.webp" } },
-  "carrot-trouser": { "Black": { src: "/house-products/garments/carrot-trouser--black.webp" }, "Muted Mauve": { src: "/house-products/garments/carrot-trouser--muted-mauve.webp", rendered: true } },
   "forerunner-trouser": { "Camel": { src: "/house-products/garments/forerunner-trouser--camel.webp" } },
   "forerunner-jacket": { "Camel": { src: "/house-products/garments/forerunner-jacket--camel.webp" } },
   "made-saint-jeans": { "Oxblood": { src: "/house-products/garments/made-saint-jeans--oxblood.webp" }, "Olive": { src: "/house-products/garments/made-saint-jeans--olive.webp" }, "Rinse Indigo": { src: "/house-products/garments/made-saint-jeans--rinse-indigo.webp" }, "Light Blue": { src: "/house-products/garments/made-saint-jeans--light-blue.webp" }, "Plum": { src: "/house-products/garments/made-saint-jeans--plum.webp" }, "Washed Black": { src: "/house-products/garments/made-saint-jeans--washed-black.webp" } },

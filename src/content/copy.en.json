@@ -70,12 +70,10 @@
     "footwear": {
       "eyebrow": "Footwear",
       "heading": "Made to order.",
-      "body": "The 1101 runner is available to order now. Saint Fold and 0101 Genesis open the new collection; each pair will be made individually once production is confirmed.",
+      "body": "Choose the 1101 Runner, the Saint Fold Sneaker or either edition of the 0101 Genesis. Each pair is made to order.",
       "note": "Images are design references. Swatch tones are illustrative. Product photography follows approved samples.",
-      "status": "Design preview",
-      "action": "Register interest",
-      "secondary": "View in the collection",
-      "newHeading": "The new collection · Design preview"
+      "status": "Made to order",
+      "newHeading": "Saint Fold and 0101 Genesis"
     },
     "collection": {
       "eyebrow": "The Collection",

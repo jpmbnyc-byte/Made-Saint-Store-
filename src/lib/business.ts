@@ -294,7 +294,7 @@ export function offerLine(series: SeriesId) {
 }
 
 export function statusLine() {
-  return "1101 available to order · made for you";
+  return "Footwear · made to order";
 }
 
 export type FundingId = "owner" | "lean" | "render" | "crowd";

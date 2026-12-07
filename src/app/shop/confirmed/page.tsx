@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { offerLine, productById } from "@/lib/business";
+import { footwearOrderById } from "@/lib/footwear-orders";
 import { findReservation } from "@/lib/preorders";
 import { getCheckout, stripeEnabled } from "@/lib/stripe";
 import { confirmationState, type ConfirmationState } from "@/lib/payment-verify";
@@ -54,7 +54,7 @@ export default async function Confirmed({ searchParams }: { searchParams: Search
     { stripeEnabled, getCheckout, findReservation },
   );
   const reservation = reservationId ? await findReservation(reservationId).catch(() => undefined) : undefined;
-  const product = productById(reservation?.productId ?? one(sp.product));
+  const product = footwearOrderById(reservation?.productId ?? one(sp.product));
   const size = reservation?.size ?? one(sp.size);
 
   return (
@@ -85,7 +85,7 @@ export default async function Confirmed({ searchParams }: { searchParams: Search
                   ["Size", size ? `US ${size}` : "As selected"],
                   ["Reference", reservationId || "We will confirm by email"],
                   ["Payment", STATE_COPY[state].payment],
-                  ["Status", product ? offerLine(product.series) : "Recorded"],
+                  ["Status", product ? product.offer : "Recorded"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-6 py-3">
                     <dt className="text-[#1c1a17]/55">{k}</dt>

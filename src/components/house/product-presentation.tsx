@@ -6,6 +6,9 @@ import { garmentView } from "@/lib/garment-views";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
+import { OrderRequestForm } from "@/components/shop/order-request";
+import { SIZES } from "@/lib/business";
+import { footwearVariantId } from "@/lib/footwear-orders";
 import { AddToLook } from "@/components/house/add-to-look";
 import { SWATCH } from "@/lib/look-builder";
 import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER } from "@/lib/house-catalogue";
@@ -78,6 +81,10 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
       frame = 0;
       const el = ctaRef.current;
       if (el) setBarVisible(el.getBoundingClientRect().bottom < 0);
+      else if (p.status === "order") {
+        const rect = document.getElementById("order-pair")?.getBoundingClientRect();
+        setBarVisible(!!rect && (rect.top > window.innerHeight || rect.bottom < 0));
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -90,7 +97,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [p.status]);
 
   const isMantle = p.id === "mantle-cap";
   const frames = framesForColor(p, color);
@@ -100,8 +107,9 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const pair = p.pairWith ? houseProductById(p.pairWith) : undefined;
   const pairColor = pair && pair.colors.includes(color) ? color : pair?.colors[0];
   const pairImage = pair ? productImages(pair).find((f) => f.color === pairColor)?.src ?? pair.image : undefined;
-  const action = p.status === "development" ? "Register interest" : "Request this piece";
-  const href = enquiryHref(p, color, size);
+  const sale = p.status === "order" && !!p.priceUsd;
+  const action = sale ? "Order this pair" : p.status === "development" ? "Register interest" : "Request this piece";
+  const href = sale ? "#order-pair" : enquiryHref(p, color, size);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
@@ -190,7 +198,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
       </section>
 
       <section className="lg:sticky lg:top-24 lg:self-start">
-        <p className="text-xs tracking-[.18em] text-black/60 uppercase">{p.status === "development" ? "Design preview" : "Made to order · Enquiry"}</p>
+        <p className="text-xs tracking-[.18em] text-black/60 uppercase">{sale ? "Made to order" : p.status === "development" ? "Design preview" : "Made to order · Enquiry"}</p>
         <h1 className="mt-4 font-serif text-4xl md:text-5xl">{p.name}</h1>
         <p className="mt-5 leading-relaxed">{p.description}</p>
         <p className="mt-4 text-sm">{p.priceUsd ? `$${p.priceUsd.toLocaleString("en-US")} · made to order` : "Price and availability confirmed by Client Services."}</p>
@@ -238,7 +246,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           </fieldset>
         ) : null}
 
-        {p.id !== "tailors-tape" ? (
+        {!sale && p.id !== "tailors-tape" ? (
           <>
         <div className="mt-8 flex items-baseline justify-between gap-4">
           <label htmlFor="fit-pref" className="text-xs tracking-[.14em] uppercase">
@@ -261,11 +269,17 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           </>
         ) : null}
 
-        <Link ref={ctaRef} href={href} className="mt-8 flex min-h-14 items-center justify-center bg-[#a3262b] px-4 text-center text-xs tracking-[.15em] text-white uppercase transition-opacity hover:opacity-90">
-          {action}
-        </Link>
+        {sale ? (
+          <div id="order-pair" className="mt-8 scroll-mt-32">
+            <OrderRequestForm productId={footwearVariantId(p.id, color)} colourway={p.name + " — " + color} priceUsd={p.priceUsd!} sizes={SIZES} />
+          </div>
+        ) : (
+          <Link ref={ctaRef} href={href} className="mt-8 flex min-h-14 items-center justify-center bg-[#a3262b] px-4 text-center text-xs tracking-[.15em] text-white uppercase transition-opacity hover:opacity-90">
+            {action}
+          </Link>
+        )}
         <div className="mt-3 flex items-center justify-between text-xs text-black/60">
-          <span>No payment is taken with this request.</span>
+          {!sale && <span>No payment is taken with this request.</span>}
           <AddToLook productId={p.id} color={color} />
         </div>
 

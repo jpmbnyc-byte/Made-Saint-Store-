@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { copy } from "@/lib/copy";
-import { AVAILABLE_FOOTWEAR, COLOR_SWATCH, SILHOUETTES, catalogueHref, enquiryHref, houseProductById, type HouseProduct, type Silhouette } from "@/lib/house-catalogue";
+import { AVAILABLE_FOOTWEAR, COLOR_SWATCH, SILHOUETTES, catalogueHref, houseProductById, type HouseProduct, type Silhouette } from "@/lib/house-catalogue";
 
 /** The edition's design reference from the catalogue, or a colour study when none exists yet. */
 function Reference({ editions, name }: { editions: HouseProduct[]; name: string }) {
@@ -120,12 +120,11 @@ export function SignatureFootwear() {
                   ))}
                 </div>
                 <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-7">
-                  <Link href={enquiryHref(editions[0])} className="ms-cta bg-[#1c1a17] text-[#f5f0e8] transition-opacity hover:opacity-85">
-                    {t.action}
-                  </Link>
-                  <Link href={catalogueHref(editions[0].id)} className="border-b border-[#1c1a17]/40 pb-1 text-[14px]">
-                    {t.secondary}
-                  </Link>
+                  {editions.map(p => (
+                    <Link key={p.id} href={catalogueHref(p.id)} className="border-b border-[#1c1a17]/40 pb-1 text-[14px]">
+                      Order {p.name} · ${p.priceUsd}
+                    </Link>
+                  ))}
                 </div>
               </article>
             );

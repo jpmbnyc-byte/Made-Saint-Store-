@@ -40,7 +40,7 @@ export default async function ShopPage() {
       <section className="mx-auto max-w-[1100px] px-5 pt-12 md:px-8 md:pt-16">
         <h1 className="font-serif text-[44px] leading-[0.95] text-[#1c1a17] md:text-[64px]">Footwear</h1>
         <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">
-          The 1101 runner is available to order, made to order for you. Saint Fold and 0101 Genesis are in the{" "}
+          Order the 1101 Runner below, or choose Saint Fold and 0101 Genesis from the{" "}
           <Link href="/collection#footwear" className="underline underline-offset-4">collection</Link>.
         </p>
       </section>

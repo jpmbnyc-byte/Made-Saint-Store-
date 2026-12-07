@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { listReservations, type Reservation } from "@/lib/preorders";
 import { listCommissions, type CommissionRecord } from "@/lib/commissions";
-import { productById } from "@/lib/business";
+import { footwearOrderById } from "@/lib/footwear-orders";
 import { storeMode } from "@/lib/record-store";
 
 export const dynamic = "force-dynamic";
@@ -62,7 +62,7 @@ export default async function RequestsPage() {
                   <td className="py-3 pr-4 whitespace-nowrap">{when(r.createdAt)}</td>
                   <td className="py-3 pr-4">{KIND[r.kind] ?? r.kind}</td>
                   <td className="py-3 pr-4">{r.status}</td>
-                  <td className="py-3 pr-4">{productById(r.productId)?.name ?? r.productId}</td>
+                  <td className="py-3 pr-4">{footwearOrderById(r.productId)?.name ?? r.productId}</td>
                   <td className="py-3 pr-4">{r.size ? `US ${r.size}` : "—"}</td>
                   <td className="py-3 pr-4 tabular-nums">{r.amountUsd ? usd(r.amountUsd) : "—"}</td>
                   <td className="py-3 pr-4">

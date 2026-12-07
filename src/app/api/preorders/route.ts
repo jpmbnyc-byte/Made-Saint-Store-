@@ -1,7 +1,8 @@
 import { withStore } from "@/lib/api-store";
 import { NextResponse, type NextRequest } from "next/server";
-import { CAMPAIGN, SIZES, isArchived, offerLine, productById } from "@/lib/business";
-import { createReservation, listReservations, tally, updateReservation } from "@/lib/preorders";
+import { CAMPAIGN, SIZES } from "@/lib/business";
+import { footwearOrderById } from "@/lib/footwear-orders";
+import { createReservation, findReservation, listReservations, tally, updateReservation } from "@/lib/preorders";
 import { createCheckout, stripeEnabled } from "@/lib/stripe";
 import { isAdmin } from "@/lib/admin";
 import { siteOrigin } from "@/lib/site";
@@ -26,7 +27,7 @@ async function handlePOST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Send the reservation as JSON." }, { status: 400 });
   }
-  const product = productById(input.productId ?? "");
+  const product = footwearOrderById(input.productId ?? "");
   const email = (input.email ?? "").trim().toLowerCase();
   const name = (input.name ?? "").trim().slice(0, 120) || undefined;
   const note = typeof input.note === "string" ? input.note.trim().slice(0, 400) || undefined : undefined;
@@ -34,7 +35,7 @@ async function handlePOST(req: NextRequest) {
   if (!EMAIL.test(email)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
 
   // Interest only. Stored as kind "waitlist" so existing records keep their meaning. No payment, no hold.
-  if (input.kind === "waitlist" || input.kind === "interest" || !product.launch || isArchived(product)) {
+  if (input.kind === "waitlist" || input.kind === "interest" || !product.available) {
     const r = await createReservation({ kind: "waitlist", productId: product.id, email, name, note, amountUsd: 0, status: "reserved" });
     return NextResponse.json({ ok: true, mode: "interest", id: r.id });
   }
@@ -60,7 +61,7 @@ async function handlePOST(req: NextRequest) {
     const session = await createCheckout({
       reservationId: r.id,
       name: `MADE SAiNT ${product.name}, US ${input.size}`,
-      description: offerLine(product.series),
+      description: product.offer,
       amountUsd,
       image: base + product.image,
       email,
@@ -72,6 +73,16 @@ async function handlePOST(req: NextRequest) {
   } catch (e) {
     await updateReservation(r.id, { status: "cancelled" });
     return NextResponse.json({ error: e instanceof Error ? e.message : "Checkout could not start." }, { status: 502 });
+  }
+}
+
+/** Check availability without creating an order or returning customer records. */
+export async function HEAD() {
+  try {
+    await findReservation("order-service-readiness");
+    return new Response(null, { status: 204 });
+  } catch {
+    return new Response(null, { status: 503 });
   }
 }
 

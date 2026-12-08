@@ -9,6 +9,7 @@ import {
   customerName,
   customerStatus,
   jerseyColorway,
+  jerseyHref,
   JERSEY_COLORWAYS,
   lookBySlug,
   looksForRef,
@@ -41,14 +42,14 @@ export default async function LineProductPage({
 }) {
   const product = lineByRef((await params).ref);
   if (!product) notFound();
+  const isJersey = product.ref === "R010";
   const query = await searchParams;
   const fromLook = query.from ? lookBySlug(query.from) : undefined;
-  const selectedColorway = jerseyColorway(query.color) ?? (fromLook ? jerseyColorway(fromLook.pieces[0]?.color) : null);
+  const selectedColorway = isJersey ? jerseyColorway(query.color) ?? jerseyColorway(fromLook?.pieces.find((piece) => piece.ref === product.ref)?.color) : null;
   const frames = largeFramesFor(product.ref);
   const status = customerStatus(product);
   const looks = looksForRef(product.ref);
   const companions = looks.flatMap((look) => look.pieces.filter((item) => item.ref !== product.ref).map((item) => ({ ...item, look })));
-  const isJersey = product.ref === "R010";
   const activeColor = selectedColorway?.color ?? (isJersey ? "Sand" : customerColors(product));
   const heroImage = selectedColorway?.image ?? fromLook?.image ?? looks.find((look) => look.slug === "sand-jersey")?.image;
   const lookSlug = selectedColorway?.look ?? fromLook?.slug;
@@ -99,7 +100,9 @@ export default async function LineProductPage({
             ))}
           </div>
           <div>
-            <p className="text-[11px] tracking-[0.18em] uppercase text-[#111]/50">{product.category}</p>
+            <p className="text-[11px] tracking-[0.18em] uppercase text-[#111]/65">
+              {isJersey ? <Link href="/collection#printed-jerseys" className="underline underline-offset-4">Printed Jerseys</Link> : product.category}
+            </p>
             <h1 className="mt-3 font-serif text-[clamp(2rem,4vw,2.75rem)] tracking-[-0.02em]">
               {isJersey && selectedColorway ? `${selectedColorway.color} printed jersey` : customerName(product)}
             </h1>
@@ -124,7 +127,7 @@ export default async function LineProductPage({
                         return (
                           <li key={way.color}>
                             <Link
-                              href={`/line/r010?color=${encodeURIComponent(way.color)}&from=${way.look}`}
+                              href={jerseyHref(way)}
                               className={`inline-flex h-11 items-center border px-3 text-[13px] ${active ? "border-[#111] bg-[#111] text-[#f7f7f5]" : "border-[#111]/25"}`}
                               aria-current={active ? "page" : undefined}
                             >

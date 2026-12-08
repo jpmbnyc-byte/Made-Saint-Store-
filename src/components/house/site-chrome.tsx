@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Wordmark } from "@/components/house/wordmark";
 
-type NavKey = "collection" | "pieces" | "wardrobe" | "closet" | "checkout" | "enquire" | "shop" | "house";
+type NavKey = "collection" | "jerseys" | "pieces" | "wardrobe" | "closet" | "checkout" | "enquire" | "shop" | "house";
 
 /**
  * Checkout and My Closet stay out of the navigation until a product is orderable
@@ -13,6 +13,7 @@ type NavKey = "collection" | "pieces" | "wardrobe" | "closet" | "checkout" | "en
 /** Shopping on the left; the client's own space and the house on the right. */
 const PRIMARY: readonly { href: string; label: string; key: NavKey }[] = [
   { href: "/collection", label: "Collection", key: "collection" },
+  { href: "/collection#printed-jerseys", label: "Printed Jerseys", key: "jerseys" },
   { href: "/collection#footwear", label: "Footwear", key: "shop" },
   { href: "/pieces", label: "The Looks", key: "pieces" },
   { href: "/wardrobe", label: "Private Wardrobe", key: "wardrobe" },
@@ -86,7 +87,7 @@ export function SiteHeader({
       {showBanner ? <SiteBanner /> : null}
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 md:px-8 md:py-4">
         {/* Five items plus a centred wordmark need ~1100px; below that the Menu button is used. */}
-        <nav className="hidden items-center gap-6 whitespace-nowrap min-[1100px]:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-3 whitespace-nowrap min-[1100px]:flex min-[1240px]:gap-6" aria-label="Primary">
           {PRIMARY.map((item) => (
             <Link key={item.href} href={item.href} className={linkClass(item.key)}>
               {item.label}

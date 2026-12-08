@@ -466,15 +466,24 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
   },
 ];
 
-/** Selectable R010 colorways with a customer photograph. */
-export const JERSEY_COLORWAYS = [
+type JerseyColorway = { color: string; label: string; image: string; look?: string };
+
+/** R010 colorways in the line register with a matching photograph. */
+export const JERSEY_COLORWAYS: readonly JerseyColorway[] = [
   { color: "Sand", label: "Sand and brown", image: "/collection/sand-jersey.webp", look: "sand-jersey" },
   { color: "Blue", label: "Blue, white, and navy", image: "/collection/blue-jersey.webp", look: "blue-jersey" },
-] as const;
+  { color: "Sage", label: "Sage, burgundy, and pink", image: "/collection/jersey-sage-pack.webp" },
+];
+
+export function jerseyHref(colorway: JerseyColorway) {
+  const query = new URLSearchParams({ color: colorway.color });
+  if (colorway.look) query.set("from", colorway.look);
+  return `/line/r010?${query}`;
+}
 
 export function jerseyColorway(color?: string | null) {
-  if (!color) return null;
-  const key = color.trim().toLowerCase();
+  const key = color?.trim().toLowerCase();
+  if (!key) return null;
   return JERSEY_COLORWAYS.find((item) => item.color.toLowerCase() === key || item.label.toLowerCase().includes(key)) ?? null;
 }
 

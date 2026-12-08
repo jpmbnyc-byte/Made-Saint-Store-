@@ -1,10 +1,23 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CAMPAIGN_BLOCKS, COLLECTION_LOOKS, FEATURED, catalogDiagnostics, customerMaterial, customerName, customerStatus, lineAssetManifest, publishedLooks } from "./line-shop";
+import { CAMPAIGN_BLOCKS, COLLECTION_LOOKS, FEATURED, JERSEY_COLORWAYS, catalogDiagnostics, customerMaterial, customerName, customerStatus, jerseyColorway, jerseyHref, lineAssetManifest, publishedLooks } from "./line-shop";
 import { lineByRef } from "./line";
 import { listedLine } from "./imagery";
 import { studioImage } from "./studio-image";
 // lineByRef used for R010 customer copy assertions
+
+test("the printed jersey collection links each registered color to its own enquiry", () => {
+  const jersey = lineByRef("R010")!;
+  assert.deepEqual(JERSEY_COLORWAYS.map((way) => way.label.toLowerCase()), jersey.colors.toLowerCase().split("; "));
+  for (const way of JERSEY_COLORWAYS) {
+    const href = new URL(jerseyHref(way), "https://madesaint.store");
+    assert.equal(href.pathname, "/line/r010");
+    assert.equal(jerseyColorway(href.searchParams.get("color")), way);
+    if (way.look) assert.equal(href.searchParams.get("from"), way.look);
+  }
+  assert.equal(jerseyHref(jerseyColorway("Sage")!), "/line/r010?color=Sage");
+  assert.equal(jerseyColorway("Oxblood"), null);
+});
 
 test("published looks only list pieces already named on the frames", () => {
   const cobalt = COLLECTION_LOOKS.find((look) => look.slug === "cobalt");

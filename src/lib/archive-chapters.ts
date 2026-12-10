@@ -214,6 +214,7 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
       src: "/wardrobe/archive/private-departure-chestnut-butter.webp",
       alt: "Seated in an ivory nylon set with a butter suede sling and Chestnut Saint Fold sneakers",
       label: "Butter sling",
+      position: "50% 50%",
     },
     alternates: [
       {

@@ -1,37 +1,34 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { seriesHref } from "@/lib/business";
+
+const footwearLinks = [
+  { href: "/shop", label: "Footwear" },
+  { href: seriesHref("1101"), label: "1101 Runners" },
+  { href: "/collection#footwear", label: "Saint Fold & Genesis" },
+  { href: "/pieces", label: "The Looks" },
+  { href: "/shop#faq", label: "Care & Fit" },
+];
 
 export function ShopHeader({ status }: { status?: string }) {
   return (
     <>
-      <SiteHeader showBanner={!status} />
-      {status ? (
-        <div className="bg-[#1c1a17] px-4 py-2 text-center text-[11px] tracking-[0.18em] text-[#f6f4ef] uppercase">
-          {status}
-        </div>
-      ) : null}
+      <SiteHeader bannerMessage={status} />
       <nav
-        aria-label="Runner series"
-        className="border-b border-[#1c1a17]/08 bg-[#f5f0e8] px-4 py-2 md:px-8"
+        aria-label="Footwear navigation"
+        className="border-b border-[#1c1a17]/15 bg-[#eee7db] px-4 py-2 md:px-8"
       >
-        <div className="mx-auto flex max-w-[1440px] gap-4 overflow-x-auto text-[11px] tracking-[0.16em] uppercase [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <Link href="/shop" className="inline-flex h-10 shrink-0 items-center text-[#1c1a17]/50 hover:text-[#B03236]">
-            Runners
-          </Link>
-          <Link href={seriesHref("1101")} className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
-            1101
-          </Link>
-          <Link href="/collection#footwear" className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
-            Saint Fold · 0101 Genesis
-          </Link>
-          <Link href="/pieces" className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
-            The Looks
-          </Link>
-          <Link href="/shop#faq" className="inline-flex h-10 shrink-0 items-center hover:text-[#B03236]">
-            Care
-          </Link>
-        </div>
+        <ul className="mx-auto flex max-w-[1440px] flex-wrap gap-x-5 gap-y-0 font-sans md:gap-x-8">
+          {footwearLinks.map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} aria-current={status && href === "/shop" ? "page" : undefined}
+                className="inline-flex min-h-11 items-center gap-1.5 text-[13px] hover:text-[#9b2930] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b2930] aria-[current=page]:font-semibold aria-[current=page]:text-[#9b2930]">
+                {label} <ArrowUpRight size={13} aria-hidden="true" className="text-[#9b2930]" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </nav>
     </>
   );

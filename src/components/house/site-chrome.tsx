@@ -1,170 +1,264 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
 import { Wordmark } from "@/components/house/wordmark";
+import { COLLECTION_SECTIONS } from "@/lib/house-catalogue";
 
 type NavKey = "collection" | "jerseys" | "pieces" | "wardrobe" | "closet" | "checkout" | "enquire" | "shop" | "house";
+type MenuSection = "shop" | "editorial" | "services";
 
-/**
- * Checkout and My Closet stay out of the navigation until a product is orderable
- * (see docs/house-commerce-release.md). Their routes remain reachable directly.
- */
-/** Shopping on the left; the client's own space and the house on the right. */
-const PRIMARY: readonly { href: string; label: string; key: NavKey }[] = [
-  { href: "/collection", label: "Collection", key: "collection" },
-  { href: "/collection#printed-jerseys", label: "Printed Jerseys", key: "jerseys" },
-  { href: "/collection#footwear", label: "Footwear", key: "shop" },
-  { href: "/pieces", label: "The Looks", key: "pieces" },
-  { href: "/wardrobe", label: "Private Wardrobe", key: "wardrobe" },
-];
+const collection = { href: "/collection", label: "View the full collection" };
+const categories = COLLECTION_SECTIONS.map(({ id, label }) => ({ href: `/collection#${id}`, label }));
+const arrival = { href: "/#arrival-looks", label: "Arrival Looks" };
+const looks = { href: "/pieces", label: "The Looks" };
+const campaigns = { href: "/campaign", label: "Campaigns" };
+const archive = { href: "/wardrobe/capsules", label: "Wardrobe Archive" };
+const house = { href: "/brand", label: "The House" };
+const wardrobe = { href: "/wardrobe", label: "Private Wardrobe" };
+const builder = { href: "/look", label: "Build a Look" };
+const closet = { href: "/closet", label: "My Closet" };
+const clientCare = { href: "/wardrobe#introduction", label: "Client Care" };
+const fit = { href: "/saint-fold/index.html#fit-map", label: "Fit Guide" };
+const bag = { href: "/bag", label: "Bag" };
 
-const SECONDARY: readonly { href: string; label: string; key: NavKey }[] = [
-  { href: "/brand", label: "The House", key: "house" },
-  { href: "/closet", label: "My Closet", key: "closet" },
-  { href: "/wardrobe#introduction", label: "Enquire", key: "enquire" },
-];
+const menus = {
+  shop: {
+    label: "Shop",
+    title: "The Collection",
+    links: categories,
+    feature: {
+      href: "/collection/saint-fold-sneaker?color=Santorini%20Navy",
+      label: "Saint Fold Sneaker",
+      caption: "Santorini Navy",
+      image: "/house-products/saint-fold-santorini-navy-side.webp",
+    },
+  },
+  editorial: {
+    label: "Editorial",
+    title: "The House in Looks",
+    links: [arrival, campaigns, looks, archive, house],
+    feature: {
+      ...arrival,
+      caption: "Five candid arrivals",
+      image: "/home/arrival/blazer-and-tan-trousers.webp",
+    },
+  },
+  services: {
+    label: "Services",
+    title: "Client Services",
+    links: [wardrobe, builder, closet, clientCare, fit],
+    feature: {
+      ...wardrobe,
+      caption: "Made to order",
+      image: "/wardrobe/hero-private-landscape.webp",
+    },
+  },
+} satisfies Record<MenuSection, {
+  label: string;
+  title: string;
+  links: readonly { href: string; label: string }[];
+  feature: { href: string; label: string; caption: string; image: string };
+}>;
 
-/** SET12-style house chrome: upright wordmark, cream bar, red accents. */
-export function SiteBanner({ message = "ONCE SINNER. MADE SAINT." }: { message?: string }) {
+const menuSections: MenuSection[] = ["shop", "editorial", "services"];
+const focusStyle = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b2930]";
+const barLink = `inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1.5 text-[13px] leading-tight transition-colors hover:text-[#9b2930] md:px-2.5 ${focusStyle}`;
+
+function SiteBanner({ message = "ONCE SINNER. MADE SAINT." }: { message?: string }) {
   return (
-    <div className="bg-[#1c1a17] px-4 py-2 text-center text-[10px] tracking-[0.22em] text-[#f6f4ef] uppercase md:text-[11px]">
+    <div className="bg-[#1c1a17] px-4 py-2 text-center font-sans text-[9px] tracking-[0.24em] text-[#f6f4ef] uppercase md:text-[10px]">
       {message}
     </div>
   );
 }
 
-export function SiteHeader({
-  active,
-  showBanner = true,
-}: {
-  active?: NavKey;
-  showBanner?: boolean;
-}) {
+export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerMessage?: string }) {
+  const pathname = usePathname();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const dialogId = useId();
+  const titleId = useId();
   const [open, setOpen] = useState(false);
-  const panelId = useId();
-  const rootRef = useRef<HTMLElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [section, setSection] = useState<MenuSection>("shop");
+  const menu = menus[section];
+  const isShopping = active === "collection" || active === "shop" || active === "jerseys" ||
+    pathname.startsWith("/collection") || pathname.startsWith("/shop") || pathname.startsWith("/line/");
+  const isEditorial = active === "house" || pathname.startsWith("/pieces") || pathname === "/campaign" || pathname.startsWith("/wardrobe/capsules");
+  const isServices = active === "wardrobe" || active === "closet" || active === "enquire" || pathname === "/look";
+  const initialSection = isEditorial ? "editorial" : isServices ? "services" : "shop";
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
-    };
-    const onPointer = (event: MouseEvent | TouchEvent) => {
-      const target = event.target as Node | null;
-      if (target && rootRef.current && !rootRef.current.contains(target)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onPointer);
-    document.addEventListener("touchstart", onPointer);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onPointer);
-      document.removeEventListener("touchstart", onPointer);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
+    dialog.current?.scrollTo({ top: 0 });
+    closeButton.current?.focus({ preventScroll: true });
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
+    return () => { document.body.style.overflow = previousOverflow; };
   }, [open]);
 
-  const linkClass = (key: string) =>
-    `text-[12px] tracking-[0.08em] transition-opacity hover:opacity-70 ${
-      active === key ? "text-[#B03236] underline decoration-[#B03236] underline-offset-8" : "text-[#1c1a17]"
-    }`;
+  function openMenu(nextSection: MenuSection, trigger: HTMLButtonElement) {
+    if (!dialog.current || dialog.current.open) return;
+    setSection(nextSection);
+    trigger.focus({ preventScroll: true });
+    dialog.current.showModal();
+    setOpen(true);
+  }
+
+  function closeMenu() {
+    dialog.current?.close();
+    setOpen(false);
+  }
 
   return (
-    <header ref={rootRef} className="sticky top-0 z-40 border-b border-[#1c1a17]/08 bg-[#f5f0e8]/95 backdrop-blur-md">
-      {showBanner ? <SiteBanner /> : null}
-      <div className="relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 md:px-8 md:py-4">
-        {/* Five items plus a centred wordmark need ~1100px; below that the Menu button is used. */}
-        <nav className="hidden items-center gap-3 whitespace-nowrap min-[1100px]:flex min-[1240px]:gap-6" aria-label="Primary">
-          {PRIMARY.map((item) => (
-            <Link key={item.href} href={item.href} className={linkClass(item.key)}>
-              {item.label}
-            </Link>
-          ))}
+    <header className="sticky top-0 z-40 border-b border-[#1c1a17]/12 bg-[#f5f0e8] text-[#1c1a17]">
+      <SiteBanner message={bannerMessage} />
+      <div className="mx-auto grid min-h-[62px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 font-sans md:min-h-[66px] md:px-8">
+        <button type="button" aria-haspopup="dialog" aria-controls={dialogId} aria-expanded={open}
+          className={`${barLink} justify-self-start md:hidden`}
+          onClick={(event) => openMenu(initialSection, event.currentTarget)}>
+          <Menu size={19} strokeWidth={1.5} aria-hidden="true" />
+          Menu
+        </button>
+        <nav className="hidden items-center gap-3 md:flex" aria-label="Primary">
+          <button type="button" aria-haspopup="dialog" aria-controls={dialogId} aria-expanded={open && section === "shop"}
+            className={`${barLink} ${isShopping ? "text-[#9b2930] underline underline-offset-8" : ""}`}
+            onClick={(event) => openMenu("shop", event.currentTarget)}>
+            Shop <ChevronDown size={14} aria-hidden="true" />
+          </button>
+          <button type="button" aria-haspopup="dialog" aria-controls={dialogId} aria-expanded={open && section === "editorial"}
+            className={`${barLink} ${isEditorial ? "text-[#9b2930] underline underline-offset-8" : ""}`}
+            onClick={(event) => openMenu("editorial", event.currentTarget)}>
+            Editorial <ChevronDown size={14} aria-hidden="true" />
+          </button>
         </nav>
 
-        <Link href="/" className="justify-self-start min-[1100px]:justify-self-center" aria-label="MADE Saint — home" onClick={() => setOpen(false)}>
-          <Wordmark className="h-7 w-auto sm:h-9" />
+        <Link href="/" aria-label="Made Saint home" className={`flex min-h-11 items-center ${focusStyle}`}>
+          <Wordmark className="h-6 w-auto min-[380px]:h-7 md:h-8" />
         </Link>
 
-        <div className="flex items-center justify-end gap-4 md:gap-6">
-          <nav className="hidden items-center gap-5 whitespace-nowrap min-[1100px]:flex" aria-label="Account">
-            {SECONDARY.map((item) => (
-              <Link key={item.href} href={item.href} className={linkClass(item.key)}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <button
-            ref={buttonRef}
-            type="button"
-            className="inline-flex h-10 items-center gap-2 text-[12px] tracking-[0.14em] uppercase min-[1100px]:hidden"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={() => setOpen((value) => !value)}
-          >
-            Menu
-          </button>
-        </div>
+        <nav className="flex items-center justify-end gap-3" aria-label="Client links">
+          <Link href={wardrobe.href} aria-current={pathname === wardrobe.href ? "page" : undefined}
+            className={`${barLink} max-md:hidden aria-[current=page]:text-[#9b2930]`}>
+            {wardrobe.label}
+          </Link>
+          <Link href={bag.href} aria-current={pathname === bag.href ? "page" : undefined}
+            className={`${barLink} aria-[current=page]:text-[#9b2930]`}>
+            <ShoppingBag size={17} strokeWidth={1.5} aria-hidden="true" /> {bag.label}
+          </Link>
+        </nav>
       </div>
 
-      <div
-        id={panelId}
-        hidden={!open}
-        className="border-t border-[#1c1a17]/10 bg-[#f5f0e8] px-4 py-6 min-[1100px]:hidden"
+      <dialog
+        ref={dialog}
+        id={dialogId}
+        aria-labelledby={titleId}
+        onClose={() => setOpen(false)}
+        onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}
+        className="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-transparent text-[#1c1a17] backdrop:bg-[#1c1a17]/55 md:inset-x-0 md:top-[max(1.5rem,6dvh)] md:bottom-auto md:mx-auto md:h-auto md:max-h-[88dvh] md:w-[min(68rem,calc(100%-3rem))]"
       >
-        <ul className="space-y-4 text-[14px]">
-          {[...PRIMARY, ...SECONDARY, { href: "/campaign", label: "Campaign" }].map(
-            (item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="block py-1" onClick={() => setOpen(false)}>
-                  {item.label}
+        {open && (
+          <div className="min-h-full bg-[#f5f0e8]">
+            <div className="sticky top-0 z-10 border-b border-[#1c1a17]/15 bg-[#f5f0e8]">
+              <div className="flex items-center justify-between gap-5 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] md:px-9 md:pt-3">
+                <h2 id={titleId} className="sr-only">Site menu</h2>
+                <Link href="/" aria-label="Made Saint home" onClick={closeMenu} className={`flex min-h-11 items-center ${focusStyle}`}>
+                  <Wordmark priority={false} className="h-6 w-auto" />
                 </Link>
-              </li>
-            ),
-          )}
-        </ul>
-      </div>
+                <button ref={closeButton} type="button" onClick={closeMenu} className={`${barLink} font-sans`}>
+                  Close <X size={19} strokeWidth={1.5} aria-hidden="true" />
+                </button>
+              </div>
+              <nav aria-label="Menu sections" className="mt-2 grid grid-cols-3 px-5 font-sans md:mt-1 md:flex md:gap-7 md:px-9">
+                {menuSections.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={section === item}
+                    onClick={() => {
+                      setSection(item);
+                      dialog.current?.scrollTo({ top: 0 });
+                    }}
+                    className={`min-h-12 border-b-2 px-2 text-sm font-medium transition-colors md:px-0 ${focusStyle} ${section === item ? "border-[#9b2930] text-[#9b2930]" : "border-transparent hover:text-[#9b2930]"}`}
+                  >
+                    {menus[item].label}
+                  </button>
+                ))}
+              </nav>
+            </div>
+
+            <div className="grid items-start gap-7 px-5 pt-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] md:grid-cols-[minmax(0,1fr)_minmax(0,.92fr)] md:gap-12 md:px-9 md:pt-9 md:pb-10">
+              <nav aria-label={menu.title}>
+                <h3 className="font-serif text-[clamp(2.5rem,6vw,4.2rem)] leading-[.93] tracking-[-.035em]">{menu.title}</h3>
+                {section === "shop" && (
+                  <Link href={collection.href} onClick={closeMenu} aria-current={pathname === collection.href ? "page" : undefined}
+                    className={`mt-4 flex min-h-11 items-center justify-between gap-3 bg-[#1c1a17] px-4 font-sans text-[13px] font-medium text-[#f5f0e8] transition-colors hover:bg-[#9b2930] ${focusStyle}`}>
+                    {collection.label} <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                )}
+                <ul className={`mt-4 grid gap-x-5 font-sans ${section === "shop" ? "grid-cols-2" : ""}`}>
+                  {menu.links.map(({ href, label }) => (
+                    <li key={href} className="border-b border-[#1c1a17]/14">
+                      <Link href={href} onClick={closeMenu} aria-current={pathname === href ? "page" : undefined}
+                        className={`group flex min-h-11 items-center justify-between gap-1 py-2 text-[13px] leading-snug hover:text-[#9b2930] aria-[current=page]:font-semibold aria-[current=page]:text-[#9b2930] sm:text-sm ${focusStyle}`}>
+                        {label}
+                        <ArrowUpRight size={14} aria-hidden="true" className="shrink-0 text-[#9b2930]/75" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <Link href={menu.feature.href} onClick={closeMenu} className={`group block border-b border-[#1c1a17]/20 pb-3 ${focusStyle}`}>
+                <div className="relative aspect-[3/2] overflow-hidden bg-[#e6dbcc]">
+                  <Image src={menu.feature.image} alt="" fill sizes="(min-width: 768px) 460px, calc(100vw - 40px)"
+                    className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.025]" />
+                </div>
+                <div className="mt-3 flex items-baseline justify-between gap-3">
+                  <span className="font-serif text-[29px] leading-none">{menu.feature.label}</span>
+                  <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-[#9b2930]" />
+                </div>
+                <p className="mt-1 font-sans text-[12px] text-[#5c5148]">{menu.feature.caption}</p>
+              </Link>
+            </div>
+          </div>
+        )}
+      </dialog>
     </header>
   );
 }
 
+const footerGroups = [
+  { label: "Shop", links: [{ ...collection, label: "The Collection" }, ...categories.filter(({ href }) => ["/collection#footwear", "/collection#denim", "/collection#printed-jerseys"].includes(href)), bag] },
+  { label: "Editorial", links: menus.editorial.links },
+  { label: "Client Services", links: menus.services.links },
+];
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#1c1a17]/10 bg-[#f5f0e8] text-[#1c1a17]">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-10 md:flex-row md:items-end md:justify-between md:px-8">
-        <Wordmark priority={false} className="h-auto w-28 max-w-full shrink-0 self-start object-contain md:self-end" />
-        <nav className="flex flex-wrap gap-x-6 gap-y-3 text-[12px] tracking-[0.08em]" aria-label="Footer">
-          <Link href="/brand" className="hover:opacity-70">
-            About
-          </Link>
-          <Link href="/pieces" className="hover:opacity-70">
-            The Looks
-          </Link>
-          <Link href="/campaign" className="hover:opacity-70">
-            Campaign
-          </Link>
-          <Link href="/wardrobe#introduction" className="hover:opacity-70">
-            Client Care
-          </Link>
-          <Link href="/saint-fold/index.html#fit-map" className="hover:opacity-70">
-            Fit
-          </Link>
-          <Link href="/wardrobe#introduction" className="hover:opacity-70">
-            Contact
-          </Link>
+    <footer className="border-t border-[#1c1a17]/15 bg-[#eee7db] text-[#1c1a17]">
+      <div className="mx-auto grid max-w-[1440px] gap-x-12 gap-y-6 px-5 pt-9 pb-8 md:px-8 md:pt-12 lg:grid-cols-[1fr_2.5fr]">
+        <Link href="/" aria-label="Made Saint home" className={`block w-fit self-start ${focusStyle}`}>
+          <Wordmark priority={false} className="h-auto w-36 md:w-48" />
+        </Link>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
+          {footerGroups.map((group) => (
+            <div key={group.label}>
+              <p className="border-b border-[#1c1a17]/20 pb-2 font-serif text-2xl leading-tight">{group.label}</p>
+              <ul className="mt-1 font-sans">
+                {group.links.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link href={href} className={`inline-flex min-h-11 items-center py-2 text-[13px] leading-snug hover:text-[#9b2930] hover:underline hover:underline-offset-4 ${focusStyle}`}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
       </div>
     </footer>

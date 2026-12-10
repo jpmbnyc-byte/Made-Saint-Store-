@@ -75,3 +75,44 @@ select:focus-visible {outline:3px solid #947242; outline-offset:3px}
 
 /* Retain the board crops at their native aspect and limit enlargement. */
 .details-grid img{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+
+header .fit-site-nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 clamp(12px,2vw,26px);
+  margin:0 24px 0 auto;
+}
+.fit-site-nav a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  font-weight:500;
+}
+.fit-site-nav a:hover {
+  color:var(--red);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.fit-site-nav a:focus-visible {
+  outline:2px solid var(--red);
+  outline-offset:2px;
+}
+@media(max-width:780px) {
+  body > header {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    height:auto;
+    gap:0 12px;
+    padding:8px 16px 0;
+  }
+  header .fit-site-nav {
+    grid-column:1 / -1;
+    grid-row:2;
+    margin:8px 0 0;
+    border-top:1px solid var(--line);
+  }
+  header .header-fit {
+    grid-column:2;
+    grid-row:1;
+  }
+}

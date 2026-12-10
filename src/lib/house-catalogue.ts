@@ -51,6 +51,8 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 },
 ];
 export const HOUSE_CATEGORIES=["Footwear","Trousers","Denim","Knitwear","Leisure & Tailoring","Outerwear","Accessories"] as const;
+export const COLLECTION_SECTIONS = ["Denim", "Printed Jerseys", ...HOUSE_CATEGORIES.filter((category) => category !== "Denim")]
+  .map((label) => ({ id: label.toLowerCase().replace(/[^a-z]+/g, "-"), label }));
 export const MADE_TO_ORDER="Each accepted order is made for you. Size, colour, total price, estimated delivery and applicable cancellation and return terms are confirmed before payment.";
 export const catalogueHref=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id)?.href??"/collection/"+encodeURIComponent(id);
 export const houseProductById=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id);

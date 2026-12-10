@@ -18,13 +18,10 @@ export function CollectionChrome({
 }) {
   const closet = useCloset();
   const line = copy.line;
-  const active =
-    view === "account" ? "closet" : view === "product" || view === "look" || view === "featured" || view === "lookbook" || view === "campaign"
-      ? "collection"
-      : "collection";
+  const active = view === "account" ? "closet" : "collection";
 
   return (
-    <header className="bg-[#f5f0e8] text-[#1c1a17]">
+    <>
       <SiteHeader active={active} />
       {view === "account" ? (
         <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-3 text-[12px] md:px-8">
@@ -62,6 +59,6 @@ export function CollectionChrome({
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }

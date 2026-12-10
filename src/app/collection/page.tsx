@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CollectionIndex } from "@/components/house/collection-index";
+import { SectionIndex } from "@/components/house/section-index";
 import { PrintedJerseys } from "@/components/house/printed-jerseys";
 import { SiteHeader, SiteFooter } from "@/components/house/site-chrome";
-import { HOUSE_PRODUCTS, HOUSE_CATEGORIES, MADE_TO_ORDER, catalogueHref, type HouseProduct } from "@/lib/house-catalogue";
+import { COLLECTION_SECTIONS, HOUSE_PRODUCTS, MADE_TO_ORDER, catalogueHref, type HouseProduct } from "@/lib/house-catalogue";
 
 export const metadata: Metadata = {
   title: "The Collection",
   description: "Considered footwear, printed jerseys, trousers and clothing. Made to order.",
 };
-
-const sections = ["Denim", "Printed Jerseys", ...HOUSE_CATEGORIES.filter((category) => category !== "Denim")]
-  .map((label) => ({ id: label.toLowerCase().replace(/[^a-z]+/g, "-"), label }));
 
 function CatalogueCard({ product }: { product: HouseProduct }) {
   const denim = product.category === "Denim";
@@ -70,7 +67,7 @@ export default function CollectionPage() {
         <header className="flex items-baseline justify-between gap-4 border-b border-black/10 py-5">
           <h1 className="font-serif text-3xl md:text-4xl">The Collection</h1>
         </header>
-        {sections.map(({ id, label }) => (
+        {COLLECTION_SECTIONS.map(({ id, label }) => (
           <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-32 border-t border-black/10 py-6 focus:outline-none md:py-9">
             <h2 id={`${id}-title`} className="font-serif text-3xl md:text-4xl">{label}</h2>
             {id === "printed-jerseys" ? <PrintedJerseys /> : (
@@ -82,7 +79,7 @@ export default function CollectionPage() {
             )}
           </section>
         ))}
-        <CollectionIndex sections={sections} />
+        <SectionIndex sections={COLLECTION_SECTIONS} label="Collection categories" browseLabel="Browse collection" />
         <p className="mt-8 max-w-xl text-sm text-black/70">{MADE_TO_ORDER}</p>
         <section className="my-10 bg-[#1c1a17] p-10 text-[#f5f0e8] md:p-16">
           <p className="text-xs tracking-[.2em] uppercase">Private Wardrobe</p>

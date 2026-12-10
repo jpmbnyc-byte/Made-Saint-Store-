@@ -29,13 +29,12 @@ export const metadata: Metadata = {
 
 /**
  * Home sequence:
- * hero → arrival looks → Fort Greene film → categories → signature footwear → colour edit → pieces → make it your look → Private Wardrobe → archive chapters → The House → client services.
+ * Arrival looks and the Fort Greene film lead into Open Texture and the collection.
  */
 export default function Home() {
   return (
     <div className="bg-[#f7f7f5] text-[#1c1a17]">
       <Mast />
-      <HomeHero />
       <ArrivalSlideshow />
       <section aria-labelledby="fort-greene-film" className="mx-auto grid max-w-5xl items-center gap-5 px-5 py-10 sm:grid-cols-2 sm:gap-12 md:py-16">
         <video controls playsInline muted preload="none" width={1080} height={1620}
@@ -49,6 +48,7 @@ export default function Home() {
           <Link href="/collection/saint-fold-jacket" className="mt-5 inline-block border-b border-current pb-1 text-sm">Explore the jacket</Link>
         </div>
       </section>
+      <HomeHero />
       <CategoryBand />
       <SignatureFootwear />
       <ColourEdit />

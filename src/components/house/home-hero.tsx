@@ -35,14 +35,14 @@ export function HomeHero() {
           {polo ? <Link href={poloHref} aria-label={`${polo.name}, worn: view the piece`} className="absolute inset-0" /> : null}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1c1a17]/30 via-[#1c1a17]/5 to-transparent" aria-hidden />
           <div className="pointer-events-none absolute top-[12%] left-5 md:left-10 text-[#f5f0e8] [text-shadow:0_1px_12px_rgba(28,26,23,0.35)] lg:left-[8%]">
-            <h1
+            <h2
               id="home-hero-heading"
               className="font-serif text-[clamp(2.6rem,1.4rem+4vw,4.75rem)] leading-[1] tracking-[-0.01em]"
             >
               {first}
               <br />
               {rest.join(" ")}
-            </h1>
+            </h2>
             <span className="mt-6 block h-px w-10 bg-[#f5f0e8]/80" aria-hidden />
             <p className="mt-6 text-[10px] leading-[2.1] tracking-[0.26em] uppercase lg:text-[11px] lg:tracking-[0.34em]">
               {kicker.map((line, i) => (

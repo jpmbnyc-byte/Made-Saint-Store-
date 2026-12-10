@@ -7,48 +7,38 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 
 const looks = [
   {
-    name: "Open Texture",
-    description: "Navy Open Weave Polo and ivory trousers.",
-    alt: "The navy striped Open Weave Polo and ivory trousers in a warmly lit hotel doorway",
-    image: "/home/arrival/open-texture.webp",
-    href: "/collection/open-weave-polo",
-    action: "Explore the polo",
+    name: "Blazer and Tan Trousers",
+    description: "Dark blazer, espresso knit, tan pleats, and Santorini Navy sneakers.",
+    alt: "An athlete in a dark blazer and tan trousers steps out of a warmly lit hotel",
+    image: "/home/arrival/blazer-and-tan-trousers.webp",
   },
   {
-    name: "Blue Printed Jersey",
-    description: "The blue angel print with light-wash denim.",
-    alt: "The blue printed jersey and light-wash jeans outside a stone-and-brass hotel entrance",
-    image: "/home/arrival/blue-jersey.webp",
-    href: "/line/looks/blue-jersey-denim",
-    action: "Explore the look",
+    name: "Artwork Rugby",
+    description: "Forest and navy rugby stripes, light-wash denim, and Santorini Navy sneakers.",
+    alt: "An athlete in a striped artwork rugby and jeans walks past a brass hotel door",
+    image: "/home/arrival/artwork-rugby.webp",
   },
   {
-    name: "Saint Fold",
-    description: "The Ink Slate jacket and track pant.",
-    alt: "The Ink Slate Saint Fold track set in a hotel vestibule beside blue flowers",
-    image: "/home/arrival/saint-fold.webp",
-    href: "/collection/saint-fold-jacket?color=Ink%20Slate",
-    action: "Explore the jacket",
+    name: "Navy Piped Set",
+    description: "Navy track jacket and trousers with cream piping, worn with navy Runner 02s.",
+    alt: "An athlete in a cream-piped navy track set passes a road case by a hotel door",
+    image: "/home/arrival/navy-piped-set.webp",
   },
   {
-    name: "Olive Wool",
-    description: "An olive zip jacket and matching trouser.",
-    alt: "The olive wool jacket and trousers in a backstage passage lined with cobalt curtains",
-    image: "/home/arrival/olive-wool.webp",
-    href: "/line/looks/olive-wool",
-    action: "Explore the look",
+    name: "Ivory Saint Fold",
+    description: "Ivory Oxblood Saint Fold track set with cream runners.",
+    alt: "An athlete in the ivory color-block Saint Fold set walks past blue arena curtains",
+    image: "/home/arrival/ivory-saint-fold.webp",
   },
   {
-    name: "The Forerunner",
-    description: "The camel Forerunner jacket and trouser.",
-    alt: "The camel Forerunner set in a stadium tunnel with red tiles",
-    image: "/home/arrival/forerunner.webp",
-    href: "/collection/forerunner-jacket",
-    action: "Explore the set",
+    name: "Open Weave and Charcoal",
+    description: "Striped Open Weave Polo, charcoal cuffed trousers, and black-and-ivory Genesis runners.",
+    alt: "An athlete in the striped Open Weave Polo and charcoal trousers walks through a red arena corridor",
+    image: "/home/arrival/open-weave-and-charcoal.webp",
   },
 ] as const;
 
-const SLIDE_INTERVAL = 6500;
+const SLIDE_INTERVAL = 4500;
 const controlClass = "grid size-11 shrink-0 place-items-center rounded-full border border-[#f5f0e8]/35 transition-colors hover:border-[#f5f0e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f0e8]";
 
 export function ArrivalSlideshow() {
@@ -101,9 +91,9 @@ export function ArrivalSlideshow() {
         if (!event.currentTarget.contains(event.relatedTarget) && event.target.matches(":focus-visible")) setPlaying(false);
       }}
     >
-      <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="mx-auto max-w-[1600px]">
         <div
-          className="relative aspect-[4/5] overflow-hidden bg-[#2e2720] sm:aspect-[3/2]"
+          className="relative aspect-[3/2] max-h-[74svh] overflow-hidden bg-[#161513]"
           onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
           onPointerLeave={(event) => { if (event.pointerType === "mouse") setHovered(false); }}
         >
@@ -113,21 +103,30 @@ export function ArrivalSlideshow() {
               aria-hidden={index !== position}
               className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${index === position ? "opacity-100" : "opacity-0"}`}
             >
-              <Image src={item.image} alt={item.alt} fill sizes="(min-width: 1600px) 1067px, (min-width: 1024px) 67vw, 100vw" className="object-cover" />
+              <Image
+                src={item.image}
+                alt={item.alt}
+                fill
+                priority={position === 0}
+                sizes="min(100vw, 111svh, 1600px)"
+                className="object-contain"
+              />
             </div>
           ))}
         </div>
 
-        <div className="flex flex-col justify-between gap-5 px-5 py-6 md:px-10 md:py-8 lg:border-l lg:border-white/15 xl:px-12 xl:py-10">
-          <h2 id={headingId} className="text-[11px] font-medium tracking-[0.2em] text-[#f5f0e8]/75 uppercase">Arrival looks</h2>
-          <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
-            <h3 className="font-serif text-[clamp(2.25rem,4.4vw,4.75rem)] leading-[0.94] tracking-[-0.025em]">{look.name}</h3>
-            <p className="mt-3 text-sm text-[#f5f0e8]/80">{look.description}</p>
-            <Link href={look.href} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f0e8]">
-              {look.action}<ArrowUpRight className="size-4" aria-hidden="true" />
+        <div className="flex flex-col justify-between gap-5 px-5 py-6 md:flex-row md:items-end md:px-10 md:py-8 xl:px-12">
+          <div>
+            <h1 id={headingId} className="mb-3 text-[11px] font-medium tracking-[0.2em] text-[#f5f0e8]/75 uppercase">Arrival looks</h1>
+            <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
+              <h2 className="font-serif text-[clamp(2rem,4vw,3.75rem)] leading-none tracking-[-0.025em]">{look.name}</h2>
+              <p className="mt-3 text-sm text-[#f5f0e8]/80">{look.description}</p>
+            </div>
+            <Link href="/collection" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f0e8]">
+              Explore the collection<ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="flex flex-wrap items-center gap-2 border-t border-white/20 pt-4">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-white/20 pt-4 md:border-0 md:pt-0">
             <button type="button" className={controlClass} onClick={() => moveBy(-1)} aria-label="Previous look">
               <ArrowLeft className="size-4" aria-hidden="true" />
             </button>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ShopFooter } from "@/components/shop/chrome";
 import { Mast } from "@/components/house/mast";
 import { HomeHero } from "@/components/house/home-hero";
+import { ArrivalSlideshow } from "@/components/house/arrival-slideshow";
 import { SignatureFootwear } from "@/components/house/signature-footwear";
 import { CategoryBand, ColourEdit, MakeItYourLook, PiecesTogether } from "@/components/house/home-sections";
 import { WardrobeChapter } from "@/components/house/wardrobe-chapter";
@@ -28,13 +29,14 @@ export const metadata: Metadata = {
 
 /**
  * Home sequence:
- * hero → Fort Greene film → categories → signature footwear → colour edit → pieces → make it your look → Private Wardrobe → archive chapters → The House → client services.
+ * hero → arrival looks → Fort Greene film → categories → signature footwear → colour edit → pieces → make it your look → Private Wardrobe → archive chapters → The House → client services.
  */
 export default function Home() {
   return (
     <div className="bg-[#f7f7f5] text-[#1c1a17]">
       <Mast />
       <HomeHero />
+      <ArrivalSlideshow />
       <section aria-labelledby="fort-greene-film" className="mx-auto grid max-w-5xl items-center gap-5 px-5 py-10 sm:grid-cols-2 sm:gap-12 md:py-16">
         <video controls playsInline muted preload="none" width={1080} height={1620}
           poster="/campaign/fort-greene.webp" aria-label="The Saint Fold in Fort Greene, a silent ten-second film"

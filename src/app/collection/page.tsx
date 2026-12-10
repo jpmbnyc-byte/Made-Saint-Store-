@@ -71,7 +71,7 @@ export default function CollectionPage() {
           <h1 className="font-serif text-3xl md:text-4xl">The Collection</h1>
         </header>
         {sections.map(({ id, label }) => (
-          <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-32 border-t border-black/10 py-6 md:py-9">
+          <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-32 border-t border-black/10 py-6 focus:outline-none md:py-9">
             <h2 id={`${id}-title`} className="font-serif text-3xl md:text-4xl">{label}</h2>
             {id === "printed-jerseys" ? <PrintedJerseys /> : (
               <div className={id === "denim" ? "mt-4" : "mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>

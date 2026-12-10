@@ -7,44 +7,34 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 
 const looks = [
   {
-    name: "Open Texture",
-    description: "Navy Open Weave Polo and ivory trousers.",
-    alt: "The navy striped Open Weave Polo and ivory trousers in a warmly lit hotel doorway",
-    image: "/home/arrival/open-texture.webp",
-    href: "/collection/open-weave-polo",
-    action: "Explore the polo",
+    name: "Charcoal Knit",
+    description: "An open-weave knit with wide midnight trousers.",
+    alt: "A charcoal striped knit and wide dark trousers in a warmly lit hotel doorway",
+    image: "/home/arrival/nocturne-knit.webp",
   },
   {
-    name: "Blue Printed Jersey",
-    description: "The blue angel print with light-wash denim.",
-    alt: "The blue printed jersey and light-wash jeans outside a stone-and-brass hotel entrance",
-    image: "/home/arrival/blue-jersey.webp",
-    href: "/line/looks/blue-jersey-denim",
-    action: "Explore the look",
+    name: "Cobalt Jersey",
+    description: "An angel-print jersey, an oxblood tie, and pale denim.",
+    alt: "A cobalt angel-print jersey and pale denim outside a stone-and-brass hotel entrance",
+    image: "/home/arrival/cobalt-jersey.webp",
   },
   {
-    name: "Saint Fold",
-    description: "The Ink Slate jacket and track pant.",
-    alt: "The Ink Slate Saint Fold track set in a hotel vestibule beside blue flowers",
-    image: "/home/arrival/saint-fold.webp",
-    href: "/collection/saint-fold-jacket?color=Ink%20Slate",
-    action: "Explore the jacket",
+    name: "Slate Layers",
+    description: "A wave-panel jacket, tailored track trousers, and a suede duffel.",
+    alt: "A dark wave-panel jacket and brown suede duffel in a hotel vestibule beside blue flowers",
+    image: "/home/arrival/slate-in-transit.webp",
   },
   {
-    name: "Olive Wool",
-    description: "An olive zip jacket and matching trouser.",
-    alt: "The olive wool jacket and trousers in a backstage passage lined with cobalt curtains",
-    image: "/home/arrival/olive-wool.webp",
-    href: "/line/looks/olive-wool",
-    action: "Explore the look",
+    name: "Stone and Oxblood",
+    description: "A stone mock neck, pleated olive trousers, and oxblood runners.",
+    alt: "A stone knit, olive trousers, and oxblood runners in a cobalt-curtained passage",
+    image: "/home/arrival/stone-and-oxblood.webp",
   },
   {
-    name: "The Forerunner",
-    description: "The camel Forerunner jacket and trouser.",
-    alt: "The camel Forerunner set in a stadium tunnel with red tiles",
-    image: "/home/arrival/forerunner.webp",
-    href: "/collection/forerunner-jacket",
-    action: "Explore the set",
+    name: "Cacao Tailoring",
+    description: "A cacao suede blouson with chocolate double-pleat trousers.",
+    alt: "A cacao suede blouson and chocolate trousers in a stadium tunnel with red tiles",
+    image: "/home/arrival/cacao-tailoring.webp",
   },
 ] as const;
 
@@ -120,11 +110,13 @@ export function ArrivalSlideshow() {
 
         <div className="flex flex-col justify-between gap-5 px-5 py-6 md:px-10 md:py-8 lg:border-l lg:border-white/15 xl:px-12 xl:py-10">
           <h2 id={headingId} className="text-[11px] font-medium tracking-[0.2em] text-[#f5f0e8]/75 uppercase">Arrival looks</h2>
-          <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
-            <h3 className="font-serif text-[clamp(2.25rem,4.4vw,4.75rem)] leading-[0.94] tracking-[-0.025em]">{look.name}</h3>
-            <p className="mt-3 text-sm text-[#f5f0e8]/80">{look.description}</p>
-            <Link href={look.href} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f0e8]">
-              {look.action}<ArrowUpRight className="size-4" aria-hidden="true" />
+          <div>
+            <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
+              <h3 className="font-serif text-[clamp(2.25rem,4.4vw,4.75rem)] leading-[0.94] tracking-[-0.025em]">{look.name}</h3>
+              <p className="mt-3 text-sm text-[#f5f0e8]/80">{look.description}</p>
+            </div>
+            <Link href="/collection" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f0e8]">
+              Explore the collection<ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-white/20 pt-4">

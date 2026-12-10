@@ -1,15 +1,51 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowDown, ChevronUp, List } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronUp, List } from "lucide-react";
 
 type Section = { id: string; label: string };
 
 export function CollectionIndex({ sections }: { sections: readonly Section[] }) {
   const [open, setOpen] = useState(false);
+  const [activeId, setActiveId] = useState(sections[0]?.id);
   const panelId = useId();
   const index = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const activeSection = sections.find(({ id }) => id === activeId) ?? sections[0];
+
+  useEffect(() => {
+    const targets = sections.flatMap(({ id }) => {
+      const element = document.getElementById(id);
+      return element ? [{ id, element }] : [];
+    }).reverse();
+    const firstTarget = targets[targets.length - 1];
+    if (!firstTarget) return;
+
+    let frame = 0;
+    const updateSection = () => {
+      frame = 0;
+      const anchorOffset = parseFloat(getComputedStyle(firstTarget.element).scrollMarginTop);
+      const readingLine = Math.max(anchorOffset + 2, window.innerHeight / 3);
+      const activeTarget = targets.find(({ element }) => element.getBoundingClientRect().top <= readingLine);
+      setActiveId((activeTarget ?? firstTarget).id);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(updateSection);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+    window.addEventListener("pageshow", scheduleUpdate);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("hashchange", scheduleUpdate);
+      window.removeEventListener("pageshow", scheduleUpdate);
+    };
+  }, [sections]);
 
   useEffect(() => {
     if (!open) return;
@@ -31,6 +67,8 @@ export function CollectionIndex({ sections }: { sections: readonly Section[] }) 
       document.removeEventListener("keydown", dismissOnEscape);
     };
   }, [open]);
+
+  if (!activeSection) return null;
 
   return (
     <nav
@@ -64,7 +102,8 @@ export function CollectionIndex({ sections }: { sections: readonly Section[] }) 
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className="flex min-h-11 items-center justify-between gap-1 border-b border-[#1c1a17]/10 px-2 py-2 text-xs leading-snug hover:text-[#B03236] focus-visible:outline-2 focus-visible:outline-[#B03236] sm:px-3 sm:text-sm"
+                  aria-current={id === activeSection.id ? "location" : undefined}
+                  className="flex min-h-11 items-center justify-between gap-1 border-b border-[#1c1a17]/10 px-2 py-2 text-xs leading-snug hover:text-[#B03236] focus-visible:outline-2 focus-visible:outline-[#B03236] aria-[current=location]:font-semibold aria-[current=location]:text-[#B03236] sm:px-3 sm:text-sm"
                   onClick={() => setOpen(false)}
                 >
                   {label}
@@ -75,12 +114,13 @@ export function CollectionIndex({ sections }: { sections: readonly Section[] }) 
           </ul>
         </div>
         <a
-          href="#printed-jerseys"
-          className="flex min-h-11 items-center justify-center gap-1.5 rounded-sm bg-[#f5f0e8] px-1.5 text-[11px] font-medium hover:bg-white focus-visible:outline-2 focus-visible:outline-[#B03236] sm:gap-2 sm:text-xs"
+          href={`#${activeSection.id}`}
+          aria-label={`Jump to the start of ${activeSection.label}`}
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-sm bg-[#f5f0e8] px-1.5 text-center text-[11px] font-medium hover:bg-white focus-visible:outline-2 focus-visible:outline-[#B03236] sm:gap-2 sm:text-xs"
           onClick={() => setOpen(false)}
         >
-          Printed Jerseys
-          <ArrowDown className="size-3.5 shrink-0 text-[#B03236]" aria-hidden="true" />
+          {activeSection.label}
+          <ArrowUp className="size-3.5 shrink-0 text-[#B03236]" aria-hidden="true" />
         </a>
       </div>
     </nav>

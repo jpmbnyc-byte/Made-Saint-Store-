@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
+import { SectionIndex } from "@/components/house/section-index";
 import { WARDROBE_LOOKS, lookHref, lookNumber, lookRequestHref, piecesForLook } from "@/lib/pieces";
 
 export const metadata: Metadata = {
   title: "The Looks",
   description: `${WARDROBE_LOOKS.length} complete MADE SAiNT looks, photographed as worn. Request a look as shown, or make it your own through Private Wardrobe.`,
 };
+
+const lookSections = WARDROBE_LOOKS.map(({ slug, title }) => ({ id: slug, label: title }));
 
 /** The Looks: one photograph per complete look, in sequence, each with its pieces and a request. */
 export default function TheLooksPage() {
@@ -25,13 +28,6 @@ export default function TheLooksPage() {
         <Link href="/look" className="ms-cta mt-8 bg-[#a3262b] text-[#f5f0e8] transition-opacity hover:opacity-90">
           Make it your look <span aria-hidden className="ml-2">→</span>
         </Link>
-        <nav aria-label="Looks" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
-          {WARDROBE_LOOKS.map((look) => (
-            <a key={look.slug} href={`#${look.slug}`} className="border-b border-[#1c1a17]/25 pb-0.5 transition-colors hover:border-[#1c1a17]">
-              <span className="tabular-nums text-[#1c1a17]/45">{lookNumber(look)}</span> {look.title}
-            </a>
-          ))}
-        </nav>
       </header>
 
       <section className="mx-auto max-w-[1200px] px-5 pb-12 md:px-8">
@@ -52,7 +48,7 @@ export default function TheLooksPage() {
           const pieces = piecesForLook(look);
           const flip = index % 2 === 1;
           return (
-            <li key={look.slug} id={look.slug} className="scroll-mt-24 border-b border-[#1c1a17]/10">
+            <li key={look.slug} id={look.slug} tabIndex={-1} className="scroll-mt-32 border-b border-[#1c1a17]/10 focus:outline-none">
               <article
                 aria-labelledby={`${look.slug}-title`}
                 className="mx-auto grid max-w-[1200px] items-center gap-8 px-5 py-12 md:grid-cols-2 md:gap-14 md:px-8 md:py-16"
@@ -108,6 +104,7 @@ export default function TheLooksPage() {
           );
         })}
       </ol>
+      <SectionIndex sections={lookSections} label="Look index" browseLabel="Browse looks" />
 
       <section className="mx-auto max-w-[1200px] px-5 py-14 md:px-8 md:py-20">
         <div className="grid gap-10 md:grid-cols-2">

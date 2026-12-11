@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { addPiece, addToBag, decideBag, hasPiece } from "@/lib/closet";
+import { listPriceFor } from "@/lib/pricing";
 import { useBag, useCloset } from "@/components/line/store";
-import { listPriceFor, formatUsd } from "@/lib/pricing";
 
 const GARMENT_SIZES = ["", "S", "M", "L", "XL"];
 /** Bag sizes until measured dimensions are published. */
@@ -42,9 +42,6 @@ export function ProductActions({
 
   return (
     <div className="mt-8 space-y-4">
-      {price != null ? (
-        <p className="font-serif text-[1.75rem] tabular-nums tracking-[-0.02em]">{formatUsd(price)}</p>
-      ) : null}
       <label className="block text-[11px] tracking-[0.14em] uppercase">
         {bagCategory ? "Bag size" : "Size preference"}
         <select
@@ -80,8 +77,13 @@ export function ProductActions({
             setNote(`${name} is in My Closet.`);
           }}
         >
-          {saved ? "In Closet" : "Add to Closet"}
+          {saved ? "Saved to My Closet" : "Save to My Closet"}
         </button>
+        {saved && (
+          <Link href="/closet" className="inline-flex min-h-12 items-center px-2 text-sm underline underline-offset-4">
+            View My Closet
+          </Link>
+        )}
         {price != null ? (
           <button
             type="button"

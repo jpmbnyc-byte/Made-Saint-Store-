@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageIntro } from "@/components/house/page-intro";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionIndex } from "@/components/house/section-index";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   description: "Considered footwear, printed jerseys, trousers and clothing. Made to order.",
 };
 
-function CatalogueCard({ product }: { product: HouseProduct }) {
+function CatalogueCard({ product, priority = false }: { product: HouseProduct; priority?: boolean }) {
   const denim = product.category === "Denim";
   const footwear = product.category === "Footwear";
   const href = catalogueHref(product.id);
@@ -29,7 +30,8 @@ function CatalogueCard({ product }: { product: HouseProduct }) {
             src={product.image}
             alt={`${product.name} — design reference`}
             fill
-            sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw"
+            priority={priority}
+            sizes={denim ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
             className={footwear ? "object-cover" : "object-contain"}
           />
         ) : (
@@ -63,29 +65,33 @@ export default function CollectionPage() {
   return (
     <div className="min-h-screen overflow-x-clip bg-[#f5f0e8] text-[#1c1a17]">
       <SiteHeader active="collection" />
-      <main className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <header className="flex items-baseline justify-between gap-4 border-b border-black/10 py-5">
-          <h1 className="font-serif text-3xl md:text-4xl">The Collection</h1>
-        </header>
-        {COLLECTION_SECTIONS.map(({ id, label }) => (
-          <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-32 border-t border-black/10 py-6 focus:outline-none md:py-9">
-            <h2 id={`${id}-title`} className="font-serif text-3xl md:text-4xl">{label}</h2>
-            {id === "printed-jerseys" ? <PrintedJerseys /> : (
-              <div className={id === "denim" ? "mt-4" : "mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
-                {HOUSE_PRODUCTS.filter((product) => product.category === label).map((product) => (
-                  <CatalogueCard key={product.id} product={product} />
-                ))}
-              </div>
-            )}
+      <main>
+        <PageIntro
+          title="The Collection"
+          description="Denim, knitwear, tailoring and footwear, made to order."
+          links={[{ href: "/pieces", label: "See the pieces worn" }, { href: "/wardrobe", label: "Explore Private Wardrobe" }]}
+        />
+        <div className="mx-auto max-w-[1200px] px-5 md:px-8">
+          {COLLECTION_SECTIONS.map(({ id, label }) => (
+            <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-32 border-t border-black/10 py-6 focus:outline-none md:py-9">
+              <h2 id={`${id}-title`} className="font-serif text-3xl md:text-4xl">{label}</h2>
+              {id === "printed-jerseys" ? <PrintedJerseys /> : (
+                <div className={id === "denim" ? "mt-4" : "mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
+                  {HOUSE_PRODUCTS.filter((product) => product.category === label).map((product, index) => (
+                    <CatalogueCard key={product.id} product={product} priority={id === "denim" && index === 0} />
+                  ))}
+                </div>
+              )}
+            </section>
+          ))}
+          <SectionIndex sections={COLLECTION_SECTIONS} label="Collection categories" browseLabel="Browse collection" />
+          <p className="mt-8 max-w-xl text-sm text-black/70">{MADE_TO_ORDER}</p>
+          <section className="my-10 bg-[#1c1a17] p-10 text-[#f5f0e8] md:p-16">
+            <p className="text-xs tracking-[.2em] uppercase">Private Wardrobe</p>
+            <h2 className="mt-4 font-serif text-5xl">A wardrobe for the way you live.</h2>
+            <Link href="/wardrobe" className="mt-6 inline-block border-b pb-1">Explore Private Wardrobe</Link>
           </section>
-        ))}
-        <SectionIndex sections={COLLECTION_SECTIONS} label="Collection categories" browseLabel="Browse collection" />
-        <p className="mt-8 max-w-xl text-sm text-black/70">{MADE_TO_ORDER}</p>
-        <section className="my-10 bg-[#1c1a17] p-10 text-[#f5f0e8] md:p-16">
-          <p className="text-xs tracking-[.2em] uppercase">Private Wardrobe</p>
-          <h2 className="mt-4 font-serif text-5xl">A wardrobe for the way you live.</h2>
-          <Link href="/wardrobe" className="mt-6 inline-block border-b pb-1">Explore Private Wardrobe</Link>
-        </section>
+        </div>
       </main>
       <SiteFooter />
     </div>

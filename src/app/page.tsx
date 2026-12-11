@@ -28,19 +28,21 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="bg-[#f7f7f5] text-[#1c1a17]">
+    <div className="bg-[#f5f0e8] text-[#1c1a17]">
       <Mast />
-      <ArrivalSlideshow />
-      <HomeHero />
-      <CategoryBand />
-      <SignatureFootwear />
-      <ColourEdit />
-      <PiecesTogether />
-      <MakeItYourLook />
-      <WardrobeChapter />
-      <HomeArchive />
-      <TheHouse />
-      <ClientServices />
+      <main>
+        <ArrivalSlideshow />
+        <HomeHero />
+        <CategoryBand />
+        <SignatureFootwear />
+        <ColourEdit />
+        <PiecesTogether />
+        <MakeItYourLook />
+        <WardrobeChapter />
+        <HomeArchive />
+        <TheHouse />
+        <ClientServices />
+      </main>
       <ShopFooter />
     </div>
   );

@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { enquireCapsuleHref, type Capsule, type CapsuleSide, capsuleOutfit } from "@/lib/capsules";
 import { ZoomGallery, type GalleryImage } from "@/components/shop/zoom-gallery";
+import { useCloset } from "@/components/line/store";
+import { saveLook } from "@/lib/closet";
 import { copy } from "@/lib/copy";
 
 /**
@@ -22,11 +24,14 @@ export function CapsuleDetail({
   footwear: { label: string; href: string } | null;
 }) {
   const [side, setSide] = useState<CapsuleSide>("men");
+  const closet = useCloset();
+  const lookId = `capsule-${capsule.slug}`;
+  const saved = closet.data.groups.some((group) => group.lookId === lookId);
   const wardrobe = copy.wardrobe;
   const label = "text-[11px] tracking-[0.14em] text-[#1c1a17]/45 uppercase";
 
   return (
-    <article className="bg-[#f7f7f5] text-[#1c1a17]">
+    <article className="bg-[#f5f0e8] text-[#1c1a17]">
       <div className="mx-auto max-w-[1440px] px-5 pt-8 pb-20 md:px-10 md:pt-12 md:pb-28">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs">
           <Link href="/wardrobe" className="underline underline-offset-4">
@@ -93,9 +98,15 @@ export function CapsuleDetail({
               Made to order. Fit, materials, price and delivery are confirmed in your proposal.
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[14px]">
-              <Link href={`/closet?saveLook=${encodeURIComponent(capsule.slug)}`} className="border-b border-[#1c1a17]/35 pb-0.5">
-                {wardrobe.saveLookAction}
-              </Link>
+              <button type="button" aria-pressed={saved} onClick={() => {
+                if (!saved) closet.commit(saveLook(closet.data, { slug: lookId, title: capsule.title, pieces: [] }, new Date().toISOString()));
+              }} className="min-h-11 underline underline-offset-4">
+                {saved ? "Saved to My Closet" : "Save look to My Closet"}
+              </button>
+              {saved && !closet.warning && (
+                <Link href="/closet#saved-looks" className="inline-flex min-h-11 items-center underline underline-offset-4">View My Closet</Link>
+              )}
+              {closet.warning && <p role="status" className="w-full text-sm">{closet.warning}</p>}
               {footwear ? (
                 <Link href={footwear.href} className="border-b border-[#1c1a17]/35 pb-0.5">
                   {footwear.label}

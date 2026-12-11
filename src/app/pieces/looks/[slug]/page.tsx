@@ -30,6 +30,8 @@ export default async function LookPage({ params }: Props) {
   const look = lookBySlug((await params).slug);
   if (!look) notFound();
 
+  const images = [{ src: look.image, alt: look.alt, label: look.title, aspect: "3 / 4" }];
+  if (look.detail) images.push(look.detail);
   const pieces = piecesForLook(look);
   const index = WARDROBE_LOOKS.indexOf(look);
   const prev = WARDROBE_LOOKS[(index - 1 + WARDROBE_LOOKS.length) % WARDROBE_LOOKS.length];
@@ -48,7 +50,7 @@ export default async function LookPage({ params }: Props) {
         </nav>
 
         <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-          <ZoomGallery images={[{ src: look.image, alt: look.alt, label: look.title }]} productName={look.title} aspect="3 / 4" fit="cover" background="#ebe6dc" />
+          <ZoomGallery images={images} productName={look.title} aspect="3 / 4" fit="cover" background="#ebe6dc" />
 
           <section className="lg:sticky lg:top-24 lg:self-start">
             <p className="text-[11px] tracking-[0.2em] text-[#1c1a17]/50 uppercase tabular-nums">Look {lookNumber(look)}</p>

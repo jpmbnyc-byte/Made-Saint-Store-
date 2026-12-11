@@ -187,6 +187,13 @@ export const FRAMES: Frame[] = [
   { n: 73, alt: "Arrival Silk-Cashmere Zip Jacket in midnight pinstripe, front, with the tonal monogram", refs: ["N005"] },
   { n: 74, alt: "Crushed Nylon Tailored Trouser in mauve, the leg and hem", refs: ["N003"] },
   { n: 75, alt: "Grouped-Stripe Zip Jacket, front", refs: ["R031"] },
+  { n: 76, alt: "Blue Madonna, Child and Saint Anne rugby with a white collar", refs: ["R001"] },
+  { n: 77, alt: "Saint John on a blue and ivory striped rugby with a white collar", refs: ["R002"] },
+  { n: 78, alt: "Saint George on horseback on a black and grey striped rugby", refs: ["R003"] },
+  { n: 79, alt: "Saint Catherine on a forest and navy striped rugby", refs: ["R004"] },
+  { n: 80, alt: "Black Saint Gabriel hooded puffer with a triangular chest patch, front", refs: ["R021"] },
+  { n: 81, alt: "Saint Gabriel artwork and MADE SAINT lettering on the back of the black puffer", refs: ["R021"] },
+  { n: 82, alt: "The black Saint Gabriel puffer worn from behind", refs: ["R021"] },
 ];
 
 export const frameSrc = (n: number) => `/line/f${String(n).padStart(2, "0")}.webp`;

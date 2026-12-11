@@ -5,6 +5,17 @@
 
 export type CapsuleSide = "men" | "women";
 
+type CapsuleProduct = { id: string; color: string; side?: CapsuleSide };
+
+export const CAPSULE_PRODUCTS: Readonly<Partial<Record<string, readonly CapsuleProduct[]>>> = {
+  "downtown-denim": [
+    { id: "gabriel-denim", color: "Washed Indigo" },
+    { id: "fine-gauge-roll-neck", color: "Butter" },
+    { id: "made-saint-jeans", color: "Light Blue", side: "men" },
+    { id: "made-saint-jeans", color: "Washed Black", side: "women" },
+  ],
+};
+
 export type CapsuleSwatch = {
   name: string;
   /** Display hex for the named palette chip only — not a product claim. */

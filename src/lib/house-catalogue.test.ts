@@ -157,3 +157,22 @@ test("Looks 08 through 15 have studio views and estimates for both garments", ()
     assert.notEqual(estimatedApparelTotal(pieces), null, look.slug);
   }
 });
+
+test("Downtown Denim products have a front and back in the linked colour", async () => {
+  const { CAPSULE_PRODUCTS } = await import("./capsules");
+  const products = CAPSULE_PRODUCTS["downtown-denim"];
+  assert.equal(products?.length, 4);
+  for (const { id, color } of products ?? []) {
+    const product = HOUSE_PRODUCTS.find((item) => item.id === id);
+    assert.ok(product?.colors.includes(color), `${id}: ${color}`);
+    assert.ok(product);
+    const views = framesForColor(product, color);
+    assert.deepEqual(views.slice(0, 2).map(({ label, color }) => ({ label, color })), [
+      { label: "Front", color },
+      { label: "Back", color },
+    ]);
+  }
+  const jacket = HOUSE_PRODUCTS.find((product) => product.id === "gabriel-denim");
+  assert.equal(jacket?.image, "/house-products/source-views/gabriel-denim-front.webp");
+  assert.ok(!exists("/house-products/gabriel-denim-back.webp"));
+});

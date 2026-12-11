@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { enquireCapsuleHref, type Capsule, type CapsuleSide, capsuleOutfit } from "@/lib/capsules";
 import { ZoomGallery, type GalleryImage } from "@/components/shop/zoom-gallery";
@@ -18,12 +19,20 @@ export function CapsuleDetail({
   pieceNotes,
   footwear,
   setLink,
+  products,
 }: {
   capsule: Capsule;
   images: GalleryImage[];
   pieceNotes: string[];
   footwear: { label: string; href: string } | null;
   setLink?: { href: string; side: CapsuleSide; label: string };
+  products: readonly {
+    name: string;
+    color: string;
+    side?: CapsuleSide;
+    href: string;
+    images: readonly { src: string; label: string }[];
+  }[];
 }) {
   const [side, setSide] = useState<CapsuleSide>("men");
   const closet = useCloset();
@@ -81,6 +90,36 @@ export function CapsuleDetail({
               <Link href={setLink.href} className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4">
                 {setLink.label}
               </Link>
+            )}
+
+            {products.length > 0 && (
+              <section className="mt-8" aria-label="Collection pieces">
+                <h2 className={label}>Collection pieces</h2>
+                <ul className="mt-3 divide-y divide-[#1c1a17]/10 border-y border-[#1c1a17]/10">
+                  {products.filter((product) => !product.side || product.side === side).map((product) => (
+                    <li key={product.href} className="py-4">
+                      <Link href={product.href} className="flex flex-wrap items-center gap-4">
+                        <span className="flex gap-2">
+                          {product.images.map((image) => (
+                            <Image
+                              key={image.src}
+                              src={image.src}
+                              alt={`${product.name} in ${product.color}, ${image.label.toLowerCase()} view`}
+                              width={72}
+                              height={90}
+                              className="h-[90px] w-[72px] bg-[#f7f7f5] object-contain"
+                            />
+                          ))}
+                        </span>
+                        <span>
+                          <span className="block text-sm underline underline-offset-4">{product.name}</span>
+                          <span className="mt-1 block text-xs text-[#1c1a17]/65">{product.color}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
 
             {pieceNotes.length > 0 ? (

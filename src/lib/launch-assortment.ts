@@ -60,10 +60,12 @@ const assortment = [
     product: {
       id: "fine-gauge-roll-neck", name: "Fine-Gauge Roll Neck", category: "Knitwear",
       colors: ["Graphite", "Butter"], status: "enquiry",
-      image: "/house-products/source-views/smooth-butter.webp",
+      image: "/house-products/source-views/roll-neck-butter-front.webp",
       description: "A fine roll neck that layers under the leisure jacket, in Graphite or Butter.",
       gallery: [
         { src: `${TONAL_LAUNCH_ASSETS}graphite-roll-neck-crushed-nylon.webp`, label: "Styling visualization", color: "Graphite", aspect: "4 / 5" },
+        { src: "/house-products/source-views/roll-neck-butter-front.webp", label: "Front", color: "Butter", aspect: "4 / 5" },
+        { src: "/house-products/source-views/roll-neck-butter-back.webp", label: "Back", color: "Butter", aspect: "4 / 5" },
         { src: "/house-products/source-views/smooth-butter.webp", label: "Front, back and collar detail", color: "Butter", aspect: "4 / 5" },
       ],
       details: [
@@ -94,11 +96,11 @@ const assortment = [
     baseRetailUsd: 425, unitShare: 6,
     product: {
       id: "gabriel-denim", name: "St Gabriel Zip Denim Jacket", category: "Outerwear",
-      colors: ["Washed Indigo"], status: "enquiry", image: "/house-products/gabriel-denim-back.webp",
+      colors: ["Washed Indigo"], status: "enquiry", image: "/house-products/source-views/gabriel-denim-front.webp",
       description: "A limited washed-indigo zip jacket with St Gabriel artwork across the back and tonal detail at the chest.",
       gallery: [
-        { src: "/house-products/gabriel-denim-back.webp", label: "St Gabriel back artwork", color: "Washed Indigo", aspect: "4 / 5" },
-        { src: "/house-products/source-views/gabriel-denim-front.webp", label: "Front with tonal chest print", color: "Washed Indigo", aspect: "1 / 1" },
+        { src: "/house-products/source-views/gabriel-denim-front.webp", label: "Front", color: "Washed Indigo", aspect: "1 / 1" },
+        { src: `${TONAL_LAUNCH_ASSETS}st-gabriel-back-art-reference.webp`, label: "Back", color: "Washed Indigo", aspect: "645 / 605" },
         { src: `${TONAL_LAUNCH_ASSETS}st-gabriel-denim-on-model.webp`, label: "Styling visualization", color: "Washed Indigo", aspect: "4 / 5" },
       ],
       details: [

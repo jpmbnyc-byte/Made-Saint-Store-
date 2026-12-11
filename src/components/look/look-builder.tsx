@@ -324,7 +324,7 @@ export function LookBuilder() {
             const img = imageFor(product, color);
             return (
               <li key={product.id} className="grid grid-cols-[7.5rem_1fr] gap-4">
-                <Link href={catalogueHref(product.id)} className="relative block aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
+                <Link href={`${catalogueHref(product.id)}?${new URLSearchParams({ color })}`} className="relative block aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
                   {img ? <Image src={img} alt={`${product.name} in ${color}`} fill sizes="120px" className="object-contain p-2" /> : null}
                 </Link>
                 <div className="flex flex-col">
@@ -350,11 +350,15 @@ export function LookBuilder() {
       </section>
 
       {/* Another way to wear it */}
-      <section data-reveal className="ms-reveal relative mt-20 overflow-hidden bg-[#e2d9cb]" aria-labelledby="another-heading">
+      <section data-reveal className="ms-reveal mt-20 bg-[#e2d9cb]" aria-labelledby="another-heading">
+        <h2 id="another-heading" className="px-5 py-8 text-center font-serif text-[clamp(2.2rem,1.6rem+3vw,4.25rem)] leading-none tracking-[-0.03em] md:py-12">
+          Another way to wear it.
+          <span className="mx-auto mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
+        </h2>
         <div className="grid md:grid-cols-2">
           {others.map((o) => (
             <figure key={o.slug} className="relative aspect-[4/5] overflow-hidden md:aspect-[5/6]">
-              <Image src={o.image} alt={o.alt} fill sizes="50vw" className="object-cover object-top transition-transform duration-[1200ms] hover:scale-[1.03]" />
+              <Image src={o.image} alt={o.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top transition-transform duration-[1200ms] hover:scale-[1.03]" />
               <div className="absolute inset-x-0 bottom-8 flex justify-center gap-3">
                 <button type="button" onClick={() => { update(() => startLook(o.slug)); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="inline-flex h-11 items-center gap-2 bg-[#a3262b] px-5 text-[14px] text-[#f5f0e8] hover:opacity-90">
                   Start from this look <span aria-hidden>→</span>
@@ -365,14 +369,6 @@ export function LookBuilder() {
               </div>
             </figure>
           ))}
-        </div>
-        <div className="pointer-events-none absolute inset-0 flex items-start justify-center pt-[12%]">
-          <h2 id="another-heading" className="bg-[#f3ede4]/80 px-6 py-4 text-center font-serif text-[clamp(2.2rem,1.6rem+3vw,4.25rem)] leading-[1] tracking-[-0.03em] backdrop-blur-sm">
-            Another way
-            <br />
-            to wear it.
-            <span className="mx-auto mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
-          </h2>
         </div>
       </section>
 

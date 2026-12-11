@@ -28,13 +28,16 @@ export function OutfitBoard({
   const second = by.layer ? by.knit : undefined;
   const rendered = pieces.filter((p) => isRendered(p.product, p.color));
   const layerImage = by.layer ? imageFor(by.layer.product, by.layer.color) : undefined;
-  const sharedSet = layerImage && by.trouser && by.layer?.product.pairWith === by.trouser.product.id
+  const sharedSet = layerImage && by.trouser && by.layer?.color === by.trouser.color
+    && by.layer.product.pairWith === by.trouser.product.id
     && layerImage === imageFor(by.trouser.product, by.trouser.color) ? layerImage : undefined;
   const sharedAlt = sharedSet && by.layer && by.trouser
     ? `${by.layer.product.name} and ${by.trouser.product.name} in ${by.layer.color}, worn together` : "";
 
   // Positions as percentages of a 4:5 frame
-  const cells: { piece?: BoardPiece; box: [number, number, number, number]; z: number }[] = sharedSet ? [
+  const cells: { piece?: BoardPiece; box: [number, number, number, number]; z: number }[] = pieces.length === 1 ? [
+    { piece: pieces[0], box: [9, 8, 82, 84], z: 1 },
+  ] : sharedSet ? [
     { piece: by.knit, box: [67, 10, 29, 44], z: 1 },
     { piece: by.runner, box: [67, 59, 29, 27], z: 2 },
   ] : [
@@ -78,7 +81,7 @@ export function OutfitBoard({
                 src={src}
                 alt={`${piece.product.name} in ${piece.color}`}
                 fill
-                sizes={hero ? "(min-width: 1024px) 26vw, 60vw" : "(min-width: 1024px) 16vw, 40vw"}
+                sizes={pieces.length === 1 ? "(min-width: 1024px) 38vw, 82vw" : hero ? "(min-width: 1024px) 26vw, 60vw" : "(min-width: 1024px) 16vw, 40vw"}
                 className="motion-safe:animate-[msfade_600ms_ease] object-contain drop-shadow-[0_10px_14px_rgba(28,26,23,0.12)]"
               />
               {hero ? (

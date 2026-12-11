@@ -35,17 +35,18 @@ export default function Home() {
       <Mast />
       <main>
         <section aria-labelledby="signature-suit-heading" className="bg-[#e8d9c9]">
-          <div className="relative grid overflow-hidden lg:aspect-video lg:content-center">
+          <div className="relative grid overflow-hidden lg:aspect-video lg:content-center lg:bg-[#382820]">
             <picture className="block aspect-[4/5] lg:absolute lg:inset-0 lg:aspect-auto">
               <source media="(min-width: 1024px)" srcSet={tonalStudioPhoto("Carbon", "wide")} />
-              <img src={tonalStudioPhoto("Carbon")} alt="The Carbon Signature Leisure Suit with a notch-lapel jacket and pleated trouser, styled with taupe runners" width={752} height={940} fetchPriority="high" className="h-full w-full object-cover object-top" />
+              <img src={tonalStudioPhoto("Carbon", "mobile")} alt="The Carbon Signature Leisure Suit with a notch-lapel jacket and pleated trouser, styled with taupe runners in a warm brown studio" width={752} height={940} fetchPriority="high" className="h-full w-full object-cover object-top" />
             </picture>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-[#211610]/45 via-transparent to-transparent lg:block" />
             <div className="relative mx-auto w-full max-w-[1440px] px-5 py-8 md:px-10 lg:py-20">
               <div className="max-w-[25rem] lg:max-w-[38%]">
-                <p className="ms-kicker">The Tonal Collection</p>
-                <h1 id="signature-suit-heading" className="ms-display mt-3">The Signature Leisure Suit</h1>
-                <p className="ms-lede mt-4">A notch-lapel jacket and pleated trouser in Italian stretch cloth, in Carbon and Olive.</p>
-                <Link href={collectionSetHref("signature-leisure-suit", "Carbon")} className="ms-cta mt-6 bg-[#1c1a17] text-[#f5f0e8]">Explore the suit · {formatCollectionPrice(LAUNCH_SUIT_PRICE)}</Link>
+                <p className="ms-kicker lg:text-[#e7c8b0]">The Tonal Collection</p>
+                <h1 id="signature-suit-heading" className="ms-display mt-3 lg:text-[#f5f0e8]">The Signature Leisure Suit</h1>
+                <p className="ms-lede mt-4 lg:text-[#f5f0e8]/90">A notch-lapel jacket and pleated trouser in Italian stretch cloth, in Carbon and Olive.</p>
+                <Link href={collectionSetHref("signature-leisure-suit", "Carbon")} className="ms-cta mt-6 bg-[#1c1a17] text-[#f5f0e8] lg:bg-[#f5f0e8] lg:text-[#1c1a17]">Explore the suit · {formatCollectionPrice(LAUNCH_SUIT_PRICE)}</Link>
               </div>
             </div>
           </div>

@@ -161,7 +161,7 @@ test("Looks 08 through 15 have studio views and estimates for both garments", ()
 test("Downtown Denim products have a front and back in the linked colour", async () => {
   const { CAPSULE_PRODUCTS } = await import("./capsules");
   const products = CAPSULE_PRODUCTS["downtown-denim"];
-  assert.equal(products?.length, 4);
+  assert.equal(products?.length, 5);
   for (const { id, color } of products ?? []) {
     const product = HOUSE_PRODUCTS.find((item) => item.id === id);
     assert.ok(product?.colors.includes(color), `${id}: ${color}`);

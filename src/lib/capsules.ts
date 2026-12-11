@@ -10,6 +10,7 @@ type CapsuleProduct = { id: string; color: string; side?: CapsuleSide };
 export const CAPSULE_PRODUCTS: Readonly<Partial<Record<string, readonly CapsuleProduct[]>>> = {
   "downtown-denim": [
     { id: "gabriel-denim", color: "Washed Indigo" },
+    { id: "gabriel-denim", color: "Washed Black" },
     { id: "fine-gauge-roll-neck", color: "Butter" },
     { id: "made-saint-jeans", color: "Light Blue", side: "men" },
     { id: "made-saint-jeans", color: "Washed Black", side: "women" },

@@ -96,15 +96,17 @@ const assortment = [
     baseRetailUsd: 425, unitShare: 6,
     product: {
       id: "gabriel-denim", name: "St Gabriel Zip Denim Jacket", category: "Outerwear",
-      colors: ["Washed Indigo"], status: "enquiry", image: "/house-products/source-views/gabriel-denim-front.webp",
-      description: "A limited washed-indigo zip jacket with St Gabriel artwork across the back and tonal detail at the chest.",
+      colors: ["Washed Indigo", "Washed Black"], status: "enquiry", image: "/house-products/source-views/gabriel-denim-front.webp",
+      description: "A limited zip denim jacket in Washed Indigo or Washed Black with St Gabriel artwork across the back and tonal detail at the chest.",
       gallery: [
         { src: "/house-products/source-views/gabriel-denim-front.webp", label: "Front", color: "Washed Indigo", aspect: "1 / 1" },
         { src: `${TONAL_LAUNCH_ASSETS}st-gabriel-back-art-reference.webp`, label: "Back", color: "Washed Indigo", aspect: "645 / 605" },
         { src: `${TONAL_LAUNCH_ASSETS}st-gabriel-denim-on-model.webp`, label: "Styling visualization", color: "Washed Indigo", aspect: "4 / 5" },
+        { src: "/house-products/gabriel-denim/washed-black-front.webp", label: "Front", color: "Washed Black" },
+        { src: "/house-products/gabriel-denim/washed-black-back.webp", label: "Back", color: "Washed Black" },
       ],
       details: [
-        "Proposed 13 oz long-staple cotton denim with a controlled indigo wash",
+        "Proposed 13 oz long-staple cotton denim with a controlled wash",
         "Boxy zip construction with reinforced pockets, felled seams and a metal zip",
         "Distressed St Gabriel back artwork with dedicated wash and rub-fastness trials",
       ],

@@ -17,6 +17,7 @@ export const GARMENT_VIEWS: Readonly<Record<string, Readonly<Record<string, Garm
   "smooth-turtleneck": { "Light Grey": { src: "/house-products/garments/smooth-turtleneck--light-grey.webp" }, "Butter Yellow": { src: "/house-products/garments/smooth-turtleneck--butter-yellow.webp", rendered: true }, "Petrol Teal": { src: "/house-products/garments/smooth-turtleneck--petrol-teal.webp", rendered: true } },
   "cable-turtleneck": { "Black": { src: "/house-products/garments/cable-turtleneck--black.webp" }, "Muted Mauve": { src: "/house-products/garments/cable-turtleneck--muted-mauve.webp", rendered: true } },
   "textured-blouson": { "Dusty Rose": { src: "/house-products/garments/textured-blouson--dusty-rose.webp" }, "Black": { src: "/house-products/garments/textured-blouson--black.webp", rendered: true } },
+  "gabriel-denim": { "Washed Black": { src: "/house-products/gabriel-denim/washed-black-front.webp", rendered: true } },
   "oversized-jacket": {
     "Muted Mauve": { src: "/house-products/garments/oversized-jacket--muted-mauve.webp" },
     Black: { src: "/house-products/garments/oversized-jacket--black.webp", rendered: true },

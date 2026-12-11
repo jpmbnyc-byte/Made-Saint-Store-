@@ -36,7 +36,7 @@ function CatalogueCard({ product, heading: Heading = "h3" }: { product: HousePro
           />
         ) : (
           <div className="flex h-full items-center justify-center p-8 text-center">
-            <span className="font-serif text-3xl">{product.name}</span>
+            <span className="text-sm">{preview ? "In development" : product.name}</span>
           </div>
         )}
       </Link>
@@ -54,7 +54,7 @@ function CatalogueCard({ product, heading: Heading = "h3" }: { product: HousePro
           </div>
         ) : <p className="mt-2 text-sm text-black/60">{product.colors.join(" · ")}</p>}
         <Link className="mt-4 inline-block border-b border-black pb-1 text-sm" href={href}>
-          {product.status === "order" && footwear ? "Order this pair" : "Explore this piece"}
+          {product.status === "order" && footwear ? "Order this pair" : product.id === "sculpted-runner-black-bone" ? "Register interest" : "Explore this piece"}
         </Link>
       </div>
     </article>
@@ -118,9 +118,16 @@ export default function CollectionPage() {
           {COLLECTION_SECTIONS.map(({ id, label }) => (
             <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-32 border-t border-black/10 py-6 focus:outline-none md:py-9">
               <h3 id={`${id}-title`} className="font-serif text-3xl md:text-4xl">{label}</h3>
+              {LAUNCH_ASSORTMENT.slice(2).some(({ product }) => product.category === label) && (
+                <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
+                  {LAUNCH_ASSORTMENT.slice(2).filter(({ product }) => product.category === label).map(({ product }) => (
+                    <Link key={product.id} href={catalogueHref(product.id)} className="inline-flex min-h-11 items-center underline underline-offset-4">{product.name}</Link>
+                  ))}
+                </p>
+              )}
               {id === "printed-jerseys" ? <PrintedJerseys /> : (
                 <div className={id === "denim" ? "mt-4" : "mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
-                  {HOUSE_PRODUCTS.filter((product) => product.category === label).map((product) => (
+                  {HOUSE_PRODUCTS.filter((product) => product.category === label && !LAUNCH_ASSORTMENT.slice(2).some((entry) => entry.product.id === product.id)).map((product) => (
                     <CatalogueCard key={product.id} product={product} heading="h4" />
                   ))}
                 </div>

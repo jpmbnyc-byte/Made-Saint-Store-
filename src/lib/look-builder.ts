@@ -1,6 +1,6 @@
 import { HOUSE_PRODUCTS, houseProductById, type HouseProduct } from "@/lib/house-catalogue";
 import { PRODUCTS } from "@/lib/business";
-import { WARDROBE_LOOKS } from "@/lib/pieces";
+import { WARDROBE_LOOKS, piecesForLook } from "@/lib/pieces";
 import { garmentView } from "@/lib/garment-views";
 
 /**
@@ -10,23 +10,16 @@ import { garmentView } from "@/lib/garment-views";
 export type SlotId = "trouser" | "knit" | "runner" | "layer";
 
 export const SLOTS: readonly { id: SlotId; number: string; label: string; plural: string; options: readonly string[]; optional?: boolean }[] = [
-  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", "made-saint-jeans"] },
-  { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["smooth-turtleneck", "cable-turtleneck", "open-weave-polo"] },
+  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["tonal-leisure-trouser", "black-crushed-nylon-trouser", "forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", "made-saint-jeans"] },
+  { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["fine-gauge-roll-neck", "smooth-turtleneck", "cable-turtleneck", "open-weave-polo"] },
   { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather"] },
-  { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
+  { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["tonal-leisure-jacket", "gabriel-denim", "forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
 ];
 
-export type Choice = { id: string; color: string };
+export type Choice = { id: string; color: string; size?: string };
 export type LookState = { start: string; slots: Partial<Record<SlotId, Choice>> };
 
-export const DEFAULT_STATE: LookState = {
-  start: WARDROBE_LOOKS.find((l) => l.slug === "ivory-forest")?.slug ?? WARDROBE_LOOKS[0]!.slug,
-  slots: {
-    trouser: { id: "column-trouser", color: "Forest" },
-    knit: { id: "smooth-turtleneck", color: "Light Grey" },
-    runner: { id: "1101-runner", color: "Navy" },
-  },
-};
+export const DEFAULT_STATE: LookState = { start: "blank", slots: {} };
 
 /** 1101 colourways have their own photographs in the runner catalogue. */
 const RUNNER_1101: Record<string, string> = {
@@ -85,27 +78,58 @@ const valid = (slot: SlotId, c: Choice | undefined): c is Choice => {
 };
 
 /** URL form: ?look=<slug>&trouser=<id>~<colour>&knit=… (unknown or invalid values are dropped). */
+export function canonicalChoice(choice: Choice): Choice {
+  return choice.id === "smooth-turtleneck" && choice.color === "Butter Yellow"
+    ? { ...choice, id: "fine-gauge-roll-neck", color: "Butter" }
+    : choice;
+}
+
+export function startLook(slug: string): LookState {
+  const look = WARDROBE_LOOKS.find((entry) => entry.slug === slug);
+  const slots: LookState["slots"] = {};
+  if (look) {
+    for (const piece of piecesForLook(look)) {
+      const id = piece.href?.split("/").pop();
+      const slot = id ? slotOf(id) : undefined;
+      if (!id || !slot) continue;
+      const choice = { id, color: piece.color };
+      if (valid(slot, choice)) slots[slot] = choice;
+    }
+    const runner = Object.entries(RUNNER_1101).find(([, id]) => id === look.runnerId);
+    if (runner) slots.runner = { id: "1101-runner", color: runner[0] };
+    if (look.slug === "forerunner-set" || look.slug === "forerunner-camel-black") {
+      slots.runner = { id: "saint-fold-sneaker", color: "Espresso" };
+    }
+  }
+  return { start: look?.slug ?? "blank", slots };
+}
+
 export function encodeState(state: LookState): string {
   const params = new URLSearchParams({ look: state.start });
   for (const slot of SLOTS) {
     const c = state.slots[slot.id];
-    if (valid(slot.id, c)) params.set(slot.id, `${c.id}~${c.color}`);
+    if (valid(slot.id, c)) {
+      params.set(slot.id, `${c.id}~${c.color}`);
+      if (c.size) params.set(`${slot.id}-size`, c.size);
+    }
   }
+  if (state.start !== "blank" && !SLOTS.some((slot) => params.has(slot.id))) params.set("empty", "1");
   return params.toString();
 }
 
 export function decodeState(query: string | URLSearchParams): LookState {
   const params = typeof query === "string" ? new URLSearchParams(query) : query;
   const look = params.get("look");
-  const start = WARDROBE_LOOKS.some((l) => l.slug === look) ? look! : DEFAULT_STATE.start;
+  const start = look === "blank" ? "blank" : WARDROBE_LOOKS.some((l) => l.slug === look) ? look! : DEFAULT_STATE.start;
   const hasAny = SLOTS.some((s) => params.has(s.id));
-  if (!hasAny) return { ...DEFAULT_STATE, start };
+  if (!hasAny && !params.has("empty")) return startLook(start);
   const slots: LookState["slots"] = {};
   for (const slot of SLOTS) {
     const raw = params.get(slot.id);
     if (!raw) continue;
     const [id, color] = raw.split("~");
-    const c = { id: id ?? "", color: color ?? "" };
+    const size = params.get(`${slot.id}-size`)?.trim().slice(0, 80);
+    const c = canonicalChoice({ id: id ?? "", color: color ?? "", ...(size ? { size } : {}) });
     if (valid(slot.id, c)) slots[slot.id] = c;
   }
   return { start, slots };
@@ -123,7 +147,7 @@ export function selected(state: LookState): (Choice & { slot: SlotId; product: H
 export function enquiryHrefFor(state: LookState): string {
   const pieces = selected(state);
   const look = WARDROBE_LOOKS.find((l) => l.slug === state.start);
-  const note = `Make it your look${look ? ` (from ${look.title})` : ""}: ${pieces.map((p) => `${p.product.name}, ${p.color}`).join("; ")}.`;
+  const note = `Make it your look${look ? ` (from ${look.title})` : ""}: ${pieces.map((p) => `${p.product.name}, ${p.color}${p.size ? `, size or fit: ${p.size}` : ""}`).join("; ")}.`;
   const params = new URLSearchParams({ note, scope: "look", ...(look ? { image: look.image } : {}) });
   return `/wardrobe?${params.toString()}#introduction`;
 }
@@ -143,6 +167,7 @@ export function isRendered(product: HouseProduct, color: string): boolean {
 
 /** Display tones for swatch chips. Illustrative, not production colour standards. */
 export const SWATCH: Record<string, string> = {
+  Carbon: "#30312e", Butter: "#e8d08c", Graphite: "#414047", "Black / Bone": "#262423",
   Forest: "#2f4a3a", Black: "#1c1a17", Ivory: "#efe8da", Ink: "#1e2433", "Dusty Rose": "#c9a0a4", Mauve: "#8e6f7d",
   "Muted Mauve": "#9a8290", "Light Grey": "#b9b8b4", "Butter Yellow": "#e8d08c", "Petrol Teal": "#23494f",
   Taupe: "#8a7562", Camel: "#b08a5e", "Brown Mesh": "#5b4230", Teal: "#1f5458", Navy: "#1d2a44", Blush: "#d7a9a6", Onyx: "#1a1a1a",

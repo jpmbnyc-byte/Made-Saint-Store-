@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { Campaign002 } from "@/components/house/campaign-002";
+import { encodeState, startLook } from "@/lib/look-builder";
 import { catalogueHref } from "@/lib/house-catalogue";
 
 export const metadata: Metadata = {
@@ -89,7 +90,7 @@ export default function CampaignPage() {
             <Link href="/pieces#forerunner-set" className="ms-cta bg-[#1c1a17] text-[#f5f0e8] transition-opacity hover:opacity-85">
               See the looks
             </Link>
-            <Link href="/look?look=forerunner-set&trouser=forerunner-trouser~Camel&knit=smooth-turtleneck~Light+Grey&runner=saint-fold-sneaker~Espresso&layer=forerunner-jacket~Camel" className="border-b border-[#1c1a17]/40 pb-1 text-[14px]">
+            <Link href={`/look?${encodeState(startLook("forerunner-set"))}`} className="border-b border-[#1c1a17]/40 pb-1 text-[14px]">
               Make it your look →
             </Link>
           </div>

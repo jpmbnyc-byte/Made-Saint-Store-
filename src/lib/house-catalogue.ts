@@ -29,9 +29,8 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
     { src: "/house-products/source-views/cable-muted-mauve.webp", label: "Front, back and knit detail", color: "Muted Mauve", aspect: "3 / 2" }
   ],
   status:"development",priceUsd:620},
-{id:"smooth-turtleneck",name:"Smooth Turtleneck",category:"Knitwear",colors:["Butter Yellow","Petrol Teal","Light Grey"],description:"A restrained layering piece.",image:"/house-products/source-views/smooth-butter.webp",
+{id:"smooth-turtleneck",name:"Smooth Turtleneck",category:"Knitwear",colors:["Light Grey","Petrol Teal"],description:"A smooth layering knit in Light Grey or Petrol Teal.",image:"/wardrobe/turtleneck-grey.webp",
   gallery: [
-    { src: "/house-products/source-views/smooth-butter.webp", label: "Front, back and collar detail", color: "Butter Yellow", aspect: "1121 / 1403" },
     { src: "/wardrobe/turtleneck-teal-sheet.webp", label: "Front, back and collar detail", color: "Petrol Teal", aspect: "3 / 2" },
     { src: "/wardrobe/turtleneck-grey.webp", label: "Front, back and collar detail", color: "Light Grey", aspect: "4 / 3" }
   ],

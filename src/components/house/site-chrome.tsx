@@ -21,7 +21,7 @@ const wardrobe = { href: "/wardrobe", label: "Private Wardrobe" };
 const builder = { href: "/look", label: "Build a Look" };
 const closet = { href: "/closet", label: "My Closet" };
 const clientCare = { href: "/wardrobe#introduction", label: "Client Care" };
-const fit = { href: "/saint-fold/index.html#fit-map", label: "Fit Guide" };
+const fit = { href: "/saint-fold/index.html#fit-map", label: "Saint Fold Fit Guide" };
 const bag = { href: "/bag", label: "Bag" };
 
 const menus = {

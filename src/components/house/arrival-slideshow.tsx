@@ -41,7 +41,7 @@ const looks = [
 const SLIDE_INTERVAL = 4500;
 const controlClass = "grid size-11 shrink-0 place-items-center rounded-full border border-[#f5f0e8]/35 transition-colors hover:border-[#f5f0e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f0e8]";
 
-export function ArrivalSlideshow() {
+export function ArrivalSlideshow({ headingLevel: Heading = "h1" }: { headingLevel?: "h1" | "h2" }) {
   const headingId = useId();
   const section = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
@@ -117,7 +117,7 @@ export function ArrivalSlideshow() {
 
         <div className="flex flex-col justify-between gap-5 px-5 py-6 md:flex-row md:items-end md:px-10 md:py-8 xl:px-12">
           <div>
-            <h1 id={headingId} className="mb-3 text-[11px] font-medium tracking-[0.2em] text-[#f5f0e8]/75 uppercase">Arrival looks</h1>
+            <Heading id={headingId} className="mb-3 text-[11px] font-medium tracking-[0.2em] text-[#f5f0e8]/75 uppercase">Arrival looks</Heading>
             <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
               <h2 className="font-serif text-[clamp(2rem,4vw,3.75rem)] leading-none tracking-[-0.025em]">{look.name}</h2>
               <p className="mt-3 text-sm text-[#f5f0e8]/80">{look.description}</p>

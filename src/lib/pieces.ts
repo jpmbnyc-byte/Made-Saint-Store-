@@ -31,7 +31,16 @@ export type WardrobeLook = {
   runnerId?: string;
 };
 
+const tonalColors = ["Carbon", "Olive"] as const;
+const tonalPhoto = (color: string) => `/editorial/tonal/launch/${color.toLowerCase()}-look-mobile.webp`;
+
 export const WARDROBE_PIECES: WardrobePiece[] = [
+  ...tonalColors.flatMap((color): WardrobePiece[] => [
+    { slug: `tonal-${color.toLowerCase()}-jacket`, name: "Collared Leisure Jacket", color, category: "layer",
+      image: tonalPhoto(color), alt: `Collared Leisure Jacket in ${color}`, line: "Tonal chest signature and clean back.", href: "/collection/tonal-leisure-jacket" },
+    { slug: `tonal-${color.toLowerCase()}-trouser`, name: "Pleated Leisure Trouser", color, category: "trouser",
+      image: tonalPhoto(color), alt: `Pleated Leisure Trouser in ${color}`, line: "Forward pleats and room through the thigh.", href: "/collection/tonal-leisure-trouser" },
+  ]),
   {
     slug: "city-in-stride-jacket",
     name: "Collared jacket",
@@ -206,6 +215,11 @@ const forerunnerSetDetail = {
 };
 
 export const WARDROBE_LOOKS: WardrobeLook[] = [
+  ...tonalColors.map((color) => ({
+    slug: `tonal-${color.toLowerCase()}`, title: `The Signature Leisure Suit in ${color}`,
+    image: tonalPhoto(color), alt: `The matching collared jacket and pleated trouser in ${color}`,
+    pieceSlugs: [`tonal-${color.toLowerCase()}-jacket`, `tonal-${color.toLowerCase()}-trouser`],
+  })),
   {
     slug: "city-in-stride",
     title: "City in Stride",

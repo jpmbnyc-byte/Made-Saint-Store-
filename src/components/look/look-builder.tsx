@@ -6,9 +6,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCloset } from "@/components/line/store";
 import { addPiece, createGroup } from "@/lib/closet";
+import { formatCollectionPrice } from "@/lib/launch-assortment";
 import { catalogueHref, type HouseProduct } from "@/lib/house-catalogue";
 import {
-  DEFAULT_STATE,
+  startLook,
   SLOTS,
   SWATCH,
   decodeState,
@@ -21,7 +22,7 @@ import {
   type LookState,
   type SlotId,
 } from "@/lib/look-builder";
-import { WARDROBE_LOOKS, lookHref, lookNumber } from "@/lib/pieces";
+import { WARDROBE_LOOKS, lookHref } from "@/lib/pieces";
 import { OutfitBoard } from "@/components/look/outfit-board";
 
 type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => unknown };
@@ -63,7 +64,7 @@ export function LookBuilder() {
   const params = useSearchParams();
   const [state, setState] = useState<LookState>(() => decodeState(params));
   const [tab, setTab] = useState<SlotId>("trouser");
-  const [saved, setSaved] = useState<string | null>(null);
+  const [saved, setSaved] = useState<{ name: string; group: string } | null>(null);
   const closet = useCloset();
   const optionsRef = useRef<HTMLDivElement>(null);
   useReveal();
@@ -82,21 +83,22 @@ export function LookBuilder() {
     } else setState(fn);
   }, []);
 
-  const look = WARDROBE_LOOKS.find((l) => l.slug === state.start) ?? WARDROBE_LOOKS[0]!;
+  const look = WARDROBE_LOOKS.find((l) => l.slug === state.start);
+  const editableLooks = WARDROBE_LOOKS.filter((entry) => Object.keys(startLook(entry.slug).slots).length > 0);
   const pieces = useMemo(() => selected(state), [state]);
-  const others = WARDROBE_LOOKS.filter((l) => l.slug !== look.slug).slice(0, 2);
+  const others = editableLooks.filter((l) => l.slug !== state.start).slice(0, 2);
   const tabDef = SLOTS.find((s) => s.id === tab)!;
   const total = pieces.reduce((sum, p) => sum + (p.product.priceUsd ?? 0), 0);
   const priced = pieces.every((p) => p.product.priceUsd);
-  const isDefault = encodeState(state) === encodeState(DEFAULT_STATE);
+  const isDefault = state.start === "blank" && !pieces.length;
 
   function reset() {
     setTab("trouser");
-    update(() => DEFAULT_STATE);
+    update(() => startLook("blank"));
   }
 
   function choose(slot: SlotId, product: HouseProduct, color: string) {
-    update((s) => ({ ...s, slots: { ...s.slots, [slot]: { id: product.id, color } } }));
+    update((s) => ({ ...s, slots: { ...s.slots, [slot]: { id: product.id, color, ...(s.slots[slot]?.id === product.id ? { size: s.slots[slot]?.size } : {}) } } }));
   }
   function toggle(slot: SlotId) {
     update((s) => {
@@ -116,11 +118,12 @@ export function LookBuilder() {
   function saveLook() {
     const now = new Date().toISOString();
     let data = closet.data;
-    for (const p of pieces) data = addPiece(data, { productRef: p.id, kind: "house", color: p.color, size: "", lookId: `build-${look.slug}` }, now);
-    const name = `My ${look.title} look`;
-    data = createGroup(data, name, now, data.pieces.filter((p) => p.lookId === `build-${look.slug}` && pieces.some((x) => x.id === p.productRef && x.color === p.color)));
+    for (const p of pieces) data = addPiece(data, { productRef: p.id, kind: "house", color: p.color, size: p.size ?? "", lookId: `build-${state.start}` }, now);
+    const name = look?.title ?? "My look";
+    data = createGroup(data, name, now, data.pieces.filter((p) => p.lookId === `build-${state.start}` && pieces.some((x) => x.id === p.productRef && x.color === p.color && (x.size ?? "") === p.size)));
     closet.commit(data);
-    setSaved(name);
+    const group = data.groups.at(-1);
+    if (group) setSaved({ name: group.name, group: group.id });
   }
 
   return (
@@ -133,7 +136,7 @@ export function LookBuilder() {
         </nav>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
           <h1 className="font-serif text-[clamp(3rem,2rem+5vw,7rem)] leading-[0.95] tracking-[-0.035em]">Make it your look.</h1>
-          <p className="pb-3 text-[12px] tracking-[0.42em] uppercase tabular-nums">SET12 — {lookNumber(look)}</p>
+
         </div>
         <span className="mt-5 block h-px w-16 bg-[#a3262b]" aria-hidden />
       </header>
@@ -142,18 +145,18 @@ export function LookBuilder() {
         {/* Editorial image: sticky, cross-fades between starting looks */}
         <div className="min-w-0 lg:sticky lg:top-[7.5rem] lg:self-start">
           <div style={{ viewTransitionName: "look-figure" }}>
-            <OutfitBoard pieces={pieces} title={`SET12 — ${lookNumber(look)}`} onPick={openTab} active={tab} />
+            <OutfitBoard pieces={pieces} title={look?.title} onPick={openTab} active={tab} />
           </div>
-          <p className="mt-8 text-[11px] tracking-[0.24em] text-[#1c1a17]/60 uppercase">Inspired by · {look.title}</p>
+          <p className="mt-8 text-[11px] tracking-[0.24em] text-[#1c1a17]/60 uppercase">{look ? `Starting look · ${look.title}` : "Choose a curated starting look"}</p>
           <ul className="mt-3 flex snap-x gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]" aria-label="Starting looks">
-            {WARDROBE_LOOKS.map((l) => (
+            {editableLooks.map((l) => (
               <li key={l.slug} className="snap-start">
                 <button
                   type="button"
-                  aria-pressed={l.slug === look.slug}
+                  aria-pressed={l.slug === state.start}
                   aria-label={`Start from ${l.title}`}
-                  onClick={() => update((s) => ({ ...s, start: l.slug }))}
-                  className={`relative block h-24 w-[4.5rem] overflow-hidden transition-opacity ${l.slug === look.slug ? "outline outline-1 outline-offset-2 outline-[#a3262b]" : "opacity-60 hover:opacity-100"}`}
+                  onClick={() => update(() => startLook(l.slug))}
+                  className={`relative block h-24 w-[4.5rem] overflow-hidden transition-opacity ${l.slug === state.start ? "outline outline-1 outline-offset-2 outline-[#a3262b]" : "opacity-60 hover:opacity-100"}`}
                 >
                   <Image src={l.image} alt="" fill sizes="72px" className="object-cover object-top" />
                 </button>
@@ -187,7 +190,7 @@ export function LookBuilder() {
           </div>
 
           <p className="mt-1 text-[14px] text-[#1c1a17]/70 tabular-nums" aria-live="polite">
-            {pieces.length ? `${total ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")}` : "Price on request"} · Made to order` : "Nothing chosen yet"}
+            {pieces.length ? `${total ? `${priced ? "" : "From "}${formatCollectionPrice(total)}` : "Price on request"} · Made to order` : "Nothing chosen yet"}
           </p>
 
           <ul className="mt-4 divide-y divide-[#1c1a17]/12 border-y border-[#1c1a17]/12">
@@ -196,7 +199,7 @@ export function LookBuilder() {
               const product = c && optionsFor(s.id).find((p) => p.id === c.id);
               const img = product ? imageFor(product, c!.color) : undefined;
               return (
-                <li key={s.id} className="flex items-center gap-5 py-4">
+                <li key={s.id} className="flex flex-wrap items-center gap-3 py-4">
                   <button type="button" onClick={() => openTab(s.id)} className="group flex min-w-0 flex-1 items-center gap-5 text-left">
                     <span className="relative block h-24 w-24 shrink-0 overflow-hidden bg-[#e6ddd0]">
                       {img ? <Image src={img} alt="" fill sizes="96px" className="object-contain p-2 transition-transform duration-500 group-hover:scale-105" /> : <span className="flex h-full items-center justify-center font-serif text-3xl text-[#1c1a17]/25">+</span>}
@@ -229,6 +232,25 @@ export function LookBuilder() {
                     </span>
                     {product ? "Selected" : ""}
                   </label>
+                  {c && product && (
+                    <label className="w-full text-xs text-[#1c1a17]/70">
+                      {s.label} size or fit
+                      <input
+                        value={c.size ?? ""}
+                        maxLength={80}
+                        placeholder="Optional"
+                        className="mt-1 block min-h-11 w-full border border-[#1c1a17]/20 bg-transparent px-3 text-base"
+                        onChange={(event) => {
+                          const size = event.currentTarget.value;
+                          setSaved(null);
+                          setState((current) => ({
+                            ...current,
+                            slots: { ...current.slots, [s.id]: { ...c, size } },
+                          }));
+                        }}
+                      />
+                    </label>
+                  )}
                 </li>
               );
             })}
@@ -252,7 +274,7 @@ export function LookBuilder() {
                         {img ? <Image src={img} alt={`${product.name} in ${color}`} fill sizes="(min-width: 1024px) 15vw, 45vw" className="object-contain p-3 transition-transform duration-700 group-hover:scale-[1.04]" /> : null}
                       </span>
                       <span className="mt-3 block font-serif text-[1.1rem] leading-tight">{product.name}</span>
-                      <span className="mt-0.5 block text-[12px] text-[#1c1a17]/60">{`${product.status === "development" ? "Design preview" : "Made to order"}${product.priceUsd ? ` · $${product.priceUsd.toLocaleString("en-US")}` : ""}`}</span>
+                      <span className="mt-0.5 block text-[12px] text-[#1c1a17]/60">{`${product.status === "development" ? "Design preview" : "Made to order"}${product.priceUsd ? ` · ${formatCollectionPrice(product.priceUsd)}` : ""}`}</span>
                     </button>
                     <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={`${product.name} colours`}>
                       {product.colors.map((col) => (
@@ -271,14 +293,14 @@ export function LookBuilder() {
             <button type="button" onClick={saveLook} disabled={!pieces.length} className="flex h-14 items-center justify-center gap-3 bg-[#a3262b] text-[16px] text-[#f5f0e8] transition-opacity hover:opacity-90 disabled:opacity-40">
               Save this look <span aria-hidden>→</span>
             </button>
-            <Link href={enquiryHrefFor(state)} className="flex h-14 items-center justify-center gap-3 border border-[#1c1a17] text-[16px] transition-colors hover:bg-[#1c1a17] hover:text-[#f3ede4]">
+            {pieces.length > 0 && <Link href={enquiryHrefFor(state)} className="flex h-14 items-center justify-center gap-3 border border-[#1c1a17] text-[16px] transition-colors hover:bg-[#1c1a17] hover:text-[#f3ede4]">
               Enquire about this look <span aria-hidden>→</span>
-            </Link>
+            </Link>}
             <p role="status" className="min-h-6 text-center text-[13px]">
               {saved ? (
                 <>
-                  Saved as “{saved}”.{" "}
-                  <Link href="/closet" className="text-[#a3262b] underline underline-offset-4">Open My Closet</Link>
+                  Saved as “{saved.name}”.{" "}
+                  <Link href={`/closet?${new URLSearchParams({ group: saved.group })}#saved-looks`} className="text-[#a3262b] underline underline-offset-4">Open My Closet</Link>
                 </>
               ) : (
                 <span className="text-[#1c1a17]/55">Saved looks stay on this browser. Nothing is ordered until you enquire.</span>
@@ -292,7 +314,7 @@ export function LookBuilder() {
       <section data-reveal className="ms-reveal mx-auto mt-20 max-w-[1440px] border-t border-[#1c1a17]/15 px-5 pt-12 md:px-10" aria-labelledby="add-heading">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="add-heading" className="font-serif text-[clamp(2.5rem,1.8rem+3vw,4.5rem)] tracking-[-0.03em]">Add a piece.</h2>
-          <p className="text-[11px] tracking-[0.3em] uppercase">Optional layers for SET12 — {lookNumber(look)}</p>
+          <p className="text-[11px] tracking-[0.3em] uppercase">Optional layers</p>
         </div>
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {optionsFor("layer").map((product) => {
@@ -334,7 +356,7 @@ export function LookBuilder() {
             <figure key={o.slug} className="relative aspect-[4/5] overflow-hidden md:aspect-[5/6]">
               <Image src={o.image} alt={o.alt} fill sizes="50vw" className="object-cover object-top transition-transform duration-[1200ms] hover:scale-[1.03]" />
               <div className="absolute inset-x-0 bottom-8 flex justify-center gap-3">
-                <button type="button" onClick={() => { update((s) => ({ ...s, start: o.slug })); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="inline-flex h-11 items-center gap-2 bg-[#a3262b] px-5 text-[14px] text-[#f5f0e8] hover:opacity-90">
+                <button type="button" onClick={() => { update(() => startLook(o.slug)); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="inline-flex h-11 items-center gap-2 bg-[#a3262b] px-5 text-[14px] text-[#f5f0e8] hover:opacity-90">
                   Start from this look <span aria-hidden>→</span>
                 </button>
                 <Link href={lookHref(o.slug)} className="inline-flex h-11 items-center bg-[#f3ede4]/90 px-5 text-[14px] backdrop-blur-sm">
@@ -365,9 +387,9 @@ export function LookBuilder() {
             </h2>
             <span className="mt-5 block h-px w-12 bg-[#a3262b]" aria-hidden />
           </div>
-          <Link href={enquiryHrefFor(state)} className="inline-flex h-14 items-center gap-3 self-start bg-[#a3262b] px-8 text-[16px] hover:opacity-90 md:self-auto">
+          {pieces.length > 0 && <Link href={enquiryHrefFor(state)} className="inline-flex h-14 items-center gap-3 self-start bg-[#a3262b] px-8 text-[16px] hover:opacity-90 md:self-auto">
             Enquire about this look <span aria-hidden>→</span>
-          </Link>
+          </Link>}
         </div>
       </section>
 
@@ -390,7 +412,7 @@ export function LookBuilder() {
           </ul>
           <p className="shrink-0 text-right text-[12px] leading-tight tabular-nums">
             <span className="block text-[10px] tracking-[0.2em] text-[#1c1a17]/60 uppercase">{pieces.length} {pieces.length === 1 ? "piece" : "pieces"}</span>
-            {pieces.length ? (total ? `${priced ? "" : "From "}$${total.toLocaleString("en-US")}` : "On request") : "None yet"}
+            {pieces.length ? (total ? `${priced ? "" : "From "}${formatCollectionPrice(total)}` : "On request") : "None yet"}
           </p>
           <ResetButton onReset={reset} disabled={isDefault} compact />
         </div>

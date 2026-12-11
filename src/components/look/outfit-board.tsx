@@ -27,9 +27,17 @@ export function OutfitBoard({
   const top = by.layer ?? by.knit;
   const second = by.layer ? by.knit : undefined;
   const rendered = pieces.filter((p) => isRendered(p.product, p.color));
+  const layerImage = by.layer ? imageFor(by.layer.product, by.layer.color) : undefined;
+  const sharedSet = layerImage && by.trouser && by.layer?.product.pairWith === by.trouser.product.id
+    && layerImage === imageFor(by.trouser.product, by.trouser.color) ? layerImage : undefined;
+  const sharedAlt = sharedSet && by.layer && by.trouser
+    ? `${by.layer.product.name} and ${by.trouser.product.name} in ${by.layer.color}, worn together` : "";
 
   // Positions as percentages of a 4:5 frame
-  const cells: { piece?: BoardPiece; box: [number, number, number, number]; z: number }[] = [
+  const cells: { piece?: BoardPiece; box: [number, number, number, number]; z: number }[] = sharedSet ? [
+    { piece: by.knit, box: [67, 10, 29, 44], z: 1 },
+    { piece: by.runner, box: [67, 59, 29, 27], z: 2 },
+  ] : [
     { piece: top, box: second ? [5, 5, 56, 46] : [6, 10, 56, 56], z: 2 },
     { piece: second, box: [6, 49, 52, 44], z: 3 },
     { piece: by.trouser, box: [55, 6, 40, 74], z: 1 },
@@ -51,6 +59,11 @@ export function OutfitBoard({
             Choose a piece to begin.
           </p>
         ) : null}
+        {sharedSet && (
+          <div className={`absolute inset-y-0 left-0 ${by.knit || by.runner ? "w-2/3" : "w-full"}`}>
+            <Image src={sharedSet} alt={sharedAlt} fill sizes={hero ? "(min-width: 1024px) 42vw, 100vw" : "(min-width: 1024px) 30vw, 90vw"} className="object-contain" />
+          </div>
+        )}
         {cells.map(({ piece, box, z }, i) => {
           if (!piece) return null;
           const src = imageFor(piece.product, piece.color);
@@ -66,7 +79,7 @@ export function OutfitBoard({
                 alt={`${piece.product.name} in ${piece.color}`}
                 fill
                 sizes={hero ? "(min-width: 1024px) 26vw, 60vw" : "(min-width: 1024px) 16vw, 40vw"}
-                className="animate-[msfade_600ms_ease] object-contain drop-shadow-[0_10px_14px_rgba(28,26,23,0.12)]"
+                className="motion-safe:animate-[msfade_600ms_ease] object-contain drop-shadow-[0_10px_14px_rgba(28,26,23,0.12)]"
               />
               {hero ? (
                 <span className={`absolute -top-1 -left-1 text-[10px] tabular-nums tracking-[0.2em] transition-colors ${active === piece.slot ? "text-[#a3262b]" : "text-[#1c1a17]/55"}`}>{n}</span>

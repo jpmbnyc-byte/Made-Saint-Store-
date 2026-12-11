@@ -3,13 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
+import { startLook, encodeState } from "@/lib/look-builder";
 import { MadeToOrderNote } from "@/components/house/disclosures";
 import {
   WARDROBE_LOOKS,
   enquireHrefForPiece,
   lookBySlug,
   lookHref,
-  lookNumber,
   lookRequestHref,
   piecesForLook,
 } from "@/lib/pieces";
@@ -33,6 +33,8 @@ export default async function LookPage({ params }: Props) {
   const images = [{ src: look.image, alt: look.alt, label: look.title, aspect: "3 / 4" }];
   if (look.detail) images.push(look.detail);
   const pieces = piecesForLook(look);
+  const builder = startLook(look.slug);
+  const editable = Object.keys(builder.slots).length > 0;
   const index = WARDROBE_LOOKS.indexOf(look);
   const prev = WARDROBE_LOOKS[(index - 1 + WARDROBE_LOOKS.length) % WARDROBE_LOOKS.length];
   const next = WARDROBE_LOOKS[(index + 1) % WARDROBE_LOOKS.length];
@@ -53,7 +55,7 @@ export default async function LookPage({ params }: Props) {
           <ZoomGallery images={images} productName={look.title} aspect="3 / 4" fit="cover" background="#ebe6dc" />
 
           <section className="lg:sticky lg:top-24 lg:self-start">
-            <p className="text-[11px] tracking-[0.2em] text-[#1c1a17]/50 uppercase tabular-nums">Look {lookNumber(look)}</p>
+            <p className="ms-kicker">{editable ? "Curated look" : "Archive look"}</p>
             <h1 className="mt-3 font-serif text-4xl md:text-5xl">{look.title}</h1>
 
             <h2 className="mt-10 text-[11px] tracking-[0.16em] uppercase">In this look</h2>
@@ -66,8 +68,8 @@ export default async function LookPage({ params }: Props) {
                     </p>
                     <p className="mt-0.5 text-[13px] text-[#1c1a17]/60">{piece.line}</p>
                   </div>
-                  <Link href={enquireHrefForPiece(piece)} className="shrink-0 border-b border-[#1c1a17]/35 pb-0.5 text-[12px]">
-                    Just this piece
+                  <Link href={piece.href ? `${piece.href}?${new URLSearchParams({ color: piece.color })}` : enquireHrefForPiece(piece)} className="shrink-0 border-b border-[#1c1a17]/35 pb-0.5 text-[12px]">
+                    {piece.href ? "View piece" : "Ask about this piece"}
                   </Link>
                 </li>
               ))}
@@ -80,19 +82,17 @@ export default async function LookPage({ params }: Props) {
               Request this look
             </Link>
             <p className="mt-3 text-center text-xs text-[#1c1a17]/60">No payment is taken with a request.</p>
-            <Link href={`/look?look=${look.slug}`} className="mt-4 flex min-h-12 items-center justify-center border border-[#1c1a17] text-xs tracking-[.15em] uppercase transition-colors hover:bg-[#1c1a17] hover:text-[#f5f0e8]">
+            {editable && <Link href={`/look?${encodeState(builder)}`} className="mt-4 flex min-h-12 items-center justify-center border border-[#1c1a17] text-xs tracking-[.15em] uppercase transition-colors hover:bg-[#1c1a17] hover:text-[#f5f0e8]">
               Make it your own →
-            </Link>
+            </Link>}
 
             <MadeToOrderNote general className="mt-10 border-t border-[#1c1a17]/10 pt-8" />
 
-            <p className="mt-8 text-[13px] leading-relaxed text-[#1c1a17]/60">
-              The runners in the photograph are from the archive. For current footwear, see{" "}
-              <Link href="/collection#footwear" className="underline underline-offset-4">
-                Saint Fold and 0101 Genesis
-              </Link>
-              .
-            </p>
+            {editable && Object.keys(builder.slots).length < 4 && (
+              <p className="mt-8 text-[13px] leading-relaxed text-[#1c1a17]/70">
+                The builder starts with the available pieces matched to this photograph. Styling pieces without a catalog match stay in the editorial view.
+              </p>
+            )}
           </section>
         </div>
 

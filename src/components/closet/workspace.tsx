@@ -8,7 +8,7 @@ import { lineByRef } from "@/lib/line";
 import { productHero } from "@/lib/imagery";
 import { catalogueHref, houseProductById } from "@/lib/house-catalogue";
 import { PRODUCTS, SIZES as RUNNER_SIZES } from "@/lib/business";
-import { imageFor, slotOf } from "@/lib/look-builder";
+import { canonicalChoice, encodeState, imageFor, slotOf, type LookState } from "@/lib/look-builder";
 import { OutfitBoard, type BoardPiece } from "@/components/look/outfit-board";
 import { lookBySlug as wardrobeLookBySlug } from "@/lib/pieces";
 import { capsuleBySlug, enquireCapsuleHref } from "@/lib/capsules";
@@ -19,21 +19,29 @@ import { AddToLook } from "@/components/house/add-to-look";
 
 const keyOf = (p: PieceSelection) => `${p.productRef}|${p.color}|${p.size}|${p.lookId}`;
 
+function houseChoice(p: PieceSelection) {
+  return canonicalChoice({ id: p.productRef, color: p.color, ...(p.size ? { size: p.size } : {}) });
+}
+
 function nameOf(p: PieceSelection) {
-  if (p.kind === "house") return houseProductById(p.productRef)?.name ?? p.productRef;
+  if (p.kind === "house") return houseProductById(houseChoice(p).id)?.name ?? p.productRef;
   if (p.kind === "runner") return PRODUCTS.find((x) => x.id === p.productRef)?.name.replace("MADE SAiNT ", "") ?? p.productRef;
   return lineByRef(p.productRef)?.name ?? p.productRef;
 }
 function hrefOf(p: PieceSelection) {
-  if (p.kind === "house") return catalogueHref(p.productRef);
+  if (p.kind === "house") {
+    const choice = houseChoice(p);
+    return `${catalogueHref(choice.id)}?${new URLSearchParams({ color: choice.color, ...(choice.size ? { size: choice.size } : {}) })}`;
+  }
   if (p.kind === "runner") return `/shop/${p.productRef}#gallery`;
   return `/line/${p.productRef.toLowerCase()}`;
 }
 function imageOf(p: PieceSelection) {
   if (p.kind === "house") {
-    const product = houseProductById(p.productRef);
+    const { id, color } = houseChoice(p);
+    const product = houseProductById(id);
     if (!product) return undefined;
-    return product.gallery?.find((frame) => frame.color === p.color)?.src ?? imageFor(product, p.color);
+    return product.gallery?.find((frame) => frame.color === color)?.src ?? imageFor(product, color);
   }
   if (p.kind === "runner") return PRODUCTS.find((x) => x.id === p.productRef)?.image;
   const ref = lineByRef(p.productRef)?.ref;
@@ -46,13 +54,14 @@ function imageOf(p: PieceSelection) {
 function groupLook(group: OutfitGroup, pieces: PieceSelection[]) {
   const buildSlug = pieces.find((p) => p.lookId.startsWith("build-"))?.lookId.slice(6);
   const wardrobe = buildSlug ? wardrobeLookBySlug(buildSlug) : undefined;
-  if (wardrobe) {
-    const params = new URLSearchParams({ look: wardrobe.slug });
+  if (buildSlug === "blank" || wardrobe) {
+    const state: LookState = { start: buildSlug ?? "blank", slots: {} };
     for (const p of pieces.filter((x) => x.kind === "house")) {
-      const slot = ["trouser", "knit", "runner", "layer"].find((s) => ({ trouser: ["Trousers", "Denim"], knit: ["Knitwear"], runner: ["Footwear"], layer: ["Leisure & Tailoring", "Outerwear"] })[s as "trouser"].includes(houseProductById(p.productRef)?.category ?? ""));
-      if (slot) params.set(slot, `${p.productRef}~${p.color}`);
+      const choice = houseChoice(p);
+      const slot = slotOf(choice.id);
+      if (slot) state.slots[slot] = choice;
     }
-    return { image: wardrobe.image, alt: wardrobe.alt, edit: `/look?${params.toString()}` };
+    return { image: wardrobe?.image, alt: wardrobe?.alt, edit: `/look?${encodeState(state)}` };
   }
   const line = group.lookId ? lineLookBySlug(group.lookId) : undefined;
   return line ? { image: line.image, alt: line.alt, edit: `/line/looks/${line.slug}` } : null;
@@ -63,25 +72,30 @@ function boardOf(pieces: PieceSelection[]): BoardPiece[] {
   const out: BoardPiece[] = [];
   for (const p of pieces) {
     if (p.kind !== "house") continue;
-    const product = houseProductById(p.productRef);
-    const slot = slotOf(p.productRef);
-    if (product && slot && !out.some((b) => b.slot === slot)) out.push({ slot, product, color: p.color });
+    const choice = houseChoice(p);
+    const product = houseProductById(choice.id);
+    const slot = slotOf(choice.id);
+    if (product && slot && !out.some((b) => b.slot === slot)) out.push({ slot, product, color: choice.color });
   }
   return out;
 }
 
-function enquiryFor(pieces: PieceSelection[], title = "My Closet") {
+function enquiryFor(pieces: PieceSelection[], title = "My Closet", scope = "look") {
   const note = `${title}: ${pieces.map((p) => `${nameOf(p)}${p.color ? `, ${p.color}` : ""}${p.size ? `, size ${p.size}` : ""}`).join("; ")}.`;
-  return `/wardrobe?${new URLSearchParams({ note, scope: "look" }).toString()}#introduction`;
+  return `/wardrobe?${new URLSearchParams({ note, scope }).toString()}#introduction`;
 }
 
 const label = "text-[11px] tracking-[0.3em] uppercase";
 
 export function ClosetWorkspace() {
   const closet = useCloset();
+  const [activeGroup, setActiveGroup] = useState<string | null>(null);
   const [tab, setTab] = useState<"pieces" | "looks">("pieces");
   useEffect(() => {
-    if (window.location.hash === "#saved-looks") setTab("looks");
+    if (window.location.hash === "#saved-looks") {
+      setTab("looks");
+      setActiveGroup(new URLSearchParams(window.location.search).get("group"));
+    }
   }, []);
   const [undo, setUndo] = useState<PieceSelection | null>(null);
   const pieces = closet.data.pieces;
@@ -204,12 +218,12 @@ export function ClosetWorkspace() {
                 : groupLook(g, gp);
               const board = boardOf(gp);
               return (
-                <li key={g.id} className="flex flex-col">
+                <li key={g.id} className={`flex flex-col ${g.id === activeGroup ? "outline outline-2 outline-offset-4 outline-[#a3262b]" : ""}`}>
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
                     {board.length ? (
                       <OutfitBoard pieces={board} variant="card" />
-                    ) : look ? (
-                      <Image src={look.image} alt={look.alt} fill sizes="(min-width: 1024px) 30vw, 46vw" className="object-cover object-top" />
+                    ) : look?.image ? (
+                      <Image src={look.image} alt={look.alt ?? ""} fill sizes="(min-width: 1024px) 30vw, 46vw" className="object-cover object-top" />
                     ) : (
                       <ul className="grid h-full grid-cols-2 gap-1 p-1">
                         {gp.slice(0, 4).map((p) => {
@@ -234,6 +248,11 @@ export function ClosetWorkspace() {
                   <div className="mt-4 flex flex-wrap gap-3">
                     {look ? <Link href={look.edit} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">{capsule ? "View capsule" : "Edit look"}</Link> : null}
                     <Link href={capsule ? enquireCapsuleHref(capsule.slug) : enquiryFor(gp, g.name)} className="inline-flex h-10 items-center bg-[#a3262b] px-4 text-[13px] text-[#f5f0e8]">Enquire about look →</Link>
+                    {gp.length > 0 && (
+                      <Link href={enquiryFor(gp, g.name, "season")} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
+                        Build a wardrobe from this look
+                      </Link>
+                    )}
                   </div>
                 </li>
               );
@@ -271,7 +290,7 @@ export function ClosetWorkspace() {
               <p className="mt-4 text-[13px] text-[#1c1a17]/55">Saved on this browser. Nothing is reserved or charged until you enquire.</p>
             </div>
             <div className="grid gap-3 md:w-72">
-              <Link href={enquiryFor(pieces)} className="flex h-12 items-center justify-center bg-[#a3262b] text-[15px] text-[#f5f0e8]">Discuss this selection →</Link>
+              <Link href={enquiryFor(pieces, "Wardrobe brief from My Closet", "season")} className="flex h-12 items-center justify-center bg-[#a3262b] text-[15px] text-[#f5f0e8]">Build a wardrobe from this selection →</Link>
               <Link href="/collection" className="flex h-12 items-center justify-center border border-[#1c1a17] text-[15px]">Continue exploring →</Link>
             </div>
           </aside>

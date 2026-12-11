@@ -238,6 +238,7 @@ export function PrivateHouse() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    if (params.get("fit") === "request") setRemoteFitting(true);
     if (params.get("fitting") === "saint-fold") {
       const brief = readFoldBrief();
       if (brief) {
@@ -480,7 +481,7 @@ export function PrivateHouse() {
       <WardrobePreview frame={preview} onClose={() => setPreview(null)} />
       <section className="mx-auto flex max-w-[1100px] items-center justify-between gap-4 border-b border-[#1c1a17]/15 px-5 py-7 md:px-8">
         <div><h2 className="font-serif text-3xl">The Saint Fold</h2><p className="mt-1 text-sm">Three colorways · Jacket and track pant</p></div>
-        <a href="/saint-fold/index.html" className="text-sm underline underline-offset-4">Explore the fit map →</a>
+        <a href="/saint-fold/index.html" className="text-sm underline underline-offset-4">Saint Fold Fit Guide →</a>
       </section>
       <CapsuleGrid limit={4} />
 

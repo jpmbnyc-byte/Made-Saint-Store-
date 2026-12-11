@@ -254,4 +254,22 @@ try{
     if(location.hash==='#fit-map')state.mode='map';
   }
 }catch{}
+const fitQuery = new URLSearchParams(location.search);
+const requestedPiece = fitQuery.get('piece');
+const requestedColor = fitQuery.get('color');
+if(Object.hasOwn(pieceNames,requestedPiece) && Object.hasOwn(colors,requestedColor)){
+  if(state.piece!==requestedPiece || state.color!==requestedColor){
+    Object.assign(state,{piece:requestedPiece,color:requestedColor,part:requestedPiece==='pants'?'pants':'jacket',view:'front',point:0,step:0,help:false});
+    firstReading='';
+  }
+  if(requestedPiece!=='set'){
+    const back=document.querySelector('#fit-return');
+    const slug=requestedPiece==='jacket'?'saint-fold-jacket':'saint-fold-trouser';
+    const query=new URLSearchParams({color:colors[requestedColor].name});
+    const preference=fitQuery.get('size')?.trim().slice(0,80);
+    if(preference)query.set('size',preference);
+    back.href='/collection/'+slug+'?'+query.toString()+'#product-selection';
+    back.hidden=false;
+  }
+}
 drawProduct();

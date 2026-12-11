@@ -69,9 +69,16 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
 
   // Open on the colour named in the URL; keep the URL in step with the selection.
   useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("color");
+    const query = new URLSearchParams(window.location.search);
+    const wanted = query.get("color");
+    if (p.id === "smooth-turtleneck" && wanted === "Butter Yellow") {
+      query.set("color", "Butter");
+      window.location.replace(`/collection/fine-gauge-roll-neck?${query}`);
+      return;
+    }
     if (wanted && p.colors.includes(wanted)) setColor(wanted);
-  }, [p.colors]);
+    setSize((query.get("size") ?? "").slice(0, 80));
+  }, [p.colors, p.id]);
   useEffect(() => {
     if (!color) return;
     const url = new URL(window.location.href);
@@ -116,9 +123,25 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const sale = p.status === "order" && !!p.priceUsd;
   const action = sale ? "Order this pair" : p.status === "development" ? "Register interest" : "Request this piece";
   const href = sale ? "#order-pair" : enquiryHref(p, color, size);
+  const priceLabel = p.priceUsd
+    ? `${formatCollectionPrice(p.priceUsd)} · ${p.status === "development" ? "target retail" : "made to order"}`
+    : "Price and availability confirmed by Client Services.";
+  const fitHref = p.fitHref
+    ? `/saint-fold/index.html?${new URLSearchParams({
+        piece: p.id === "saint-fold-jacket" ? "jacket" : "pants",
+        color: { "Ivory Oxblood": "ivory", "Ink Slate": "ink", "Olive Cacao": "olive" }[color] ?? "ivory",
+        ...(size.trim() ? { size: size.trim() } : {}),
+      })}#fit-map`
+    : undefined;
+  const showFit = !sale && p.id !== "tailors-tape" && p.category !== "Accessories";
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <div className="lg:hidden">
+        <h1 className="ms-title">{p.name}</h1>
+        <p className="mt-2 text-sm">{priceLabel}</p>
+        {showFit && <a href="#product-selection" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Choose size or fit</a>}
+      </div>
       <section ref={galleryRef} aria-label="Product imagery" className="min-w-0">
         {p.colors.length > 1 && !isMantle ? (
           <div
@@ -129,17 +152,16 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
               <p className="text-[10px] tracking-[0.16em] text-black/70 uppercase" aria-live="polite">
                 Colour <span className="text-black">· {color}</span>
               </p>
-              <div role="radiogroup" aria-label="Colour" className="mt-1.5 flex min-w-0 gap-2.5 overflow-x-auto py-1 pl-1 pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div role="group" aria-label="Colour" className="mt-1.5 flex min-w-0 gap-2.5 overflow-x-auto py-1 pl-1 pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {p.colors.map((c) => (
                   <button
                     key={c}
                     type="button"
-                    role="radio"
-                    aria-checked={c === color}
+                    aria-pressed={c === color}
                     aria-label={c}
                     title={c}
                     onClick={() => pickFromRail(c)}
-                    className={`relative h-8 w-8 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
+                    className={`relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
                     style={toneStyle(c)}
                   />
                 ))}
@@ -150,6 +172,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         {frames.length ? (
           <ZoomGallery
             key={color}
+            compact
             singlePreview={isMantle}
             images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={p.name}
@@ -203,11 +226,11 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         ) : null}
       </section>
 
-      <section className="lg:sticky lg:top-24 lg:self-start">
+      <section id="product-selection" className="scroll-mt-32 lg:sticky lg:top-24 lg:self-start">
         <p className="text-xs tracking-[.18em] text-black/60 uppercase">{sale ? "Made to order" : p.status === "development" ? "Design preview" : "Made to order · Enquiry"}</p>
-        <h1 className="mt-4 font-serif text-4xl md:text-5xl">{p.name}</h1>
+        <h1 className="mt-4 hidden font-serif text-5xl lg:block">{p.name}</h1>
         <p className="mt-5 leading-relaxed">{p.description}</p>
-        <p className="mt-4 text-sm">{p.priceUsd ? `${formatCollectionPrice(p.priceUsd)} · ${p.status === "development" ? "target retail" : "made to order"}` : "Price and availability confirmed by Client Services."}</p>
+        <p className="mt-4 hidden text-sm lg:block">{priceLabel}</p>
 
         {isMantle ? (
           <div className="mt-8 space-y-5">
@@ -258,9 +281,9 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           <label htmlFor="fit-pref" className="text-xs tracking-[.14em] uppercase">
             Size or fit preference <span className="normal-case tracking-normal text-black/55">(optional)</span>
           </label>
-          {p.fitHref ? (
-            <a href={p.fitHref} className="shrink-0 border-b border-[#a3262b] pb-0.5 text-[13px] text-[#a3262b]">
-              Fit guide →
+          {fitHref ? (
+            <a href={fitHref} className="shrink-0 border-b border-[#a3262b] pb-0.5 text-[13px] text-[#a3262b]">
+              Saint Fold Fit Guide →
             </a>
           ) : null}
         </div>
@@ -278,6 +301,21 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           }
           className="mt-3 block h-12 w-full border border-black/20 bg-transparent px-3 text-base"
         />
+        {showFit && (
+          <details className="mt-3 text-sm leading-relaxed text-black/70">
+            <summary className="w-fit cursor-pointer py-2 underline underline-offset-4">How to choose your fit</summary>
+            <p className="mt-2">
+              {p.category === "Trousers"
+                ? "Lay a well-fitting trouser flat. Compare the waistband and measure the inside leg from crotch seam to hem. Include your usual waist size and preferred inseam."
+                : p.category === "Footwear"
+                  ? "Share your usual size and sizing system. Mention if you need extra width or usually wear a half size."
+                  : "Lay a similar garment flat. Measure chest across the front and sleeve from shoulder seam to cuff. Share your usual size and where you need more room."}
+              {" "}Client Services confirms the garment measurements and fit before you accept the order.
+            </p>
+            <Link href={enquiryHref(p, color, size).replace("#introduction", "&fit=request#introduction")}
+              className="mt-2 inline-flex min-h-11 items-center underline underline-offset-4">Request a fitting</Link>
+          </details>
+        )}
           </>
         ) : null}
 
@@ -292,7 +330,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         )}
         <div className="mt-3 flex items-center justify-between text-xs text-black/60">
           {!sale && <span>No payment is taken with this request.</span>}
-          <AddToLook productId={p.id} color={color} />
+          <AddToLook productId={p.id} color={color} size={size.trim()} />
         </div>
 
         {pair && pairColor ? (
@@ -334,10 +372,10 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             <summary className="cursor-pointer text-sm">Fit and client care</summary>
             <p className="mt-3 text-sm leading-relaxed">
               Share your usual size and preferences. The house will discuss fit options and confirm the specification before you accept an order.
-              {p.fitHref ? (
+              {fitHref ? (
                 <>
                   {" "}
-                  <a href={p.fitHref} className="underline underline-offset-4">Open the fit guide</a> to record measurements for a private fitting.
+                  <a href={fitHref} className="underline underline-offset-4">Open the fit guide</a> to record measurements for a private fitting.
                 </>
               ) : null}
             </p>

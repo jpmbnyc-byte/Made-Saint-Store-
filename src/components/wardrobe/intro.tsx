@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const STEPS = [
   { n: "01", title: "Conversation", body: "Tell us how you dress." },
@@ -48,6 +49,9 @@ export function WardrobeIntro() {
             <a href="#introduction" className="mt-8 inline-flex h-12 items-center gap-3 bg-[#a3262b] px-7 text-[12px] tracking-[0.22em] text-[#f5f0e8] uppercase transition-opacity hover:opacity-90">
               Begin a conversation <span aria-hidden>→</span>
             </a>
+            <Link href="/closet#saved-looks" className="mt-3 flex min-h-11 w-fit items-center text-sm underline underline-offset-4">
+              Start with saved looks
+            </Link>
           </div>
         </div>
       </section>

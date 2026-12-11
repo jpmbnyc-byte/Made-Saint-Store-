@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type GalleryImage = { src: string; alt: string; label?: string; /** Per-image aspect ratio, e.g. "16 / 9"; defaults to the gallery aspect. */ aspect?: string; detail?: { src: string; x: number; y: number } };
@@ -48,12 +49,12 @@ export function ZoomGallery({
               className="group relative block w-full cursor-zoom-in overflow-hidden"
               style={{ aspectRatio: image.aspect ?? aspect, background }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
+                fill
+                sizes="(min-width: 1440px) 800px, (min-width: 1024px) 55vw, calc(100vw - 40px)"
                 src={image.src}
                 alt={image.alt}
-                loading={compact || index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : undefined}
+                loading={index === 0 ? "eager" : "lazy"}
                 className={`h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"}`}
               />
               <span className="pointer-events-none absolute right-3 bottom-3 bg-[#f6f2eb]/90 px-2 py-1.5 text-[10px] tracking-[0.16em] text-[#352a23] uppercase opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
@@ -112,6 +113,7 @@ function ZoomViewer({
   productName: string;
   onClose: () => void;
 }) {
+  const viewer = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const [current, setCurrent] = useState(start);
@@ -140,6 +142,16 @@ function ZoomViewer({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Tab" && viewer.current) {
+        const controls = [...viewer.current.querySelectorAll<HTMLElement>("button:not([disabled]), [tabindex='0']")];
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (first && last && (!viewer.current.contains(document.activeElement)
+          || (event.shiftKey ? document.activeElement === first : document.activeElement === last))) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }
       if (event.key !== "Escape") return;
       if (zoomed !== null) setZoomed(null);
       else onClose();
@@ -165,7 +177,7 @@ function ZoomViewer({
   }, []);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={`${productName} images`} className="fixed inset-0 z-[100] bg-[#f6f2eb]">
+    <div ref={viewer} role="dialog" aria-modal="true" aria-label={`${productName} images`} className="fixed inset-0 z-[100] bg-[#f6f2eb]">
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 py-3 md:px-6">
         <span className="pointer-events-auto bg-[#f6f2eb]/85 px-2 py-1 text-[11px] tracking-[0.16em] text-[#352a23] tabular-nums">
           {String(current + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
@@ -247,7 +259,7 @@ function ZoomableImage({ image, zoomed, onToggle }: { image: GalleryImage; zoome
         src={image.src}
         alt={image.alt}
         draggable={false}
-        className="block h-auto max-h-[calc(100vh-7rem)] w-full object-contain transition-transform duration-300 ease-out select-none"
+        className="block h-auto max-h-[calc(100vh-7rem)] w-full object-contain transition-transform duration-300 ease-out select-none motion-reduce:transition-none"
         style={{ transform: zoomed ? `scale(${ZOOM})` : "scale(1)", transformOrigin: `${origin.x}% ${origin.y}%` }}
       />
     </div>

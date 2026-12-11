@@ -2,9 +2,38 @@ import { LAUNCH_ASSORTMENT } from "./launch-assortment";
 import { TERRACE_PRODUCTS } from "@/lib/terrace-assortment";
 import { garmentView } from "@/lib/garment-views";
 export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string; /** CSS aspect ratio, e.g. "3 / 4"; defaults to 4 / 5. */ aspect?:string; detail?: { src: string; x: number; y: number }}[]; /** Editorial frames, one per colour, shown as "Worn" on the product page. */ looks?:readonly {color:string; src:string; alt:string; styling:string}[]; status:"enquiry"|"development"|"order"; /** Orderable pieces that live on their own pages (e.g. the 1101 runner). */ href?:string; priceUsd?:number; /** The matching piece that completes the set. */ pairWith?:string; /** Product-specific fit guide. */ fitHref?:string; /** Design specification from the founder's product deck (in development; may change). */ details?:readonly string[]; /** Named tones within each colourway. */ colorNotes?:Readonly<Record<string,string>>};
+const SUEDE_CROSSBODY_COLORS = [
+  { slug: "butter-yellow", name: "Butter Yellow" },
+  { slug: "deep-purple", name: "Deep Purple" },
+] as const;
+
+const SUEDE_CROSSBODY_BAGS: HouseProduct[] = SUEDE_CROSSBODY_COLORS.map(({ slug, name: color }) => {
+  const image = `/bags/suede-crossbody/${slug}-front.webp`;
+  return {
+    id: `suede-crossbody-${slug}`,
+    name: `Suede Crossbody Bag — ${color}`,
+    category: "Accessories",
+    colors: [color],
+    description: "A compact crescent bag in fine-nap suede, with a rounded piped edge and a tonal adjustable strap.",
+    image,
+    gallery: [
+      { src: image, label: "Three-quarter view", color },
+      { src: `/bags/suede-crossbody/${slug}-strap.webp`, label: "Opposite side and strap", color },
+    ],
+    details: [
+      "Suede exterior and tonal strap",
+      "Sculpted crescent profile with piped edges",
+      "Adjustable buckle with silver-tone hardware",
+      "Studio design visualization",
+    ],
+    status: "enquiry",
+  };
+});
+
 export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
   ...LAUNCH_ASSORTMENT.map(({ product }) => product),
   ...TERRACE_PRODUCTS,
+  ...SUEDE_CROSSBODY_BAGS,
 {id:"saint-fold-sneaker",name:"Saint Fold Sneaker",category:"Footwear",colors:["Santorini Navy","Espresso"],description:"A low-profile silhouette with layered wave detailing.",image:"/house-products/saint-fold-santorini-navy-side.webp",gallery:[{"src":"/house-products/saint-fold-santorini-navy-side.webp","label":"Side profile","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-three-quarter.webp","label":"Three-quarter from above","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-front.webp","label":"Front","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-heel.webp","label":"Heel","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-toe-detail.webp","label":"Toe and wave detail","color":"Santorini Navy"},{"src":"/house-products/saint-fold-santorini-navy-pair-above.webp","label":"Pair from above","color":"Santorini Navy"},{"src":"/house-products/saint-fold-sneaker-espresso.webp","label":"Side profile","color":"Espresso"},{"src":"/house-products/saint-fold-sneaker-espresso-three-quarter.webp","label":"Three-quarter from above","color":"Espresso"},{"src":"/house-products/saint-fold-sneaker-espresso-front.webp","label":"Front","color":"Espresso"},{"src":"/house-products/saint-fold-sneaker-espresso-heel.webp","label":"Heel","color":"Espresso"},{"src":"/house-products/saint-fold-sneaker-espresso-toe.webp","label":"Toe detail","color":"Espresso"}],status:"order",priceUsd:450},
 {id:"0101-genesis-leather",name:"0101 Genesis — Leather Edition",category:"Footwear",colors:["Butter Yellow","Vintage Black","Oxblood","Midnight Navy"],description:"Gathered collar and sculptural sole.",image:"/house-products/0101-genesis-leather-butter-yellow.webp",gallery:[{"src":"/house-products/0101-genesis-leather-butter-yellow.webp","label":"Profile","color":"Butter Yellow"},{"src":"/house-products/0101-genesis-leather-butter-yellow-three-quarter.webp","label":"Three-quarter","color":"Butter Yellow"},{"src":"/house-products/0101-genesis-leather-butter-yellow-side.webp","label":"Side, on silk","color":"Butter Yellow"},{"src":"/house-products/0101-genesis-leather-vintage-black.webp","label":"Profile","color":"Vintage Black"},{"src":"/house-products/0101-genesis-leather-oxblood.webp","label":"Profile","color":"Oxblood"},{"src":"/house-products/0101-genesis-leather-midnight-navy.webp","label":"Profile","color":"Midnight Navy"}],status:"order",priceUsd:550},
 {id:"0101-genesis-textile",name:"0101 Genesis — Textile Edition",category:"Footwear",colors:["Onyx / Ivory"],description:"A textile interpretation of the sculptural Genesis silhouette.",image:"/house-products/genesis-textile-onyx.webp",
@@ -127,6 +156,7 @@ export const COLOR_SWATCH: Record<string, readonly string[]> = {
   "Santorini Navy": ["#26364f"],
   Espresso: ["#3d2b22"],
   "Butter Yellow": ["#e8d08c"],
+  "Deep Purple": ["#39213c"],
   "Vintage Black": ["#262422"],
   Oxblood: ["#5b2124"],
   "Midnight Navy": ["#1d2537"],

@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { SectionIndex } from "@/components/house/section-index";
-import { WARDROBE_LOOKS, lookHref, lookNumber, lookRequestHref, piecesForLook, setHrefForLook } from "@/lib/pieces";
+import { formatUsd } from "@/lib/pricing";
+import { estimatedApparelTotal, WARDROBE_LOOKS, lookHref, lookNumber, lookRequestHref, piecesForLook, setHrefForLook } from "@/lib/pieces";
 
 export const metadata: Metadata = {
   title: "The Looks",
@@ -30,6 +31,7 @@ export default function TheLooksPage() {
           {WARDROBE_LOOKS.map((look, index) => {
             const pieces = piecesForLook(look);
             const setHref = setHrefForLook(look);
+            const estimate = estimatedApparelTotal(pieces);
             const flip = index % 2 === 1;
             return (
               <li key={look.slug} id={look.slug} tabIndex={-1} className="scroll-mt-32 border-b border-[#1c1a17]/10 focus:outline-none">
@@ -40,7 +42,7 @@ export default function TheLooksPage() {
                   <Link href={lookHref(look.slug)} className={`group block ${flip ? "md:order-2" : ""}`}>
                     <span className="relative block aspect-[3/4] overflow-hidden bg-[#ebe6dc]">
                       <Image
-                        src={look.image}
+                        src={look.studioHero ?? look.image}
                         alt={look.alt}
                         fill
                         sizes="(min-width: 768px) 46vw, 100vw"
@@ -56,6 +58,21 @@ export default function TheLooksPage() {
                         {look.title}
                       </Link>
                     </h2>
+                    {look.studioHero && (
+                      <div className="mt-5 flex flex-wrap gap-3" aria-label="Garments in this look">
+                        {pieces.map((piece) => piece.studio && (
+                          <Link key={piece.slug} href={lookHref(look.slug)} aria-label={`View ${piece.name} in ${piece.color}`}>
+                            <Image
+                              src={piece.studio.src}
+                              alt={`${piece.name} in ${piece.color}`}
+                              width={88}
+                              height={110}
+                              className="aspect-[4/5] object-cover"
+                            />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                     <ul className="mt-6 divide-y divide-[#1c1a17]/10 border-y border-[#1c1a17]/10">
                       {pieces.map((piece) => (
                         <li key={piece.slug} className="py-3">
@@ -70,10 +87,18 @@ export default function TheLooksPage() {
                             <span className="text-[#1c1a17]/55">· {piece.color}</span>
                           </p>
                           <p className="mt-0.5 text-[13px] text-[#1c1a17]/60">{piece.line}</p>
+                          {piece.studio && (
+                            <p className="mt-1 text-[13px] text-[#1c1a17]/70">
+                              {formatUsd(piece.studio.estimateUsd)} estimate
+                            </p>
+                          )}
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-4 text-[13px] text-[#1c1a17]/55">Made to order. Price and delivery are confirmed in your proposal.</p>
+                    {estimate !== null && (
+                      <p className="mt-4 text-[14px]">{formatUsd(estimate)} estimated for the garments shown</p>
+                    )}
+                    <p className="mt-2 text-[13px] text-[#1c1a17]/55">Made to order. Price and delivery are confirmed in your proposal.</p>
                     <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                       <Link href={setHref ?? lookRequestHref(look)} className="ms-cta bg-[#1c1a17] text-[#f5f0e8] transition-opacity hover:opacity-85">
                         {setHref ? "View set and choose sizes" : "Request this look"}

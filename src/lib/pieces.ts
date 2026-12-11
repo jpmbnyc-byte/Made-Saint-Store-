@@ -3,7 +3,7 @@ import { houseProductById } from "@/lib/house-catalogue";
 import { tonalStudioPhoto } from "@/lib/launch-assortment";
 /**
  * The Looks: SET12 complete looks from approved photography, and the pieces in each.
- * Apparel is made to order by request; no prices are published for these styles.
+ * Apparel is made to order by request. SET12 prices and compositions are estimates.
  * The runners in the photographs are from the archived 0106 series.
  */
 
@@ -14,10 +14,15 @@ export type WardrobePiece = {
   name: string;
   color: string;
   category: PieceCategory;
-  /** Full-look photograph that shows the piece. */
+  /** Existing photograph that shows the piece. */
   image: string;
   alt: string;
   line: string;
+  studio?: {
+    src: string;
+    estimateUsd: number;
+    composition: string;
+  };
   /** Compatible 0106 runner product id, when the look shows one. */
   runnerId?: string;
   /** Collection page for the piece, when it is in the collection. */
@@ -29,12 +34,17 @@ export type WardrobeLook = {
   title: string;
   image: string;
   alt: string;
+  studioHero?: string;
   detail?: { src: string; alt: string; label: string; aspect: string };
   pieceSlugs: string[];
   runnerId?: string;
 };
 
 const tonalColors = ["Carbon", "Olive"] as const;
+
+function set12Product(file: string, estimateUsd: number, composition: string): NonNullable<WardrobePiece["studio"]> {
+  return { src: `/looks/set12/studio/${file}.webp`, estimateUsd, composition };
+}
 
 
 export const WARDROBE_PIECES: WardrobePiece[] = [
@@ -76,6 +86,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/forest-mustard.webp",
     alt: "Forest fine-gauge crew knit worn with mustard column trousers",
     line: "Fine-gauge crew. Ribbed cuff and hem.",
+    studio: set12Product("crew-knit-forest", 350, "Fine-gauge knit · 100% merino wool"),
     runnerId: "ms-runner-0106-butter-sulphur",
   },
   {
@@ -86,6 +97,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/forest-mustard.webp",
     alt: "Mustard column trousers with a sharp crease",
     line: "Flat-front column. Creased leg.",
+    studio: set12Product("column-trouser-mustard", 390, "Stretch cotton twill · 98% cotton, 2% elastane"),
     runnerId: "ms-runner-0106-butter-sulphur",
   },
   {
@@ -96,6 +108,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/ivory-forest.webp",
     alt: "Ivory fine-gauge crew knit worn with forest pleated trousers",
     line: "Fine-gauge crew. Soft hand.",
+    studio: set12Product("crew-knit-ivory", 350, "Fine-gauge knit · 100% merino wool"),
     runnerId: "ms-runner-0106-forest-stone",
   },
   {
@@ -106,6 +119,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/ivory-forest.webp",
     alt: "Forest double-pleated trousers with side adjusters",
     line: "Double pleat. Side adjusters. Creased leg.",
+    studio: set12Product("column-trouser-forest", 420, "Wool twill · 98% wool, 2% elastane"),
     runnerId: "ms-runner-0106-forest-stone",
   },
   {
@@ -116,6 +130,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/bone-hoodie.webp",
     alt: "Bone heavyweight hoodie with kangaroo pocket",
     line: "Relaxed fleece. Drawcord hood. Rib cuff and hem.",
+    studio: set12Product("hoodie-bone", 325, "Heavyweight brushed fleece · 80% cotton, 20% polyester"),
     runnerId: "ms-runner-0106-butter-sulphur",
   },
   {
@@ -126,6 +141,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/bone-hoodie.webp",
     alt: "Bone leisure trousers with a center crease",
     line: "Straight leisure cut. Soft structure.",
+    studio: set12Product("leisure-trouser-bone", 285, "Heavyweight brushed fleece · 80% cotton, 20% polyester"),
     runnerId: "ms-runner-0106-butter-sulphur",
   },
   {
@@ -136,6 +152,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/taupe-zip.webp",
     alt: "Warm taupe zip knit jacket with mock neck",
     line: "Full zip. Mock neck. Fine-gauge knit.",
+    studio: set12Product("zip-knit-taupe", 495, "Fine-gauge double knit · 70% merino wool, 30% cotton"),
     runnerId: "ms-runner-0106-rose-taupe",
   },
   {
@@ -146,6 +163,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/taupe-zip.webp",
     alt: "Warm taupe knit trousers with a center crease",
     line: "Matching knit. Creased leisure column.",
+    studio: set12Product("knit-trouser-taupe", 390, "Fine-gauge double knit · 70% merino wool, 30% cotton"),
     runnerId: "ms-runner-0106-rose-taupe",
   },
   {
@@ -156,6 +174,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/ivory-rust.webp",
     alt: "Rust corduroy trousers with an ivory crew knit",
     line: "Fine-wale corduroy. Straight column.",
+    studio: set12Product("column-trouser-rust", 390, "Fine-wale stretch corduroy · 98% cotton, 2% elastane"),
     runnerId: "ms-runner-0106-rust-espresso",
   },
   {
@@ -166,6 +185,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/ivory-cobalt.webp",
     alt: "Cobalt double-pleated trousers with an ivory crew",
     line: "Double pleat. Volume through the thigh.",
+    studio: set12Product("column-trouser-cobalt", 420, "Wool twill · 98% wool, 2% elastane"),
     runnerId: "ms-runner-0106-cobalt-ivory",
   },
   {
@@ -176,6 +196,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/polo-mauve.webp",
     alt: "Ivory fine-gauge knit polo tucked into mauve trousers",
     line: "Collar and placket. Soft knit hand.",
+    studio: set12Product("knit-polo-ivory-long-sleeve", 375, "Fine-gauge knit · 85% cotton, 15% silk"),
     runnerId: "ms-runner-0106-rose-taupe",
   },
   {
@@ -186,6 +207,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/polo-mauve.webp",
     alt: "Mauve drawstring trousers with an ivory knit polo",
     line: "Elastic waist. Wide soft column.",
+    studio: set12Product("drawstring-trouser-mauve", 350, "Soft twill · 62% lyocell, 38% cotton"),
     runnerId: "ms-runner-0106-rose-taupe",
   },
   {
@@ -196,6 +218,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/charcoal-lilac.webp",
     alt: "Charcoal fine-gauge crew knit with lilac trousers",
     line: "Fine-gauge crew. Clean tuck.",
+    studio: set12Product("crew-knit-charcoal", 350, "Fine-gauge knit · 100% merino wool"),
     runnerId: "ms-runner-0106-midnight-pearl",
   },
   {
@@ -206,6 +229,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/charcoal-lilac.webp",
     alt: "Lilac column trousers with a charcoal crew",
     line: "Slim column. Creased leg.",
+    studio: set12Product("column-trouser-lilac", 390, "Stretch wool twill · 98% wool, 2% elastane"),
     runnerId: "ms-runner-0106-midnight-pearl",
   },
 ];
@@ -238,6 +262,7 @@ export const WARDROBE_LOOKS: WardrobeLook[] = [
     slug: "forest-mustard",
     title: "Forest and mustard",
     image: "/looks/set12/forest-mustard.webp",
+    studioHero: "/looks/set12/studio/forest-mustard.webp",
     alt: "Forest crew knit, mustard column trousers, and 0106 runners",
     pieceSlugs: ["crew-knit-forest", "column-trouser-mustard"],
     runnerId: "ms-runner-0106-butter-sulphur",
@@ -246,6 +271,7 @@ export const WARDROBE_LOOKS: WardrobeLook[] = [
     slug: "ivory-forest",
     title: "Ivory and forest",
     image: "/looks/set12/ivory-forest.webp",
+    studioHero: "/looks/set12/studio/ivory-forest.webp",
     alt: "Ivory crew knit, forest pleated trousers, and 0106 runners",
     pieceSlugs: ["crew-knit-ivory", "column-trouser-forest"],
     runnerId: "ms-runner-0106-forest-stone",
@@ -254,6 +280,7 @@ export const WARDROBE_LOOKS: WardrobeLook[] = [
     slug: "bone-set",
     title: "Bone leisure set",
     image: "/looks/set12/bone-hoodie.webp",
+    studioHero: "/looks/set12/studio/bone-set.webp",
     alt: "Bone hoodie and leisure trousers with 0106 runners",
     pieceSlugs: ["hoodie-bone", "leisure-trouser-bone"],
     runnerId: "ms-runner-0106-butter-sulphur",
@@ -262,6 +289,7 @@ export const WARDROBE_LOOKS: WardrobeLook[] = [
     slug: "taupe-zip",
     title: "Warm taupe zip",
     image: "/looks/set12/taupe-zip.webp",
+    studioHero: "/looks/set12/studio/taupe-zip.webp",
     alt: "Warm taupe zip knit and matching trousers with 0106 runners",
     pieceSlugs: ["zip-knit-taupe", "knit-trouser-taupe"],
     runnerId: "ms-runner-0106-rose-taupe",
@@ -270,6 +298,7 @@ export const WARDROBE_LOOKS: WardrobeLook[] = [
     slug: "ivory-rust",
     title: "Ivory and rust",
     image: "/looks/set12/ivory-rust.webp",
+    studioHero: "/looks/set12/studio/ivory-rust.webp",
     alt: "Ivory crew knit, rust corduroy trousers, and 0106 runners",
     pieceSlugs: ["crew-knit-ivory", "column-trouser-rust"],
     runnerId: "ms-runner-0106-rust-espresso",
@@ -278,6 +307,7 @@ export const WARDROBE_LOOKS: WardrobeLook[] = [
     slug: "ivory-cobalt",
     title: "Ivory and cobalt",
     image: "/looks/set12/ivory-cobalt.webp",
+    studioHero: "/looks/set12/studio/ivory-cobalt.webp",
     alt: "Ivory crew knit, cobalt pleated trousers, and 0106 runners",
     pieceSlugs: ["crew-knit-ivory", "column-trouser-cobalt"],
     runnerId: "ms-runner-0106-cobalt-ivory",
@@ -286,6 +316,7 @@ export const WARDROBE_LOOKS: WardrobeLook[] = [
     slug: "polo-mauve",
     title: "Polo and mauve",
     image: "/looks/set12/polo-mauve.webp",
+    studioHero: "/looks/set12/studio/polo-mauve.webp",
     alt: "Ivory knit polo, mauve drawstring trousers, and 0106 runners",
     pieceSlugs: ["knit-polo-ivory", "drawstring-trouser-mauve"],
     runnerId: "ms-runner-0106-rose-taupe",
@@ -294,6 +325,7 @@ export const WARDROBE_LOOKS: WardrobeLook[] = [
     slug: "charcoal-lilac",
     title: "Charcoal and lilac",
     image: "/looks/set12/charcoal-lilac.webp",
+    studioHero: "/looks/set12/studio/charcoal-lilac.webp",
     alt: "Charcoal crew knit, lilac column trousers, and 0106 runners",
     pieceSlugs: ["crew-knit-charcoal", "column-trouser-lilac"],
     runnerId: "ms-runner-0106-midnight-pearl",
@@ -312,6 +344,11 @@ export function piecesForLook(look: WardrobeLook) {
   return look.pieceSlugs
     .map((slug) => pieceBySlug(slug))
     .filter((piece): piece is WardrobePiece => Boolean(piece));
+}
+
+export function estimatedApparelTotal(pieces: readonly WardrobePiece[]) {
+  if (!pieces.length || !pieces.every((piece) => piece.studio)) return null;
+  return pieces.reduce((total, piece) => total + (piece.studio?.estimateUsd ?? 0), 0);
 }
 
 export function pieceHref(slug: string) {

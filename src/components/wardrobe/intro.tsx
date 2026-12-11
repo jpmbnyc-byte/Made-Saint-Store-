@@ -38,7 +38,7 @@ export function WardrobeIntro() {
         </div>
         <div className="mx-auto max-w-[1440px] px-5 py-10 md:pointer-events-none md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:px-12 md:py-0">
           <div className="md:pointer-events-auto md:max-w-[30rem]">
-            <p className="text-[11px] tracking-[0.34em] uppercase">Private Wardrobe / SET12 — 06</p>
+            <p className="text-[11px] tracking-[0.34em] uppercase">Private Wardrobe</p>
             <span className="mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
             <h1 id="wardrobe-intro-heading" className="mt-6 font-serif text-[clamp(2.8rem,1.8rem+4.4vw,5.75rem)] leading-[0.98] tracking-[-0.035em]">
               A wardrobe

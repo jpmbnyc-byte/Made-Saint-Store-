@@ -17,7 +17,11 @@ export const GARMENT_VIEWS: Readonly<Record<string, Readonly<Record<string, Garm
   "smooth-turtleneck": { "Light Grey": { src: "/house-products/garments/smooth-turtleneck--light-grey.webp" }, "Butter Yellow": { src: "/house-products/garments/smooth-turtleneck--butter-yellow.webp", rendered: true }, "Petrol Teal": { src: "/house-products/garments/smooth-turtleneck--petrol-teal.webp", rendered: true } },
   "cable-turtleneck": { "Black": { src: "/house-products/garments/cable-turtleneck--black.webp" }, "Muted Mauve": { src: "/house-products/garments/cable-turtleneck--muted-mauve.webp", rendered: true } },
   "textured-blouson": { "Dusty Rose": { src: "/house-products/garments/textured-blouson--dusty-rose.webp" }, "Black": { src: "/house-products/garments/textured-blouson--black.webp", rendered: true } },
-  "oversized-jacket": { "Muted Mauve": { src: "/house-products/garments/oversized-jacket--muted-mauve.webp" }, "Black": { src: "/house-products/garments/oversized-jacket--black.webp", rendered: true } },
+  "oversized-jacket": {
+    "Muted Mauve": { src: "/house-products/garments/oversized-jacket--muted-mauve.webp" },
+    Black: { src: "/house-products/garments/oversized-jacket--black.webp", rendered: true },
+    Lilac: { src: "/house-products/oversized-jacket/lilac-front.webp", rendered: true },
+  },
   "1101-runner": { "Taupe": { src: "/house-products/garments/1101-runner--taupe.webp" }, "Brown Mesh": { src: "/house-products/garments/1101-runner--brown-mesh.webp" }, "Teal": { src: "/house-products/garments/1101-runner--teal.webp" }, "Navy": { src: "/house-products/garments/1101-runner--navy.webp" }, "Blush": { src: "/house-products/garments/1101-runner--blush.webp" }, "Onyx": { src: "/house-products/garments/1101-runner--onyx.webp" } },
   "saint-fold-sneaker": { "Santorini Navy": { src: "/house-products/garments/saint-fold-sneaker--santorini-navy.webp" }, "Espresso": { src: "/house-products/garments/saint-fold-sneaker--espresso.webp" } },
   "0101-genesis-leather": { "Butter Yellow": { src: "/house-products/garments/0101-genesis-leather--butter-yellow.webp" }, "Vintage Black": { src: "/house-products/garments/0101-genesis-leather--vintage-black.webp" }, "Oxblood": { src: "/house-products/garments/0101-genesis-leather--oxblood.webp" }, "Midnight Navy": { src: "/house-products/garments/0101-genesis-leather--midnight-navy.webp" } },

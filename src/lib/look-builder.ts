@@ -170,7 +170,7 @@ export const SWATCH: Record<string, string> = {
   "Burgundy Check": "#60404a", "Cream Petrol": "#dfc8ad",
   Carbon: "#30312e", Butter: "#e8d08c", Graphite: "#414047", "Black / Bone": "#262423",
   Forest: "#2f4a3a", Black: "#1c1a17", Ivory: "#efe8da", Ink: "#1e2433", "Dusty Rose": "#c9a0a4", Mauve: "#8e6f7d",
-  "Muted Mauve": "#9a8290", "Light Grey": "#b9b8b4", "Butter Yellow": "#e8d08c", "Petrol Teal": "#23494f",
+  "Muted Mauve": "#9a8290", Lilac: "#b8a4ce", "Light Grey": "#b9b8b4", "Butter Yellow": "#e8d08c", "Petrol Teal": "#23494f",
   Taupe: "#8a7562", Camel: "#b08a5e", "Brown Mesh": "#5b4230", Teal: "#1f5458", Navy: "#1d2a44", Blush: "#d7a9a6", Onyx: "#1a1a1a",
   "Santorini Navy": "#26364f", Espresso: "#3d2b22", "Vintage Black": "#262422", Oxblood: "#5b2124", "Oxblood / Ivory": "#5b2124", "Midnight Navy": "#1d2537", Charcoal: "#3b3b3a", Chocolate: "#5a3724",
   Olive: "#6b7a3a", "Rinse Indigo": "#1f2b44", "Light Blue": "#a9bfd6", Plum: "#4a2a45", "Washed Black": "#2b2b2b", "Washed Indigo": "#4a6587",

@@ -35,6 +35,8 @@ export const FRAME_PX: Record<number, [number, number]> = {
   73: [1122, 1402],
   74: [1122, 1402],
   75: [1122, 1402],
+  76: [2400, 2314], 77: [1254, 1254], 78: [1254, 1254], 79: [1839, 2400],
+  80: [1254, 1254], 81: [1254, 1254], 82: [1632, 2048],
 };
 
 /** Frames that are large on disk but are crops, composites, titled sheets, or unusable product stills. */

@@ -4,24 +4,26 @@ import { CAPSULES } from "@/lib/capsules";
 import { archiveChapterBySlug } from "@/lib/archive-chapters";
 import { copy } from "@/lib/copy";
 
-export function CapsuleGrid({ limit }: { limit?: number }) {
+export function CapsuleGrid({ limit, showIntro = true }: { limit?: number; showIntro?: boolean }) {
   const capsules = typeof limit === "number" ? CAPSULES.slice(0, limit) : CAPSULES;
   const { capsulesHeading, capsulesIntro, capsulesAllAction } = copy.wardrobe;
 
   return (
     <section
       id="capsules"
-      className="scroll-mt-28 border-t border-[#1c1a17]/10 bg-[#f7f7f5] text-[#1c1a17]"
-      aria-labelledby="capsules-heading"
+      className="scroll-mt-28 border-t border-[#1c1a17]/10 text-[#1c1a17]"
+      aria-labelledby={showIntro ? "capsules-heading" : undefined}
     >
-      <div className="mx-auto max-w-[1200px] px-5 py-14 md:px-8 md:py-20">
+      <div className="mx-auto max-w-[1200px] px-5 py-9 md:px-8 md:py-14">
+        {showIntro && <div className="mb-9 md:mb-12">
         <p className="ms-kicker">Capsules</p>
         <h2 id="capsules-heading" className="ms-title mt-3 max-w-[18ch]">
           {capsulesHeading}
         </h2>
         <p className="mt-4 max-w-[38rem] text-[15px] leading-relaxed text-[#1c1a17]/65">{capsulesIntro}</p>
+        </div>}
 
-        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-16 lg:grid-cols-4 lg:gap-x-6">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
           {capsules.map((capsule, index) => {
             // The campaign photograph is the look's face everywhere; the paired plate is inside.
             const lead = archiveChapterBySlug(capsule.slug)?.primary;
@@ -34,7 +36,7 @@ export function CapsuleGrid({ limit }: { limit?: number }) {
                     alt={lead?.alt ?? capsule.alt}
                     fill
                     priority={index < 2}
-                    sizes="(min-width: 1024px) 46vw, 92vw"
+                    sizes="(min-width: 1200px) 270px, (min-width: 1024px) 25vw, 50vw"
                     style={lead?.position ? { objectPosition: lead.position } : undefined}
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />

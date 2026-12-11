@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { TailorsTape } from "@/components/house/tailors-tape";
 import { garmentView } from "@/lib/garment-views";
+import { TailorsTape } from "@/components/house/tailors-tape";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
@@ -103,7 +103,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const frames = framesForColor(p, color);
   const frame = frames[0];
   const pictured = frames.some((f) => f.color === color);
-  const rendered = garmentView(p.id, color)?.rendered && frame?.color === color;
+  const cutout = garmentView(p.id, color);
+  const rendered = cutout?.rendered && frame?.src === cutout.src;
   const pair = p.pairWith ? houseProductById(p.pairWith) : undefined;
   const pairColor = pair && pair.colors.includes(color) ? color : pair?.colors[0];
   const pairImage = pair ? productImages(pair).find((f) => f.color === pairColor)?.src ?? pair.image : undefined;

@@ -17,7 +17,8 @@ test("the 2027 line keeps proposed prices and leaves licensing concepts off the 
   for (const frame of FRAMES) {
     for (const ref of frame.refs) assert.ok(LINE.some((item) => item.ref === ref), ref);
   }
-  assert.equal(FRAMES.length, 75);
+  assert.equal(new Set(FRAMES.map((frame) => frame.n)).size, FRAMES.length);
+  for (const ref of ["R001", "R002", "R003", "R004", "R021"]) assert.ok(framesFor(ref).length, ref);
   assert.equal(framesFor("R067").length, 2);
   assert.equal(framesFor("R043").length, 3);
   assert.equal(framesFor("N005").length, 2);

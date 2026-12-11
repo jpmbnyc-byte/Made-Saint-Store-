@@ -1,15 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { lookBySlug as lineLookBySlug } from "@/lib/line-shop";
-import { framesFor, frameSrc, lineByRef } from "@/lib/line";
+import { jerseyColorway, lookBySlug as lineLookBySlug } from "@/lib/line-shop";
+import { lineByRef } from "@/lib/line";
+import { productHero } from "@/lib/imagery";
 import { catalogueHref, houseProductById } from "@/lib/house-catalogue";
 import { PRODUCTS, SIZES as RUNNER_SIZES } from "@/lib/business";
 import { imageFor, slotOf } from "@/lib/look-builder";
 import { OutfitBoard, type BoardPiece } from "@/components/look/outfit-board";
 import { lookBySlug as wardrobeLookBySlug } from "@/lib/pieces";
+import { capsuleBySlug, enquireCapsuleHref } from "@/lib/capsules";
+import { archiveChapterBySlug } from "@/lib/archive-chapters";
 import { removePiece, renameGroup, restorePiece, setPieceSize, type OutfitGroup, type PieceSelection } from "@/lib/closet";
 import { useCloset } from "@/components/line/store";
 import { AddToLook } from "@/components/house/add-to-look";
@@ -29,11 +32,14 @@ function hrefOf(p: PieceSelection) {
 function imageOf(p: PieceSelection) {
   if (p.kind === "house") {
     const product = houseProductById(p.productRef);
-    return product ? imageFor(product, p.color) : undefined;
+    if (!product) return undefined;
+    return product.gallery?.find((frame) => frame.color === p.color)?.src ?? imageFor(product, p.color);
   }
   if (p.kind === "runner") return PRODUCTS.find((x) => x.id === p.productRef)?.image;
-  const frame = framesFor(lineByRef(p.productRef)?.ref ?? "")[0];
-  return frame ? frameSrc(frame.n) : undefined;
+  const ref = lineByRef(p.productRef)?.ref;
+  if (!ref) return undefined;
+  if (ref === "R010") return jerseyColorway(p.color)?.image ?? productHero(ref)?.src;
+  return productHero(ref)?.src;
 }
 
 /** The look photograph and builder link for a saved group, when it came from a starting look. */
@@ -74,6 +80,9 @@ const label = "text-[11px] tracking-[0.3em] uppercase";
 export function ClosetWorkspace() {
   const closet = useCloset();
   const [tab, setTab] = useState<"pieces" | "looks">("pieces");
+  useEffect(() => {
+    if (window.location.hash === "#saved-looks") setTab("looks");
+  }, []);
   const [undo, setUndo] = useState<PieceSelection | null>(null);
   const pieces = closet.data.pieces;
   const groups = closet.data.groups;
@@ -94,7 +103,7 @@ export function ClosetWorkspace() {
       <header className="relative overflow-hidden border-b border-[#1c1a17]/10">
         <div className="mx-auto grid max-w-[1440px] items-end md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <div className="px-5 pt-12 pb-10 md:px-10 md:pt-20 md:pb-16">
-            <p className={label}>My Closet / SET12 — 05</p>
+            <p className={label}>Saved pieces and looks</p>
             <span className="mt-4 block h-px w-12 bg-[#1c1a17]" aria-hidden />
             <h1 className="mt-6 font-serif text-[clamp(2.8rem,1.9rem+4vw,6rem)] leading-[0.98] tracking-[-0.035em]">
               Your wardrobe,
@@ -110,7 +119,7 @@ export function ClosetWorkspace() {
       </header>
 
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div role="tablist" aria-label="My Closet" className="mt-8 flex gap-8 border-b border-[#1c1a17]/15">
+        <div id="saved-looks" role="tablist" aria-label="My Closet" className="mt-8 flex scroll-mt-28 gap-8 border-b border-[#1c1a17]/15">
           {(
             [
               ["pieces", `Saved pieces${pieces.length ? ` (${pieces.length})` : ""}`],
@@ -188,7 +197,11 @@ export function ClosetWorkspace() {
           <ul className="grid gap-x-6 gap-y-12 py-10 sm:grid-cols-2 lg:grid-cols-3">
             {groups.map((g) => {
               const gp = groupPieces.get(g.id) ?? [];
-              const look = groupLook(g, gp);
+              const capsule = g.lookId.startsWith("capsule-") ? capsuleBySlug(g.lookId.slice(8)) : undefined;
+              const lead = capsule ? archiveChapterBySlug(capsule.slug)?.primary : undefined;
+              const look = capsule
+                ? { image: lead?.src ?? capsule.cardImage, alt: lead?.alt ?? capsule.alt, edit: `/wardrobe/capsules/${capsule.slug}` }
+                : groupLook(g, gp);
               const board = boardOf(gp);
               return (
                 <li key={g.id} className="flex flex-col">
@@ -214,13 +227,13 @@ export function ClosetWorkspace() {
                     className="mt-3 w-full border-b border-transparent bg-transparent font-serif text-[1.3rem] focus:border-[#1c1a17]/30 focus:outline-none"
                   />
                   <ol className="mt-2 space-y-0.5 text-[13px] text-[#1c1a17]/70">
-                    {gp.length ? gp.map((p) => (
+                    {capsule ? <li>Private Wardrobe capsule</li> : gp.length ? gp.map((p) => (
                       <li key={keyOf(p)}>{nameOf(p)}{p.color ? <span className="text-[#1c1a17]/50"> · {p.color}</span> : null}</li>
                     )) : <li>No pieces yet</li>}
                   </ol>
                   <div className="mt-4 flex flex-wrap gap-3">
-                    {look ? <Link href={look.edit} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">Edit look</Link> : null}
-                    <Link href={enquiryFor(gp, g.name)} className="inline-flex h-10 items-center bg-[#a3262b] px-4 text-[13px] text-[#f5f0e8]">Enquire about look →</Link>
+                    {look ? <Link href={look.edit} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">{capsule ? "View capsule" : "Edit look"}</Link> : null}
+                    <Link href={capsule ? enquireCapsuleHref(capsule.slug) : enquiryFor(gp, g.name)} className="inline-flex h-10 items-center bg-[#a3262b] px-4 text-[13px] text-[#f5f0e8]">Enquire about look →</Link>
                   </div>
                 </li>
               );

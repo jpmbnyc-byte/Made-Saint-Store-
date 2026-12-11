@@ -26,6 +26,7 @@ export type WardrobeLook = {
   title: string;
   image: string;
   alt: string;
+  detail?: { src: string; alt: string; label: string; aspect: string };
   pieceSlugs: string[];
   runnerId?: string;
 };
@@ -197,6 +198,13 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
   },
 ];
 
+const forerunnerSetDetail = {
+  src: "/house-products/source-views/saint-john-camel.webp",
+  alt: "Front and back of the camel Forerunner jacket and trousers, with Saint John artwork across the jacket back",
+  label: "The set, front and back",
+  aspect: "2 / 3",
+};
+
 export const WARDROBE_LOOKS: WardrobeLook[] = [
   {
     slug: "city-in-stride",
@@ -205,9 +213,9 @@ export const WARDROBE_LOOKS: WardrobeLook[] = [
     alt: "A man in a muted plum jacket, tobacco trousers and rust-toned runners crossing a stone plaza",
     pieceSlugs: ["city-in-stride-jacket", "city-in-stride-trouser"],
   },
-  {"slug": "forerunner-set", "title": "The Forerunner, as a set", "image": "/house-products/forerunner/stoop-front.webp", "alt": "Camel Forerunner jacket and trousers over an ivory mock neck, with Saint Fold sneakers in Espresso, on a brownstone stoop", "pieceSlugs": ["forerunner-jacket-set", "forerunner-trouser-set"]},
+  {"slug": "forerunner-set", "title": "The Forerunner, as a set", "image": "/house-products/forerunner/stoop-front.webp", "alt": "Camel Forerunner jacket and trousers over an ivory mock neck, with Saint Fold sneakers in Espresso, on a brownstone stoop", detail: forerunnerSetDetail, "pieceSlugs": ["forerunner-jacket-set", "forerunner-trouser-set"]},
   {"slug": "forerunner-city", "title": "The Forerunner, in the city", "image": "/house-products/forerunner/city-walk.webp", "alt": "The Forerunner jacket from behind with charcoal trousers, a brown leather holdall and 1101 runners in Taupe", "pieceSlugs": ["forerunner-jacket-city"], "runnerId": "ms-runner-1101-taupe"},
-  {"slug": "forerunner-coast", "title": "The Forerunner, on the coast", "image": "/house-products/forerunner/coast-portrait.webp", "alt": "The camel Forerunner set on a rocky coast with 1101 runners in Taupe", "pieceSlugs": ["forerunner-jacket-coast", "forerunner-trouser-coast"], "runnerId": "ms-runner-1101-taupe"},
+  {"slug": "forerunner-coast", "title": "The Forerunner, on the coast", "image": "/house-products/forerunner/coast-portrait.webp", "alt": "The camel Forerunner set on a rocky coast with 1101 runners in Taupe", detail: forerunnerSetDetail, "pieceSlugs": ["forerunner-jacket-coast", "forerunner-trouser-coast"], "runnerId": "ms-runner-1101-taupe"},
   {"slug": "forerunner-camel-black", "title": "Camel and black", "image": "/house-products/forerunner/hotel.webp", "alt": "Camel Forerunner trousers with a black blazer, a chocolate knit and Saint Fold sneakers in Espresso", "pieceSlugs": ["forerunner-trouser-hotel"]},
   {
     slug: "forest-mustard",

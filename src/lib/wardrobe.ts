@@ -127,8 +127,8 @@ export const PIECES: WardrobePiece[] = [
     id: "p02", code: "MS-P02", name: "Arrival Trouser", category: "trousers",
     palettes: ["blue-hour"], chips: [{ name: "Midnight", hex: "#1b2838" }],
     material: "Premium wool / wool-silk direction",
-    tier: "private", register: "R037", klass: "C",
-    note: "Image match pending. The campaign look survives only as a low-resolution screenshot. Matching slack to the Arrival jacket family.",
+    tier: "private", image: "/line/f35.webp", register: "R037", klass: "C",
+    note: "Campaign look showing the Midnight Arrival trouser with its matching jacket.",
   },
   {
     id: "p03", code: "MS-P03", name: "Fine-Gauge Knit Polo", category: "knitwear",
@@ -176,8 +176,8 @@ export const PIECES: WardrobePiece[] = [
     id: "p09", code: "MS-P09", name: "Washed Denim Jacket", category: "denim",
     palettes: ["after-dark"], chips: [{ name: "Carbon", hex: "#161618" }],
     material: "Premium cotton denim",
-    tier: "private", image: "/house-products/garments/oversized-jacket--black.webp", klass: "D",
-    note: "Digital colour reconstruction from the house's Muted Mauve photograph.",
+    tier: "private", image: "/house-products/source-views/oversized-black.webp", klass: "D",
+    note: "Black oversize jacket, front, back and construction details.",
   },
   {
     id: "p10", code: "MS-P10", name: "Athletic-Fit Denim", category: "denim",
@@ -236,8 +236,8 @@ export const PIECES: WardrobePiece[] = [
     id: "s04", code: "MS-S04", name: "Black Minimal Zip Blouson", category: "outerwear",
     palettes: ["after-dark"], chips: [{ name: "Carbon", hex: "#161618" }],
     material: "Luxury wool / blended textile",
-    tier: "signature", image: "/house-products/garments/textured-blouson--black.webp", klass: "D",
-    note: "Digital colour reconstruction from the house's Dusty Rose photograph.",
+    tier: "signature", image: "/house-products/source-views/blouson-black.webp", klass: "D",
+    note: "Black textured blouson, front, back and zip details.",
   },
   {
     id: "s05", code: "MS-S05", name: "Art Jacket — Magdalene", category: "outerwear",
@@ -250,7 +250,7 @@ export const PIECES: WardrobePiece[] = [
     id: "a02", code: "MS-A02", name: "Crushed Nylon Travel Trouser", category: "trousers",
     palettes: ["after-dark"], chips: [{ name: "Charcoal", hex: "#3a3a3e" }, { name: "Mauve", hex: "#8d7380" }],
     material: "Crushed technical nylon",
-    tier: "atelier", image: "/wardrobe/look-crushed-nylon.webp", klass: "C",
+    tier: "atelier", image: "/house-products/source-views/crushed-nylon-mauve.webp", klass: "C",
     note: "Previously designed tailoring direction. Material specs pending.",
   },
   {
@@ -292,7 +292,7 @@ export const PIECES: WardrobePiece[] = [
     id: "a01", code: "MS-A01", name: "Denim-Trim Duffel", category: "accessories",
     palettes: ["morning-light"], chips: [{ name: "Butter Yellow", hex: "#e4c45c" }, { name: "Denim Blue", hex: "#6a86a3" }],
     material: "Premium denim / trim",
-    tier: "atelier", image: "/wardrobe/duffel-butter.webp", register: "R067", klass: "B",
+    tier: "atelier", image: "/line/f23.webp", register: "R067", klass: "B",
     note: "Original product image. Bag-material specification pending.",
   },
   {

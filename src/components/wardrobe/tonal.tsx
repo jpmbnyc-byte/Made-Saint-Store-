@@ -3,17 +3,44 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Pause, Play, X } from "lucide-react";
-import { tonalRunner, tonalRunnerHref } from "@/lib/tonal-runners";
+import { LAUNCH_SUIT_COLORS, TONAL_LAUNCH_ASSETS } from "@/lib/launch-assortment";
 
-export const TONAL_COLORS = [
-  { id: "carbon", name: "Carbon", description: "Soft charcoal black", hex: "#30312e" },
-  { id: "midnight", name: "Midnight", description: "Deep navy", hex: "#1b283d" },
-  { id: "indigo", name: "Indigo", description: "Muted blue", hex: "#758393" },
-  { id: "camel", name: "Camel", description: "Warm camel", hex: "#b98958" },
-  { id: "sand", name: "Sand", description: "Pale taupe beige", hex: "#b7a28e" },
-  { id: "ivory", name: "Ivory", description: "Warm off white", hex: "#e9dfcc" },
-  { id: "olive", name: "Olive", description: "Muted earthy grey olive", hex: "#646650" },
-] as const;
+export const TONAL_COLORS = LAUNCH_SUIT_COLORS;
+const launchPath = TONAL_LAUNCH_ASSETS;
+
+const launchViews = {
+  carbon: {
+    desktop: `${launchPath}carbon-hero-desktop.webp`,
+    mobile: `${launchPath}carbon-look-mobile.webp`,
+    back: `${launchPath}carbon-plain-back-detail.webp`,
+  },
+  olive: {
+    desktop: `${launchPath}olive-hero-desktop.webp`,
+    mobile: `${launchPath}olive-look-mobile.webp`,
+    back: `${launchPath}olive-plain-back-detail.webp`,
+  },
+};
+
+const editorialViews = TONAL_COLORS.map(({ id }) => launchViews[id]);
+
+const stylingStudies: readonly { title: string; src: string; alt: string; backArtwork?: string }[] = [
+  {
+    title: "Olive, with butter",
+    src: `${launchPath}olive-butter-roll-neck-sling.webp`,
+    alt: "Olive jacket and trousers styled with a butter roll neck and crescent sling",
+  },
+  {
+    title: "Graphite and crushed nylon",
+    src: `${launchPath}graphite-roll-neck-crushed-nylon.webp`,
+    alt: "Graphite roll neck styled with black crushed-nylon trousers",
+  },
+  {
+    title: "St Gabriel in washed indigo",
+    src: `${launchPath}st-gabriel-denim-on-model.webp`,
+    alt: "Front of the St Gabriel washed-indigo denim jacket styled with dark trousers",
+    backArtwork: `${launchPath}st-gabriel-back-art-reference.webp`,
+  },
+];
 
 const INTERVAL = 8000;
 
@@ -48,23 +75,26 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
   const [hovered, setHovered] = useState(false);
   const [pageHidden, setPageHidden] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
+  const [showBack, setShowBack] = useState(false);
   const [assetsReady, setAssetsReady] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const explore = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
   const touch = useRef<[number, number] | null>(null);
   const elapsedRef = useRef(0);
   const onIndexRef = useRef(onIndex);
   onIndexRef.current = onIndex;
   const color = TONAL_COLORS[index];
-  const runner = tonalRunner(color.id);
+  const views = editorialViews[index];
+  const backView = showBack ? views.back : undefined;
   const active = playing && !hovered && !pageHidden && !detailOpen && assetsReady;
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const off = new URLSearchParams(window.location.search).get("autoplay") === "off";
     if (!reduce && !off) setPlaying(true);
-    let pending = TONAL_COLORS.length;
-    for (const item of TONAL_COLORS) {
+    const mobile = window.matchMedia("(max-width: 760px)").matches;
+    let pending = editorialViews.length;
+    for (const item of editorialViews) {
       const image = new Image();
       const done = () => {
         pending -= 1;
@@ -72,7 +102,7 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
       };
       image.onload = done;
       image.onerror = done;
-      image.src = `/editorial/tonal/${item.id}.webp`;
+      image.src = mobile ? item.mobile : item.desktop;
     }
     const change = () => setPageHidden(document.hidden);
     document.addEventListener("visibilitychange", change);
@@ -119,19 +149,23 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
 
   function select(value: number) {
     setIndex((value + TONAL_COLORS.length) % TONAL_COLORS.length);
+    setShowBack(false);
     elapsedRef.current = 0;
     setElapsed(0);
     setPlaying(false);
   }
 
-  function openDetails() {
+  function openDetails(event: React.MouseEvent<HTMLButtonElement>) {
+    opener.current = event.currentTarget;
+    setShowBack(false);
     setPlaying(false);
     setDetailOpen(true);
   }
 
   function closeDetails() {
+    dialog.current?.close();
     setDetailOpen(false);
-    explore.current?.focus();
+    opener.current?.focus({ preventScroll: true });
   }
 
   function onKeyDown(event: React.KeyboardEvent) {
@@ -152,20 +186,18 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
       event.preventDefault();
       select(TONAL_COLORS.length - 1);
     }
-    if (event.key === "Enter" || event.key === " ") {
-      // handled by explore / photo buttons
-    }
   }
 
   return (
     <>
-      <section id="style" className="ms-tonal scroll-mt-28" aria-label="The Tonal Collection" aria-roledescription="carousel" onKeyDown={onKeyDown}>
+      <section id="style" className="ms-tonal scroll-mt-28" aria-labelledby="tonal-title" aria-roledescription="carousel" onKeyDown={onKeyDown}>
         <div className="mx-auto max-w-[1100px] px-5 pb-6 pt-10 md:px-8 md:pb-8 md:pt-12">
           <p className="text-[11px] tracking-[0.22em] text-[#8d7349] uppercase">Step 03 · Color</p>
-          <p className="mt-3 max-w-2xl font-serif text-4xl leading-[0.95] text-[#1c1a17] md:text-5xl">The Tonal Collection.</p>
+          <h2 id="tonal-title" className="ms-title mt-3">The Tonal Collection</h2>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#1c1a17]/70">
-            One jacket and trouser silhouette in seven tones. Open a color to inspect the study, then carry it into your wardrobe enquiry with a matching runner.
+            The signature leisure suit in Carbon and Olive. Explore the cut and finish, then choose your jacket and trouser separately.
           </p>
+          <Link href="/collection#tonal-launch" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Explore the signature suit</Link>
         </div>
         <div
           className="hero"
@@ -182,34 +214,26 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
           }}
         >
           <button type="button" className="photography" aria-label={`Open ${color.name} study`} onClick={openDetails}>
-            {TONAL_COLORS.map((item, i) => (
-              <img
-                key={item.id}
-                className={`editorial-photo${i === index ? " is-visible" : ""}`}
-                src={`/editorial/tonal/${item.id}.webp`}
-                alt={i === index ? `${item.name} collared jacket and pleated trouser, a garment study. Not a client.` : ""}
-                aria-hidden={i !== index}
-                fetchPriority={i === 0 ? "high" : "auto"}
-                draggable={false}
-              />
-            ))}
+            {TONAL_COLORS.map((item, i) => {
+              const frame = editorialViews[i];
+              return (
+                <picture key={item.id}>
+                  <source media="(max-width: 760px)" srcSet={frame.mobile} />
+                  <img
+                    className={`editorial-photo${i === index ? " is-visible" : ""} launch-photo`}
+                    src={frame.desktop}
+                    alt={i === index ? `${item.name} collared jacket and pleated trousers` : ""}
+                    aria-hidden={i !== index}
+                    draggable={false}
+                  />
+                </picture>
+              );
+            })}
           </button>
           <div className="editorial-copy">
-            <p className="eyebrow">Silk-cashmere direction</p>
-            <h2>
-              <span>Made for</span>
-              <span>the everyday.</span>
-            </h2>
-            <p className="collection-title">The Tonal Collection</p>
-            <p className="study-note">
-              A garment study for an athletic, tall physique — longer sleeve and rise, structured shoulder, tailored ease. Click the photograph to enlarge.
-            </p>
-            {runner ? (
-              <p className="study-note">
-                Matching runner: {runner.name} · {runner.price}
-              </p>
-            ) : null}
-            <button ref={explore} className="explore" type="button" onClick={openDetails}>
+            <p className="eyebrow">The signature leisure suit</p>
+            <p className="editorial-headline">Made for<br className="hidden min-[761px]:inline"/> the everyday.</p>
+            <button className="explore" type="button" onClick={openDetails}>
               <span>Explore {color.name}</span>
               <Icon as={ArrowRight} />
             </button>
@@ -257,6 +281,26 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
             </div>
           </div>
         </div>
+        <div className="mx-auto max-w-[1100px] border-t border-[#1c1a17]/10 px-5 py-12 md:px-8 md:py-16">
+          <h3 className="ms-title">The styling edit</h3>
+          <p className="mt-3 max-w-prose text-sm leading-relaxed text-[#1c1a17]/70">
+            On-model styling visualizations. Fit, branding and garment details are illustrative.
+          </p>
+          <div className="mt-7 grid gap-8 sm:grid-cols-3 sm:gap-5">
+            {stylingStudies.map(({ title, src, alt, backArtwork }) => (
+              <figure key={title}>
+                <img src={src} alt={alt} width={1122} height={1402} loading="lazy" className="h-auto w-full bg-[#e7ddcf]" />
+                <figcaption className="mt-3 font-serif text-xl">{title}</figcaption>
+                {backArtwork && (
+                  <details className="mt-2 text-sm">
+                    <summary className="w-fit cursor-pointer underline underline-offset-4">View the original back artwork</summary>
+                    <img src={backArtwork} alt="Original St Gabriel back artwork on washed indigo denim" width={645} height={605} loading="lazy" className="mt-3 h-auto w-full bg-[#e7ddcf]" />
+                  </details>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
       </section>
       <dialog
         ref={dialog}
@@ -271,26 +315,17 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
         aria-labelledby="tonal-detail-title"
       >
         <div className="detail-layout">
-          <div className="detail-image">
-            <img
-              src={`/editorial/tonal/${color.id}.webp`}
-              alt={`${color.name} jacket and trouser, a garment study for an athletic tall physique.`}
-            />
-            {runner ? (
-              <div className="mt-4 flex items-center gap-4 border border-[#1c1a17]/10 bg-[#f7f4ee] p-3 text-[#1c1a17]">
-                <img src={runner.image} alt="" className="h-16 w-16 object-contain" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-[11px] tracking-[0.14em] uppercase text-[#1c1a17]/55">Matching runner</p>
-                  <p className="mt-1 font-serif text-xl leading-tight">{runner.name}</p>
-                  <p className="mt-1 text-[13px] text-[#1c1a17]/65">
-                    {runner.note} · {runner.price}
-                  </p>
-                </div>
-                <Link href={tonalRunnerHref(color.id)} className="shrink-0 text-[11px] tracking-[0.14em] uppercase underline underline-offset-4">
-                  View
-                </Link>
+          <div className="detail-media">
+            <div className="detail-image launch-detail">
+              <img
+                src={backView ?? views.mobile}
+                alt={backView ? `${color.name} jacket collar and plain back detail` : `${color.name} collared jacket and pleated trousers`}
+              />
+              <div className="view-switch" role="group" aria-label="Jacket view">
+                <button type="button" aria-pressed={!showBack} onClick={() => setShowBack(false)}>Front</button>
+                <button type="button" aria-pressed={showBack} onClick={() => setShowBack(true)}>Back detail</button>
               </div>
-            ) : null}
+            </div>
           </div>
           <div className="detail-copy">
             <button className="icon-button close-dialog" type="button" aria-label="Close collection details" onClick={closeDetails}>
@@ -301,8 +336,6 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
             <p className="detail-shade">{color.description}</p>
             <p className="detail-description">
               A clean collared jacket and considered pleat, developed for an athletic tall physique — longer sleeve and rise, structured shoulder, tailored through the leg.
-              <br />
-              One silhouette, in seven tones. A garment study, not a client.
             </p>
             <Swatches index={index} onSelect={select} />
             <dl>
@@ -320,23 +353,15 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
               </div>
               <div>
                 <dt>Cloth</dt>
-                <dd>Silk-cashmere direction. Not a confirmed cloth.</dd>
+                <dd>Proposed textured wool, silk and cashmere.</dd>
               </div>
-              {runner ? (
-                <div>
-                  <dt>Runner</dt>
-                  <dd>
-                    {runner.name} · {runner.price}
-                  </dd>
-                </div>
-              ) : null}
             </dl>
             <button
               className="back-to-collection"
               type="button"
               onClick={() => {
-                onRequest(index);
                 closeDetails();
+                onRequest(index);
               }}
             >
               Carry {color.name} into enquiry

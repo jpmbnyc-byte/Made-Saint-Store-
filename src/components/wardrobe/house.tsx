@@ -15,10 +15,9 @@ import { CapsuleGrid } from "@/components/wardrobe/capsule-grid";
 import { PreviewTrigger, WardrobePreview, type PreviewFrame } from "@/components/wardrobe/preview";
 import { TONAL_COLORS, TonalSlideshow } from "@/components/wardrobe/tonal";
 import { IMAGE_STATUS_LABEL, IMAGE_STATUS_MARK, statusFromNote } from "@/lib/image-status";
-import { tonalRunner } from "@/lib/tonal-runners";
 import { capsuleBySlug, capsuleOutfit, type CapsuleSide } from "@/lib/capsules";
 import { copy } from "@/lib/copy";
-import { houseProductById } from "@/lib/house-catalogue";
+import { framesForColor, houseProductById } from "@/lib/house-catalogue";
 
 const CATALOG = PIECES.filter((piece) => {
   if (!piece.image || offerFor(piece.id).kind === "archive") return false;
@@ -260,7 +259,8 @@ export function PrivateHouse() {
       setScope("piece");
       setNote(label);
       setMatchingPieces([houseProduct.name]);
-      if (houseProduct.image) setLineImage(houseProduct.image);
+      const image = color ? framesForColor(houseProduct, color)[0]?.src : houseProduct.image;
+      if (image) setLineImage(image);
       return;
     }
     const lookParam = params.get("look") ?? "";
@@ -420,9 +420,7 @@ export function PrivateHouse() {
 
   function writeTone(index: number, easeLabel?: string, shoulderLabel?: string, physiqueLabel?: string) {
     const chosen = TONAL_COLORS[index] ?? TONAL_COLORS[0];
-    const runner = tonalRunner(chosen.id);
     const colorLine = `Tonal color: ${chosen.name}.`;
-    const runnerLine = runner ? ` Matching runner: ${runner.name}.` : "";
     const easeLine = easeLabel ? ` Trouser ease: ${easeLabel}.` : "";
     const shoulderLine = shoulderLabel ? ` Shoulder: ${shoulderLabel}.` : "";
     const physiqueLine = physiqueLabel ? ` Proportion preference: ${physiqueLabel}.` : "";
@@ -436,9 +434,8 @@ export function PrivateHouse() {
         .replace(/Physique: [^.]+\./, "")
         .replace(/\s+/g, " ")
         .trim();
-      return `${without}${without ? " " : ""}${colorLine}${runnerLine}${easeLine}${shoulderLine}${physiqueLine}`.trim();
+      return `${without}${without ? " " : ""}${colorLine}${easeLine}${shoulderLine}${physiqueLine}`.trim();
     });
-    if (runner) setMatchingPieces([runner.name]);
   }
 
   function rememberFit() {

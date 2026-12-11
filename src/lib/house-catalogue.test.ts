@@ -5,7 +5,7 @@ import path from "node:path";
 import { LAUNCH_ASSORTMENT, LAUNCH_SUIT_COLORS, LAUNCH_SUIT_PRICE, formatCollectionPrice } from "./launch-assortment";
 import { HOUSE_CATEGORIES, HOUSE_PRODUCTS, framesForColor, productImages } from "@/lib/house-catalogue";
 import { COLLECTION_SETS, collectionSet, collectionSetHref, setEnquiryHref, setHrefForPiece, toneSlug } from "./collection-sets";
-import { lookBySlug, setHrefForLook } from "./pieces";
+import { estimatedApparelTotal, lookBySlug, lookNumber, piecesForLook, setHrefForLook, WARDROBE_LOOKS } from "./pieces";
 
 const exists = (src: string) => existsSync(path.join(process.cwd(), "public", src));
 
@@ -132,9 +132,28 @@ test("the terrace sets carry the approved main fabric and quote both pieces on e
     assert.equal(set.total, undefined);
     for (const piece of set.pieces) {
       const product = HOUSE_PRODUCTS.find((candidate) => candidate.id === piece.id);
-      assert.ok(product?.details?.includes(`Main fabric · ${set.mainFabric}`), piece.id);
+      assert.ok(product, piece.id);
+      assert.ok(product.details?.includes(`Main fabric · ${set.mainFabric}`), piece.id);
       assert.equal(product.status, "enquiry");
       assert.equal(product.priceUsd, undefined);
     }
+  }
+});
+
+test("Looks 08 through 15 have studio views and estimates for both garments", () => {
+  const looks = WARDROBE_LOOKS.slice(7, 15);
+  assert.equal(looks.length, 8);
+  for (const [index, look] of looks.entries()) {
+    assert.equal(lookNumber(look), String(index + 8).padStart(2, "0"));
+    assert.ok(look.studioHero && exists(look.studioHero), look.slug);
+
+    const pieces = piecesForLook(look);
+    assert.equal(pieces.length, 2, look.slug);
+    for (const piece of pieces) {
+      assert.ok(piece.studio, piece.slug);
+      assert.ok(exists(piece.studio.src), piece.studio.src);
+      assert.ok(piece.studio.estimateUsd > 0 && piece.studio.composition.includes("%"), piece.slug);
+    }
+    assert.notEqual(estimatedApparelTotal(pieces), null, look.slug);
   }
 });

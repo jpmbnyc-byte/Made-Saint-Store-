@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
-import { ZoomGallery } from "@/components/shop/zoom-gallery";
+import { ZoomGallery, type GalleryImage } from "@/components/shop/zoom-gallery";
 import { startLook, encodeState } from "@/lib/look-builder";
+import { formatUsd } from "@/lib/pricing";
 import { MadeToOrderNote } from "@/components/house/disclosures";
 import {
   WARDROBE_LOOKS,
   enquireHrefForPiece,
+  estimatedApparelTotal,
   lookBySlug,
   lookHref,
+  lookNumber,
   lookRequestHref,
   piecesForLook,
   setHrefForLook,
@@ -31,9 +34,20 @@ export default async function LookPage({ params }: Props) {
   const look = lookBySlug((await params).slug);
   if (!look) notFound();
 
-  const images = [{ src: look.image, alt: look.alt, label: look.title, aspect: "3 / 4" }];
-  if (look.detail) images.push(look.detail);
   const pieces = piecesForLook(look);
+  const estimate = estimatedApparelTotal(pieces);
+  const garmentImages: GalleryImage[] = pieces.flatMap((piece) => piece.studio ? [{
+    src: piece.studio.src,
+    alt: `${piece.name} in ${piece.color}, front view`,
+    label: piece.name,
+  }] : []);
+  const images: GalleryImage[] = look.studioHero
+    ? [
+        { src: look.studioHero, alt: look.alt, label: "Full look" },
+        { src: look.image, alt: look.alt, label: "Editorial reference" },
+      ]
+    : [{ src: look.image, alt: look.alt, label: look.title, aspect: "3 / 4" }];
+  if (look.detail) images.push(look.detail);
   const builder = startLook(look.slug);
   const setHref = setHrefForLook(look);
   const editable = Object.keys(builder.slots).length > 0;
@@ -54,21 +68,49 @@ export default async function LookPage({ params }: Props) {
         </nav>
 
         <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-          <ZoomGallery images={images} productName={look.title} aspect="3 / 4" fit="cover" background="#ebe6dc" />
+          <div>
+            {garmentImages.length > 0 && (
+              <div className="mb-8">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  {garmentImages.map((image) => (
+                    <figure key={image.src}>
+                      <ZoomGallery images={[image]} productName={image.label ?? image.alt} background="#4c4641" />
+                      <figcaption className="mt-2 text-sm">{image.label}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <p className="ms-note mt-3">Studio images are design visualizations.</p>
+              </div>
+            )}
+            <ZoomGallery
+              images={images}
+              productName={look.title}
+              compact={Boolean(look.studioHero)}
+              aspect={look.studioHero ? "4 / 5" : "3 / 4"}
+              fit={look.studioHero ? "contain" : "cover"}
+              background={look.studioHero ? "#4c4641" : "#ebe6dc"}
+            />
+          </div>
 
           <section className="lg:sticky lg:top-24 lg:self-start">
-            <p className="ms-kicker">{editable ? "Curated look" : "Archive look"}</p>
+            <p className="ms-kicker">{look.studioHero ? `Look ${lookNumber(look)}` : editable ? "Curated look" : "Archive look"}</p>
             <h1 className="mt-3 font-serif text-4xl md:text-5xl">{look.title}</h1>
 
             <h2 className="mt-10 text-[11px] tracking-[0.16em] uppercase">In this look</h2>
             <ul className="mt-3 divide-y divide-[#1c1a17]/10 border-y border-[#1c1a17]/10">
               {pieces.map((piece) => (
-                <li key={piece.slug} className="flex items-start justify-between gap-4 py-4">
-                  <div>
+                <li key={piece.slug} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 py-4">
+                  <div className="min-w-0">
                     <p className="text-[15px]">
                       {piece.name} <span className="text-[#1c1a17]/55">· {piece.color}</span>
                     </p>
                     <p className="mt-0.5 text-[13px] text-[#1c1a17]/60">{piece.line}</p>
+                    {piece.studio && (
+                      <>
+                        <p className="mt-2 text-sm">{formatUsd(piece.studio.estimateUsd)} estimate</p>
+                        <p className="mt-1 text-[13px] text-[#1c1a17]/70">Proposed fabric · {piece.studio.composition}</p>
+                      </>
+                    )}
                   </div>
                   <Link href={piece.href ? `${piece.href}?${new URLSearchParams({ color: piece.color })}` : enquireHrefForPiece(piece)} className="shrink-0 border-b border-[#1c1a17]/35 pb-0.5 text-[12px]">
                     {piece.href ? "View piece" : "Ask about this piece"}
@@ -76,6 +118,13 @@ export default async function LookPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+
+            {estimate !== null && (
+              <div className="mt-5">
+                <p className="text-sm">{formatUsd(estimate)} estimated apparel total</p>
+                <p className="ms-note mt-1">Footwear is separate. Final prices and fabric composition are confirmed with your proposal.</p>
+              </div>
+            )}
 
             <Link
               href={setHref ?? lookRequestHref(look)}

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { formatCollectionPrice, launchJacket, launchTrouser } from "@/lib/launch-assortment";
 import { garmentView } from "@/lib/garment-views";
 import { TailorsTape } from "@/components/house/tailors-tape";
 import Link from "next/link";
@@ -16,6 +17,10 @@ import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogu
 /** Tones for colours the look builder does not carry; two-tone colourways are split. */
 const EXTRA_TONES: Record<string, string | [string, string]> = {
   Camel: "#b08a5e",
+  Carbon: "#30312e",
+  Olive: "#646650",
+  Graphite: "#414047",
+  Butter: "#e8d08c",
   Chocolate: "#4a2f23",
   Sand: "#cdb892",
   "Dusty Blue": "#8fa4ba",
@@ -155,7 +160,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         )}
         {frame ? (
           <p className="mt-3 text-xs text-black/65">
-            {rendered
+            {frame.label === "Styling visualization" ? "Styling visualization. Fit, branding and garment details are illustrative." : rendered
               ? `${color} is rendered digitally from the house photograph; the finished colour is confirmed with a fabric swatch before you order.`
               : <>Design reference, not a photograph of a finished production sample. {frame.color ? `Shown: ${frame.color}. ` : ""}</>}
             {!pictured && p.colors.length > 1 ? "Selected colour is not pictured." : ""}
@@ -202,7 +207,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         <p className="text-xs tracking-[.18em] text-black/60 uppercase">{sale ? "Made to order" : p.status === "development" ? "Design preview" : "Made to order · Enquiry"}</p>
         <h1 className="mt-4 font-serif text-4xl md:text-5xl">{p.name}</h1>
         <p className="mt-5 leading-relaxed">{p.description}</p>
-        <p className="mt-4 text-sm">{p.priceUsd ? `$${p.priceUsd.toLocaleString("en-US")} · made to order` : "Price and availability confirmed by Client Services."}</p>
+        <p className="mt-4 text-sm">{p.priceUsd ? `${formatCollectionPrice(p.priceUsd)} · ${p.status === "development" ? "target retail" : "made to order"}` : "Price and availability confirmed by Client Services."}</p>
 
         {isMantle ? (
           <div className="mt-8 space-y-5">
@@ -264,7 +269,13 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           value={size}
           maxLength={80}
           onChange={(e) => setSize(e.target.value)}
-          placeholder={p.category === "Footwear" ? "e.g. US men’s 12" : p.category === "Accessories" ? "e.g. a looser fit" : "e.g. waist 34, longer inseam"}
+          placeholder={
+            p.id === launchJacket.id ? "e.g. jacket 42, longer sleeve" :
+            p.id === launchTrouser.id ? "e.g. waist 34, inseam 32" :
+            p.category === "Footwear" ? "e.g. US men’s 12" :
+            p.category === "Accessories" ? "e.g. a looser fit" :
+            "e.g. waist 34, longer inseam"
+          }
           className="mt-3 block h-12 w-full border border-black/20 bg-transparent px-3 text-base"
         />
           </>

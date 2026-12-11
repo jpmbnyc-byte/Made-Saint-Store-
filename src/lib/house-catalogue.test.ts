@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { LAUNCH_ASSORTMENT, LAUNCH_SUIT_COLORS, LAUNCH_SUIT_PRICE, formatCollectionPrice } from "./launch-assortment";
 import { HOUSE_CATEGORIES, HOUSE_PRODUCTS, framesForColor, productImages } from "@/lib/house-catalogue";
 
 const exists = (src: string) => existsSync(path.join(process.cwd(), "public", src));
@@ -58,16 +59,26 @@ test("every colour of every multi-colour product has its own image", () => {
   }
 });
 
-test("collection prices follow the Revision E price list (5 Dec 2026)", () => {
+test("collection prices follow the Revision E list and opening assortment", () => {
   const list: Record<string, number> = {
     "1101-runner": 550, "saint-fold-sneaker": 450, "0101-genesis-leather": 550, "0101-genesis-textile": 420,
     "made-saint-jeans": 320, "carrot-trouser": 350, "column-trouser": 390, "relaxed-trouser": 320,
-    "smooth-turtleneck": 350, "cable-turtleneck": 620, "open-weave-polo": 650, "gabriel-denim": 790, "textured-blouson": 850, "oversized-jacket": 890,
+    "smooth-turtleneck": 350, "cable-turtleneck": 620, "open-weave-polo": 650, "gabriel-denim": 637.50, "textured-blouson": 850, "oversized-jacket": 890,
     "saint-fold-jacket": 790, "saint-fold-trouser": 350, "forerunner-jacket": 1450, "forerunner-trouser": 1095, "saint-art-suit": 1250,
+    "tonal-leisure-jacket": 562.50, "tonal-leisure-trouser": 397.50, "fine-gauge-roll-neck": 292.50,
+    "black-crushed-nylon-trouser": 367.50, "sculpted-runner-black-bone": 442.50, "butter-crescent-sling": 337.50,
     "mantle-cap": 195, "tailors-tape": 250,
   };
   for (const p of HOUSE_PRODUCTS) assert.equal(p.priceUsd, list[p.id], p.id);
   const price = (id: string) => HOUSE_PRODUCTS.find((p) => p.id === id)!.priceUsd!;
   assert.equal(price("saint-fold-jacket") + price("saint-fold-trouser"), 1140);
   assert.equal(price("forerunner-jacket") + price("forerunner-trouser"), 2545);
+});
+
+test("the opening buy and separate suit prices reconcile", () => {
+  assert.equal(LAUNCH_ASSORTMENT.reduce((total, piece) => total + piece.unitShare, 0), 100);
+  assert.deepEqual(LAUNCH_SUIT_COLORS.map(({ name, buyShare }) => [name, buyShare]), [["Carbon", 65], ["Olive", 35]]);
+  assert.equal(LAUNCH_SUIT_PRICE, 960);
+  assert.equal(formatCollectionPrice(562.5), "$562.50");
+  assert.equal(formatCollectionPrice(LAUNCH_SUIT_PRICE), "$960");
 });

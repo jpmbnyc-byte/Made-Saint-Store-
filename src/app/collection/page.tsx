@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LAUNCH_ASSORTMENT, LAUNCH_SUIT_COLORS, LAUNCH_SUIT_PRICE, TONAL_LAUNCH_ASSETS, formatCollectionPrice, launchJacket, launchTrouser } from "@/lib/launch-assortment";
 import { PageIntro } from "@/components/house/page-intro";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,12 +13,12 @@ export const metadata: Metadata = {
   description: "Considered footwear, printed jerseys, trousers and clothing. Made to order.",
 };
 
-function CatalogueCard({ product, priority = false }: { product: HouseProduct; priority?: boolean }) {
+function CatalogueCard({ product, heading: Heading = "h3" }: { product: HouseProduct; heading?: "h3" | "h4" }) {
   const denim = product.category === "Denim";
   const footwear = product.category === "Footwear";
   const href = catalogueHref(product.id);
   const preview = product.status === "development";
-  const price = product.priceUsd ? `$${product.priceUsd.toLocaleString("en-US")}` : preview ? null : "Enquiry";
+  const price = product.priceUsd ? formatCollectionPrice(product.priceUsd) : preview ? null : "Enquiry";
   const imageClass = denim
     ? "h-[38svh] min-h-56 max-h-[480px] bg-[#f7f7f7]"
     : footwear ? "aspect-[4/3] bg-[#e9e3d8]" : "aspect-[4/5] bg-[#e9e3d8]";
@@ -30,7 +31,6 @@ function CatalogueCard({ product, priority = false }: { product: HouseProduct; p
             src={product.image}
             alt={`${product.name} — design reference`}
             fill
-            priority={priority}
             sizes={denim ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
             className={footwear ? "object-cover" : "object-contain"}
           />
@@ -44,7 +44,7 @@ function CatalogueCard({ product, priority = false }: { product: HouseProduct; p
         <p className="mt-4 text-xs uppercase tracking-[.15em] text-black/60">
           {preview ? "Design preview" : "Made to Order"}{price && ` · ${price}`}
         </p>
-        <h3 className="mt-2 font-serif text-2xl"><Link href={href}>{product.name}</Link></h3>
+        <Heading className="mt-2 font-serif text-2xl"><Link href={href}>{product.name}</Link></Heading>
         <p className="mt-2 text-sm">{product.description}</p>
         {denim ? (
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
@@ -54,10 +54,45 @@ function CatalogueCard({ product, priority = false }: { product: HouseProduct; p
           </div>
         ) : <p className="mt-2 text-sm text-black/60">{product.colors.join(" · ")}</p>}
         <Link className="mt-4 inline-block border-b border-black pb-1 text-sm" href={href}>
-          {footwear ? "Order this pair" : "Explore this piece"}
+          {product.status === "order" && footwear ? "Order this pair" : "Explore this piece"}
         </Link>
       </div>
     </article>
+  );
+}
+
+function SignatureLeisureSuit() {
+  return (
+    <section id="tonal-launch" aria-labelledby="tonal-launch-title" className="scroll-mt-28 border-y border-black/10 bg-[#eee7db]">
+      <div className="mx-auto max-w-[1200px] px-5 py-10 md:px-8 md:py-14">
+        <div className="max-w-2xl">
+          <p className="ms-kicker">The Tonal Collection</p>
+          <h2 id="tonal-launch-title" className="ms-display mt-3">The Signature Leisure Suit</h2>
+          <p className="ms-lede mt-4">A collared jacket and pleated trouser in Carbon and Olive, with a tonal chest signature and clean back.</p>
+          <p className="mt-4 text-sm"><strong>{formatCollectionPrice(LAUNCH_SUIT_PRICE)}</strong> for the jacket and trouser. Choose each piece and size separately.</p>
+        </div>
+        <div className="mt-7 grid gap-7 sm:grid-cols-2 md:gap-10">
+          {LAUNCH_SUIT_COLORS.map(({ name }) => (
+            <article key={name} aria-label={name}>
+              <figure>
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#e5d6c4]">
+                  <Image src={`${TONAL_LAUNCH_ASSETS}${name.toLowerCase()}-look-mobile.webp`} alt={`The Signature Leisure Suit in ${name}`} fill sizes="(min-width: 1200px) 548px, (min-width: 640px) 50vw, 100vw" className="object-cover" priority={name === "Carbon"} />
+                </div>
+                <figcaption className="mt-3 font-serif text-3xl">{name}</figcaption>
+              </figure>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                {[launchJacket, launchTrouser].map((piece) => (
+                  <Link key={piece.id} href={`${catalogueHref(piece.id)}?color=${encodeURIComponent(name)}`}
+                    className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-[#9b2930]">
+                    {piece.id === launchJacket.id ? "Choose jacket" : "Choose trouser"} · {formatCollectionPrice(piece.priceUsd)}
+                  </Link>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -68,17 +103,25 @@ export default function CollectionPage() {
       <main>
         <PageIntro
           title="The Collection"
-          description="Denim, knitwear, tailoring and footwear, made to order."
-          links={[{ href: "/pieces", label: "See the pieces worn" }, { href: "/wardrobe", label: "Explore Private Wardrobe" }]}
+          description="A signature leisure suit in two tones, with knitwear, denim and accessories for the opening edit."
+          links={[{ href: "#tonal-launch", label: "Explore the suit" }, { href: "#opening-edit", label: "See the opening edit" }]}
         />
+        <SignatureLeisureSuit />
         <div className="mx-auto max-w-[1200px] px-5 md:px-8">
+          <section id="opening-edit" aria-labelledby="opening-edit-title" className="scroll-mt-28 py-10 md:py-14">
+            <h2 id="opening-edit-title" className="ms-title">The opening edit</h2>
+            <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {LAUNCH_ASSORTMENT.slice(2).map(({ product }) => <CatalogueCard key={product.id} product={product} />)}
+            </div>
+          </section>
+          <h2 className="ms-title border-t border-black/10 pt-10 pb-5">Browse the full collection</h2>
           {COLLECTION_SECTIONS.map(({ id, label }) => (
             <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-32 border-t border-black/10 py-6 focus:outline-none md:py-9">
-              <h2 id={`${id}-title`} className="font-serif text-3xl md:text-4xl">{label}</h2>
+              <h3 id={`${id}-title`} className="font-serif text-3xl md:text-4xl">{label}</h3>
               {id === "printed-jerseys" ? <PrintedJerseys /> : (
                 <div className={id === "denim" ? "mt-4" : "mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
-                  {HOUSE_PRODUCTS.filter((product) => product.category === label).map((product, index) => (
-                    <CatalogueCard key={product.id} product={product} priority={id === "denim" && index === 0} />
+                  {HOUSE_PRODUCTS.filter((product) => product.category === label).map((product) => (
+                    <CatalogueCard key={product.id} product={product} heading="h4" />
                   ))}
                 </div>
               )}

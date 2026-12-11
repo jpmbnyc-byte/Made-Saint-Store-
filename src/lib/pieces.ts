@@ -1,3 +1,6 @@
+import { setHrefForPiece } from "@/lib/collection-sets";
+import { houseProductById } from "@/lib/house-catalogue";
+import { tonalStudioPhoto } from "@/lib/launch-assortment";
 /**
  * The Looks: SET12 complete looks from approved photography, and the pieces in each.
  * Apparel is made to order by request; no prices are published for these styles.
@@ -32,14 +35,14 @@ export type WardrobeLook = {
 };
 
 const tonalColors = ["Carbon", "Olive"] as const;
-const tonalPhoto = (color: string) => `/editorial/tonal/launch/${color.toLowerCase()}-look-mobile.webp`;
+
 
 export const WARDROBE_PIECES: WardrobePiece[] = [
   ...tonalColors.flatMap((color): WardrobePiece[] => [
-    { slug: `tonal-${color.toLowerCase()}-jacket`, name: "Collared Leisure Jacket", color, category: "layer",
-      image: tonalPhoto(color), alt: `Collared Leisure Jacket in ${color}`, line: "Tonal chest signature and clean back.", href: "/collection/tonal-leisure-jacket" },
+    { slug: `tonal-${color.toLowerCase()}-jacket`, name: "Signature Leisure Jacket", color, category: "layer",
+      image: tonalStudioPhoto(color, "jacket"), alt: `Signature Leisure Jacket in ${color}`, line: "Notch lapels, patch pockets and a tonal chest signature.", href: "/collection/tonal-leisure-jacket" },
     { slug: `tonal-${color.toLowerCase()}-trouser`, name: "Pleated Leisure Trouser", color, category: "trouser",
-      image: tonalPhoto(color), alt: `Pleated Leisure Trouser in ${color}`, line: "Forward pleats and room through the thigh.", href: "/collection/tonal-leisure-trouser" },
+      image: tonalStudioPhoto(color, "trouser"), alt: `Pleated Leisure Trouser in ${color}`, line: "Forward pleats and room through the thigh.", href: "/collection/tonal-leisure-trouser" },
   ]),
   {
     slug: "city-in-stride-jacket",
@@ -217,7 +220,7 @@ const forerunnerSetDetail = {
 export const WARDROBE_LOOKS: WardrobeLook[] = [
   ...tonalColors.map((color) => ({
     slug: `tonal-${color.toLowerCase()}`, title: `The Signature Leisure Suit in ${color}`,
-    image: tonalPhoto(color), alt: `The matching collared jacket and pleated trouser in ${color}`,
+    image: tonalStudioPhoto(color), alt: `The matching notch-lapel jacket and pleated trouser in ${color}`,
     pieceSlugs: [`tonal-${color.toLowerCase()}-jacket`, `tonal-${color.toLowerCase()}-trouser`],
   })),
   {
@@ -324,6 +327,15 @@ export const lookNumber = (look: WardrobeLook) => String(WARDROBE_LOOKS.indexOf(
 /** The look that shows a piece (each piece belongs to exactly one look). */
 export function lookForPiece(slug: string) {
   return WARDROBE_LOOKS.find((look) => look.pieceSlugs.includes(slug));
+}
+
+export function setHrefForLook(look: WardrobeLook) {
+  const [first, second, ...otherPieces] = piecesForLook(look);
+  if (otherPieces.length || !first?.href || !second?.href || first.color !== second.color) return;
+  const product = houseProductById(first.href.split("/").at(-1) ?? "");
+  if (product?.pairWith && second.href === `/collection/${product.pairWith}`) {
+    return setHrefForPiece(product, first.color);
+  }
 }
 
 /** Private Wardrobe request prefilled with the whole look. */

@@ -6,14 +6,19 @@ export const LAUNCH_SUIT_COLORS = [
 ] as const;
 
 export const TONAL_LAUNCH_ASSETS = "/editorial/tonal/launch/";
-const carbon = `${TONAL_LAUNCH_ASSETS}carbon-look-mobile.webp`;
-const olive = `${TONAL_LAUNCH_ASSETS}olive-look-mobile.webp`;
+export function tonalStudioPhoto(color: string, view: "wide" | "look" | "jacket" | "trouser" = "look") {
+  return `${TONAL_LAUNCH_ASSETS}${color.toLowerCase()}-studio-${view}.webp`;
+}
+
 const suitColors = LAUNCH_SUIT_COLORS.map(({ name }) => name);
-const suitGallery = [
-  { src: carbon, color: "Carbon", label: "Worn as a set", aspect: "4 / 5" },
-  { src: olive, color: "Olive", label: "Worn as a set", aspect: "4 / 5" },
-];
-const suitCloth = "Proposed textured wool–silk cloth with cashmere for softness and a dry, lightly pebbled surface";
+const suitCloth = "Solid Italian stretch fabric · 85% polyamide, 15% elastane";
+
+function suitGallery(piece: "jacket" | "trouser") {
+  return LAUNCH_SUIT_COLORS.flatMap(({ name: color }) => [
+    { src: tonalStudioPhoto(color), color, label: "Worn as a set", aspect: "4 / 5" },
+    { src: tonalStudioPhoto(color, piece), color, label: "Front", aspect: "4 / 5" },
+  ]);
+}
 
 type LaunchEntry = {
   baseRetailUsd: number;
@@ -25,18 +30,14 @@ const assortment = [
   {
     baseRetailUsd: 375, unitShare: 21,
     product: {
-      id: "tonal-leisure-jacket", name: "Collared Leisure Jacket", category: "Leisure & Tailoring",
-      colors: suitColors, status: "enquiry", image: carbon, pairWith: "tonal-leisure-trouser",
-      description: "A collared jacket with an easy shoulder, a tonal chest signature and a clean back. Cut to match the pleated leisure trouser.",
-      gallery: [
-        ...suitGallery,
-        { src: `${TONAL_LAUNCH_ASSETS}carbon-plain-back-detail.webp`, color: "Carbon", label: "Plain back and collar", aspect: "3 / 5" },
-        { src: `${TONAL_LAUNCH_ASSETS}olive-plain-back-detail.webp`, color: "Olive", label: "Plain back and collar", aspect: "3 / 5" },
-      ],
+      id: "tonal-leisure-jacket", name: "Signature Leisure Jacket", category: "Leisure & Tailoring",
+      colors: suitColors, status: "enquiry", image: tonalStudioPhoto("Carbon", "jacket"), pairWith: "tonal-leisure-trouser",
+      description: "A notch-lapel jacket with patch pockets, a tonal chest signature and a clean back. Cut from Italian stretch cloth to match the pleated leisure trouser.",
+      gallery: suitGallery("jacket"),
       details: [
         suitCloth,
         "Lightly structured shoulder with sleeve ease built into the pattern",
-        "Cupro sleeve lining, bound interior seams and a concealed two-way metal zip",
+        "Notch lapels, a button front and patch pockets",
         "Tonal chest embroidery and a plain back",
       ],
     },
@@ -45,12 +46,11 @@ const assortment = [
     baseRetailUsd: 265, unitShare: 27,
     product: {
       id: "tonal-leisure-trouser", name: "Pleated Leisure Trouser", category: "Trousers",
-      colors: suitColors, status: "enquiry", image: carbon, gallery: suitGallery, pairWith: "tonal-leisure-jacket",
-      description: "A pleated trouser with room through the thigh and a clean fall. Cut from the same cloth as the collared leisure jacket.",
+      colors: suitColors, status: "enquiry", image: tonalStudioPhoto("Carbon", "trouser"), gallery: suitGallery("trouser"), pairWith: "tonal-leisure-jacket",
+      description: "A pleated trouser with room through the thigh and a clean fall. Cut from the same Italian stretch cloth as the signature leisure jacket.",
       details: [
         suitCloth,
         "Forward pleats, a shaped waistband and a clean pressed crease",
-        "Curtained waistband, partial cupro lining and bound pocket bags",
         "Reinforced pocket openings and an allowance at the hem for alterations",
       ],
     },

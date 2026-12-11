@@ -11,6 +11,7 @@ type NavKey = "collection" | "jerseys" | "pieces" | "wardrobe" | "closet" | "che
 type MenuSection = "shop" | "editorial" | "services";
 
 const collection = { href: "/collection", label: "The Collection" };
+const sets = { href: "/collection#shop-sets", label: "Shop Sets" };
 const categories = COLLECTION_SECTIONS.map(({ id, label }) => ({ href: `/collection#${id}`, label }));
 const arrival = { href: "/#arrival-looks", label: "Arrival Looks" };
 const looks = { href: "/pieces", label: "The Looks" };
@@ -25,7 +26,7 @@ const fit = { href: "/saint-fold/index.html#fit-map", label: "Saint Fold Fit Gui
 const bag = { href: "/bag", label: "Bag" };
 
 const menus = {
-  shop: { label: "Shop", links: [collection, ...categories] },
+  shop: { label: "Shop", links: [collection, sets, ...categories] },
   editorial: { label: "Editorial", links: [arrival, campaigns, looks, archive, house] },
   services: { label: "Client Services", links: [builder, clientCare, fit] },
 } satisfies Record<MenuSection, { label: string; links: readonly { href: string; label: string }[] }>;
@@ -185,7 +186,7 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
 }
 
 const footerGroups = [
-  { label: "Shop", links: [{ ...collection, label: "The Collection" }, ...categories.filter(({ href }) => ["/collection#footwear", "/collection#denim", "/collection#printed-jerseys"].includes(href)), bag] },
+  { label: "Shop", links: [{ ...collection, label: "The Collection" }, sets, ...categories.filter(({ href }) => ["/collection#footwear", "/collection#denim", "/collection#printed-jerseys"].includes(href)), bag] },
   { label: "Editorial", links: menus.editorial.links },
   { label: "Client Services", links: [wardrobe, builder, closet, clientCare, fit] },
 ];

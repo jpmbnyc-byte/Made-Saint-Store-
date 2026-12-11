@@ -4,6 +4,8 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { LAUNCH_ASSORTMENT, LAUNCH_SUIT_COLORS, LAUNCH_SUIT_PRICE, formatCollectionPrice } from "./launch-assortment";
 import { HOUSE_CATEGORIES, HOUSE_PRODUCTS, framesForColor, productImages } from "@/lib/house-catalogue";
+import { COLLECTION_SETS, collectionSet, collectionSetHref, setEnquiryHref, setHrefForPiece, toneSlug } from "./collection-sets";
+import { lookBySlug, setHrefForLook } from "./pieces";
 
 const exists = (src: string) => existsSync(path.join(process.cwd(), "public", src));
 
@@ -81,4 +83,43 @@ test("the opening buy and separate suit prices reconcile", () => {
   assert.equal(LAUNCH_SUIT_PRICE, 960);
   assert.equal(formatCollectionPrice(562.5), "$562.50");
   assert.equal(formatCollectionPrice(LAUNCH_SUIT_PRICE), "$960");
+});
+
+test("matching set pages cover each paired product color with a complete look and both prices", () => {
+  const totals: Record<string, number> = { "signature-leisure-suit": 960, forerunner: 2545, "saint-fold": 1140 };
+  const paths = new Set<string>();
+  for (const { id } of COLLECTION_SETS) {
+    const set = collectionSet(id);
+    assert.ok(set);
+    for (const color of set.colors) {
+      const variant = collectionSet(id, toneSlug(color));
+      assert.ok(variant?.hero);
+      assert.equal(variant.total, totals[id]);
+      assert.equal(variant.views[0].label, "Complete look");
+      for (const frame of variant.views) assert.ok(exists(frame.src), frame.src);
+      for (const piece of variant.pieces) assert.ok(piece.image && exists(piece.image), piece.id);
+      paths.add(collectionSetHref(id, color));
+    }
+  }
+  assert.equal(paths.size, 6);
+  for (const product of HOUSE_PRODUCTS.filter(({ pairWith }) => pairWith)) {
+    for (const color of product.colors) assert.ok(paths.has(setHrefForPiece(product, color) ?? ""), product.id);
+  }
+  assert.equal(collectionSet("signature-leisure-suit", "blue"), undefined);
+});
+
+test("a set enquiry carries separate jacket and trouser fit preferences", () => {
+  const set = collectionSet("signature-leisure-suit", "olive");
+  assert.ok(set);
+  const { searchParams } = new URL(setEnquiryHref(set, [" 42 Long ", "W34, L32"]), "https://www.madesaint.store");
+  assert.equal(searchParams.get("scope"), "look");
+  assert.match(searchParams.get("note") ?? "", /Signature Leisure Jacket · Fit preference: 42 Long/);
+  assert.match(searchParams.get("note") ?? "", /Pleated Leisure Trouser · Fit preference: W34, L32/);
+  assert.equal(searchParams.get("match"), "Signature Leisure Jacket — Olive|Pleated Leisure Trouser — Olive");
+});
+
+test("editorial looks link to set shopping when they show both matching pieces", () => {
+  assert.equal(setHrefForLook(lookBySlug("tonal-olive")!), "/collection/sets/signature-leisure-suit/olive");
+  assert.equal(setHrefForLook(lookBySlug("forerunner-coast")!), "/collection/sets/forerunner/camel");
+  assert.equal(setHrefForLook(lookBySlug("forerunner-city")!), undefined);
 });

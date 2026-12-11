@@ -8,8 +8,9 @@ import { CapsuleDetail } from "@/components/wardrobe/capsule-detail";
 import type { GalleryImage } from "@/components/shop/zoom-gallery";
 import { collectionSetHref } from "@/lib/collection-sets";
 import { TERRACE_SETS } from "@/lib/terrace-assortment";
-import { CAPSULES, capsuleBySlug } from "@/lib/capsules";
+import { CAPSULE_PRODUCTS, CAPSULES, capsuleBySlug } from "@/lib/capsules";
 import { archiveChapterBySlug, type ArchiveView } from "@/lib/archive-chapters";
+import { catalogueHref, framesForColor, houseProductById } from "@/lib/house-catalogue";
 import { runnerHref } from "@/lib/business";
 
 export function generateStaticParams() {
@@ -52,6 +53,20 @@ export default async function CapsulePage({ params }: { params: Promise<{ slug: 
     views.map(async (view) => ({ src: view.src, alt: view.alt, label: view.label, aspect: await aspectOf(view) })),
   );
 
+  const products = (CAPSULE_PRODUCTS[capsule.slug] ?? []).flatMap(({ id, color, side }) => {
+    const product = houseProductById(id);
+    if (!product || !product.colors.includes(color)) return [];
+
+    const images = framesForColor(product, color).filter((frame) => frame.label === "Front" || frame.label === "Back");
+    return [{
+      name: product.name,
+      color,
+      side,
+      href: `${catalogueHref(id)}?${new URLSearchParams({ color })}`,
+      images,
+    }];
+  });
+
   const footwear = chapter?.footwear
     ? chapter.footwear
     : chapter?.runnerId
@@ -68,7 +83,7 @@ export default async function CapsulePage({ params }: { params: Promise<{ slug: 
   return (
     <div className="min-h-screen bg-[#f7f7f5] text-[#1c1a17]">
       <Mast />
-      <CapsuleDetail capsule={capsule} images={images} pieceNotes={chapter?.pieceNotes ?? []} footwear={footwear} setLink={setLink} />
+      <CapsuleDetail capsule={capsule} images={images} pieceNotes={chapter?.pieceNotes ?? []} footwear={footwear} setLink={setLink} products={products} />
       <ShopFooter />
     </div>
   );

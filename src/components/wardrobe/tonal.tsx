@@ -12,7 +12,8 @@ const launchPath = TONAL_LAUNCH_ASSETS;
 
 const editorialViews = TONAL_COLORS.map(({ name }) => ({
   desktop: tonalStudioPhoto(name, "wide"),
-  mobile: tonalStudioPhoto(name),
+  mobile: tonalStudioPhoto(name, "mobile"),
+  look: tonalStudioPhoto(name),
   detail: tonalStudioPhoto(name, "jacket"),
 }));
 
@@ -311,7 +312,7 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
           <div className="detail-media">
             <div className="detail-image launch-detail">
               <img
-                src={showDetail ? views.detail : views.mobile}
+                src={showDetail ? views.detail : views.look}
                 alt={showDetail ? `${color.name} jacket with notch lapels and patch pockets` : `${color.name} notch-lapel jacket and pleated trousers`}
               />
               <div className="view-switch" role="group" aria-label="Jacket view">

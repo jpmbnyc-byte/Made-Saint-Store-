@@ -6,8 +6,8 @@ export const LAUNCH_SUIT_COLORS = [
 ] as const;
 
 export const TONAL_LAUNCH_ASSETS = "/editorial/tonal/launch/";
-export function tonalStudioPhoto(color: string, view: "wide" | "look" | "jacket" | "trouser" = "look") {
-  return `${TONAL_LAUNCH_ASSETS}${color.toLowerCase()}-studio-${view}.webp`;
+export function tonalStudioPhoto(color: string, view: "wide" | "mobile" | "look" | "jacket" | "trouser" = "look") {
+  return `${TONAL_LAUNCH_ASSETS}${color.toLowerCase()}-umber-${view}.webp`;
 }
 
 const suitColors = LAUNCH_SUIT_COLORS.map(({ name }) => name);

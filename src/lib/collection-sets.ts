@@ -1,11 +1,19 @@
+import { TERRACE_SETS } from "@/lib/terrace-assortment";
 import { garmentView } from "@/lib/garment-views";
 import { catalogueHref, framesForColor, houseProductById, type HouseProduct } from "@/lib/house-catalogue";
 
-export const COLLECTION_SETS = [
+export const COLLECTION_SETS: readonly {
+  id: string;
+  name: string;
+  jacketId: string;
+  description: string;
+  mainFabric?: string;
+}[] = [
   { id: "signature-leisure-suit", name: "The Signature Leisure Suit", jacketId: "tonal-leisure-jacket", description: "Softly structured tailoring in Italian stretch fabric. A notch-lapel jacket with patch pockets and a matching pleated trouser." },
+  ...TERRACE_SETS,
   { id: "forerunner", name: "The Forerunner", jacketId: "forerunner-jacket", description: "A camel zip blouson with Saint John artwork, paired with the double-pleated trouser." },
   { id: "saint-fold", name: "The Saint Fold Set", jacketId: "saint-fold-jacket", description: "A high-collar jacket and straight-leg track pant, joined by the house’s signature wave." },
-] as const;
+];
 
 export function toneSlug(color: string) {
   return color.toLowerCase().replaceAll(" ", "-");
@@ -49,12 +57,15 @@ export function collectionSet(setId: string, tone?: string) {
     hero,
     ...(entry.id === "forerunner"
       ? trouserFrames.filter((frame) => ["On the coast", "From behind"].includes(frame.label))
-      : jacketFrames.filter((frame) => frame.label === "Front" || frame.label === "Back" || frame.label === "Collar, crest and wave detail")),
-    ...(entry.id === "signature-leisure-suit" ? trouserFrames.filter((frame) => frame.label === "Front").map((frame) => ({ ...frame, label: "Trouser detail" })) : []),
+      : [
+          ...jacketFrames.filter((frame) => ["Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
+            .map((frame) => frame.label === "Front" ? { ...frame, label: "Jacket detail" } : frame),
+          ...trouserFrames.filter((frame) => frame.label === "Front").map((frame) => ({ ...frame, label: "Trouser detail" })),
+        ]),
   ].map((frame, index) => ({
     src: frame.src,
     aspect: frame.aspect,
-    label: index === 0 ? "Complete look" : entry.id === "signature-leisure-suit" && frame.label === "Front" ? "Jacket detail" : frame.label,
+    label: index === 0 ? "Complete look" : frame.label,
     alt: `${entry.name} in ${color} · ${index === 0 ? "complete look" : frame.label}`,
   })) : [];
   const total = jacket.priceUsd !== undefined && trouser.priceUsd !== undefined ? jacket.priceUsd + trouser.priceUsd : undefined;

@@ -34,6 +34,7 @@ export default async function SetPage({ params }: Props) {
           <header className="lg:col-start-2 lg:row-start-1">
             <h1 className="ms-display">{look.name}</h1>
             <p className="mt-4 max-w-xl leading-relaxed text-[#1c1a17]/75">{look.description}</p>
+            {look.mainFabric && <p className="mt-3 text-sm">Main fabric · {look.mainFabric}</p>}
             <nav aria-label="Set colors" className="mt-4 flex flex-wrap gap-2">
               {look.colors.map((color) => (
                 <Link key={color} href={collectionSetHref(look.id, color)} aria-current={color === look.color ? "page" : undefined}

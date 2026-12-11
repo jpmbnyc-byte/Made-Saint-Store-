@@ -116,7 +116,7 @@ export default function CollectionPage() {
                           sizes="(min-width: 1200px) 548px, (min-width: 640px) 50vw, 100vw" className="object-contain" />
                       </div>
                       <h3 className="mt-3 font-serif text-3xl">{set.name}</h3>
-                      <p className="mt-1 text-sm">{set.total !== undefined && formatCollectionPrice(set.total)}</p>
+                      <p className="mt-1 text-sm">{set.total === undefined ? "Price on enquiry" : formatCollectionPrice(set.total)}</p>
                     </Link>
                     <div className="mt-1 flex flex-wrap gap-x-4 text-sm">
                       {set.colors.map((color) => (

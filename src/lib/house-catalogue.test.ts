@@ -85,8 +85,8 @@ test("the opening buy and separate suit prices reconcile", () => {
   assert.equal(formatCollectionPrice(LAUNCH_SUIT_PRICE), "$960");
 });
 
-test("matching set pages cover each paired product color with a complete look and both prices", () => {
-  const totals: Record<string, number> = { "signature-leisure-suit": 960, forerunner: 2545, "saint-fold": 1140 };
+test("matching set pages cover each paired product color with a complete look and the correct total", () => {
+  const totals: Partial<Record<string, number>> = { "signature-leisure-suit": 960, forerunner: 2545, "saint-fold": 1140 };
   const paths = new Set<string>();
   for (const { id } of COLLECTION_SETS) {
     const set = collectionSet(id);
@@ -101,7 +101,7 @@ test("matching set pages cover each paired product color with a complete look an
       paths.add(collectionSetHref(id, color));
     }
   }
-  assert.equal(paths.size, 6);
+  assert.equal(paths.size, 8);
   for (const product of HOUSE_PRODUCTS.filter(({ pairWith }) => pairWith)) {
     for (const color of product.colors) assert.ok(paths.has(setHrefForPiece(product, color) ?? ""), product.id);
   }
@@ -122,4 +122,19 @@ test("editorial looks link to set shopping when they show both matching pieces",
   assert.equal(setHrefForLook(lookBySlug("tonal-olive")!), "/collection/sets/signature-leisure-suit/olive");
   assert.equal(setHrefForLook(lookBySlug("forerunner-coast")!), "/collection/sets/forerunner/camel");
   assert.equal(setHrefForLook(lookBySlug("forerunner-city")!), undefined);
+});
+
+test("the terrace sets carry the approved main fabric and quote both pieces on enquiry", () => {
+  for (const [id, color] of [["burgundy-check", "burgundy-check"], ["cream-petrol", "cream-petrol"]]) {
+    const set = collectionSet(id, color);
+    assert.ok(set);
+    assert.equal(set.mainFabric, "25% mohair, 75% virgin wool");
+    assert.equal(set.total, undefined);
+    for (const piece of set.pieces) {
+      const product = HOUSE_PRODUCTS.find((candidate) => candidate.id === piece.id);
+      assert.ok(product?.details?.includes(`Main fabric · ${set.mainFabric}`), piece.id);
+      assert.equal(product.status, "enquiry");
+      assert.equal(product.priceUsd, undefined);
+    }
+  }
 });

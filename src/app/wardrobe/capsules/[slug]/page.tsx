@@ -6,6 +6,8 @@ import { Mast } from "@/components/house/mast";
 import { ShopFooter } from "@/components/shop/chrome";
 import { CapsuleDetail } from "@/components/wardrobe/capsule-detail";
 import type { GalleryImage } from "@/components/shop/zoom-gallery";
+import { collectionSetHref } from "@/lib/collection-sets";
+import { TERRACE_SETS } from "@/lib/terrace-assortment";
 import { CAPSULES, capsuleBySlug } from "@/lib/capsules";
 import { archiveChapterBySlug, type ArchiveView } from "@/lib/archive-chapters";
 import { runnerHref } from "@/lib/business";
@@ -56,10 +58,17 @@ export default async function CapsulePage({ params }: { params: Promise<{ slug: 
       ? { label: "View the pictured runner", href: runnerHref(chapter.runnerId) }
       : null;
 
+  const matchedSet = TERRACE_SETS.find((set) => set.capsule.slug === capsule.slug);
+  const setLink = matchedSet ? {
+    href: collectionSetHref(matchedSet.id, matchedSet.color),
+    side: matchedSet.capsule.side,
+    label: `View ${matchedSet.name.toLowerCase()}`,
+  } : undefined;
+
   return (
     <div className="min-h-screen bg-[#f7f7f5] text-[#1c1a17]">
       <Mast />
-      <CapsuleDetail capsule={capsule} images={images} pieceNotes={chapter?.pieceNotes ?? []} footwear={footwear} />
+      <CapsuleDetail capsule={capsule} images={images} pieceNotes={chapter?.pieceNotes ?? []} footwear={footwear} setLink={setLink} />
       <ShopFooter />
     </div>
   );

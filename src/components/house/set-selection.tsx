@@ -27,7 +27,7 @@ export function SetSelection({ set }: { set: Set }) {
               </Link>
               <div>
                 <h3 className="font-serif text-2xl leading-tight"><Link href={pieceHref} className="hover:underline">{piece.name}</Link></h3>
-                {piece.price !== undefined && <p className="mt-1 text-sm">{formatCollectionPrice(piece.price)}</p>}
+                <p className="mt-1 text-sm">{piece.price === undefined ? "Price on enquiry" : formatCollectionPrice(piece.price)}</p>
                 <label className="mt-3 block text-sm">
                   {piece.label} size or fit preference
                   <input value={size} maxLength={60} autoComplete="off"

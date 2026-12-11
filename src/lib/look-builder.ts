@@ -10,10 +10,10 @@ import { garmentView } from "@/lib/garment-views";
 export type SlotId = "trouser" | "knit" | "runner" | "layer";
 
 export const SLOTS: readonly { id: SlotId; number: string; label: string; plural: string; options: readonly string[]; optional?: boolean }[] = [
-  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["tonal-leisure-trouser", "black-crushed-nylon-trouser", "forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", "made-saint-jeans"] },
+  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["tonal-leisure-trouser", "burgundy-check-pleated-trouser", "cream-petrol-pleated-trouser", "black-crushed-nylon-trouser", "forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", "made-saint-jeans"] },
   { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["fine-gauge-roll-neck", "smooth-turtleneck", "cable-turtleneck", "open-weave-polo"] },
   { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather"] },
-  { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["tonal-leisure-jacket", "gabriel-denim", "forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
+  { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["tonal-leisure-jacket", "burgundy-check-zip-jacket", "cream-petrol-zip-jacket", "gabriel-denim", "forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
 ];
 
 export type Choice = { id: string; color: string; size?: string };
@@ -167,6 +167,7 @@ export function isRendered(product: HouseProduct, color: string): boolean {
 
 /** Display tones for swatch chips. Illustrative, not production colour standards. */
 export const SWATCH: Record<string, string> = {
+  "Burgundy Check": "#60404a", "Cream Petrol": "#dfc8ad",
   Carbon: "#30312e", Butter: "#e8d08c", Graphite: "#414047", "Black / Bone": "#262423",
   Forest: "#2f4a3a", Black: "#1c1a17", Ivory: "#efe8da", Ink: "#1e2433", "Dusty Rose": "#c9a0a4", Mauve: "#8e6f7d",
   "Muted Mauve": "#9a8290", "Light Grey": "#b9b8b4", "Butter Yellow": "#e8d08c", "Petrol Teal": "#23494f",

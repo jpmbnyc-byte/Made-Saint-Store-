@@ -17,11 +17,13 @@ export function CapsuleDetail({
   images,
   pieceNotes,
   footwear,
+  setLink,
 }: {
   capsule: Capsule;
   images: GalleryImage[];
   pieceNotes: string[];
   footwear: { label: string; href: string } | null;
+  setLink?: { href: string; side: CapsuleSide; label: string };
 }) {
   const [side, setSide] = useState<CapsuleSide>("men");
   const closet = useCloset();
@@ -74,6 +76,12 @@ export function CapsuleDetail({
               ))}
             </div>
             <p className="mt-5 font-serif text-[1.3rem] leading-snug tracking-[-0.01em]">{capsuleOutfit(capsule, side)}</p>
+
+            {setLink?.side === side && (
+              <Link href={setLink.href} className="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4">
+                {setLink.label}
+              </Link>
+            )}
 
             {pieceNotes.length > 0 ? (
               <>

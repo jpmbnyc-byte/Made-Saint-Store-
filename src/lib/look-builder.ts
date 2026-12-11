@@ -48,13 +48,15 @@ const CUTOUTS: Record<string, { src: string; color: string }> = {
 
 /** The best image for a product in a colour: its own photograph, then a cut-out, then the product image. */
 export function imageFor(product: HouseProduct, color: string): string | undefined {
+  const front = product.gallery?.find((frame) => frame.color === color && frame.label === "Front");
+  if (front) return front.src;
   const view = garmentView(product.id, color);
   if (view) return view.src;
   if (product.id === "1101-runner") {
     const runner = PRODUCTS.find((p) => p.id === RUNNER_1101[color]);
     if (runner) return runner.image;
   }
-  const frame = product.gallery?.find((f) => f.color === color && f.label !== "Worn");
+  const frame = product.gallery?.find((f) => f.color === color && !/^(?:worn|full look)\b/i.test(f.label));
   if (frame) return frame.src;
   const cut = CUTOUTS[product.id];
   if (cut) return cut.src;
@@ -65,7 +67,7 @@ export function imageFor(product: HouseProduct, color: string): string | undefin
 export function picturedColor(product: HouseProduct, color: string): string | null {
   if (garmentView(product.id, color)) return null;
   if (product.id === "1101-runner" && RUNNER_1101[color]) return null;
-  if (product.gallery?.some((f) => f.color === color && f.label !== "Worn")) return null;
+  if (product.gallery?.some((f) => f.color === color && !/^(?:worn|full look)\b/i.test(f.label))) return null;
   const cut = CUTOUTS[product.id];
   return cut && cut.color !== color ? cut.color : null;
 }
@@ -148,7 +150,8 @@ export function enquiryHrefFor(state: LookState): string {
   const pieces = selected(state);
   const look = WARDROBE_LOOKS.find((l) => l.slug === state.start);
   const note = `Make it your look${look ? ` (from ${look.title})` : ""}: ${pieces.map((p) => `${p.product.name}, ${p.color}${p.size ? `, size or fit: ${p.size}` : ""}`).join("; ")}.`;
-  const params = new URLSearchParams({ note, scope: "look", ...(look ? { image: look.image } : {}) });
+  const image = pieces.length === 1 ? imageFor(pieces[0].product, pieces[0].color) : look?.image;
+  const params = new URLSearchParams({ note, scope: "look", ...(image ? { image } : {}) });
   return `/wardrobe?${params.toString()}#introduction`;
 }
 
@@ -162,7 +165,8 @@ export const builderCatalogueComplete = () => [...ALL_OPTION_IDS].every((id) => 
 
 /** True when the chosen colour is shown digitally rather than photographed. */
 export function isRendered(product: HouseProduct, color: string): boolean {
-  return Boolean(garmentView(product.id, color)?.rendered);
+  const view = garmentView(product.id, color);
+  return Boolean(view?.rendered && view.src === imageFor(product, color));
 }
 
 /** Display tones for swatch chips. Illustrative, not production colour standards. */

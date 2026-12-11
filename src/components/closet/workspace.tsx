@@ -41,7 +41,7 @@ function imageOf(p: PieceSelection) {
     const { id, color } = houseChoice(p);
     const product = houseProductById(id);
     if (!product) return undefined;
-    return product.gallery?.find((frame) => frame.color === color)?.src ?? imageFor(product, color);
+    return imageFor(product, color);
   }
   if (p.kind === "runner") return PRODUCTS.find((x) => x.id === p.productRef)?.image;
   const ref = lineByRef(p.productRef)?.ref;
@@ -170,7 +170,7 @@ export function ClosetWorkspace() {
                 return (
                   <li key={keyOf(p)} className="flex flex-col">
                     <Link href={hrefOf(p)} className="group relative block aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
-                      {img ? <Image src={img} alt={`${nameOf(p)}${p.color ? ` in ${p.color}` : ""}`} fill sizes="(min-width: 1024px) 23vw, 46vw" className={`transition-transform duration-700 group-hover:scale-[1.04] ${/cutouts|\/home\/card|\/jeans\//.test(img) ? "object-contain p-[8%]" : "object-cover object-top"}`} /> : null}
+                      {img ? <Image src={img} alt={`${nameOf(p)}${p.color ? ` in ${p.color}` : ""}`} fill sizes="(min-width: 1024px) 23vw, 46vw" className={`transition-transform duration-700 group-hover:scale-[1.04] ${p.kind === "house" || /cutouts|\/home\/card|\/jeans\//.test(img) ? "object-contain p-[8%]" : "object-cover object-top"}`} /> : null}
                       <svg aria-hidden viewBox="0 0 24 24" className="absolute top-3 right-3 h-5 w-5 fill-[#a3262b]">
                         <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.1 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.8 0 6 3.8 4.5 7.2C19.5 16.4 12 21 12 21z" />
                       </svg>

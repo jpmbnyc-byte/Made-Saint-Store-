@@ -18,7 +18,7 @@ Apply the 65% Carbon and 35% Olive split to each suit piece after setting the to
 
 | Piece | Material and construction direction | Sample review |
 |---|---|---|
-| Leisure suit | Shared textured wool–silk cloth with cashmere. Light shoulder structure and cupro sleeve lining for the jacket. Forward pleats, a curtained waistband and partial cupro lining for the trouser. Keep the chest embroidery tonal and the jacket back clean. | Approve one cloth and matching dye lots per color across both pieces. Check shrinkage, pilling, seam movement, crease recovery and color transfer. Fit jacket and trouser independently. |
+| Leisure suit | Shared solid Italian stretch cloth, 85% polyamide and 15% elastane. Light shoulder structure, notch lapels and patch pockets for the jacket. Forward pleats and a shaped waistband for the trouser. Keep the chest embroidery tonal and the jacket back clean. | Approve one cloth and matching dye lots per color across both pieces. Check breathability, stretch recovery, shrinkage, pilling, seam movement, crease recovery and color transfer. Fit jacket and trouser independently. |
 | Roll neck | Extra-fine merino, cashmere and silk. Fully fashioned panels, linked seams and double-layer collar. | Check collar recovery, pilling and Butter show-through. |
 | Nylon trouser | High-tenacity, mechanically crushed nylon with a gusseted crotch, shaped knee and bound seams. | Confirm crush retention after care and check seam strength and abrasion. |
 | St Gabriel denim | Long-staple cotton denim with reinforced construction and distressed back artwork. | Approve artwork placement, wash consistency and dry and wet rub fastness before setting the limited run quantity. |

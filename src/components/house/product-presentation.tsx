@@ -5,6 +5,7 @@ import { formatCollectionPrice, launchJacket, launchTrouser } from "@/lib/launch
 import { garmentView } from "@/lib/garment-views";
 import { TailorsTape } from "@/components/house/tailors-tape";
 import Link from "next/link";
+import { setHrefForPiece } from "@/lib/collection-sets";
 import { useEffect, useRef, useState } from "react";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
 import { OrderRequestForm } from "@/components/shop/order-request";
@@ -12,7 +13,7 @@ import { SIZES } from "@/lib/business";
 import { footwearVariantId } from "@/lib/footwear-orders";
 import { AddToLook } from "@/components/house/add-to-look";
 import { SWATCH } from "@/lib/look-builder";
-import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER } from "@/lib/house-catalogue";
+import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER, saintFoldFitHref } from "@/lib/house-catalogue";
 
 /** Tones for colours the look builder does not carry; two-tone colourways are split. */
 const EXTRA_TONES: Record<string, string | [string, string]> = {
@@ -119,6 +120,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const rendered = cutout?.rendered && frame?.src === cutout.src;
   const pair = p.pairWith ? houseProductById(p.pairWith) : undefined;
   const pairColor = pair && pair.colors.includes(color) ? color : pair?.colors[0];
+  const setHref = setHrefForPiece(p, color);
   const pairImage = pair ? productImages(pair).find((f) => f.color === pairColor)?.src ?? pair.image : undefined;
   const sale = p.status === "order" && !!p.priceUsd;
   const action = sale ? "Order this pair" : p.status === "development" ? "Register interest" : "Request this piece";
@@ -126,13 +128,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const priceLabel = p.priceUsd
     ? `${formatCollectionPrice(p.priceUsd)} · ${p.status === "development" ? "target retail" : "made to order"}`
     : "Price and availability confirmed by Client Services.";
-  const fitHref = p.fitHref
-    ? `/saint-fold/index.html?${new URLSearchParams({
-        piece: p.id === "saint-fold-jacket" ? "jacket" : "pants",
-        color: { "Ivory Oxblood": "ivory", "Ink Slate": "ink", "Olive Cacao": "olive" }[color] ?? "ivory",
-        ...(size.trim() ? { size: size.trim() } : {}),
-      })}#fit-map`
-    : undefined;
+  const fitHref = p.fitHref ? saintFoldFitHref(p.id, color, size) : undefined;
   const showFit = !sale && p.id !== "tailors-tape" && p.category !== "Accessories";
 
   return (
@@ -334,13 +330,13 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         </div>
 
         {pair && pairColor ? (
-          <Link href={`${catalogueHref(pair.id)}?color=${encodeURIComponent(pairColor)}`} className="group mt-8 flex items-center gap-4 border border-black/15 p-3 transition-colors hover:border-black/40">
+          <Link href={setHref ?? `${catalogueHref(pair.id)}?color=${encodeURIComponent(pairColor)}`} className="group mt-8 flex items-center gap-4 border border-black/15 p-3 transition-colors hover:border-black/40">
             <span className="relative block h-24 w-20 shrink-0 bg-[#e9e3d8]">
               {pairImage ? <Image src={pairImage} alt="" fill sizes="80px" className="object-contain p-1.5" /> : null}
             </span>
             <span>
               <span className="block text-[11px] tracking-[0.2em] text-black/55 uppercase">Complete the set</span>
-              <span className="mt-1 block font-serif text-xl">{pair.name}</span>
+              <span className="mt-1 block font-serif text-xl">{setHref ? "View the complete set" : pair.name}</span>
               <span className="block text-sm text-black/60">{pairColor}</span>
             </span>
             <span aria-hidden className="ml-auto pr-2 transition-transform group-hover:translate-x-1">→</span>

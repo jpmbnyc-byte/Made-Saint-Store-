@@ -1,0 +1,71 @@
+import { garmentView } from "@/lib/garment-views";
+import { catalogueHref, framesForColor, houseProductById, type HouseProduct } from "@/lib/house-catalogue";
+
+export const COLLECTION_SETS = [
+  { id: "signature-leisure-suit", name: "The Signature Leisure Suit", jacketId: "tonal-leisure-jacket", description: "Softly structured tailoring in Italian stretch fabric. A notch-lapel jacket with patch pockets and a matching pleated trouser." },
+  { id: "forerunner", name: "The Forerunner", jacketId: "forerunner-jacket", description: "A camel zip blouson with Saint John artwork, paired with the double-pleated trouser." },
+  { id: "saint-fold", name: "The Saint Fold Set", jacketId: "saint-fold-jacket", description: "A high-collar jacket and straight-leg track pant, joined by the house’s signature wave." },
+] as const;
+
+export function toneSlug(color: string) {
+  return color.toLowerCase().replaceAll(" ", "-");
+}
+
+export function collectionSetHref(setId: string, color: string) {
+  return `/collection/sets/${setId}/${toneSlug(color)}`;
+}
+
+export function setHrefForPiece(product: HouseProduct, color: string) {
+  const set = COLLECTION_SETS.find(({ jacketId }) => jacketId === product.id || jacketId === product.pairWith);
+  return set && collectionSet(set.id, toneSlug(color)) ? collectionSetHref(set.id, color) : undefined;
+}
+
+export function pieceHrefInSet(id: string, color: string, size = "") {
+  return `${catalogueHref(id)}?${new URLSearchParams({ color, ...(size.trim() ? { size: size.trim() } : {}) })}`;
+}
+
+export function collectionSet(setId: string, tone?: string) {
+  const entry = COLLECTION_SETS.find(({ id }) => id === setId);
+  if (!entry) return;
+  const jacket = houseProductById(entry.jacketId);
+  const trouser = jacket?.pairWith ? houseProductById(jacket.pairWith) : undefined;
+  if (!jacket || !trouser) return;
+  const colors = jacket.colors.filter((color) => trouser.colors.includes(color));
+  const color = tone ? colors.find((candidate) => toneSlug(candidate) === tone) : colors[0];
+  if (!color) return;
+  const pieces = [
+    { label: "Jacket", product: jacket },
+    { label: "Trouser", product: trouser },
+  ].map(({ label, product }) => {
+    const frames = framesForColor(product, color);
+    const front = frames.find((frame) => frame.label === "Front");
+    const image = front?.src ?? garmentView(product.id, color)?.src ?? frames[0]?.src ?? product.image;
+    return { label, id: product.id, name: product.name, price: product.priceUsd, image, hasFitGuide: Boolean(product.fitHref) };
+  });
+  const jacketFrames = framesForColor(jacket, color);
+  const trouserFrames = framesForColor(trouser, color);
+  const hero = [...jacketFrames, ...trouserFrames].find((frame) => /worn as a set|full look/i.test(frame.label));
+  const views = hero ? [
+    hero,
+    ...(entry.id === "forerunner"
+      ? trouserFrames.filter((frame) => ["On the coast", "From behind"].includes(frame.label))
+      : jacketFrames.filter((frame) => frame.label === "Front" || frame.label === "Back" || frame.label === "Collar, crest and wave detail")),
+    ...(entry.id === "signature-leisure-suit" ? trouserFrames.filter((frame) => frame.label === "Front").map((frame) => ({ ...frame, label: "Trouser detail" })) : []),
+  ].map((frame, index) => ({
+    src: frame.src,
+    aspect: frame.aspect,
+    label: index === 0 ? "Complete look" : entry.id === "signature-leisure-suit" && frame.label === "Front" ? "Jacket detail" : frame.label,
+    alt: `${entry.name} in ${color} · ${index === 0 ? "complete look" : frame.label}`,
+  })) : [];
+  const total = jacket.priceUsd !== undefined && trouser.priceUsd !== undefined ? jacket.priceUsd + trouser.priceUsd : undefined;
+  return { ...entry, color, colors, pieces, hero, views, total };
+}
+
+export function setEnquiryHref(set: NonNullable<ReturnType<typeof collectionSet>>, sizes: readonly string[]) {
+  const match = set.pieces.map(({ name }) => `${name} — ${set.color}`).join("|");
+  const note = [`${set.name} in ${set.color}.`, ...set.pieces.map((piece, index) => {
+    const size = sizes[index]?.trim().slice(0, 60);
+    return `${piece.name}${size ? ` · Fit preference: ${size}` : ""}.`;
+  })].join(" ");
+  return `/wardrobe?${new URLSearchParams({ scope: "look", note, match, ...(set.hero ? { image: set.hero.src } : {}) })}#introduction`;
+}

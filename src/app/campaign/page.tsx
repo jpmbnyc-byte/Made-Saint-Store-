@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { collectionSetHref } from "@/lib/collection-sets";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { Campaign002 } from "@/components/house/campaign-002";
 import { encodeState, startLook } from "@/lib/look-builder";
@@ -56,7 +57,10 @@ export default function CampaignPage() {
                 trouser under black tailoring. Made to order. Price and delivery are confirmed in your proposal.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={catalogueHref("forerunner-jacket")} className="ms-cta bg-[#a3262b] text-[#f5f0e8] transition-opacity hover:opacity-90">
+                <Link href={collectionSetHref("forerunner", "Camel")} className="ms-cta bg-[#a3262b] text-[#f5f0e8] transition-opacity hover:opacity-90">
+                  View the set
+                </Link>
+                <Link href={catalogueHref("forerunner-jacket")} className="ms-cta border border-[#1c1a17]/30 transition-colors hover:border-[#1c1a17]">
                   The jacket · $1,450
                 </Link>
                 <Link href={catalogueHref("forerunner-trouser")} className="ms-cta border border-[#1c1a17]/30 transition-colors hover:border-[#1c1a17]">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { LAUNCH_ASSORTMENT, LAUNCH_SUIT_COLORS, LAUNCH_SUIT_PRICE, TONAL_LAUNCH_ASSETS, formatCollectionPrice, launchJacket, launchTrouser } from "@/lib/launch-assortment";
+import { LAUNCH_ASSORTMENT, LAUNCH_SUIT_COLORS, LAUNCH_SUIT_PRICE, formatCollectionPrice, tonalStudioPhoto } from "@/lib/launch-assortment";
+import { COLLECTION_SETS, collectionSet, collectionSetHref } from "@/lib/collection-sets";
 import { PageIntro } from "@/components/house/page-intro";
 import Image from "next/image";
 import Link from "next/link";
@@ -68,26 +69,19 @@ function SignatureLeisureSuit() {
         <div className="max-w-2xl">
           <p className="ms-kicker">The Tonal Collection</p>
           <h2 id="tonal-launch-title" className="ms-display mt-3">The Signature Leisure Suit</h2>
-          <p className="ms-lede mt-4">A collared jacket and pleated trouser in Carbon and Olive, with a tonal chest signature and clean back.</p>
+          <p className="ms-lede mt-4">Notch lapels, patch pockets and a pleated trouser in Italian stretch cloth. Available in Carbon and Olive.</p>
           <p className="mt-4 text-sm"><strong>{formatCollectionPrice(LAUNCH_SUIT_PRICE)}</strong> for the jacket and trouser. Choose each piece and size separately.</p>
         </div>
         <div className="mt-7 grid gap-7 sm:grid-cols-2 md:gap-10">
           {LAUNCH_SUIT_COLORS.map(({ name }) => (
             <article key={name} aria-label={name}>
-              <figure>
+              <Link href={collectionSetHref("signature-leisure-suit", name)} className="group block" aria-label={`View the Signature Leisure Suit in ${name}`}>
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#e5d6c4]">
-                  <Image src={`${TONAL_LAUNCH_ASSETS}${name.toLowerCase()}-look-mobile.webp`} alt={`The Signature Leisure Suit in ${name}`} fill sizes="(min-width: 1200px) 548px, (min-width: 640px) 50vw, 100vw" className="object-cover" priority={name === "Carbon"} />
+                  <Image src={tonalStudioPhoto(name)} alt={`The Signature Leisure Suit in ${name}`} fill sizes="(min-width: 1200px) 548px, (min-width: 640px) 50vw, 100vw" className="object-cover" priority={name === "Carbon"} />
                 </div>
-                <figcaption className="mt-3 font-serif text-3xl">{name}</figcaption>
-              </figure>
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-                {[launchJacket, launchTrouser].map((piece) => (
-                  <Link key={piece.id} href={`${catalogueHref(piece.id)}?color=${encodeURIComponent(name)}`}
-                    className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-[#9b2930]">
-                    {piece.id === launchJacket.id ? "Choose jacket" : "Choose trouser"} · {formatCollectionPrice(piece.priceUsd)}
-                  </Link>
-                ))}
-              </div>
+                <h3 className="mt-3 font-serif text-3xl">{name}</h3>
+                <span className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 group-hover:text-[#9b2930]">View set and choose sizes</span>
+              </Link>
             </article>
           ))}
         </div>
@@ -104,9 +98,37 @@ export default function CollectionPage() {
         <PageIntro
           title="The Collection"
           description="A signature leisure suit in two tones, with knitwear, denim and accessories for the opening edit."
-          links={[{ href: "#tonal-launch", label: "Explore the suit" }, { href: "#opening-edit", label: "See the opening edit" }]}
+          links={[{ href: "#shop-sets", label: "Shop sets" }, { href: "#opening-edit", label: "See the opening edit" }]}
         />
-        <SignatureLeisureSuit />
+        <div id="shop-sets" className="scroll-mt-24">
+          <SignatureLeisureSuit />
+          <section className="mx-auto max-w-[1200px] border-b border-black/10 px-5 py-10 md:px-8 md:py-14" aria-labelledby="matched-sets-title">
+            <h2 id="matched-sets-title" className="ms-title">More matching sets</h2>
+            <div className="mt-6 grid gap-8 sm:grid-cols-2 md:gap-10">
+              {COLLECTION_SETS.filter(({ id }) => id !== "signature-leisure-suit").map(({ id }) => {
+                const set = collectionSet(id);
+                if (!set?.hero) return null;
+                return (
+                  <article key={id}>
+                    <Link href={collectionSetHref(id, set.color)} className="group block">
+                      <div className="relative aspect-[4/5] bg-[#e5d6c4]">
+                        <Image src={set.hero.src} alt={`${set.name} in ${set.color}`} fill
+                          sizes="(min-width: 1200px) 548px, (min-width: 640px) 50vw, 100vw" className="object-contain" />
+                      </div>
+                      <h3 className="mt-3 font-serif text-3xl">{set.name}</h3>
+                      <p className="mt-1 text-sm">{set.total !== undefined && formatCollectionPrice(set.total)}</p>
+                    </Link>
+                    <div className="mt-1 flex flex-wrap gap-x-4 text-sm">
+                      {set.colors.map((color) => (
+                        <Link key={color} href={collectionSetHref(id, color)} className="inline-flex min-h-11 items-center underline underline-offset-4">{color}</Link>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        </div>
         <div className="mx-auto max-w-[1200px] px-5 md:px-8">
           <section id="opening-edit" aria-labelledby="opening-edit-title" className="scroll-mt-28 py-10 md:py-14">
             <h2 id="opening-edit-title" className="ms-title">The opening edit</h2>

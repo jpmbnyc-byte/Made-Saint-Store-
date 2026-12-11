@@ -3,29 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Pause, Play, X } from "lucide-react";
-import { LAUNCH_SUIT_COLORS, TONAL_LAUNCH_ASSETS } from "@/lib/launch-assortment";
+import { LAUNCH_SUIT_COLORS, TONAL_LAUNCH_ASSETS, tonalStudioPhoto } from "@/lib/launch-assortment";
+
+import { collectionSetHref } from "@/lib/collection-sets";
 
 export const TONAL_COLORS = LAUNCH_SUIT_COLORS;
 const launchPath = TONAL_LAUNCH_ASSETS;
 
-const launchViews = {
-  carbon: {
-    desktop: `${launchPath}carbon-hero-desktop.webp`,
-    mobile: `${launchPath}carbon-look-mobile.webp`,
-    back: `${launchPath}carbon-plain-back-detail.webp`,
-  },
-  olive: {
-    desktop: `${launchPath}olive-hero-desktop.webp`,
-    mobile: `${launchPath}olive-look-mobile.webp`,
-    back: `${launchPath}olive-plain-back-detail.webp`,
-  },
-};
-
-const editorialViews = TONAL_COLORS.map(({ id }) => launchViews[id]);
+const editorialViews = TONAL_COLORS.map(({ name }) => ({
+  desktop: tonalStudioPhoto(name, "wide"),
+  mobile: tonalStudioPhoto(name),
+  detail: tonalStudioPhoto(name, "jacket"),
+}));
 
 const stylingStudies: readonly { title: string; src: string; alt: string; backArtwork?: string }[] = [
   {
-    title: "Olive, with butter",
+    title: "Olive and butter styling study",
     src: `${launchPath}olive-butter-roll-neck-sling.webp`,
     alt: "Olive jacket and trousers styled with a butter roll neck and crescent sling",
   },
@@ -75,7 +68,7 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
   const [hovered, setHovered] = useState(false);
   const [pageHidden, setPageHidden] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
-  const [showBack, setShowBack] = useState(false);
+  const [showDetail, setShowDetail] = useState(false);
   const [assetsReady, setAssetsReady] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -85,7 +78,7 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
   onIndexRef.current = onIndex;
   const color = TONAL_COLORS[index];
   const views = editorialViews[index];
-  const backView = showBack ? views.back : undefined;
+  const setHref = collectionSetHref("signature-leisure-suit", color.name);
   const active = playing && !hovered && !pageHidden && !detailOpen && assetsReady;
 
   useEffect(() => {
@@ -149,7 +142,7 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
 
   function select(value: number) {
     setIndex((value + TONAL_COLORS.length) % TONAL_COLORS.length);
-    setShowBack(false);
+    setShowDetail(false);
     elapsedRef.current = 0;
     setElapsed(0);
     setPlaying(false);
@@ -157,7 +150,7 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
 
   function openDetails(event: React.MouseEvent<HTMLButtonElement>) {
     opener.current = event.currentTarget;
-    setShowBack(false);
+    setShowDetail(false);
     setPlaying(false);
     setDetailOpen(true);
   }
@@ -197,7 +190,7 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#1c1a17]/70">
             The signature leisure suit in Carbon and Olive. Explore the cut and finish, then choose your jacket and trouser separately.
           </p>
-          <Link href="/collection#tonal-launch" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Explore the signature suit</Link>
+          <Link href={setHref} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Explore the signature suit</Link>
         </div>
         <div
           className="hero"
@@ -222,7 +215,7 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
                   <img
                     className={`editorial-photo${i === index ? " is-visible" : ""} launch-photo`}
                     src={frame.desktop}
-                    alt={i === index ? `${item.name} collared jacket and pleated trousers` : ""}
+                    alt={i === index ? `${item.name} notch-lapel jacket and pleated trousers` : ""}
                     aria-hidden={i !== index}
                     draggable={false}
                   />
@@ -318,12 +311,12 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
           <div className="detail-media">
             <div className="detail-image launch-detail">
               <img
-                src={backView ?? views.mobile}
-                alt={backView ? `${color.name} jacket collar and plain back detail` : `${color.name} collared jacket and pleated trousers`}
+                src={showDetail ? views.detail : views.mobile}
+                alt={showDetail ? `${color.name} jacket with notch lapels and patch pockets` : `${color.name} notch-lapel jacket and pleated trousers`}
               />
               <div className="view-switch" role="group" aria-label="Jacket view">
-                <button type="button" aria-pressed={!showBack} onClick={() => setShowBack(false)}>Front</button>
-                <button type="button" aria-pressed={showBack} onClick={() => setShowBack(true)}>Back detail</button>
+                <button type="button" aria-pressed={!showDetail} onClick={() => setShowDetail(false)}>Full look</button>
+                <button type="button" aria-pressed={showDetail} onClick={() => setShowDetail(true)}>Jacket detail</button>
               </div>
             </div>
           </div>
@@ -335,13 +328,13 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
             <h2 id="tonal-detail-title">{color.name}</h2>
             <p className="detail-shade">{color.description}</p>
             <p className="detail-description">
-              A clean collared jacket and considered pleat, developed for an athletic tall physique — longer sleeve and rise, structured shoulder, tailored through the leg.
+              A notch-lapel jacket and pleated trouser cut from the same Italian stretch cloth.
             </p>
             <Swatches index={index} onSelect={select} />
             <dl>
               <div>
                 <dt>Silhouette</dt>
-                <dd>Collared jacket and pleated trouser</dd>
+                <dd>Notch-lapel jacket and pleated trouser</dd>
               </div>
               <div>
                 <dt>Fit</dt>
@@ -349,11 +342,11 @@ export function TonalSlideshow({ onIndex, onRequest }: { onIndex?: (index: numbe
               </div>
               <div>
                 <dt>Detail</dt>
-                <dd>Tonal chest signature · plain back</dd>
+                <dd>Patch pockets · tonal chest signature · plain back</dd>
               </div>
               <div>
                 <dt>Cloth</dt>
-                <dd>Proposed textured wool, silk and cashmere.</dd>
+                <dd>Solid Italian stretch fabric · 85% polyamide, 15% elastane</dd>
               </div>
             </dl>
             <button

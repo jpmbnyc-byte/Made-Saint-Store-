@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { collectionSetHref } from "@/lib/collection-sets";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 
 const looks = [
@@ -29,6 +30,7 @@ const looks = [
     description: "Ivory Oxblood Saint Fold track set with cream runners.",
     alt: "An athlete in the ivory color-block Saint Fold set walks past blue arena curtains",
     image: "/home/arrival/ivory-saint-fold.webp",
+    setHref: collectionSetHref("saint-fold", "Ivory Oxblood"),
   },
   {
     name: "Open Weave and Charcoal",
@@ -50,6 +52,7 @@ export function ArrivalSlideshow({ headingLevel: Heading = "h1" }: { headingLeve
   const [pageVisible, setPageVisible] = useState(true);
   const [hovered, setHovered] = useState(false);
   const look = looks[index];
+  const setHref = "setHref" in look ? look.setHref : undefined;
 
   useEffect(() => {
     const target = section.current;
@@ -122,8 +125,8 @@ export function ArrivalSlideshow({ headingLevel: Heading = "h1" }: { headingLeve
               <h2 className="font-serif text-[clamp(2rem,4vw,3.75rem)] leading-none tracking-[-0.025em]">{look.name}</h2>
               <p className="mt-3 text-sm text-[#f5f0e8]/80">{look.description}</p>
             </div>
-            <Link href="/collection" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f0e8]">
-              Explore the collection<ArrowUpRight className="size-4" aria-hidden="true" />
+            <Link href={setHref ?? "/collection"} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f0e8]">
+              {setHref ? "Explore the Saint Fold set" : "Explore the collection"}<ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-white/20 pt-4 md:border-0 md:pt-0">

@@ -1157,8 +1157,7 @@ th:first-child {
   outline-offset: 5px;
 }
 .ms-tonal .hero {
-  height: min(520px, 52svh);
-  min-height: 360px;
+  aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -1473,6 +1472,7 @@ th:first-child {
 }
 @media (max-width: 760px) {
   .ms-tonal .hero {
+    aspect-ratio: auto;
     display: flex;
     flex-direction: column;
     height: auto;

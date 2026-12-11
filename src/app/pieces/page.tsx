@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { SectionIndex } from "@/components/house/section-index";
-import { WARDROBE_LOOKS, lookHref, lookNumber, lookRequestHref, piecesForLook } from "@/lib/pieces";
+import { WARDROBE_LOOKS, lookHref, lookNumber, lookRequestHref, piecesForLook, setHrefForLook } from "@/lib/pieces";
 
 export const metadata: Metadata = {
   title: "The Looks",
@@ -29,6 +29,7 @@ export default function TheLooksPage() {
         <ol className="border-t border-[#1c1a17]/10">
           {WARDROBE_LOOKS.map((look, index) => {
             const pieces = piecesForLook(look);
+            const setHref = setHrefForLook(look);
             const flip = index % 2 === 1;
             return (
               <li key={look.slug} id={look.slug} tabIndex={-1} className="scroll-mt-32 border-b border-[#1c1a17]/10 focus:outline-none">
@@ -74,8 +75,8 @@ export default function TheLooksPage() {
                     </ul>
                     <p className="mt-4 text-[13px] text-[#1c1a17]/55">Made to order. Price and delivery are confirmed in your proposal.</p>
                     <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                      <Link href={lookRequestHref(look)} className="ms-cta bg-[#1c1a17] text-[#f5f0e8] transition-opacity hover:opacity-85">
-                        Request this look
+                      <Link href={setHref ?? lookRequestHref(look)} className="ms-cta bg-[#1c1a17] text-[#f5f0e8] transition-opacity hover:opacity-85">
+                        {setHref ? "View set and choose sizes" : "Request this look"}
                       </Link>
                       <Link href={lookHref(look.slug)} className="border-b border-[#1c1a17]/40 pb-1 text-[14px]">
                         View the look

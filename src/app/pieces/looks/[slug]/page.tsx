@@ -12,6 +12,7 @@ import {
   lookHref,
   lookRequestHref,
   piecesForLook,
+  setHrefForLook,
 } from "@/lib/pieces";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,6 +35,7 @@ export default async function LookPage({ params }: Props) {
   if (look.detail) images.push(look.detail);
   const pieces = piecesForLook(look);
   const builder = startLook(look.slug);
+  const setHref = setHrefForLook(look);
   const editable = Object.keys(builder.slots).length > 0;
   const index = WARDROBE_LOOKS.indexOf(look);
   const prev = WARDROBE_LOOKS[(index - 1 + WARDROBE_LOOKS.length) % WARDROBE_LOOKS.length];
@@ -76,12 +78,12 @@ export default async function LookPage({ params }: Props) {
             </ul>
 
             <Link
-              href={lookRequestHref(look)}
+              href={setHref ?? lookRequestHref(look)}
               className="mt-8 flex min-h-14 items-center justify-center bg-[#1c1a17] px-4 text-center text-xs tracking-[.15em] text-[#f5f0e8] uppercase transition-opacity hover:opacity-90"
             >
-              Request this look
+              {setHref ? "View set and choose sizes" : "Request this look"}
             </Link>
-            <p className="mt-3 text-center text-xs text-[#1c1a17]/60">No payment is taken with a request.</p>
+            {!setHref && <p className="mt-3 text-center text-xs text-[#1c1a17]/60">No payment is taken with a request.</p>}
             {editable && <Link href={`/look?${encodeState(builder)}`} className="mt-4 flex min-h-12 items-center justify-center border border-[#1c1a17] text-xs tracking-[.15em] uppercase transition-colors hover:bg-[#1c1a17] hover:text-[#f5f0e8]">
               Make it your own →
             </Link>}

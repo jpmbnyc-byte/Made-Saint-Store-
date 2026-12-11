@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { COLLECTION_SETS, collectionSet, collectionSetHref } from "@/lib/collection-sets";
 import { PRODUCTION_ORIGIN } from "@/lib/site";
 import { PRODUCTS, isArchived } from "@/lib/business";
 import { CAPSULES } from "@/lib/capsules";
@@ -20,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1),
     entry("/collection", 0.9),
+    ...COLLECTION_SETS.flatMap(({ id }) =>
+      (collectionSet(id)?.colors ?? []).map((color) => entry(collectionSetHref(id, color), 0.8))),
     ...HOUSE_PRODUCTS.filter((p) => !p.href).map((p) => entry(catalogueHref(p.id), 0.8)),
     entry("/wardrobe", 0.9),
     entry("/brand", 0.7),

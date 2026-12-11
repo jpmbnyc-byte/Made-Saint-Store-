@@ -111,6 +111,15 @@ export const framesForColor=(p:HouseProduct,color:string)=>{
 };
 export const enquiryHref=(p:HouseProduct,color="",size="")=>"/wardrobe?"+new URLSearchParams({house:p.id,...(p.colors.includes(color)?{color}:{}),...(size.trim()?{size:size.trim().slice(0,80)}:{})}).toString()+"#introduction";
 
+export function saintFoldFitHref(id: string, color: string, size: string) {
+  const tone = { "Ivory Oxblood": "ivory", "Ink Slate": "ink", "Olive Cacao": "olive" }[color] ?? "ivory";
+  return `/saint-fold/index.html?${new URLSearchParams({
+    piece: id === "saint-fold-jacket" ? "jacket" : "pants",
+    color: tone,
+    ...(size.trim() ? { size: size.trim() } : {}),
+  })}#fit-map`;
+}
+
 /** Illustrative swatch tones for colour studies. Not production colour standards. */
 export const COLOR_SWATCH: Record<string, readonly string[]> = {
   "Santorini Navy": ["#26364f"],

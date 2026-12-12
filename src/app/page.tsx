@@ -7,7 +7,8 @@ import { Mast } from "@/components/house/mast";
 import { HomeHero } from "@/components/house/home-hero";
 import { ArrivalSlideshow } from "@/components/house/arrival-slideshow";
 import { SignatureFootwear } from "@/components/house/signature-footwear";
-import { CategoryBand, ColourEdit, MakeItYourLook, PiecesTogether } from "@/components/house/home-sections";
+import { ColourEdit, MakeItYourLook, PiecesTogether } from "@/components/house/home-sections";
+import { EditorialCategoryGrid } from "@/components/house/editorial-category-grid";
 import { WardrobeChapter } from "@/components/house/wardrobe-chapter";
 import { HomeArchive } from "@/components/house/home-archive";
 import { TheHouse } from "@/components/house/the-house";
@@ -60,9 +61,9 @@ export default function Home() {
             ].map(([label, href]) => <Link key={href} href={href} className="flex min-h-14 items-center justify-center px-3 text-center text-sm hover:text-[#9b2930] focus-visible:outline-2 focus-visible:-outline-offset-2 last:max-sm:col-span-2">{label}</Link>)}
           </nav>
         </section>
+        <EditorialCategoryGrid />
         <ArrivalSlideshow headingLevel="h2" />
         <HomeHero />
-        <CategoryBand />
         <SignatureFootwear />
         <ColourEdit />
         <PiecesTogether />

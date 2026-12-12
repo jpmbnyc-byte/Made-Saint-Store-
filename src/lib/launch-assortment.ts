@@ -115,9 +115,14 @@ const assortment = [
   {
     baseRetailUsd: 295, unitShare: 12,
     product: {
-      id: "sculpted-runner-black-bone", name: "Sculpted Runner", category: "Footwear",
-      colors: ["Black / Bone"], status: "development",
-      description: "A black upper over a sculpted bone sole. Join the enquiry list for the opening colorway.",
+      id: "sculpted-runner-black-bone", name: "1212 Runner", category: "Footwear",
+      colors: ["Cognac / Oxblood / Ivory"], status: "development",
+      image: "/house-products/launch/1212-hero.webp",
+      gallery: [
+        { src: "/house-products/launch/1212-hero.webp", label: "Three-quarter design visualization", color: "Cognac / Oxblood / Ivory", aspect: "4 / 5" },
+        { src: "/house-products/launch/1212-angles.webp", label: "Multiple angles, design visualization", color: "Cognac / Oxblood / Ivory", aspect: "4 / 5" },
+      ],
+      description: "A sculptural runner with cognac perforated overlays, oxblood and ivory mesh panels, dark wave detailing and an ivory sole. Register interest in the 1212 Runner.",
       details: [
         "Proposed full-grain leather overlays with breathable engineered mesh",
         "Dual-density foam midsole with a sculpted sidewall and rubber at high-wear zones",

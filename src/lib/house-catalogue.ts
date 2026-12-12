@@ -4,11 +4,11 @@ import { garmentView } from "@/lib/garment-views";
 export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string; /** CSS aspect ratio, e.g. "3 / 4"; defaults to 4 / 5. */ aspect?:string; detail?: { src: string; x: number; y: number }}[]; /** Editorial frames, one per colour, shown as "Worn" on the product page. */ looks?:readonly {color:string; src:string; alt:string; styling:string}[]; status:"enquiry"|"development"|"order"; /** Orderable pieces that live on their own pages (e.g. the 1101 runner). */ href?:string; priceUsd?:number; /** The matching piece that completes the set. */ pairWith?:string; /** Product-specific fit guide. */ fitHref?:string; /** Design specification from the founder's product deck (in development; may change). */ details?:readonly string[]; /** Named tones within each colourway. */ colorNotes?:Readonly<Record<string,string>>};
 const SUEDE_CROSSBODY_COLORS = [
   { slug: "butter-yellow", name: "Butter Yellow" },
-  { slug: "deep-purple", name: "Deep Purple" },
+  { slug: "deep-purple", name: "Burgundy" },
 ] as const;
 
 const SUEDE_CROSSBODY_BAGS: HouseProduct[] = SUEDE_CROSSBODY_COLORS.map(({ slug, name: color }) => {
-  const image = `/bags/suede-crossbody/${slug}-front.webp`;
+  const image = slug === "deep-purple" ? "/bags/suede-crossbody/burgundy-front.webp" : `/bags/suede-crossbody/${slug}-front.webp`;
   return {
     id: `suede-crossbody-${slug}`,
     name: `Suede Crossbody Bag — ${color}`,
@@ -18,7 +18,7 @@ const SUEDE_CROSSBODY_BAGS: HouseProduct[] = SUEDE_CROSSBODY_COLORS.map(({ slug,
     image,
     gallery: [
       { src: image, label: "Three-quarter view", color },
-      { src: `/bags/suede-crossbody/${slug}-strap.webp`, label: "Opposite side and strap", color },
+      ...(slug === "deep-purple" ? [] : [{ src: `/bags/suede-crossbody/${slug}-strap.webp`, label: "Opposite side and strap", color }]),
     ],
     details: [
       "Suede exterior and tonal strap",
@@ -181,7 +181,8 @@ export const COLOR_SWATCH: Record<string, readonly string[]> = {
   "Santorini Navy": ["#26364f"],
   Espresso: ["#3d2b22"],
   "Butter Yellow": ["#e8d08c"],
-  "Deep Purple": ["#39213c"],
+  "Burgundy": ["#641f36"],
+  "Cognac / Oxblood / Ivory": ["#b85e27", "#641f36", "#e8d9c5"],
   "Vintage Black": ["#262422"],
   Oxblood: ["#5b2124"],
   "Midnight Navy": ["#1d2537"],

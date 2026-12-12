@@ -104,7 +104,7 @@ const EXTRA: Record<string, CatalogView[]> = {
     { id: "study", src: "/runners/1213/1101-blush-atelier.webp", label: "In the atelier", alt: "MADE SAiNT 1101 Runner — Blush, the pair in the atelier" },
   ],
   "ms-runner-1101-taupe": [
-    { id: "hero", src: "/art/studio-v1/1101-taupe-pair.webp", label: "Pair", alt: "MADE SAiNT 1101 Runner — Taupe, the pair" },
+    { id: "hero", src: "/art/studio-v1/1101-taupe-pair-corrected.webp", label: "Pair", alt: "MADE SAiNT 1101 Runner — Taupe, the pair" },
     { id: "product", src: "/art/studio-v1/1101-taupe-lateral.webp", label: "Side", alt: "MADE SAiNT 1101 Runner — Taupe, lateral" },
     { id: "detail", src: "/art/studio-v1/1101-taupe-heel.webp", label: "Detail", alt: "MADE SAiNT 1101 Runner — Taupe, heel cage, pull loop and embossed wordmark" },
     { id: "study", src: "/runners/1213/1101-taupe-worn.webp", label: "Worn", alt: "MADE SAiNT 1101 Runner — Taupe, worn with charcoal trousers" },

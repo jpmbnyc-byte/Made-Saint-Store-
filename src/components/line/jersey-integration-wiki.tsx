@@ -2,7 +2,7 @@ export function JerseyIntegrationWiki({ productRef }: { productRef: string }) {
   const isLigaRetro = productRef === "R068";
   const rows = isLigaRetro
     ? [
-        { title: "JERSEY FACE", body: "Vintage Italian-inspired panel and motif direction. The six colourways are design previews." },
+        { title: "JERSEY FACE", body: "Vintage Italian-inspired panel and motif direction. Six colour directions are shown as visual studies, not approved production colourways." },
         { title: "SHIRT INTEGRATION", body: "Integrated collar, shirt sleeves and tie details are shown in the concept; final construction is not yet approved." },
         { title: "PATTERN & EMBLEM", body: "Panel seams and Saint Michael cuff placement are design directions, not a production specification." },
         { title: "MATERIALITY", body: "Tonal jacquard is the visual direction. Fabric, fibre composition, weight and supplier confirmation remain outstanding." },

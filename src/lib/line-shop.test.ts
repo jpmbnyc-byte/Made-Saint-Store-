@@ -25,6 +25,7 @@ test("Liga Retro is registered as a six-colour preview, never a checkout product
   assert.ok(product);
   assert.equal(product.status, "preview");
   assert.deepEqual(LIGA_RETRO_COLORWAYS.map((way) => way.color), product.colors.split("; "));
+  assert.equal(new Set(LIGA_RETRO_COLORWAYS.map((way) => way.image)).size, 6);
   assert.equal(customerStatus(product).buyable, false);
   assert.equal(customerStatus(product).price, null);
   assert.equal(listPriceFor("R068"), null);

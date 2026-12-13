@@ -1,5 +1,3 @@
-"use client";
-
 export function JerseyIntegrationWiki({ productRef }: { productRef: string }) {
   const isLigaRetro = productRef === "R068";
   const rows = isLigaRetro

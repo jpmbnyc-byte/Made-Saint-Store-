@@ -477,12 +477,12 @@ export const JERSEY_COLORWAYS: readonly JerseyColorway[] = [
 
 /** R068 is a design preview. These swatches are not orderable stock or confirmed fabric approvals. */
 export const LIGA_RETRO_COLORWAYS: readonly JerseyColorway[] = [
-  { color: "Saint Red", label: "Saint Red", hex: "#7A1124", image: "/collection/liga-retro-rail.svg" },
-  { color: "Pastel Sage", label: "Pastel Sage", hex: "#B7C3A3", image: "/collection/liga-retro-rail.svg" },
-  { color: "Bitter Yellow", label: "Bitter Yellow", hex: "#D4A21A", image: "/collection/liga-retro-rail.svg" },
-  { color: "Petrol Blue", label: "Petrol Blue", hex: "#0F4C5C", image: "/collection/liga-retro-rail.svg" },
-  { color: "Oxblood", label: "Oxblood", hex: "#6B0F1A", image: "/collection/liga-retro-rail.svg" },
-  { color: "Deep Forest Olive", label: "Deep Forest Olive", hex: "#262B1A", image: "/collection/liga-retro-rail.svg" },
+  { color: "Saint Red", label: "Saint Red", hex: "#7A1124", image: "/collection/liga-retro-saint-red.svg" },
+  { color: "Pastel Sage", label: "Pastel Sage", hex: "#B7C3A3", image: "/collection/liga-retro-pastel-sage.svg" },
+  { color: "Bitter Yellow", label: "Bitter Yellow", hex: "#D4A21A", image: "/collection/liga-retro-bitter-yellow.svg" },
+  { color: "Petrol Blue", label: "Petrol Blue", hex: "#0F4C5C", image: "/collection/liga-retro-petrol-blue.svg" },
+  { color: "Oxblood", label: "Oxblood", hex: "#6B0F1A", image: "/collection/liga-retro-oxblood.svg" },
+  { color: "Deep Forest Olive", label: "Deep Forest Olive", hex: "#262B1A", image: "/collection/liga-retro-deep-forest-olive.svg" },
 ];
 
 export function jerseyHref(colorway: JerseyColorway) {

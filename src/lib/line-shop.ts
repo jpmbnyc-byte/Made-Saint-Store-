@@ -466,13 +466,23 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
   },
 ];
 
-type JerseyColorway = { color: string; label: string; image: string; look?: string };
+type JerseyColorway = { color: string; label: string; image: string; look?: string; hex?: string };
 
 /** R010 colorways in the line register with a matching photograph. */
 export const JERSEY_COLORWAYS: readonly JerseyColorway[] = [
   { color: "Sand", label: "Sand and brown", image: "/collection/sand-jersey.webp", look: "sand-jersey" },
   { color: "Blue", label: "Blue, white, and navy", image: "/collection/blue-jersey.webp", look: "blue-jersey" },
   { color: "Sage", label: "Sage, burgundy, and pink", image: "/collection/jersey-sage-pack.webp" },
+];
+
+/** R068 is a design preview. These swatches are not orderable stock or confirmed fabric approvals. */
+export const LIGA_RETRO_COLORWAYS: readonly JerseyColorway[] = [
+  { color: "Saint Red", label: "Saint Red", hex: "#7A1124", image: "/collection/liga-retro-rail.svg" },
+  { color: "Pastel Sage", label: "Pastel Sage", hex: "#B7C3A3", image: "/collection/liga-retro-rail.svg" },
+  { color: "Bitter Yellow", label: "Bitter Yellow", hex: "#D4A21A", image: "/collection/liga-retro-rail.svg" },
+  { color: "Petrol Blue", label: "Petrol Blue", hex: "#0F4C5C", image: "/collection/liga-retro-rail.svg" },
+  { color: "Oxblood", label: "Oxblood", hex: "#6B0F1A", image: "/collection/liga-retro-rail.svg" },
+  { color: "Deep Forest Olive", label: "Deep Forest Olive", hex: "#262B1A", image: "/collection/liga-retro-rail.svg" },
 ];
 
 export function jerseyHref(colorway: JerseyColorway) {
@@ -485,6 +495,16 @@ export function jerseyColorway(color?: string | null) {
   const key = color?.trim().toLowerCase();
   if (!key) return null;
   return JERSEY_COLORWAYS.find((item) => item.color.toLowerCase() === key || item.label.toLowerCase().includes(key)) ?? null;
+}
+
+export function ligaRetroHref(colorway: JerseyColorway) {
+  return `/line/r068?${new URLSearchParams({ color: colorway.color })}`;
+}
+
+export function ligaRetroColorway(color?: string | null) {
+  const key = color?.trim().toLowerCase();
+  if (!key) return null;
+  return LIGA_RETRO_COLORWAYS.find((item) => item.color.toLowerCase() === key) ?? null;
 }
 
 export const lookBySlug = (slug: string) => COLLECTION_LOOKS.find((look) => look.slug === slug);
@@ -652,6 +672,9 @@ export const CAMPAIGN_BLOCKS: EditorialBlock[] = [
 ];
 
 export function customerStatus(product: LineProduct) {
+  if (product.status === "preview") {
+    return { buyable: false as const, label: "Design preview", price: null as string | null, detail: "Design preview only. Register interest; no payment is taken." };
+  }
   if (product.status === "held" || product.retail == null) {
     return { buyable: false as const, label: "Held", price: null as string | null, detail: "This style is not offered." };
   }

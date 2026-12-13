@@ -61,7 +61,7 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
           <p className="text-[10px] tracking-[.2em] text-[#1c1a17]/55 uppercase">Curated essentials</p>
           <h2 id="complete-jersey-look-title" className="mt-3 font-serif text-4xl italic">Complete the Look</h2>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#1c1a17]/70">
-            A considered combination built from the live MADE SAINT catalogue. Each piece keeps its own product status and enquiry route.
+            A considered combination built from existing MADE SAINT catalogue records. Each piece keeps its own product status and enquiry route.
           </p>
           <button
             type="button"

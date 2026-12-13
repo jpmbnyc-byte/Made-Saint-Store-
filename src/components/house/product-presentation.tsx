@@ -12,6 +12,7 @@ import { OrderRequestForm } from "@/components/shop/order-request";
 import { SIZES } from "@/lib/business";
 import { footwearVariantId } from "@/lib/footwear-orders";
 import { AddToLook } from "@/components/house/add-to-look";
+import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
 import { SWATCH } from "@/lib/look-builder";
 import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER, saintFoldFitHref } from "@/lib/house-catalogue";
 
@@ -384,6 +385,18 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
 
         {p.id !== "tailors-tape" ? <TailorsTape /> : null}
       </section>
+
+      {p.id === "made-saint-jeans" ? (
+        <div className="lg:col-span-2">
+          <JerseyCompleteLook
+            jerseyRef="R010"
+            jerseyColor="Sand"
+            jerseyName="Sand and Brown Integrated Dress Shirt Jersey"
+            jerseyImage="/collection/sand-jersey.webp"
+            denimColor={color}
+          />
+        </div>
+      ) : null}
 
       {/* Phone action bar: appears once the main request button has scrolled away */}
       <div

@@ -74,6 +74,9 @@ export function PrintedJerseys() {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-xs leading-relaxed text-[#1c1a17]/55">
+              Deep Forest Olive is a provisional visual match for the sixth garment; confirm the final shade against a production fabric swatch.
+            </p>
             <Link href="/line/r068" className="mt-7 inline-flex min-h-11 items-center border border-[#1c1a17] px-5 text-[11px] tracking-[.14em] uppercase transition-colors hover:bg-[#1c1a17] hover:text-white">
               View design preview <ArrowUpRight className="ml-2 size-4" aria-hidden="true" />
             </Link>

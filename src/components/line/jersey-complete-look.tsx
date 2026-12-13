@@ -50,7 +50,7 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
   const jerseyStatus = lineByRef(jerseyRef) ? customerStatus(lineByRef(jerseyRef)!) : null;
   const capStatus = customerStatus(cap);
   const denimPrice = denim.priceUsd ? `${formatUsd(denim.priceUsd)} · target retail` : "Price confirmed by enquiry";
-  const runnerPrice = runnerPriceLabel(runner.id);
+  const runnerPrice = `${runnerPriceLabel(runner.id)} · available to order`;
   const jerseyPrice = jerseyStatus?.price ? `${jerseyStatus.price} · enquiry list price` : jerseyStatus?.label ?? "Design preview";
   const capPrice = capStatus.price ? `${capStatus.price} · proposed list price` : capStatus.label;
 
@@ -61,7 +61,7 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
           <p className="text-[10px] tracking-[.2em] text-[#1c1a17]/55 uppercase">Curated essentials</p>
           <h2 id="complete-jersey-look-title" className="mt-3 font-serif text-4xl italic">Complete the Look</h2>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#1c1a17]/70">
-            A considered combination built from existing MADE SAINT catalogue records. Each piece keeps its own product status and enquiry route.
+            A considered combination built from existing MADE SAINT catalogue records. Each piece keeps its own availability and purchase or enquiry route.
           </p>
           <button
             type="button"

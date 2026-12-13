@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCloset } from "@/components/line/store";
 import { hasPiece, saveMixedLook } from "@/lib/closet";
 import { houseProductById, framesForColor, catalogueHref } from "@/lib/house-catalogue";
+import { productById as runnerById, runnerPriceLabel } from "@/lib/business";
 import { lineByRef } from "@/lib/line";
 import { customerStatus, JERSEY_COLORWAYS, LIGA_RETRO_COLORWAYS, jerseyHref, ligaRetroHref } from "@/lib/line-shop";
 import { formatUsd } from "@/lib/pricing";
@@ -20,7 +21,7 @@ type Props = {
 export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyImage, denimColor = "Rinse Indigo" }: Props) {
   const closet = useCloset();
   const denim = houseProductById("made-saint-jeans");
-  const runner = houseProductById("1101-runner");
+  const runner = runnerById("ms-runner-1101-butter");
   const cap = lineByRef("R042");
   if (!denim || !runner || !cap) return null;
 
@@ -30,7 +31,7 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
   const selections = [
     { ref: jerseyRef, kind: "line" as const, color: jerseyColor },
     { ref: denim.id, kind: "house" as const, color: denimColor },
-    { ref: runner.id, kind: "house" as const, color: runnerColor },
+    { ref: runner.id, kind: "runner" as const, color: runnerColor },
     { ref: cap.ref, kind: "line" as const, color: capColor },
   ];
   const saved = selections.every((item) => hasPiece(closet.data, {
@@ -38,18 +39,18 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
   }));
 
   const denimImage = framesForColor(denim, denimColor)[0]?.src ?? denim.image;
-  const runnerImage = framesForColor(runner, runnerColor)[0]?.src ?? runner.image;
+  const runnerImage = runner.image;
   const capImage = "/collection/triangle-cap.webp";
   const jerseyWay = jerseyRef === "R068"
     ? LIGA_RETRO_COLORWAYS.find((item) => item.color === jerseyColor)
     : JERSEY_COLORWAYS.find((item) => item.color === jerseyColor);
-  const jerseyHref = jerseyRef === "R068"
+  const jerseyUrl = jerseyRef === "R068"
     ? (jerseyWay ? ligaRetroHref(jerseyWay) : "/line/r068")
     : (jerseyWay ? jerseyHrefFor(jerseyWay) : "/line/r010");
   const jerseyStatus = lineByRef(jerseyRef) ? customerStatus(lineByRef(jerseyRef)!) : null;
   const capStatus = customerStatus(cap);
   const denimPrice = denim.priceUsd ? `${formatUsd(denim.priceUsd)} · target retail` : "Price confirmed by enquiry";
-  const runnerPrice = runner.priceUsd ? `${formatUsd(runner.priceUsd)} · enquiry` : "Price confirmed by enquiry";
+  const runnerPrice = runnerPriceLabel(runner.id);
   const jerseyPrice = jerseyStatus?.price ? `${jerseyStatus.price} · enquiry list price` : jerseyStatus?.label ?? "Design preview";
   const capPrice = capStatus.price ? `${capStatus.price} · proposed list price` : capStatus.label;
 
@@ -80,7 +81,7 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <article className="min-w-0">
-            <Link href={jerseyHref} className="group block">
+            <Link href={jerseyUrl} className="group block">
               <div className="relative aspect-[4/5] overflow-hidden bg-[#e9e3d8]">
                 {jerseyImage ? <Image src={jerseyImage} alt={jerseyName} fill sizes="(min-width: 640px) 18vw, 45vw" className="object-contain p-2 transition-transform group-hover:scale-[1.02]" /> : null}
               </div>
@@ -100,7 +101,7 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
             </Link>
           </article>
           <article className="min-w-0">
-            <Link href={runner.href ?? catalogueHref(runner.id)} className="group block">
+            <Link href={`/shop/${runner.id}#gallery`} className="group block">
               <div className="relative aspect-[4/5] overflow-hidden bg-[#e9e3d8]">
                 {runnerImage ? <Image src={runnerImage} alt={`${runner.name} in ${runnerColor}`} fill sizes="(min-width: 640px) 18vw, 45vw" className="object-contain p-2 transition-transform group-hover:scale-[1.02]" /> : null}
               </div>

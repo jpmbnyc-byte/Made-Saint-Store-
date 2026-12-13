@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addPiece, addToBag, createGroup, decideBag, emptyBag, emptyCloset, hasPiece, loadCloset, readJson, removePiece, restorePiece, saveLook, type Store } from "./closet";
+import { addPiece, addToBag, createGroup, decideBag, emptyBag, emptyCloset, hasPiece, loadCloset, readJson, removePiece, restorePiece, saveLook, saveMixedLook, type Store } from "./closet";
 
 function memory(): Store {
   const map = new Map<string, string>();
@@ -25,6 +25,26 @@ test("saving a look keeps the group and does not duplicate on a second save", ()
   assert.equal(twice.groups.length, 1);
   assert.equal(twice.pieces.length, 1);
   assert.equal(twice.pieces[0]?.groupIds.length, 1);
+});
+
+test("a mixed catalogue look saves line, house and runner products in one Closet group", () => {
+  const look = {
+    slug: "integrated-jersey-r010",
+    title: "Integrated Jersey Look",
+    pieces: [
+      { ref: "R010", kind: "line" as const, color: "Sand" },
+      { ref: "made-saint-jeans", kind: "house" as const, color: "Rinse Indigo" },
+      { ref: "ms-runner-1101-butter", kind: "runner" as const, color: "Brown Mesh" },
+      { ref: "R042", kind: "line" as const, color: "Ivory" },
+    ],
+  };
+  const once = saveMixedLook(emptyCloset(), look, "t1");
+  const twice = saveMixedLook(once, look, "t2");
+  assert.equal(twice.groups.length, 1);
+  assert.equal(twice.pieces.length, 4);
+  assert.deepEqual(twice.pieces.map((piece) => piece.kind), ["line", "house", "runner", "line"]);
+  assert.ok(twice.pieces.every((piece) => piece.groupIds.includes("look-integrated-jersey-r010")));
+  assert.equal(twice.pieces[0]?.updatedAt, "t2");
 });
 
 test("a different size is a separate selection, and undo restores a removal", () => {

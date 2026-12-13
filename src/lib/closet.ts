@@ -135,6 +135,32 @@ export function saveLook(
   return next;
 }
 
+/** Save a mixed-catalogue outfit as one Closet group without turning it into a checkout. */
+export function saveMixedLook(
+  data: ClosetData,
+  look: {
+    slug: string;
+    title: string;
+    pieces: { ref: string; kind: PieceSelection["kind"]; color: string; size?: string }[];
+  },
+  now: string,
+): ClosetData {
+  const existing = data.groups.find((group) => group.lookId === look.slug);
+  const group: OutfitGroup = existing ?? { id: `look-${look.slug}`, name: look.title, lookId: look.slug, createdAt: now };
+  let next: ClosetData = existing ? data : { ...data, groups: [...data.groups, group] };
+  for (const item of look.pieces) {
+    next = addPiece(next, {
+      productRef: item.ref,
+      kind: item.kind,
+      color: item.color,
+      size: item.size ?? "",
+      lookId: look.slug,
+      groupId: group.id,
+    }, now);
+  }
+  return next;
+}
+
 export function removePiece(data: ClosetData, productRef: string, color: string, size: string, lookId: string): { data: ClosetData; removed: PieceSelection | null } {
   const key = pieceKey({ productRef, color, size, lookId });
   const removed = data.pieces.find((piece) => pieceKey(piece) === key) ?? null;

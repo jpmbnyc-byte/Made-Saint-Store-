@@ -69,7 +69,7 @@ export function CheckoutBag() {
             <button
               type="button"
               className="text-[11px] tracking-[0.14em] uppercase text-[#B03236]"
-              onClick={() => bag.commit(removeBagItem(bag.data, row.item.productId, row.item.size, row.kind))}
+              onClick={() => bag.commit(removeBagItem(bag.data, row.item.productId, row.item.size, row.kind, row.item.color ?? ""))}
             >
               Remove
             </button>

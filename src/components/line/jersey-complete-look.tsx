@@ -76,7 +76,7 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
             {saved ? "✓ Saved to Closet" : "Add complete look to Closet"}
           </button>
           {closet.warning ? <p role="status" className="mt-3 text-xs text-[#8c2929]">{closet.warning}</p> : null}
-          <p className="mt-3 text-xs text-[#1c1a17]/55">Saves these selections to this browser's Closet. It does not place an order or take payment.</p>
+          <p className="mt-3 text-xs text-[#1c1a17]/55">Saves these selections to this browser&apos;s Closet. It does not place an order or take payment.</p>
         </div>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">

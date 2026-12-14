@@ -278,11 +278,23 @@ export function addToBag(
   return { bag: { version: 1, items }, added, blocked, alreadyThere };
 }
 
-export function removeBagItem(bag: BagData, productId: string, size: string, kind: "runner" | "line" = "runner"): BagData {
+export function removeBagItem(
+  bag: BagData,
+  productId: string,
+  size: string,
+  kind: "runner" | "line" = "runner",
+  color = "",
+): BagData {
   return {
     ...bag,
     items: bag.items.filter(
-      (item) => !(item.productId === productId && item.size === size && (item.kind ?? "runner") === kind),
+      (item) =>
+        !(
+          item.productId === productId &&
+          item.size === size &&
+          (item.kind ?? "runner") === kind &&
+          (item.color ?? "") === color
+        ),
     ),
   };
 }

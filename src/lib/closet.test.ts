@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addPiece, addToBag, createGroup, decideBag, emptyBag, emptyCloset, hasPiece, loadCloset, readJson, removePiece, restorePiece, saveLook, saveMixedLook, type Store } from "./closet";
+import { addPiece, addToBag, createGroup, decideBag, emptyBag, emptyCloset, hasPiece, loadCloset, readJson, removeBagItem, removePiece, restorePiece, saveLook, saveMixedLook, type Store } from "./closet";
 
 function memory(): Store {
   const map = new Map<string, string>();
@@ -95,6 +95,19 @@ test("launched runners need a size; priced line styles can enter the bag for quo
   assert.deepEqual(second.added, []);
   assert.deepEqual(second.alreadyThere, ["ms-runner-1101-butter"]);
   assert.equal(second.bag.items.length, 2);
+});
+
+test("removing one jersey colourway leaves the other colourway in the bag", () => {
+  const bag = {
+    version: 1 as const,
+    items: [
+      { productId: "R010", kind: "line" as const, size: "M", qty: 1, color: "Sand" },
+      { productId: "R010", kind: "line" as const, size: "M", qty: 1, color: "Blue" },
+    ],
+  };
+  const next = removeBagItem(bag, "R010", "M", "line", "Sand");
+  assert.equal(next.items.length, 1);
+  assert.equal(next.items[0]?.color, "Blue");
 });
 
 test("a corrupt or old closet record opens empty", () => {

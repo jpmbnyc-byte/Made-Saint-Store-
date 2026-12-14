@@ -78,7 +78,7 @@ export function SectionIndex({ sections, label, browseLabel }: {
     <nav
       ref={index}
       aria-label={label}
-      className="sticky bottom-[max(.75rem,env(safe-area-inset-bottom))] z-30 mx-auto mt-6 w-[calc(100%-1.5rem)] max-w-[30rem] font-sans text-[#1c1a17]"
+      className="relative z-30 mx-auto mt-8 mb-4 w-full max-w-[30rem] font-sans text-[#1c1a17] lg:sticky lg:bottom-[max(.75rem,env(safe-area-inset-bottom))] lg:mt-6 lg:mb-0 lg:w-[calc(100%-1.5rem)]"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}

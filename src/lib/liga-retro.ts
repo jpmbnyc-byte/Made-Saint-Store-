@@ -1,3 +1,5 @@
+import { GARMENT_VIEWS } from "@/lib/garment-views";
+
 const styles = [
   { color: "Saint Red", label: "Navy Stripe", hex: "#7A1124", wash: "Light Blue", detail: "Cream and Saint Red stripes are sewn into a navy jersey body." },
   { color: "Pastel Sage", label: "Sage Jacquard", hex: "#B7C3A3", wash: "Olive", detail: "A tonal fleur-de-lis jacquard meets a brown pinstripe collar and cream shirting." },
@@ -17,7 +19,7 @@ export const LIGA_RETRO_LOOKS = styles.map((style, index) => {
     slug,
     closetId: `liga-retro-${slug}`,
     image: `/liga-retro/lr${number}.webp`,
-    denimImage: `/house-products/garments/made-saint-jeans--${style.wash.toLowerCase().replaceAll(" ", "-")}.webp`,
+    denimImage: GARMENT_VIEWS["made-saint-jeans"][style.wash].src,
     href: `${LIGA_RETRO_PATH}/${slug}`,
     denimHref: `/collection/made-saint-jeans?${new URLSearchParams({ color: style.wash })}`,
   };

@@ -12,6 +12,9 @@ import { OrderRequestForm } from "@/components/shop/order-request";
 import { SIZES } from "@/lib/business";
 import { footwearVariantId } from "@/lib/footwear-orders";
 import { AddToLook } from "@/components/house/add-to-look";
+import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
+import { INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
+import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { SWATCH } from "@/lib/look-builder";
 import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER, saintFoldFitHref } from "@/lib/house-catalogue";
 
@@ -47,6 +50,7 @@ function toneStyle(c: string): React.CSSProperties {
  */
 export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const [color, setColor] = useState(p.colors[0] ?? "");
+  const [urlReady, setUrlReady] = useState(false);
   const [size, setSize] = useState("");
   const [barVisible, setBarVisible] = useState(false);
   const [headerH, setHeaderH] = useState(64);
@@ -79,14 +83,15 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
     }
     if (wanted && p.colors.includes(wanted)) setColor(wanted);
     setSize((query.get("size") ?? "").slice(0, 80));
+    setUrlReady(true);
   }, [p.colors, p.id]);
   useEffect(() => {
-    if (!color) return;
+    if (!urlReady || !color) return;
     const url = new URL(window.location.href);
     if (url.searchParams.get("color") === color) return;
     url.searchParams.set("color", color);
     window.history.replaceState(null, "", url.toString());
-  }, [color]);
+  }, [color, urlReady]);
 
   useEffect(() => {
     let frame = 0;
@@ -112,6 +117,10 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
     };
   }, [p.status]);
 
+  const isLookJeans = p.id === LOOK_JEANS.id;
+  const ligaLook = isLookJeans ? LIGA_RETRO_LOOKS.find((look) => look.wash === color) : undefined;
+  const featuredJeans = isLookJeans && color === LOOK_JEANS.color;
+  const styledLook = featuredJeans ? { href: INTEGRATED_LOOK_PATH, number: "01" } : ligaLook;
   const isMantle = p.id === "mantle-cap";
   const frames = framesForColor(p, color);
   const frame = frames[0];
@@ -141,7 +150,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
       <section ref={galleryRef} aria-label="Product imagery" className="min-w-0">
         {p.colors.length > 1 && !isMantle ? (
           <div
-            className="sticky z-20 -mt-2 mb-3 border-b border-black/10 bg-[#f5f0e8]/95 py-2.5 backdrop-blur-md lg:hidden"
+            className={`sticky z-20 -mt-2 mb-3 border-b border-black/10 py-2.5 backdrop-blur-md lg:hidden ${isLookJeans ? "bg-white/95" : "bg-[#f5f0e8]/95"}`}
             style={{ top: headerH }}
           >
             <div>
@@ -170,9 +179,11 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             key={color}
             compact
             singlePreview={isMantle}
+            thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook)}
             images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={p.name}
-            background="#e9e3d8"
+            background={isLookJeans ? "transparent" : "#e9e3d8"}
+            viewerBackground={isLookJeans ? "#fff" : undefined}
           />
         ) : (
           <div className="flex aspect-[4/5] items-center justify-center bg-[#e9e3d8] p-10 text-center font-serif text-3xl">Imagery in development</div>
@@ -225,7 +236,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
       <section id="product-selection" className="scroll-mt-32 lg:sticky lg:top-24 lg:self-start">
         <p className="text-xs tracking-[.18em] text-black/60 uppercase">{sale ? "Made to order" : p.status === "development" ? "Design preview" : "Made to order · Enquiry"}</p>
         <h1 className="mt-4 hidden font-serif text-5xl lg:block">{p.name}</h1>
-        <p className="mt-5 leading-relaxed">{p.description}</p>
+        <p className="mt-5 leading-relaxed">{featuredJeans ? LOOK_JEANS.description : p.description}</p>
         <p className="mt-4 hidden text-sm lg:block">{priceLabel}</p>
 
         {isMantle ? (
@@ -329,6 +340,13 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           <AddToLook productId={p.id} color={color} size={size.trim()} />
         </div>
 
+        {styledLook && (
+          <Link href={styledLook.href} className="mt-6 flex min-h-12 items-center justify-between gap-2 border border-black/20 px-4 text-sm hover:border-black/60">
+            <span>{featuredJeans ? `Styled with ${LOOK_JERSEY.label}` : "Styled with Liga Retro"}</span>
+            <span className="text-xs">Look {styledLook.number} →</span>
+          </Link>
+        )}
+
         {pair && pairColor ? (
           <Link href={setHref ?? `${catalogueHref(pair.id)}?color=${encodeURIComponent(pairColor)}`} className="group mt-8 flex items-center gap-4 border border-black/15 p-3 transition-colors hover:border-black/40">
             <span className="relative block h-24 w-20 shrink-0 bg-[#e9e3d8]">
@@ -384,6 +402,18 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
 
         {p.id !== "tailors-tape" ? <TailorsTape /> : null}
       </section>
+
+      {ligaLook ? (
+        <div className="lg:col-span-2">
+          <JerseyCompleteLook
+            jerseyRef={LOOK_JERSEY.ref}
+            jerseyColor={featuredJeans ? LOOK_JERSEY.color : ligaLook.color}
+            jerseyName={`Liga Retro Jersey · ${featuredJeans ? LOOK_JERSEY.label : ligaLook.label}`}
+            jerseyImage={featuredJeans ? LOOK_JERSEY.image : ligaLook.image}
+            denimColor={color}
+          />
+        </div>
+      ) : null}
 
       {/* Phone action bar: appears once the main request button has scrolled away */}
       <div

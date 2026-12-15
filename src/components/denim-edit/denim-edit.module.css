@@ -1,0 +1,230 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/saint-fold/assets/instrument-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url("/saint-fold/assets/geist.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.shell {
+  background: #fff;
+  color: #111;
+  min-height: 100vh;
+  font-family: Geist, Arial, sans-serif;
+}
+
+.header {
+  position: relative;
+  z-index: 10;
+  max-width: 1600px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto minmax(126px, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 12px clamp(20px, 5vw, 48px);
+  min-height: 70px;
+  background: #fff;
+}
+
+.brand {
+  width: clamp(120px, 16vw, 176px);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3.7vw, 44px);
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.nav a { display: flex; align-items: center; min-height: 44px; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1px;
+}
+
+.headerActions a, .search summary {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 44px;
+}
+
+.search summary { list-style: none; cursor: pointer; }
+.search summary::-webkit-details-marker { display: none; }
+
+.searchPanel {
+  position: absolute;
+  inset: 100% clamp(16px, 5vw, 48px) auto auto;
+  width: min(320px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid #1113;
+  background: #fff;
+  box-shadow: 0 10px 24px #1111;
+  font-size: 13px;
+}
+
+.searchPanel input { display: block; width: 100%; border: 1px solid #1115; min-height: 38px; margin-block: 8px; padding-inline: 8px; }
+.searchPanel a { display: flex; width: auto; height: auto; min-height: 36px; }
+.searchPanel a:hover { text-decoration: underline; }
+
+.runway {
+  position: relative;
+  max-width: 1600px;
+  min-height: calc(100svh - 70px);
+  margin-inline: auto;
+  padding: clamp(30px, 5svh, 74px) 0 clamp(18px, 4.6svh, 65px);
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 1fr auto;
+  align-items: start;
+}
+
+.outfit {
+  position: relative;
+  width: min(55vw, 61svh);
+  height: min(78svh, 1020px);
+  margin: 0;
+  transform: translateX(-2.2vw);
+  overflow: hidden;
+}
+
+.outfit img {
+  object-fit: contain;
+  padding: clamp(16px, 3vw, 42px);
+  transition: opacity 300ms ease, transform 880ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.outfit img[aria-hidden="true"] { opacity: 0; }
+.outfit[data-frame="collar"] .outfitJersey { transform-origin: 50% 27%; transform: scale(1.65); }
+.outfit[data-frame="hem"] .outfitJeans { transform-origin: 50% 91%; transform: scale(1.65); }
+
+.caption {
+  position: absolute;
+  top: 45%;
+  left: calc(75.3% + 10px);
+  z-index: 1;
+}
+
+.caption h1, .lookTitle {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.025em;
+}
+
+.caption .outlineButton { min-width: clamp(155px, 22vw, 210px); }
+
+.caption h1 { font-size: clamp(46px, 6vw, 88px); white-space: nowrap; }
+
+.caption p {
+  margin: 16px 0 28px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+.caption p::before {
+  content: "";
+  display: block;
+  width: 40px;
+  margin-bottom: 20px;
+  border-top: 1px solid #1116;
+}
+
+.outlineButton, .darkButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border: 1px solid #111;
+  padding: 0 20px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .055em;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.darkButton { background: #111; color: #fff; }
+.darkButton:hover { background: #333; }
+.outlineButton { background: #fff; color: #111; }
+.outlineButton:hover { background: #f3f3f3; }
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: clamp(18px, 3.8svh, 50px);
+}
+
+.controls button {
+  width: 46px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.controls button span { width: 35px; height: 2px; background: #bcbcbc; }
+.controls button[aria-pressed="true"] span { background: #111; }
+.controls button:last-child { border-left: 1px solid #1112; margin-left: 6px; }
+
+.interior { max-width: 1440px; margin: auto; padding: 22px clamp(20px, 4vw, 48px) 60px; }
+.breadcrumb { font-size: 11px; font-weight: 550; letter-spacing: .045em; text-transform: uppercase; }
+.breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.lookGrid { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 86px); }
+.lookFigure { width: 100%; height: min(79svh, 780px); }
+.lookFigure img { width: 100%; height: 100%; object-fit: contain; padding: clamp(16px, 3vw, 42px); }
+.lookTitle { font-size: clamp(54px, 6.4vw, 82px); margin-bottom: 10px; }
+.lookPieces { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 23px; }
+.lookPieces img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; padding: clamp(8px, 1vw, 16px); }
+.lookPieces article { min-width: 0; border: 1px solid #1112; padding: 8px; }
+.lookPieces h2 { font-size: 13px; font-weight: 650; margin-top: 7px; }
+.lookPieces p { font-size: 11px; color: #555; margin-top: 3px; }
+.lookPieces .pieceCopy { font-size: 13px; line-height: 1.5; color: #333; margin-top: 8px; }
+
+@media (max-width: 767px) {
+  .header { grid-template-columns: 1fr auto; gap: 0 8px; padding-block: 6px 0; }
+  .nav { grid-column: 1 / -1; grid-row: 2; gap: 18px; min-width: 0; }
+  .nav a { min-height: 38px; }
+  .headerActions { grid-column: 2; grid-row: 1; }
+  .searchPanel { top: 50px; }
+  .runway { min-height: 0; grid-template-rows: auto; padding-top: 12px; padding-inline: 16px; }
+  .outfit { width: min(100%, 46svh); height: clamp(320px, 56svh, 500px); transform: none; }
+  .caption { position: static; text-align: center; margin-top: 8px; }
+  .caption h1 { font-size: 49px; }
+  .caption p { margin: 9px 0 13px; }
+  .caption p::before { margin: 0 auto 10px; }
+  .controls { margin-top: 10px; }
+  .interior { padding-top: 12px; }
+  .lookGrid { grid-template-columns: minmax(0, 1fr); }
+  .lookFigure { height: min(51svh, 500px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outfit img { transition: none; }
+}

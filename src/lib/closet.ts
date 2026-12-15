@@ -1,3 +1,5 @@
+import { LEGACY_LOOK_JEANS_ID, LEGACY_LOOK_JERSEY_ID, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
+
 export const CLOSET_KEY = "ms.closet.v1";
 export const BAG_KEY = "ms.bag.v1";
 
@@ -63,7 +65,28 @@ export function readJson<T>(raw: string | null, fallback: T, version: 1): T {
 export function loadCloset(store: Store): ClosetData {
   const data = readJson<ClosetData>(store.getItem(CLOSET_KEY), emptyCloset(), 1);
   if (!Array.isArray(data.pieces) || !Array.isArray(data.groups)) return emptyCloset();
-  return data;
+  const cataloguePieces = data.pieces.map((piece): PieceSelection => {
+    if (piece.kind !== "house") return piece;
+    if (piece.productRef === LEGACY_LOOK_JEANS_ID) return { ...piece, productRef: LOOK_JEANS.id, color: LOOK_JEANS.color };
+    if (piece.productRef === LEGACY_LOOK_JERSEY_ID) {
+      return { ...piece, kind: "line", productRef: LOOK_JERSEY.ref, color: LOOK_JERSEY.color };
+    }
+    return piece;
+  });
+  if (cataloguePieces.every((piece, index) => piece === data.pieces[index])) return data;
+
+  const pieces = new Map<string, PieceSelection>();
+  for (const piece of cataloguePieces) {
+    const key = pieceKey(piece);
+    const existing = pieces.get(key);
+    if (!existing) {
+      pieces.set(key, piece);
+      continue;
+    }
+    const latest = piece.updatedAt > existing.updatedAt ? piece : existing;
+    pieces.set(key, { ...latest, groupIds: [...new Set([...existing.groupIds, ...piece.groupIds])] });
+  }
+  return { ...data, pieces: [...pieces.values()] };
 }
 
 export function loadBag(store: Store): BagData {
@@ -131,6 +154,32 @@ export function saveLook(
   let next: ClosetData = existing ? data : { ...data, groups: [...data.groups, group] };
   for (const item of look.pieces) {
     next = addPiece(next, { productRef: item.ref, kind: "line", color: item.color, size: "", lookId: look.slug, groupId: group.id }, now);
+  }
+  return next;
+}
+
+/** Save a mixed-catalogue outfit as one Closet group without turning it into a checkout. */
+export function saveMixedLook(
+  data: ClosetData,
+  look: {
+    slug: string;
+    title: string;
+    pieces: { ref: string; kind: PieceSelection["kind"]; color: string; size?: string }[];
+  },
+  now: string,
+): ClosetData {
+  const existing = data.groups.find((group) => group.lookId === look.slug);
+  const group: OutfitGroup = existing ?? { id: `look-${look.slug}`, name: look.title, lookId: look.slug, createdAt: now };
+  let next: ClosetData = existing ? data : { ...data, groups: [...data.groups, group] };
+  for (const item of look.pieces) {
+    next = addPiece(next, {
+      productRef: item.ref,
+      kind: item.kind,
+      color: item.color,
+      size: item.size ?? "",
+      lookId: look.slug,
+      groupId: group.id,
+    }, now);
   }
   return next;
 }
@@ -252,11 +301,23 @@ export function addToBag(
   return { bag: { version: 1, items }, added, blocked, alreadyThere };
 }
 
-export function removeBagItem(bag: BagData, productId: string, size: string, kind: "runner" | "line" = "runner"): BagData {
+export function removeBagItem(
+  bag: BagData,
+  productId: string,
+  size: string,
+  kind: "runner" | "line" = "runner",
+  color = "",
+): BagData {
   return {
     ...bag,
     items: bag.items.filter(
-      (item) => !(item.productId === productId && item.size === size && (item.kind ?? "runner") === kind),
+      (item) =>
+        !(
+          item.productId === productId &&
+          item.size === size &&
+          (item.kind ?? "runner") === kind &&
+          (item.color ?? "") === color
+        ),
     ),
   };
 }

@@ -1,4 +1,5 @@
 import { isArchived, productById as runnerById, runnerPriceLabel } from "@/lib/business";
+import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { studioImage } from "./studio-image";
 import { FRAMES, LINE, frameSrc, lineByRef, usd, type LineProduct } from "@/lib/line";
 import { FRAME_PX, frameLarge, listedLine } from "@/lib/imagery";
@@ -466,7 +467,7 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
   },
 ];
 
-type JerseyColorway = { color: string; label: string; image: string; look?: string };
+type JerseyColorway = { color: string; label: string; image: string; look?: string; hex?: string };
 
 /** R010 colorways in the line register with a matching photograph. */
 export const JERSEY_COLORWAYS: readonly JerseyColorway[] = [
@@ -474,6 +475,9 @@ export const JERSEY_COLORWAYS: readonly JerseyColorway[] = [
   { color: "Blue", label: "Blue, white, and navy", image: "/collection/blue-jersey.webp", look: "blue-jersey" },
   { color: "Sage", label: "Sage, burgundy, and pink", image: "/collection/jersey-sage-pack.webp" },
 ];
+
+/** R068 is a design preview. These swatches are not orderable stock or confirmed fabric approvals. */
+export const LIGA_RETRO_COLORWAYS: readonly JerseyColorway[] = LIGA_RETRO_LOOKS;
 
 export function jerseyHref(colorway: JerseyColorway) {
   const query = new URLSearchParams({ color: colorway.color });
@@ -485,6 +489,16 @@ export function jerseyColorway(color?: string | null) {
   const key = color?.trim().toLowerCase();
   if (!key) return null;
   return JERSEY_COLORWAYS.find((item) => item.color.toLowerCase() === key || item.label.toLowerCase().includes(key)) ?? null;
+}
+
+export function ligaRetroHref(colorway: JerseyColorway) {
+  return `/line/r068?${new URLSearchParams({ color: colorway.color })}`;
+}
+
+export function ligaRetroColorway(color?: string | null) {
+  const key = color?.trim().toLowerCase();
+  if (!key) return null;
+  return LIGA_RETRO_COLORWAYS.find((item) => item.color.toLowerCase() === key) ?? null;
 }
 
 export const lookBySlug = (slug: string) => COLLECTION_LOOKS.find((look) => look.slug === slug);
@@ -652,6 +666,9 @@ export const CAMPAIGN_BLOCKS: EditorialBlock[] = [
 ];
 
 export function customerStatus(product: LineProduct) {
+  if (product.status === "preview") {
+    return { buyable: false as const, label: "Design preview", price: null as string | null, detail: "Design preview only. Register interest; no payment is taken." };
+  }
   if (product.status === "held" || product.retail == null) {
     return { buyable: false as const, label: "Held", price: null as string | null, detail: "This style is not offered." };
   }

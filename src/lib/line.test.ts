@@ -14,6 +14,8 @@ test("the 2027 line keeps proposed prices and leaves licensing concepts off the 
   assert.equal(cape?.retail, 3450);
   assert.equal(runner?.retail, 695);
   assert.equal(LINE.find((item) => item.ref === "R005")?.retail, null);
+  assert.equal(LINE.find((item) => item.ref === "R068")?.status, "preview");
+  assert.equal(LINE.find((item) => item.ref === "R068")?.retail, null);
   for (const frame of FRAMES) {
     for (const ref of frame.refs) assert.ok(LINE.some((item) => item.ref === ref), ref);
   }

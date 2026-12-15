@@ -1,0 +1,25 @@
+.rail {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  isolation: isolate;
+  position: relative;
+  padding: clamp(30px, 5vw, 64px) clamp(5px, 3vw, 44px) 22px;
+  background: radial-gradient(ellipse at 50% 100%, #fffdf9, #ebe6dd);
+}
+
+.rail::before {
+  content: "";
+  position: absolute;
+  top: calc(clamp(30px, 5vw, 64px) + 0.55vw);
+  left: 2%;
+  right: 2%;
+  z-index: -1;
+  height: clamp(4px, 0.7vw, 9px);
+  border-radius: 10px;
+  background: linear-gradient(#594d35 0%, #b49a69 34%, #f3e2bb 48%, #695739 78%, #8f7953 100%);
+  box-shadow: 0 3px 5px #3c2c2452;
+}
+
+.rail img { display: block; }
+.rail a:hover { color: #8b2e31; }

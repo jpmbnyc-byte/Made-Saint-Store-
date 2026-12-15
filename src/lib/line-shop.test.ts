@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CAMPAIGN_BLOCKS, COLLECTION_LOOKS, FEATURED, JERSEY_COLORWAYS, catalogDiagnostics, customerMaterial, customerName, customerStatus, jerseyColorway, jerseyHref, lineAssetManifest, publishedLooks } from "./line-shop";
+import { CAMPAIGN_BLOCKS, COLLECTION_LOOKS, FEATURED, JERSEY_COLORWAYS, LIGA_RETRO_COLORWAYS, catalogDiagnostics, customerMaterial, customerName, customerStatus, jerseyColorway, jerseyHref, ligaRetroColorway, ligaRetroHref, lineAssetManifest, publishedLooks } from "./line-shop";
 import { lineByRef } from "./line";
 import { listedLine } from "./imagery";
 import { studioImage } from "./studio-image";
+import { listPriceFor } from "./pricing";
 // lineByRef used for R010 customer copy assertions
 
 test("the printed jersey collection links each registered color to its own enquiry", () => {
@@ -17,6 +18,27 @@ test("the printed jersey collection links each registered color to its own enqui
   }
   assert.equal(jerseyHref(jerseyColorway("Sage")!), "/line/r010?color=Sage");
   assert.equal(jerseyColorway("Oxblood"), null);
+});
+
+test("Liga Retro is registered as a six-colour preview, never a checkout product", () => {
+  const product = lineByRef("R068");
+  assert.ok(product);
+  assert.equal(product.status, "preview");
+  assert.deepEqual(LIGA_RETRO_COLORWAYS.map((way) => way.color), product.colors.split("; "));
+  assert.equal(new Set(LIGA_RETRO_COLORWAYS.map((way) => way.image)).size, 6);
+  assert.equal(customerStatus(product).buyable, false);
+  assert.equal(customerStatus(product).price, null);
+  assert.equal(listPriceFor("R068"), null);
+  assert.equal(listPriceFor("R010"), 390);
+  assert.match(customerStatus(product).label, /design preview/i);
+  for (const way of LIGA_RETRO_COLORWAYS) {
+    const href = new URL(ligaRetroHref(way), "https://madesaint.store");
+    assert.equal(href.pathname, "/line/r068");
+    assert.equal(href.searchParams.get("color"), way.color);
+    assert.equal(ligaRetroColorway(href.searchParams.get("color")), way);
+    assert.match(way.hex ?? "", /^#[0-9a-f]{6}$/i);
+  }
+  assert.equal(ligaRetroColorway("Oxblood")?.hex, "#6B0F1A");
 });
 
 test("published looks only list pieces already named on the frames", () => {

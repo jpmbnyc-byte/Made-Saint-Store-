@@ -1,11 +1,41 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addPiece, addToBag, createGroup, decideBag, emptyBag, emptyCloset, hasPiece, loadCloset, readJson, removePiece, restorePiece, saveLook, type Store } from "./closet";
+import { addPiece, addToBag, createGroup, decideBag, emptyBag, emptyCloset, hasPiece, loadCloset, readJson, removeBagItem, removePiece, restorePiece, saveLook, saveMixedLook, type Store } from "./closet";
 
 function memory(): Store {
   const map = new Map<string, string>();
   return { getItem: (key) => map.get(key) ?? null, setItem: (key, value) => map.set(key, value) };
 }
+
+test("the retired jeans preview resolves to the catalogue pair without duplicating a saved selection", () => {
+  const store = memory();
+  const saved = addPiece(emptyCloset(), {
+    productRef: "integrated-denim", kind: "house", color: "Dark Wash", size: "34", lookId: "home", groupId: "preview",
+  }, "t1");
+  const data = addPiece(saved, {
+    productRef: "made-saint-jeans", kind: "house", color: "Oxblood", size: "34", lookId: "home", groupId: "catalogue",
+  }, "t2");
+  store.setItem("ms.closet.v1", JSON.stringify(data));
+
+  const loaded = loadCloset(store);
+  assert.equal(loaded.pieces.length, 1);
+  assert.ok(hasPiece(loaded, { productRef: "made-saint-jeans", color: "Oxblood", size: "34", lookId: "home" }));
+  assert.deepEqual(loaded.pieces[0].groupIds, ["preview", "catalogue"]);
+});
+
+test("saved Look 01 jerseys resolve to the Oxblood Sash Liga Retro product", () => {
+  const store = memory();
+  const saved = addPiece(emptyCloset(), {
+    productRef: "integrated-jersey-black-cream", kind: "house", color: "Black / Cream", size: "", lookId: "integrated-jersey-look-01", groupId: "look-integrated-jersey-look-01",
+  }, "t1");
+  store.setItem("ms.closet.v1", JSON.stringify(saved));
+
+  const [jersey] = loadCloset(store).pieces;
+  assert.equal(jersey.productRef, "R068");
+  assert.equal(jersey.kind, "line");
+  assert.equal(jersey.color, "Bitter Yellow");
+  assert.deepEqual(jersey.groupIds, ["look-integrated-jersey-look-01"]);
+});
 
 test("a saved piece survives reload and does not duplicate", () => {
   const store = memory();
@@ -25,6 +55,26 @@ test("saving a look keeps the group and does not duplicate on a second save", ()
   assert.equal(twice.groups.length, 1);
   assert.equal(twice.pieces.length, 1);
   assert.equal(twice.pieces[0]?.groupIds.length, 1);
+});
+
+test("a mixed catalogue look saves line, house and runner products in one Closet group", () => {
+  const look = {
+    slug: "integrated-jersey-r010",
+    title: "Integrated Jersey Look",
+    pieces: [
+      { ref: "R010", kind: "line" as const, color: "Sand" },
+      { ref: "made-saint-jeans", kind: "house" as const, color: "Rinse Indigo" },
+      { ref: "ms-runner-1101-butter", kind: "runner" as const, color: "Brown Mesh" },
+      { ref: "R042", kind: "line" as const, color: "Ivory" },
+    ],
+  };
+  const once = saveMixedLook(emptyCloset(), look, "t1");
+  const twice = saveMixedLook(once, look, "t2");
+  assert.equal(twice.groups.length, 1);
+  assert.equal(twice.pieces.length, 4);
+  assert.deepEqual(twice.pieces.map((piece) => piece.kind), ["line", "house", "runner", "line"]);
+  assert.ok(twice.pieces.every((piece) => piece.groupIds.includes("look-integrated-jersey-r010")));
+  assert.equal(twice.pieces[0]?.updatedAt, "t2");
 });
 
 test("a different size is a separate selection, and undo restores a removal", () => {
@@ -75,6 +125,19 @@ test("launched runners need a size; priced line styles can enter the bag for quo
   assert.deepEqual(second.added, []);
   assert.deepEqual(second.alreadyThere, ["ms-runner-1101-butter"]);
   assert.equal(second.bag.items.length, 2);
+});
+
+test("removing one jersey colourway leaves the other colourway in the bag", () => {
+  const bag = {
+    version: 1 as const,
+    items: [
+      { productId: "R010", kind: "line" as const, size: "M", qty: 1, color: "Sand" },
+      { productId: "R010", kind: "line" as const, size: "M", qty: 1, color: "Blue" },
+    ],
+  };
+  const next = removeBagItem(bag, "R010", "M", "line", "Sand");
+  assert.equal(next.items.length, 1);
+  assert.equal(next.items[0]?.color, "Blue");
 });
 
 test("a corrupt or old closet record opens empty", () => {

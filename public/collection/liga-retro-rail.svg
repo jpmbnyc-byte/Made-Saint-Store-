@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">MADE SAINT Liga Retro integrated jersey collection preview</title>
+<desc id="desc">Six illustrated integrated dress shirt jerseys on hangers, showing six distinct panel and colour directions.</desc>
+<defs>
+  <pattern id="ivory-motif" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 5l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="none" stroke="#f4ead8" stroke-width="1.4" opacity=".8"/></pattern>
+  <pattern id="dark-motif" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 5l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="none" stroke="#26231f" stroke-width="1.4" opacity=".7"/></pattern>
+  <linearGradient id="rail" x2="0" y2="1"><stop stop-color="#f9f7f1"/><stop offset=".5" stop-color="#77716a"/><stop offset="1" stop-color="#e6e0d5"/></linearGradient>
+  <g id="hanger" fill="none" stroke="#684a37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 52v-21c0-9 7-14 14-14s14 5 14 14"/><path d="M-47 52L0 76l47-24"/></g>
+  <g id="shirt-base">
+    <path d="M-49 113L-21 88H21l28 25 48 24-24 63-24-12v184h-98V188l-24 12-24-63z" stroke="#2b2824" stroke-opacity=".18" stroke-width="3"/>
+    <path d="M-49 113L-21 88H21l28 25 48 24-24 63-24-12v184h-98V188l-24 12-24-63z"/>
+    <path d="M-49 113L-82 138l-13 61 25 9 25-42M49 113l33 25 13 61-25 9-25-42" fill="#eee4d3" stroke="#2b2824" stroke-opacity=".18" stroke-width="3"/>
+    <path d="M-95 199l25 9 6 25-30-4zM95 199l-25 9-6 25 30-4z" fill="#e9dfcf"/>
+    <path d="M-20 88L0 109 20 88" fill="#f2eadc" stroke="#2b2824" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M-9 105h18l-2 43-7 15-7-15z" fill="#6b1425"/>
+    <path d="M0 163v197" stroke="#f4ead8" stroke-opacity=".55" stroke-width="2"/>
+  </g>
+</defs>
+<rect width="1200" height="500" fill="#f7f4ed"/>
+<path d="M55 54H1145" stroke="url(#rail)" stroke-width="12" stroke-linecap="round"/>
+<path d="M55 54v24M1145 54v24" stroke="#8b8175" stroke-width="9" stroke-linecap="round"/>
+<g transform="translate(145 0)">
+  <use href="#hanger"/>
+  <g transform="translate(0 0)"><use href="#shirt-base" fill="#104c5c"/>
+    <path d="M-13 111h26v247h-26z" fill="#e7d9bf"/><path d="M-29 111h13v247h-13z" fill="#7a1124"/>
+    <path d="M-49 113L-21 88H21l28 25 48 24-24 63-24-12v184h-98V188l-24 12-24-63z" fill="url(#ivory-motif)" opacity=".55"/>
+    <path d="M-95 199l25 9 6 25-30-4zM95 199l-25 9-6 25 30-4z" fill="#f2e7d5"/>
+    <path d="M-18 113h36" stroke="#f4ead8" stroke-width="4"/>
+  </g>
+</g>
+<g transform="translate(327 0)">
+  <use href="#hanger"/>
+  <use href="#shirt-base" fill="#aeb99a"/>
+  <path d="M-49 113L-21 88H21l28 25 48 24-24 63-24-12v184h-98V188l-24 12-24-63z" fill="url(#dark-motif)" opacity=".3"/>
+  <path d="M-95 199l25 9 6 25-30-4zM95 199l-25-9-6 25 30 4z" fill="#e9dfcf"/>
+  <path d="M-18 113h36" stroke="#6b735c" stroke-width="4"/>
+  <path d="M-6 162l6 9 6-9" fill="none" stroke="#6b735c" stroke-width="3"/>
+</g>
+<g transform="translate(509 0)">
+  <use href="#hanger"/>
+  <use href="#shirt-base" fill="#7a1124"/>
+  <path d="M-76 138L-55 126 76 350 55 362z" fill="#d4a21a"/>
+  <path d="M-49 113L-21 88H21l28 25 48 24-24 63-24-12v184h-98V188l-24 12-24-63z" fill="url(#ivory-motif)" opacity=".38"/>
+  <path d="M-95 199l25 9 6 25-30-4zM95 199l-25 9-6 25 30-4z" fill="#efe5d5"/>
+  <path d="M-18 113h36" stroke="#efe5d5" stroke-width="4"/>
+</g>
+<g transform="translate(691 0)">
+  <use href="#hanger"/>
+  <use href="#shirt-base" fill="#182b31"/>
+  <path d="M-15 110h30v250h-30z" fill="#0f4c5c"/>
+  <path d="M-49 113L-21 88H21l28 25 48 24-24 63-24-12v184h-98V188l-24 12-24-63z" fill="url(#ivory-motif)" opacity=".32"/>
+  <path d="M-95 199l25 9 6 25-30-4zM95 199l-25 9-6 25 30-4z" fill="#4a4740"/>
+  <path d="M-18 113h36" stroke="#d9d0c2" stroke-width="4"/>
+</g>
+<g transform="translate(873 0)">
+  <use href="#hanger"/>
+  <use href="#shirt-base" fill="#eee3d0"/>
+  <path d="M-13 112h26v248h-26z" fill="#7a1124"/>
+  <path d="M-49 170h98v28h-98zM-49 275h98v27h-98z" fill="#7a1124"/>
+  <path d="M-49 113L-21 88H21l28 25 48 24-24 63-24-12v184h-98V188l-24 12-24-63z" fill="url(#dark-motif)" opacity=".25"/>
+  <path d="M-95 199l25 9 6 25-30-4zM95 199l-25 9-6 25 30-4z" fill="#eee3d0"/>
+  <path d="M-18 113h36" stroke="#7a1124" stroke-width="4"/>
+</g>
+<g transform="translate(1055 0)">
+  <use href="#hanger"/>
+  <use href="#shirt-base" fill="#333b25"/>
+  <path d="M-49 235h98v27h-98z" fill="#d9c8a7"/>
+  <path d="M-49 113L-21 88H21l28 25 48 24-24 63-24-12v184h-98V188l-24 12-24-63z" fill="url(#ivory-motif)" opacity=".32"/>
+  <path d="M-95 199l25 9 6 25-30-4zM95 199l-25 9-6 25 30-4z" fill="#e9dfcf"/>
+  <path d="M-18 113h36" stroke="#d9c8a7" stroke-width="4"/>
+</g>
+<g fill="#f4ead8" stroke="#403a32" stroke-opacity=".25" stroke-width="1.5">
+  <circle cx="145" cy="273" r="4"/><circle cx="327" cy="273" r="4"/><circle cx="509" cy="273" r="4"/><circle cx="691" cy="273" r="4"/><circle cx="873" cy="273" r="4"/><circle cx="1055" cy="273" r="4"/>
+</g>
+</svg>

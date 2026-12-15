@@ -7,6 +7,7 @@ import { listPriceFor } from "@/lib/pricing";
 import { useBag, useCloset } from "@/components/line/store";
 
 const GARMENT_SIZES = ["", "S", "M", "L", "XL"];
+const JERSEY_SIZES = ["", "XS", "S", "M", "L", "XL", "XXL"];
 /** Bag sizes until measured dimensions are published. */
 const BAG_SIZES = ["", "Standard"];
 
@@ -28,7 +29,7 @@ export function ProductActions({
   const closet = useCloset();
   const bag = useBag();
   const bagCategory = /accessories|bag|duffel|backpack/i.test(category ?? "");
-  const preferences = bagCategory ? BAG_SIZES : GARMENT_SIZES;
+  const preferences = bagCategory ? BAG_SIZES : category === "Jerseys" ? JERSEY_SIZES : GARMENT_SIZES;
   const [size, setSize] = useState("");
   const [note, setNote] = useState("");
   const saved = hasPiece(closet.data, { productRef: refId, color, size, lookId: lookSlug ?? "" });

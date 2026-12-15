@@ -22,6 +22,11 @@ test("look state round-trips through the URL and drops invalid values", () => {
   assert.deepEqual(decodeState(""), DEFAULT_STATE);
 });
 
+test("the retired jeans preview opens the look builder with the Oxblood catalogue pair", () => {
+  const look = decodeState("trouser=integrated-denim~Dark+Wash&trouser-size=34");
+  assert.deepEqual(look.slots.trouser, { id: "made-saint-jeans", color: "Oxblood", size: "34" });
+});
+
 test("the enquiry carries every selected piece and colour", () => {
   const look = startLook("tonal-olive");
   look.slots.layer!.size = "42";

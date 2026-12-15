@@ -503,7 +503,7 @@ export function ligaRetroColorway(color?: string | null) {
 
 export const lookBySlug = (slug: string) => COLLECTION_LOOKS.find((look) => look.slug === slug);
 
-export const publishedLooks = () => COLLECTION_LOOKS.filter((look) => look.listed !== false);
+export const publishedLooks = () => COLLECTION_LOOKS.filter((look) => look.listed !== false && !look.pieces.some((piece) => piece.ref === "R010"));
 
 export const COURTYARD_LOOKS = COLLECTION_LOOKS.filter((look) => look.series === "courtyard");
 
@@ -716,7 +716,7 @@ export function customerMaterial(product: LineProduct) {
   return text || "Cloth is confirmed with the house.";
 }
 
-export const listedProducts = () => LINE.filter(listedLine);
+export const listedProducts = () => LINE.filter((product) => product.ref !== "R010" && listedLine(product));
 
 export type AssetRole = "on-model" | "product" | "lookbook" | "campaign" | "detail" | "quarantine";
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CollectionChrome } from "@/components/line/chrome";
 import { ProductActions } from "@/components/line/product-actions";
 import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
@@ -52,7 +52,8 @@ export default async function LineProductPage({
 }) {
   const product = lineByRef((await params).ref);
   if (!product) notFound();
-  const isJersey = product.ref === "R010" || product.ref === "R068";
+  if (product.ref === "R010") redirect("/liga-retro");
+  const isJersey = product.ref === "R068";
   const isLigaRetro = product.ref === "R068";
   const query = await searchParams;
   const fromLook = query.from ? lookBySlug(query.from) : undefined;
@@ -73,7 +74,7 @@ export default async function LineProductPage({
   const heroImage = selectedColorway?.image ?? fromLook?.image ?? looks.find((look) => look.slug === "sand-jersey")?.image;
   const lookSlug = selectedColorway?.look ?? fromLook?.slug;
   const jerseyTitle = isJersey && selectedColorway
-    ? (isLigaRetro ? `${selectedColorway.label} · Liga Retro Integrated Jersey` : `${selectedColorway.color} printed jersey`)
+    ? (isLigaRetro ? `${selectedColorway.label} · Liga Roma Integrated Jersey` : `${selectedColorway.color} printed jersey`)
     : customerName(product);
 
   const still = !isJersey && frames.length === 0 ? productHero(product.ref) : null;
@@ -88,12 +89,17 @@ export default async function LineProductPage({
               <ZoomGallery
                 key={`${product.ref}-${activeColor}`}
                 compact
+                editorialGrid={isLigaRetro}
+                thumbnailRail="editorial"
                 images={[
                   {
                     src: heroImage,
                     alt: selectedColorway ? `${selectedColorway.label} ${isLigaRetro ? "Liga Retro integrated jersey design preview" : "Integrated Dress Shirt Jersey"}` : fromLook?.alt ?? "Integrated Dress Shirt Jersey",
-                    label: isLigaRetro ? "Collection design preview" : "Product view",
+                    label: isLigaRetro ? "Front" : "Product view",
+                    inset: isLigaRetro,
                   },
+                  ...(ligaLook ? [{ src: `/liga-retro/rack/lr${ligaLook.number}-back.webp`, alt: `${ligaLook.label} rear design preview`, label: "Back", inset: true }] : []),
+                  ...(ligaLook?.number === "03" ? [{ src: "/liga-retro/liga-roma-oxblood-worn.webp", alt: "AI styling study of Malik wearing the Oxblood Sash jersey and Brown Mesh runners", label: "On model · AI study" }] : []),
                   ...frames.map((frame) => ({
                     src: frameSrc(frame.n),
                     alt: frame.alt,
@@ -102,7 +108,7 @@ export default async function LineProductPage({
                   })),
                 ]}
                 productName={jerseyTitle}
-                background={isLigaRetro ? "transparent" : "#efefed"}
+                background={isLigaRetro ? "#f8f7f5" : "#efefed"}
                 viewerBackground={isLigaRetro ? "#fff" : undefined}
               />
             )}
@@ -134,9 +140,9 @@ export default async function LineProductPage({
             )}
 
           </div>
-          <div>
+          <div className="md:sticky md:top-24 md:self-start">
             <p className="text-[11px] tracking-[0.18em] uppercase text-[#111]/65">
-              {isJersey ? <Link href="/collection#printed-jerseys" className="underline underline-offset-4">Printed Jerseys</Link> : product.category}
+              {isJersey ? <Link href="/collection#printed-jerseys" className="underline underline-offset-4">Liga Roma</Link> : product.category}
             </p>
             <h1 className="mt-3 font-serif text-[clamp(2rem,4vw,2.75rem)] tracking-[-0.02em]">
               {jerseyTitle}

@@ -179,7 +179,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             key={color}
             compact
             singlePreview={isMantle}
-            thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook)}
+            editorialGrid={!isMantle && !featuredJeans}
+            thumbnailRail="editorial"
             images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={p.name}
             background={isLookJeans ? "transparent" : "#e9e3d8"}

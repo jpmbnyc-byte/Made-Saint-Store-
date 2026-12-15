@@ -115,12 +115,12 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
   priceUsd: 890,
 },
 {
-  id:"tailors-tape", name:"Object — Tailor’s Tape", category:"Accessories", status:"enquiry", priceUsd:250,
+  id:"tailors-tape", name:"Object — Tailor’s Tape", category:"Accessories", status:"enquiry", priceUsd:50,
   colors:["Oxblood"],
-  description:"An oxblood PVC-coated tailor’s tape with white markings, folded flat into a glossy oxblood keeper. The MADE SAiNT wordmark sits in white above a slim metal loop: an object for the desk, the dressing room or the travel bag.",
-  image:"/house-products/object-tailors-tape.webp",
-  gallery:[{"src": "/house-products/object-tailors-tape.webp", "label": "Folded in its keeper", "color": "Oxblood"}],
-  details:["Oxblood PVC-coated tape with white markings","Glossy oxblood keeper with the MADE SAiNT wordmark in white","Slim metal loop","Brass end tip","Folds flat"],
+  description:"A retractable tailor’s tape in a round oxblood case with stitched edges. Press the silver-tone center button to rewind the white tape, printed with black measurement markings.",
+  image:"/house-products/object-tailors-tape-oxblood-retractable.webp",
+  gallery:[{src:"/house-products/object-tailors-tape-oxblood-retractable.webp", label:"Oxblood case and pull tab", color:"Oxblood", aspect:"1 / 1"}],
+  details:["Round oxblood case with perimeter stitching","Silver-tone push-button retraction","White flexible tape with black measurement markings","Silver-tone end tip"],
 },
 {
   id:"mantle-cap", name:"Mantle Cap", category:"Accessories", status:"development",priceUsd:195,

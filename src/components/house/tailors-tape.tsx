@@ -54,7 +54,7 @@ function OxbloodLink() {
   return (
     <Link href="/collection/tailors-tape" className="group mt-4 inline-flex items-center gap-3 text-sm">
       <span aria-hidden className="h-4 w-4 rounded-full border border-black/20 bg-[#5b2124]" />
-      <span className="border-b border-black/30 pb-0.5 transition-colors group-hover:border-black">Also as an object: the Oxblood edition, $250</span>
+      <span className="border-b border-black/30 pb-0.5 transition-colors group-hover:border-black">Retractable Tailor’s Tape in Oxblood · $50</span>
       <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
     </Link>
   );

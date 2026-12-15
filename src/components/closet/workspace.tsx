@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { jerseyColorway, lookBySlug as lineLookBySlug } from "@/lib/line-shop";
+import { INTEGRATED_LOOK_ID, INTEGRATED_LOOK_PATH } from "@/lib/integrated-denim";
+import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
+import { jerseyColorway, ligaRetroColorway, ligaRetroHref, lookBySlug as lineLookBySlug } from "@/lib/line-shop";
 import { lineByRef } from "@/lib/line";
 import { productHero } from "@/lib/imagery";
 import { catalogueHref, houseProductById } from "@/lib/house-catalogue";
@@ -34,7 +36,8 @@ function hrefOf(p: PieceSelection) {
     return `${catalogueHref(choice.id)}?${new URLSearchParams({ color: choice.color, ...(choice.size ? { size: choice.size } : {}) })}`;
   }
   if (p.kind === "runner") return `/shop/${p.productRef}#gallery`;
-  return `/line/${p.productRef.toLowerCase()}`;
+  const liga = p.productRef === "R068" ? ligaRetroColorway(p.color) : null;
+  return liga ? ligaRetroHref(liga) : `/line/${p.productRef.toLowerCase()}`;
 }
 function imageOf(p: PieceSelection) {
   if (p.kind === "house") {
@@ -46,6 +49,7 @@ function imageOf(p: PieceSelection) {
   if (p.kind === "runner") return PRODUCTS.find((x) => x.id === p.productRef)?.image;
   const ref = lineByRef(p.productRef)?.ref;
   if (!ref) return undefined;
+  if (ref === "R068") return ligaRetroColorway(p.color)?.image ?? productHero(ref)?.src;
   if (ref === "R010") return jerseyColorway(p.color)?.image ?? productHero(ref)?.src;
   return productHero(ref)?.src;
 }
@@ -170,7 +174,7 @@ export function ClosetWorkspace() {
                 return (
                   <li key={keyOf(p)} className="flex flex-col">
                     <Link href={hrefOf(p)} className="group relative block aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
-                      {img ? <Image src={img} alt={`${nameOf(p)}${p.color ? ` in ${p.color}` : ""}`} fill sizes="(min-width: 1024px) 23vw, 46vw" className={`transition-transform duration-700 group-hover:scale-[1.04] ${p.kind === "house" || /cutouts|\/home\/card|\/jeans\//.test(img) ? "object-contain p-[8%]" : "object-cover object-top"}`} /> : null}
+                      {img ? <Image src={img} alt={`${nameOf(p)}${p.color ? ` in ${p.color}` : ""}`} fill sizes="(min-width: 1024px) 23vw, 46vw" className={`transition-transform duration-700 group-hover:scale-[1.04] ${p.kind === "house" || /cutouts|liga-retro|\/home\/card|\/jeans\//.test(img) ? "object-contain p-[8%]" : "object-cover object-top"}`} /> : null}
                       <svg aria-hidden viewBox="0 0 24 24" className="absolute top-3 right-3 h-5 w-5 fill-[#a3262b]">
                         <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.1 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.8 0 6 3.8 4.5 7.2C19.5 16.4 12 21 12 21z" />
                       </svg>
@@ -216,7 +220,9 @@ export function ClosetWorkspace() {
               const look = capsule
                 ? { image: lead?.src ?? capsule.cardImage, alt: lead?.alt ?? capsule.alt, edit: `/wardrobe/capsules/${capsule.slug}` }
                 : groupLook(g, gp);
-              const board = boardOf(gp);
+              const ligaLook = LIGA_RETRO_LOOKS.find((item) => item.closetId === g.lookId);
+              const previewLookHref = g.lookId === INTEGRATED_LOOK_ID ? INTEGRATED_LOOK_PATH : ligaLook?.href;
+              const board = previewLookHref ? [] : boardOf(gp);
               return (
                 <li key={g.id} className={`flex flex-col ${g.id === activeGroup ? "outline outline-2 outline-offset-4 outline-[#a3262b]" : ""}`}>
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
@@ -246,6 +252,7 @@ export function ClosetWorkspace() {
                     )) : <li>No pieces yet</li>}
                   </ol>
                   <div className="mt-4 flex flex-wrap gap-3">
+                    {previewLookHref && <Link href={previewLookHref} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">View look</Link>}
                     {look ? <Link href={look.edit} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">{capsule ? "View capsule" : "Edit look"}</Link> : null}
                     <Link href={capsule ? enquireCapsuleHref(capsule.slug) : enquiryFor(gp, g.name)} className="inline-flex h-10 items-center bg-[#a3262b] px-4 text-[13px] text-[#f5f0e8]">Enquire about look →</Link>
                     {gp.length > 0 && (

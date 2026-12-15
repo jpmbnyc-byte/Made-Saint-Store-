@@ -22,6 +22,8 @@ import {
 } from "@/lib/line-shop";
 import { LINE, frameSrc, lineByRef } from "@/lib/line";
 import { FRAME_PX, largeFramesFor, productHero } from "@/lib/imagery";
+import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
+import { INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
 import { formatUsd } from "@/lib/pricing";
 
 export function generateStaticParams() {
@@ -65,16 +67,19 @@ export default async function LineProductPage({
   const looks = looksForRef(product.ref);
   const companions = looks.flatMap((look) => look.pieces.filter((item) => item.ref !== product.ref).map((item) => ({ ...item, look })));
   const activeColor = selectedColorway?.color ?? (isJersey ? (isLigaRetro ? "Saint Red" : "Sand") : customerColors(product));
+  const ligaLook = isLigaRetro ? LIGA_RETRO_LOOKS.find((look) => look.color === activeColor) : undefined;
+  const featuredJersey = product.ref === LOOK_JERSEY.ref && activeColor === LOOK_JERSEY.color;
+  const styledLook = featuredJersey ? { href: INTEGRATED_LOOK_PATH, number: "01", wash: LOOK_JEANS.color } : ligaLook;
   const heroImage = selectedColorway?.image ?? fromLook?.image ?? looks.find((look) => look.slug === "sand-jersey")?.image;
   const lookSlug = selectedColorway?.look ?? fromLook?.slug;
   const jerseyTitle = isJersey && selectedColorway
-    ? (isLigaRetro ? `${selectedColorway.color} · Liga Retro Integrated Jersey` : `${selectedColorway.color} printed jersey`)
+    ? (isLigaRetro ? `${selectedColorway.label} · Liga Retro Integrated Jersey` : `${selectedColorway.color} printed jersey`)
     : customerName(product);
 
   const still = !isJersey && frames.length === 0 ? productHero(product.ref) : null;
 
   return (
-    <div className="min-h-screen bg-[#f5f0e8] text-[#111]">
+    <div className={`min-h-screen ${isLigaRetro ? "bg-white" : "bg-[#f5f0e8]"} text-[#111]`}>
       <CollectionChrome view="product" />
       <main className="mx-auto max-w-[1440px] px-4 pb-20 md:px-8">
         <div className="grid min-w-0 gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.7fr)] md:gap-16">
@@ -97,7 +102,8 @@ export default async function LineProductPage({
                   })),
                 ]}
                 productName={jerseyTitle}
-                background="#efefed"
+                background={isLigaRetro ? "transparent" : "#efefed"}
+                viewerBackground={isLigaRetro ? "#fff" : undefined}
               />
             )}
             {!isJersey && frames.map((frame, index) => {
@@ -141,7 +147,7 @@ export default async function LineProductPage({
             <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#111]/70">{status.detail}</p>
             {isJersey && (
               <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#111]/70">
-                {isLigaRetro
+                {featuredJersey ? LOOK_JERSEY.description : isLigaRetro
                   ? "A collection design preview. Final materials, construction, sizing, sample imagery and pricing will be confirmed before this style is offered."
                   : "The enquiry is for the jersey with its dress shirt and tie built in. Trousers in the photographs are styling and are not included."}
               </p>
@@ -162,7 +168,7 @@ export default async function LineProductPage({
                               className={`inline-flex h-11 items-center border px-3 text-[13px] ${active ? "border-[#111] bg-[#111] text-[#f7f7f5]" : "border-[#111]/25"}`}
                               aria-current={active ? "page" : undefined}
                             >
-                              {way.color}
+                              {isLigaRetro ? way.label : way.color}
                             </Link>
                           </li>
                         );
@@ -175,7 +181,7 @@ export default async function LineProductPage({
               </div>
               <div>
                 <dt className="text-[11px] tracking-[0.14em] uppercase text-[#111]/45">Material</dt>
-                <dd className="mt-1 leading-relaxed">{customerMaterial(product)}</dd>
+                <dd className="mt-1 leading-relaxed">{featuredJersey ? LOOK_JERSEY.material : customerMaterial(product)}</dd>
               </div>
               <div>
                 <dt className="text-[11px] tracking-[0.14em] uppercase text-[#111]/45">Included</dt>
@@ -219,6 +225,11 @@ export default async function LineProductPage({
                 This mule style is held. Product photographs are not published until clean studio stills are approved.
               </p>
             )}
+            {styledLook && (
+              <Link href={styledLook.href} className="mt-6 inline-flex min-h-11 items-center border border-[#111]/35 px-4 text-xs tracking-wider uppercase hover:border-[#111]">
+                Shop Look {styledLook.number} · {styledLook.wash} Denim
+              </Link>
+            )}
             <ProductActions
               refId={product.ref}
               name={jerseyTitle}
@@ -232,12 +243,13 @@ export default async function LineProductPage({
 
         {isJersey && (
           <>
-            <JerseyIntegrationWiki productRef={product.ref} />
+            <JerseyIntegrationWiki productRef={product.ref} color={activeColor} />
             <JerseyCompleteLook
               jerseyRef={product.ref}
               jerseyColor={activeColor}
               jerseyName={jerseyTitle}
               jerseyImage={heroImage}
+              denimColor={styledLook?.wash}
             />
           </>
         )}

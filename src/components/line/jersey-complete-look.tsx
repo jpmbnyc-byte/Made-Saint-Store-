@@ -27,7 +27,9 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
 
   const runnerColor = "Brown Mesh";
   const capColor = "Ivory";
-  const lookSlug = `${jerseyRef.toLowerCase()}-complete-look`;
+  const lookSlug = jerseyRef === "R068"
+    ? `r068-${jerseyColor.toLowerCase().replaceAll(" ", "-")}-complete-look`
+    : `${jerseyRef.toLowerCase()}-complete-look`;
   const selections = [
     { ref: jerseyRef, kind: "line" as const, color: jerseyColor },
     { ref: denim.id, kind: "house" as const, color: denimColor },

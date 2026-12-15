@@ -18,35 +18,44 @@ export function ZoomGallery({
   aspect = "4 / 5",
   fit = "contain",
   background = "#ece3d5",
+  viewerBackground,
   id,
   compact = false,
   singlePreview = false,
+  thumbnailRail = false,
 }: {
   images: GalleryImage[];
   productName: string;
   aspect?: string;
   fit?: "contain" | "cover";
   background?: string;
+  viewerBackground?: string;
   id?: string;
   compact?: boolean;
   singlePreview?: boolean;
+  thumbnailRail?: boolean | "editorial";
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const [selected, setSelected] = useState(0);
   const viewControls = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   if (images.length === 0) return null;
+  const showThumbnails = thumbnailRail && compact && !singlePreview && images.length > 1;
+
+  const editorialRail = thumbnailRail === "editorial";
+  const railColumns = editorialRail ? "lg:grid-cols-[clamp(76px,10.6vw,124px)_minmax(0,1fr)]" : "lg:grid-cols-[76px_minmax(0,1fr)]";
+  const railHeight = editorialRail ? "lg:max-h-[min(75svh,800px)]" : "lg:max-h-[min(71svh,720px)]";
 
   return (
-    <div id={id} className="min-w-0 scroll-mt-36 md:scroll-mt-28">
-      <ul className="space-y-2" aria-label={`${productName} images`}>
+    <div id={id} className={`min-w-0 scroll-mt-36 md:scroll-mt-28 ${showThumbnails ? `lg:grid lg:items-start lg:gap-4 ${railColumns}` : ""}`}>
+      <ul className={`space-y-2 ${showThumbnails ? "lg:col-start-2 lg:row-start-1" : ""}`} aria-label={`${productName} images`}>
         {images.map((image, index) => (singlePreview ? index === 0 : !compact || selected === index) && (
           <li key={`${image.src}-${index}`} className="relative">
             <button
               type="button"
               onClick={(event) => { opener.current = event.currentTarget; setOpen(index); }}
               aria-label={`View ${image.label ?? image.alt} full screen`}
-              className="group relative block w-full cursor-zoom-in overflow-hidden"
+              className={`group relative block w-full cursor-zoom-in overflow-hidden ${showThumbnails ? railHeight : ""}`}
               style={{ aspectRatio: image.aspect ?? aspect, background }}
             >
               <Image
@@ -83,21 +92,30 @@ export function ZoomGallery({
         ))}
       </ul>
       {compact && !singlePreview && images.length > 1 ? (
-        <div ref={viewControls} className="mt-3 flex flex-wrap gap-2" aria-label="Product views" role="group">
+        <div
+          ref={viewControls}
+          className={showThumbnails
+            ? `mt-3 flex gap-2 overflow-x-auto p-1 lg:col-start-1 lg:row-start-1 lg:flex-col lg:overflow-y-auto ${editorialRail ? "lg:mt-10" : "lg:mt-0"} ${railHeight}`
+            : "mt-3 flex flex-wrap gap-2"}
+          aria-label="Product views"
+          role="group"
+        >
           {images.map((image, index) => (
             <button
               key={image.src}
               type="button"
               aria-pressed={selected === index}
               onClick={() => setSelected(index)}
-              className={`min-h-11 border px-3 text-xs transition-colors ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
+              className={`min-h-11 shrink-0 border transition-colors ${showThumbnails ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
+              style={showThumbnails ? { background } : undefined}
             >
-              {image.label}
+              {showThumbnails && <Image src={image.src} alt="" fill sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}
+              {showThumbnails ? <span className="sr-only">{image.label ?? image.alt}</span> : image.label}
             </button>
           ))}
         </div>
       ) : null}
-      {open !== null ? <ZoomViewer images={images} start={open} productName={productName} onClose={() => { setOpen(null); opener.current?.focus({ preventScroll: true }); }} /> : null}
+      {open !== null ? <ZoomViewer images={images} start={open} productName={productName} background={viewerBackground} onClose={() => { setOpen(null); opener.current?.focus({ preventScroll: true }); }} /> : null}
     </div>
   );
 }
@@ -106,11 +124,13 @@ function ZoomViewer({
   images,
   start,
   productName,
+  background,
   onClose,
 }: {
   images: GalleryImage[];
   start: number;
   productName: string;
+  background?: string;
   onClose: () => void;
 }) {
   const viewer = useRef<HTMLDivElement>(null);
@@ -177,7 +197,7 @@ function ZoomViewer({
   }, []);
 
   return (
-    <div ref={viewer} role="dialog" aria-modal="true" aria-label={`${productName} images`} className="fixed inset-0 z-[100] bg-[#f6f2eb]">
+    <div ref={viewer} role="dialog" aria-modal="true" aria-label={`${productName} images`} className="fixed inset-0 z-[100] bg-[#f6f2eb]" style={{ background }}>
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 py-3 md:px-6">
         <span className="pointer-events-auto bg-[#f6f2eb]/85 px-2 py-1 text-[11px] tracking-[0.16em] text-[#352a23] tabular-nums">
           {String(current + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}

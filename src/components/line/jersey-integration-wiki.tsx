@@ -1,11 +1,19 @@
-export function JerseyIntegrationWiki({ productRef }: { productRef: string }) {
+import { LOOK_JERSEY } from "@/lib/integrated-denim";
+
+export function JerseyIntegrationWiki({ productRef, color }: { productRef: string; color: string }) {
   const isLigaRetro = productRef === "R068";
+  const featuredJersey = productRef === LOOK_JERSEY.ref && color === LOOK_JERSEY.color;
   const rows = isLigaRetro
     ? [
-        { title: "JERSEY FACE", body: "Vintage Italian-inspired panel and motif direction. Six colour directions are shown as visual studies, not approved production colourways." },
-        { title: "SHIRT INTEGRATION", body: "Integrated collar, shirt sleeves and tie details are shown in the concept; final construction is not yet approved." },
-        { title: "PATTERN & EMBLEM", body: "Panel seams and Saint Michael cuff placement are design directions, not a production specification." },
-        { title: "MATERIALITY", body: "Tonal jacquard is the visual direction. Fabric, fibre composition, weight and supplier confirmation remain outstanding." },
+        { title: "JERSEY FACE", body: "The stripes, sash, cross and chest hoop are formed with sewn panels. The sage colourway uses a tonal fleur-de-lis jacquard." },
+        { title: "SHIRT INTEGRATION", body: "A fine-pinstripe polo collar and two visible placket buttons sit above short jersey oversleeves with tipped bands. Integrated woven sleeves finish in striped, buttoned cuffs." },
+        { title: "PATTERN & EMBLEM", body: "The supplied St. Michael emblem sits above the wearer’s left wrist cuff." },
+        {
+          title: "MATERIALITY",
+          body: featuredJersey
+            ? LOOK_JERSEY.material
+            : "Matte jersey and woven shirting create distinct textures. Fibre composition and fabric weight will be confirmed at sampling.",
+        },
       ]
     : [
         { title: "JERSEY FACE", body: "Printed polyester jersey body with printed MADE SAiNT graphics." },
@@ -15,7 +23,7 @@ export function JerseyIntegrationWiki({ productRef }: { productRef: string }) {
       ];
 
   return (
-    <section className="mt-16 border-t border-[#1c1a17]/15 pt-10" aria-labelledby="jersey-wiki-title">
+    <section id="integration" className="mt-16 scroll-mt-28 border-t border-[#1c1a17]/15 pt-10" aria-labelledby="jersey-wiki-title">
       <div className="grid gap-8 lg:grid-cols-[.7fr_1.3fr]">
         <div>
           <p className="text-[10px] tracking-[.22em] text-[#1c1a17]/55 uppercase">The construction, explained</p>

@@ -7,6 +7,36 @@ function memory(): Store {
   return { getItem: (key) => map.get(key) ?? null, setItem: (key, value) => map.set(key, value) };
 }
 
+test("the retired jeans preview resolves to the catalogue pair without duplicating a saved selection", () => {
+  const store = memory();
+  const saved = addPiece(emptyCloset(), {
+    productRef: "integrated-denim", kind: "house", color: "Dark Wash", size: "34", lookId: "home", groupId: "preview",
+  }, "t1");
+  const data = addPiece(saved, {
+    productRef: "made-saint-jeans", kind: "house", color: "Oxblood", size: "34", lookId: "home", groupId: "catalogue",
+  }, "t2");
+  store.setItem("ms.closet.v1", JSON.stringify(data));
+
+  const loaded = loadCloset(store);
+  assert.equal(loaded.pieces.length, 1);
+  assert.ok(hasPiece(loaded, { productRef: "made-saint-jeans", color: "Oxblood", size: "34", lookId: "home" }));
+  assert.deepEqual(loaded.pieces[0].groupIds, ["preview", "catalogue"]);
+});
+
+test("saved Look 01 jerseys resolve to the Oxblood Sash Liga Retro product", () => {
+  const store = memory();
+  const saved = addPiece(emptyCloset(), {
+    productRef: "integrated-jersey-black-cream", kind: "house", color: "Black / Cream", size: "", lookId: "integrated-jersey-look-01", groupId: "look-integrated-jersey-look-01",
+  }, "t1");
+  store.setItem("ms.closet.v1", JSON.stringify(saved));
+
+  const [jersey] = loadCloset(store).pieces;
+  assert.equal(jersey.productRef, "R068");
+  assert.equal(jersey.kind, "line");
+  assert.equal(jersey.color, "Bitter Yellow");
+  assert.deepEqual(jersey.groupIds, ["look-integrated-jersey-look-01"]);
+});
+
 test("a saved piece survives reload and does not duplicate", () => {
   const store = memory();
   const once = addPiece(emptyCloset(), { productRef: "R027", kind: "line", color: "Cobalt", size: "", lookId: "" }, "t1");

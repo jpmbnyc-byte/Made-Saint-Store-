@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/house/site-chrome";
 import { HOUSE_PRODUCTS, houseProductById, catalogueHref } from "@/lib/house-catalogue";
 import { ProductPresentation } from "@/components/house/product-presentation";
+import { LOOK_JEANS } from "@/lib/integrated-denim";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -21,11 +22,12 @@ export default async function ProductPage({ params }: Props) {
   const product = houseProductById((await params).id);
   if (!product || product.href) notFound();
 
+  const background = product.id === LOOK_JEANS.id ? "bg-white" : "bg-[#f5f0e8]";
   const jacket = product.id === "gabriel-denim" ? houseProductById("oversized-jacket") : undefined;
   const worn = jacket?.gallery?.find((image) => image.color === "Black" && image.label === "Worn");
 
   return (
-    <div className="min-h-screen bg-[#f5f0e8] text-[#1c1a17]">
+    <div className={`min-h-screen ${background} text-[#1c1a17]`}>
       <SiteHeader active="collection" />
       <main className="mx-auto max-w-[1440px] px-5 py-8 md:px-10 md:py-12">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs">

@@ -1,3 +1,5 @@
+import { LEGACY_LOOK_JEANS_ID, LEGACY_LOOK_JERSEY_ID, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
+
 export const CLOSET_KEY = "ms.closet.v1";
 export const BAG_KEY = "ms.bag.v1";
 
@@ -63,7 +65,28 @@ export function readJson<T>(raw: string | null, fallback: T, version: 1): T {
 export function loadCloset(store: Store): ClosetData {
   const data = readJson<ClosetData>(store.getItem(CLOSET_KEY), emptyCloset(), 1);
   if (!Array.isArray(data.pieces) || !Array.isArray(data.groups)) return emptyCloset();
-  return data;
+  const cataloguePieces = data.pieces.map((piece): PieceSelection => {
+    if (piece.kind !== "house") return piece;
+    if (piece.productRef === LEGACY_LOOK_JEANS_ID) return { ...piece, productRef: LOOK_JEANS.id, color: LOOK_JEANS.color };
+    if (piece.productRef === LEGACY_LOOK_JERSEY_ID) {
+      return { ...piece, kind: "line", productRef: LOOK_JERSEY.ref, color: LOOK_JERSEY.color };
+    }
+    return piece;
+  });
+  if (cataloguePieces.every((piece, index) => piece === data.pieces[index])) return data;
+
+  const pieces = new Map<string, PieceSelection>();
+  for (const piece of cataloguePieces) {
+    const key = pieceKey(piece);
+    const existing = pieces.get(key);
+    if (!existing) {
+      pieces.set(key, piece);
+      continue;
+    }
+    const latest = piece.updatedAt > existing.updatedAt ? piece : existing;
+    pieces.set(key, { ...latest, groupIds: [...new Set([...existing.groupIds, ...piece.groupIds])] });
+  }
+  return { ...data, pieces: [...pieces.values()] };
 }
 
 export function loadBag(store: Store): BagData {

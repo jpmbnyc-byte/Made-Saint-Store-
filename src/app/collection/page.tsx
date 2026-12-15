@@ -8,6 +8,7 @@ import { SectionIndex } from "@/components/house/section-index";
 import { PrintedJerseys } from "@/components/house/printed-jerseys";
 import { SiteHeader, SiteFooter } from "@/components/house/site-chrome";
 import { COLLECTION_SECTIONS, HOUSE_PRODUCTS, MADE_TO_ORDER, catalogueHref, type HouseProduct } from "@/lib/house-catalogue";
+import { LOOK_JEANS } from "@/lib/integrated-denim";
 
 export const metadata: Metadata = {
   title: "The Collection",
@@ -20,8 +21,9 @@ function CatalogueCard({ product, heading: Heading = "h3" }: { product: HousePro
   const href = catalogueHref(product.id);
   const preview = product.status === "development";
   const price = product.priceUsd ? formatCollectionPrice(product.priceUsd) : preview ? null : "Enquiry";
+  const denimBackground = product.id === LOOK_JEANS.id ? "bg-white" : "bg-[#f7f7f7]";
   const imageClass = denim
-    ? "h-[38svh] min-h-56 max-h-[480px] bg-[#f7f7f7]"
+    ? `h-[38svh] min-h-56 max-h-[480px] ${denimBackground}`
     : footwear ? "aspect-[4/3] bg-[#e9e3d8]" : "aspect-[4/5] bg-[#e9e3d8]";
 
   return (

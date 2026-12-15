@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { catalogueHref, houseProductById } from "@/lib/house-catalogue";
+import { LigaRetroRail } from "@/components/line/liga-retro-rail";
+import { LIGA_RETRO_PATH } from "@/lib/liga-retro";
 import { lineByRef } from "@/lib/line";
 import { customerStatus, JERSEY_COLORWAYS, jerseyHref, LIGA_RETRO_COLORWAYS, ligaRetroHref } from "@/lib/line-shop";
 
@@ -48,21 +50,12 @@ export function PrintedJerseys() {
 
       <section className="mt-16 border-t border-[#1c1a17]/15 pt-10" aria-labelledby="liga-retro-heading">
         <div className="grid items-center gap-8 lg:grid-cols-[1.25fr_.75fr]">
-          <div className="relative overflow-hidden bg-[#eee9df]">
-            <Image
-              src="/collection/liga-retro-rail.svg"
-              alt="Six illustrated Liga Retro integrated jersey colour directions on a hanging rail"
-              width={1200}
-              height={500}
-              unoptimized
-              className="h-auto w-full object-contain"
-            />
-          </div>
+          <LigaRetroRail />
           <div>
             <p className="text-[10px] tracking-[.2em] text-[#1c1a17]/55 uppercase">Gen 2 · Design preview</p>
             <h2 id="liga-retro-heading" className="mt-3 font-serif text-4xl italic">Liga Retro</h2>
             <p className="mt-3 text-sm leading-relaxed text-[#1c1a17]/70">
-              A vintage Italian-inspired integrated jersey study. Six colour directions are available to explore; material, construction, sample photography and final pricing are not yet approved.
+              A vintage Italian-inspired integrated jersey study. Explore all six jerseys styled with MADE SAiNT Jeans.
             </p>
             <ul className="mt-6 grid grid-cols-3 gap-3">
               {LIGA_RETRO_COLORWAYS.map((way) => (
@@ -74,13 +67,10 @@ export function PrintedJerseys() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-xs leading-relaxed text-[#1c1a17]/55">
-              Deep Forest Olive is a provisional visual match for the sixth garment; confirm the final shade against a production fabric swatch.
-            </p>
-            <Link href="/line/r068" className="mt-7 inline-flex min-h-11 items-center border border-[#1c1a17] px-5 text-[11px] tracking-[.14em] uppercase transition-colors hover:bg-[#1c1a17] hover:text-white">
-              View design preview <ArrowUpRight className="ml-2 size-4" aria-hidden="true" />
+            <Link href={LIGA_RETRO_PATH} className="mt-7 inline-flex min-h-11 items-center bg-[#1c1a17] px-5 text-[11px] tracking-[.14em] text-white uppercase hover:bg-[#493d33]">
+              View denim animation <Play className="ml-2 size-4" aria-hidden="true" />
             </Link>
-            <p className="mt-3 text-xs text-[#1c1a17]/55">No checkout or payment is available for this preview.</p>
+
           </div>
         </div>
       </section>

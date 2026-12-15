@@ -1,7 +1,8 @@
-import { HOUSE_PRODUCTS, houseProductById, type HouseProduct } from "@/lib/house-catalogue";
+import { houseProductById, type HouseProduct } from "@/lib/house-catalogue";
 import { PRODUCTS } from "@/lib/business";
 import { WARDROBE_LOOKS, piecesForLook } from "@/lib/pieces";
 import { garmentView } from "@/lib/garment-views";
+import { LEGACY_LOOK_JEANS_ID, LOOK_JEANS } from "@/lib/integrated-denim";
 
 /**
  * Make it your look: four slots filled from the collection. Pure data and URL
@@ -10,7 +11,7 @@ import { garmentView } from "@/lib/garment-views";
 export type SlotId = "trouser" | "knit" | "runner" | "layer";
 
 export const SLOTS: readonly { id: SlotId; number: string; label: string; plural: string; options: readonly string[]; optional?: boolean }[] = [
-  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["tonal-leisure-trouser", "burgundy-check-pleated-trouser", "cream-petrol-pleated-trouser", "black-crushed-nylon-trouser", "forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", "made-saint-jeans"] },
+  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["tonal-leisure-trouser", "burgundy-check-pleated-trouser", "cream-petrol-pleated-trouser", "black-crushed-nylon-trouser", "forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", LOOK_JEANS.id] },
   { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["fine-gauge-roll-neck", "smooth-turtleneck", "cable-turtleneck", "open-weave-polo"] },
   { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather"] },
   { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["tonal-leisure-jacket", "burgundy-check-zip-jacket", "cream-petrol-zip-jacket", "gabriel-denim", "forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
@@ -81,6 +82,7 @@ const valid = (slot: SlotId, c: Choice | undefined): c is Choice => {
 
 /** URL form: ?look=<slug>&trouser=<id>~<colour>&knit=… (unknown or invalid values are dropped). */
 export function canonicalChoice(choice: Choice): Choice {
+  if (choice.id === LEGACY_LOOK_JEANS_ID) return { ...choice, id: LOOK_JEANS.id, color: LOOK_JEANS.color };
   return choice.id === "smooth-turtleneck" && choice.color === "Butter Yellow"
     ? { ...choice, id: "fine-gauge-roll-neck", color: "Butter" }
     : choice;
@@ -161,7 +163,7 @@ export function slotOf(productId: string): SlotId | undefined {
 }
 
 export const ALL_OPTION_IDS = new Set(SLOTS.flatMap((s) => s.options));
-export const builderCatalogueComplete = () => [...ALL_OPTION_IDS].every((id) => HOUSE_PRODUCTS.some((p) => p.id === id));
+export const builderCatalogueComplete = () => [...ALL_OPTION_IDS].every((id) => houseProductById(id) !== undefined);
 
 /** True when the chosen colour is shown digitally rather than photographed. */
 export function isRendered(product: HouseProduct, color: string): boolean {

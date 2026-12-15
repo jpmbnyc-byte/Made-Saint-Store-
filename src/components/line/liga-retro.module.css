@@ -1,25 +1,255 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/saint-fold/assets/instrument-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.rack {
+  background: #fff;
+  border: 1px solid #1c1a1724;
+  color: #1c1a17;
+}
+
 .rail {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px;
-  isolation: isolate;
+  gap: clamp(2px, 2vw, 20px);
+  padding: 18px clamp(4px, 3vw, 34px) 10px;
+  max-width: 870px;
+  margin: 0 auto;
   position: relative;
-  padding: clamp(30px, 5vw, 64px) clamp(5px, 3vw, 44px) 22px;
-  background: radial-gradient(ellipse at 50% 100%, #fffdf9, #ebe6dd);
+  isolation: isolate;
 }
 
 .rail::before {
   content: "";
   position: absolute;
-  top: calc(clamp(30px, 5vw, 64px) + 0.55vw);
-  left: 2%;
-  right: 2%;
+  top: 20px;
+  left: 1.8%;
+  right: 1.8%;
+  height: 4px;
   z-index: -1;
-  height: clamp(4px, 0.7vw, 9px);
-  border-radius: 10px;
-  background: linear-gradient(#594d35 0%, #b49a69 34%, #f3e2bb 48%, #695739 78%, #8f7953 100%);
-  box-shadow: 0 3px 5px #3c2c2452;
+  border-radius: 5px;
+  background: linear-gradient(#68553f, #b99f77 35%, #e2d3b7 52%, #766144 85%);
+  box-shadow: 0 2px 3px #23190d28;
 }
 
-.rail img { display: block; }
-.rail a:hover { color: #8b2e31; }
+.hanger {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  padding-bottom: 6px;
+  border-bottom: 1px solid transparent;
+  color: #514c46;
+}
+
+.hanger img {
+  display: block;
+  width: min(100%, 103px);
+  height: auto;
+  opacity: .8;
+  transform-origin: 50% 1%;
+  transition: transform .42s cubic-bezier(.22, .76, .28, 1), opacity .24s ease;
+}
+
+.hanger:hover img, .hanger[aria-selected="true"] img {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.025);
+}
+
+.hanger[aria-selected="true"] {
+  color: #1c1a17;
+  border-bottom-color: currentColor;
+}
+
+.number {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.swatchName {
+  text-align: center;
+  margin: 2px 0 0;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  border-top: 1px solid #1c1a171a;
+}
+
+.studio {
+  min-width: 0;
+  padding: 0 0 8px;
+}
+
+.stage {
+  position: relative;
+  height: clamp(282px, 35vw, 390px);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage[data-renderer="webgl"] { cursor: grab; }
+.stage[data-renderer="webgl"]:active { cursor: grabbing; }
+
+.photo, .model canvas {
+  filter: drop-shadow(3px 6px 8px #22160820);
+}
+
+.photo {
+  position: absolute;
+  inset: 5.5% 4%;
+  width: 92%;
+  height: 89%;
+  object-fit: contain;
+  pointer-events: none;
+  animation: garmentFade .22s ease both;
+}
+
+.stage[data-renderer="webgl"] .photo { visibility: hidden; }
+.stage[data-renderer="image"] .model { visibility: hidden; }
+
+.model {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.model canvas { display: block; width: 100%; height: 100%; }
+
+.viewControls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 13px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.viewControls button {
+  min-height: 44px;
+  min-width: 44px;
+  color: #514c46;
+}
+
+.viewControls button[aria-pressed="true"] {
+  color: #1c1a17;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 550;
+}
+
+.viewControls span {
+  color: #615b55;
+  border-left: 1px solid #1c1a1729;
+  padding-left: 13px;
+}
+
+.details {
+  min-width: 0;
+  padding: clamp(20px, 4vw, 56px);
+  border-left: 1px solid #1c1a171a;
+  animation: garmentIn .32s ease both;
+}
+
+.details h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(33px, 4vw, 62px);
+  font-style: italic;
+  line-height: 1;
+}
+
+.details p {
+  margin-top: 12px;
+  max-width: 34ch;
+  color: #514c46;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 19px;
+  gap: 2px 16px;
+  font-size: 12px;
+}
+
+.primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 9px;
+}
+
+.primary {
+  padding: 0 13px;
+  color: white;
+  background: #1c1a17;
+}
+
+.primary:hover { background: #38312b; }
+.secondary { text-decoration: underline; text-underline-offset: 4px; }
+
+.hanger:focus-visible, .viewControls button:focus-visible, .actions a:focus-visible {
+  outline: 2px solid #8b2e31;
+  outline-offset: 2px;
+}
+
+@keyframes garmentIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes garmentFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 660px) {
+  .rail { padding: 14px 4px 6px; }
+  .rail::before { top: 16px; height: 3px; }
+  .hanger { padding-bottom: 4px; }
+  .swatchName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .panel { grid-template-columns: 1fr; }
+  .studio { grid-row: 2; }
+  .stage { height: clamp(220px, 72vw, 330px); }
+  .details { display: contents; }
+  .details h3 { grid-row: 1; padding: 13px 18px 3px; font-size: 34px; }
+  .summary { grid-row: 3; padding: 8px 18px 17px; border-top: 1px solid #1c1a171a; }
+  .details p { margin-top: 6px; }
+  .actions { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanger img { transition: none; }
+  .hanger:hover img, .hanger[aria-selected="true"] img { transform: none; }
+  .photo, .details { animation: none; }
+}
+
+@media (max-width: 360px) {
+  .rail { gap: 0; padding-inline: 2px; }
+  .viewControls span { display: none; }
+}

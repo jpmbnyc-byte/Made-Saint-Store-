@@ -12,11 +12,12 @@ export function LigaRetroSave({ look }: { look: LigaRetroLook }) {
   const pieces = [
     { ref: "R068", color: look.color, kind: "line" as const },
     { ref: "made-saint-jeans", color: look.wash, kind: "house" as const },
+    { ref: look.runnerId, color: look.runnerColor, kind: "runner" as const },
   ];
   const saved = pieces.every(({ ref, color }) => hasPiece(closet.data, { productRef: ref, color, size: "", lookId }));
 
   function save() {
-    closet.commit(saveMixedLook(closet.data, { slug: lookId, title: `Liga Retro · Look ${look.number}`, pieces }, new Date().toISOString()));
+    closet.commit(saveMixedLook(closet.data, { slug: lookId, title: `Liga Roma · Look ${look.number}`, pieces }, new Date().toISOString()));
   }
 
   return (

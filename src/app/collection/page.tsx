@@ -12,7 +12,7 @@ import { LOOK_JEANS } from "@/lib/integrated-denim";
 
 export const metadata: Metadata = {
   title: "The Collection",
-  description: "Considered footwear, printed jerseys, trousers and clothing. Made to order.",
+  description: "Considered footwear, Liga Roma integrated jerseys, trousers and clothing. Made to order.",
 };
 
 function CatalogueCard({ product, heading: Heading = "h3" }: { product: HouseProduct; heading?: "h3" | "h4" }) {

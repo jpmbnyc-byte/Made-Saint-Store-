@@ -15,7 +15,7 @@ export const LOOK_JERSEY = {
   ref: "R068",
   color: "Bitter Yellow",
   label: "Oxblood Sash",
-  name: "Liga Retro Integrated Jersey",
+  name: "Liga Roma Integrated Jersey",
   image: "/liga-retro/lr03.webp",
   href: "/line/r068?color=Bitter+Yellow",
   description: "A breathable oxblood viscose jersey base with a sewn Bitter Yellow sash. Cream pinstripe 50s cotton poplin forms the integrated dress-shirt sleeves and collar accent, with buttoned cuffs.",

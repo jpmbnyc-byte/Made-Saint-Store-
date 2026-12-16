@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type GalleryImage = { src: string; alt: string; label?: string; /** Per-image aspect ratio, e.g. "16 / 9"; defaults to the gallery aspect. */ aspect?: string; detail?: { src: string; x: number; y: number } };
+export type GalleryImage = { src: string; alt: string; label?: string; inset?: boolean; /** Per-image aspect ratio, e.g. "16 / 9"; defaults to the gallery aspect. */ aspect?: string; detail?: { src: string; x: number; y: number } };
 
 const ZOOM = 2.5;
 
@@ -23,6 +23,7 @@ export function ZoomGallery({
   compact = false,
   singlePreview = false,
   thumbnailRail = false,
+  editorialGrid = false,
 }: {
   images: GalleryImage[];
   productName: string;
@@ -34,6 +35,7 @@ export function ZoomGallery({
   compact?: boolean;
   singlePreview?: boolean;
   thumbnailRail?: boolean | "editorial";
+  editorialGrid?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const [selected, setSelected] = useState(0);
@@ -47,15 +49,15 @@ export function ZoomGallery({
   const railHeight = editorialRail ? "lg:max-h-[min(75svh,800px)]" : "lg:max-h-[min(71svh,720px)]";
 
   return (
-    <div id={id} className={`min-w-0 scroll-mt-36 md:scroll-mt-28 ${showThumbnails ? `lg:grid lg:items-start lg:gap-4 ${railColumns}` : ""}`}>
-      <ul className={`space-y-2 ${showThumbnails ? "lg:col-start-2 lg:row-start-1" : ""}`} aria-label={`${productName} images`}>
-        {images.map((image, index) => (singlePreview ? index === 0 : !compact || selected === index) && (
-          <li key={`${image.src}-${index}`} className="relative">
+    <div id={id} className={`min-w-0 scroll-mt-36 md:scroll-mt-28 ${showThumbnails && !editorialGrid ? `lg:grid lg:items-start lg:gap-4 ${railColumns}` : ""}`}>
+      <ul className={`${editorialGrid ? "lg:grid lg:grid-cols-2 lg:gap-2" : "space-y-2"} ${showThumbnails && !editorialGrid ? "lg:col-start-2 lg:row-start-1" : ""}`} aria-label={`${productName} images`}>
+        {images.map((image, index) => (singlePreview ? index === 0 : !compact || editorialGrid || selected === index) && (
+          <li key={`${image.src}-${index}`} className={`relative ${editorialGrid && compact && selected !== index ? "hidden lg:block" : ""}`}>
             <button
               type="button"
               onClick={(event) => { opener.current = event.currentTarget; setOpen(index); }}
               aria-label={`View ${image.label ?? image.alt} full screen`}
-              className={`group relative block w-full cursor-zoom-in overflow-hidden ${showThumbnails ? railHeight : ""}`}
+              className={`group relative block w-full cursor-zoom-in overflow-hidden ${showThumbnails && !editorialGrid ? railHeight : ""}`}
               style={{ aspectRatio: image.aspect ?? aspect, background }}
             >
               <Image
@@ -64,7 +66,7 @@ export function ZoomGallery({
                 src={image.src}
                 alt={image.alt}
                 loading={index === 0 ? "eager" : "lazy"}
-                className={`h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"}`}
+                className={`h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"} ${image.inset ? "p-[8%]" : ""}`}
               />
               <span className="pointer-events-none absolute right-3 bottom-3 bg-[#f6f2eb]/90 px-2 py-1.5 text-[10px] tracking-[0.16em] text-[#352a23] uppercase opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
                 Zoom
@@ -79,6 +81,7 @@ export function ZoomGallery({
                 onClick={() => {
                   const detail = images.findIndex((frame) => frame.src === image.detail?.src);
                   if (detail >= 0) {
+                    if (editorialGrid && window.matchMedia("(min-width: 1024px)").matches) { opener.current = document.activeElement as HTMLButtonElement; setOpen(detail); return; }
                     setSelected(detail);
                     viewControls.current?.querySelectorAll("button")[detail]?.focus({ preventScroll: true });
                   }
@@ -94,7 +97,7 @@ export function ZoomGallery({
       {compact && !singlePreview && images.length > 1 ? (
         <div
           ref={viewControls}
-          className={showThumbnails
+          className={editorialGrid ? "mt-3 flex gap-2 overflow-x-auto p-1 lg:hidden" : showThumbnails
             ? `mt-3 flex gap-2 overflow-x-auto p-1 lg:col-start-1 lg:row-start-1 lg:flex-col lg:overflow-y-auto ${editorialRail ? "lg:mt-10" : "lg:mt-0"} ${railHeight}`
             : "mt-3 flex flex-wrap gap-2"}
           aria-label="Product views"
@@ -102,7 +105,7 @@ export function ZoomGallery({
         >
           {images.map((image, index) => (
             <button
-              key={image.src}
+              key={`${image.src}-${index}`}
               type="button"
               aria-pressed={selected === index}
               onClick={() => setSelected(index)}

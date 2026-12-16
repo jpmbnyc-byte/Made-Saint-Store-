@@ -61,6 +61,21 @@ export default function Home() {
             ].map(([label, href]) => <Link key={href} href={href} className="flex min-h-14 items-center justify-center px-3 text-center text-sm hover:text-[#9b2930] focus-visible:outline-2 focus-visible:-outline-offset-2 last:max-sm:col-span-2">{label}</Link>)}
           </nav>
         </section>
+        <section aria-labelledby="liga-roma-editorial" className="bg-[#30271f] text-[#f5f0e8]">
+          <div className="relative lg:aspect-video lg:overflow-hidden">
+            <picture className="block lg:absolute lg:inset-0">
+              <source media="(min-width: 1024px)" srcSet="/liga-retro/liga-roma-hero.webp" />
+              <img src="/liga-retro/liga-roma-oxblood-worn.webp" alt="AI styling study of Malik in the Oxblood Sash integrated jersey, camel trousers and Brown Mesh 1101 runners" width={1122} height={1402} loading="lazy" className="w-full lg:h-full lg:object-cover" />
+            </picture>
+            <div className="relative px-6 py-10 lg:absolute lg:left-[6%] lg:top-1/2 lg:max-w-[31%] lg:-translate-y-1/2 lg:bg-[#30271f]/65 lg:p-7">
+              <p className="text-xs uppercase tracking-[.18em] text-[#e7d7c1]">Liga Roma</p>
+              <h2 id="liga-roma-editorial" className="mt-3 font-serif text-4xl leading-tight lg:text-5xl">An authentic sense of style.</h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed">The spirit of Italian football, reimagined through integrated shirting and relaxed tailoring.</p>
+              <Link href="/liga-retro" className="mt-6 inline-flex min-h-11 items-center border-b border-current text-sm">Explore Liga Roma</Link>
+              <p className="mt-4 text-xs text-[#e7d7c1]">AI styling study · Design preview</p>
+            </div>
+          </div>
+        </section>
         <EditorialCategoryGrid />
         <ArrivalSlideshow headingLevel="h2" />
         <HomeHero />

@@ -120,7 +120,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const isLookJeans = p.id === LOOK_JEANS.id;
   const ligaLook = isLookJeans ? LIGA_RETRO_LOOKS.find((look) => look.wash === color) : undefined;
   const featuredJeans = isLookJeans && color === LOOK_JEANS.color;
-  const styledLook = featuredJeans ? { href: INTEGRATED_LOOK_PATH, number: "01" } : ligaLook;
+  const styledLook = ligaLook ?? (featuredJeans ? { href: INTEGRATED_LOOK_PATH, number: "01" } : undefined);
   const isMantle = p.id === "mantle-cap";
   const frames = framesForColor(p, color);
   const frame = frames[0];
@@ -179,8 +179,9 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             key={color}
             compact
             singlePreview={isMantle}
-            thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook)}
-            images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
+            editorialGrid={!isMantle && !featuredJeans}
+            thumbnailRail="editorial"
+            images={[...frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail })), ...(ligaLook ? [{ src: ligaLook.wornImage, alt: ligaLook.wornAlt, label: "On model · AI study" }] : [])]}
             productName={p.name}
             background={isLookJeans ? "transparent" : "#e9e3d8"}
             viewerBackground={isLookJeans ? "#fff" : undefined}
@@ -342,7 +343,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
 
         {styledLook && (
           <Link href={styledLook.href} className="mt-6 flex min-h-12 items-center justify-between gap-2 border border-black/20 px-4 text-sm hover:border-black/60">
-            <span>{featuredJeans ? `Styled with ${LOOK_JERSEY.label}` : "Styled with Liga Retro"}</span>
+            <span>{ligaLook ? `Styled with ${ligaLook.label}` : `Styled with ${LOOK_JERSEY.label}`}</span>
             <span className="text-xs">Look {styledLook.number} →</span>
           </Link>
         )}
@@ -407,9 +408,9 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         <div className="lg:col-span-2">
           <JerseyCompleteLook
             jerseyRef={LOOK_JERSEY.ref}
-            jerseyColor={featuredJeans ? LOOK_JERSEY.color : ligaLook.color}
-            jerseyName={`Liga Retro Jersey · ${featuredJeans ? LOOK_JERSEY.label : ligaLook.label}`}
-            jerseyImage={featuredJeans ? LOOK_JERSEY.image : ligaLook.image}
+            jerseyColor={ligaLook.color}
+            jerseyName={`Liga Roma Jersey · ${ligaLook.label}`}
+            jerseyImage={ligaLook.image}
             denimColor={color}
           />
         </div>

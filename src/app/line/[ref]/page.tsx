@@ -70,7 +70,7 @@ export default async function LineProductPage({
   const activeColor = selectedColorway?.color ?? (isJersey ? (isLigaRetro ? "Saint Red" : "Sand") : customerColors(product));
   const ligaLook = isLigaRetro ? LIGA_RETRO_LOOKS.find((look) => look.color === activeColor) : undefined;
   const featuredJersey = product.ref === LOOK_JERSEY.ref && activeColor === LOOK_JERSEY.color;
-  const styledLook = featuredJersey ? { href: INTEGRATED_LOOK_PATH, number: "01", wash: LOOK_JEANS.color } : ligaLook;
+  const styledLook = ligaLook ?? (featuredJersey ? { href: INTEGRATED_LOOK_PATH, number: "01", wash: LOOK_JEANS.color } : undefined);
   const heroImage = selectedColorway?.image ?? fromLook?.image ?? looks.find((look) => look.slug === "sand-jersey")?.image;
   const lookSlug = selectedColorway?.look ?? fromLook?.slug;
   const jerseyTitle = isJersey && selectedColorway
@@ -99,7 +99,8 @@ export default async function LineProductPage({
                     inset: isLigaRetro,
                   },
                   ...(ligaLook ? [{ src: `/liga-retro/rack/lr${ligaLook.number}-back.webp`, alt: `${ligaLook.label} rear design preview`, label: "Back", inset: true }] : []),
-                  ...(ligaLook?.number === "03" ? [{ src: "/liga-retro/liga-roma-oxblood-worn.webp", alt: "AI styling study of Malik wearing the Oxblood Sash jersey and Brown Mesh runners", label: "On model · AI study" }] : []),
+                  ...(ligaLook ? [{ src: ligaLook.wornImage, alt: ligaLook.wornAlt, label: "On model · AI study" }] : []),
+                  ...(ligaLook?.number === "03" ? [{ src: "/liga-retro/liga-roma-oxblood-worn.webp", alt: "AI styling study of Malik wearing the Oxblood Sash jersey with camel trousers and Brown Mesh runners", label: "Alternate styling · AI study" }] : []),
                   ...frames.map((frame) => ({
                     src: frameSrc(frame.n),
                     alt: frame.alt,

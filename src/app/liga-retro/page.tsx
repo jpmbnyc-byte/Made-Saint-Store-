@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { ArrowUpRight } from "lucide-react";
 import { SiteFooter } from "@/components/house/site-chrome";
 import { DenimEditHeader } from "@/components/denim-edit/header";
@@ -27,6 +29,22 @@ export default function LigaRetroPage() {
             </Link>
           </div>
           <LigaRetroRail />
+        </section>
+        <section aria-labelledby="liga-roma-looks" className="mx-auto max-w-[1440px] border-t border-black/15 px-5 py-12 md:px-10">
+          <h2 id="liga-roma-looks" className="font-serif text-4xl md:text-5xl">The looks</h2>
+          <p className="mt-2 text-sm text-black/65">Six styling studies featuring the MADE SAiNT cast.</p>
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6">
+            {LIGA_RETRO_LOOKS.map((look) => (
+              <Link key={look.slug} href={look.href} className="group block">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#e9e0d8]">
+                  <Image src={look.wornImage} alt={look.wornAlt} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-contain" />
+                </div>
+                <h3 className="mt-3 font-serif text-xl group-hover:underline md:text-2xl">{look.label}</h3>
+                <p className="mt-1 text-xs text-black/65">{look.wash} denim · {look.runnerColor} 1101</p>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-black/55">AI styling studies · Design previews</p>
         </section>
       </main>
       <SiteFooter />

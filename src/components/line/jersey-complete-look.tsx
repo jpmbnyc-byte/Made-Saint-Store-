@@ -8,6 +8,7 @@ import { houseProductById, framesForColor, catalogueHref } from "@/lib/house-cat
 import { productById as runnerById, runnerPriceLabel } from "@/lib/business";
 import { lineByRef } from "@/lib/line";
 import { customerStatus, JERSEY_COLORWAYS, LIGA_RETRO_COLORWAYS, jerseyHref, ligaRetroHref } from "@/lib/line-shop";
+import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { formatUsd } from "@/lib/pricing";
 
 type Props = {
@@ -21,11 +22,12 @@ type Props = {
 export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyImage, denimColor = "Rinse Indigo" }: Props) {
   const closet = useCloset();
   const denim = houseProductById("made-saint-jeans");
-  const runner = runnerById("ms-runner-1101-butter");
+  const ligaLook = jerseyRef === "R068" ? LIGA_RETRO_LOOKS.find((look) => look.color === jerseyColor) : undefined;
+  const runner = runnerById(ligaLook?.runnerId ?? "ms-runner-1101-butter");
   const cap = lineByRef("R042");
   if (!denim || !runner || !cap) return null;
 
-  const runnerColor = "Brown Mesh";
+  const runnerColor = ligaLook?.runnerColor ?? "Brown Mesh";
   const capColor = "Ivory";
   const lookSlug = jerseyRef === "R068"
     ? `r068-${jerseyColor.toLowerCase().replaceAll(" ", "-")}-complete-look`
@@ -70,7 +72,7 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
             disabled={saved}
             onClick={() => closet.commit(saveMixedLook(closet.data, {
               slug: lookSlug,
-              title: jerseyRef === "R068" ? "Liga Retro Look" : "Integrated Jersey Look",
+              title: jerseyRef === "R068" ? "Liga Roma Look" : "Integrated Jersey Look",
               pieces: selections,
             }, new Date().toISOString()))}
             className="mt-6 inline-flex min-h-12 items-center justify-center bg-[#111] px-6 text-[11px] tracking-[.14em] text-white uppercase transition-opacity hover:opacity-85 disabled:cursor-default disabled:bg-[#4d4a44]"

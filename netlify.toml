@@ -1,0 +1,10 @@
+# Netlify uses the Next.js adapter for SSR, route handlers and image optimization.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Configure DATABASE_URL, SITE_URL, ADMIN_TOKEN and Stripe secrets in the
+# hosting dashboard; never commit them. Do not use STATIC_EXPORT in production.

@@ -47,10 +47,10 @@ export function ZoomGallery({
   const railHeight = editorialRail ? "lg:max-h-[min(75svh,800px)]" : "lg:max-h-[min(71svh,720px)]";
 
   return (
-    <div id={id} className={`min-w-0 scroll-mt-36 md:scroll-mt-28 ${showThumbnails ? `lg:grid lg:items-start lg:gap-4 ${railColumns}` : ""}`}>
-      <ul className={`space-y-2 ${showThumbnails ? "lg:col-start-2 lg:row-start-1" : ""}`} aria-label={`${productName} images`}>
+    <div id={id} className={`w-full min-w-0 max-w-full scroll-mt-36 md:scroll-mt-28 ${showThumbnails ? `lg:grid lg:items-start lg:gap-4 ${railColumns}` : ""}`}>
+      <ul className={`min-w-0 space-y-2 ${showThumbnails ? "lg:col-start-2 lg:row-start-1" : ""}`} aria-label={`${productName} images`}>
         {images.map((image, index) => (singlePreview ? index === 0 : !compact || selected === index) && (
-          <li key={`${image.src}-${index}`} className="relative">
+          <li key={`${image.src}-${index}`} className="relative min-w-0 max-w-full">
             <button
               type="button"
               onClick={(event) => { opener.current = event.currentTarget; setOpen(index); }}
@@ -95,8 +95,8 @@ export function ZoomGallery({
         <div
           ref={viewControls}
           className={showThumbnails
-            ? `mt-3 flex gap-2 overflow-x-auto p-1 lg:col-start-1 lg:row-start-1 lg:flex-col lg:overflow-y-auto ${editorialRail ? "lg:mt-10" : "lg:mt-0"} ${railHeight}`
-            : "mt-3 flex flex-wrap gap-2"}
+            ? `mt-3 flex min-w-0 max-w-full gap-2 overflow-x-auto p-1 lg:col-start-1 lg:row-start-1 lg:flex-col lg:overflow-y-auto ${editorialRail ? "lg:mt-10" : "lg:mt-0"} ${railHeight}`
+            : "mt-3 flex min-w-0 max-w-full flex-wrap gap-2"}
           aria-label="Product views"
           role="group"
         >
@@ -106,7 +106,7 @@ export function ZoomGallery({
               type="button"
               aria-pressed={selected === index}
               onClick={() => setSelected(index)}
-              className={`min-h-11 shrink-0 border transition-colors ${showThumbnails ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
+              className={`min-h-11 border transition-colors ${showThumbnails ? "shrink-0 relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "min-w-0 max-w-full whitespace-normal break-words px-3 py-2 text-left text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
               style={showThumbnails ? { background } : undefined}
             >
               {showThumbnails && <Image src={image.src} alt="" fill sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}

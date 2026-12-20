@@ -18,7 +18,7 @@ A moment observed, not a model posed. The house is built around the individual: 
 
 ## Homepage implementation
 
-Use independent portrait images, not a flattened collage. Render edge-to-edge 4:5 tiles in a vertical stack on phones and a flush four-column array on desktop (1024px+), with a two-column array at tablet widths. Each full tile links to its own existing destination: The Signature Leisure Suit (Carbon), The Private Wardrobe, The Collection, Footwear. Use only minimal link labels with accessible contrast, focus indication, alt text and motion-reduced behavior. No extra overlaid marketing paragraphs.
+Use independent portrait images, not a flattened collage. Render edge-to-edge 3:4 portrait tiles in a vertical stack on phones and two flush 4:5 columns on wider screens (640px+). Present the four subjects in two editorial pairs. Preserve photographic scale with quiet small captions, restrained contrast protection, no hover zoom or heavy arrow treatments, and generous space before the shopping navigation. Each full tile links to its own existing destination: The Signature Leisure Suit (Carbon), The Private Wardrobe, The Collection, Footwear. Use only minimal link labels with accessible contrast, focus indication, alt text and motion-reduced behavior. No extra overlaid marketing paragraphs.
 
 The initial sequence leads with the Signature Leisure Suit in Carbon, then shows expert fitting, an individual wardrobe moment and a close observation of footwear. Continuity comes from the documentary photographic language, not from repeated poses or identical interiors.
 

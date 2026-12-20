@@ -85,7 +85,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <p className="bg-[#f5f0e8] px-5 py-3 text-right font-sans text-[11px] text-[#1c1a17]/70 sm:px-9">AI-assisted editorial design studies.</p>
+          <p className="bg-[#f5f0e8] px-5 py-3 text-right font-sans text-[11px] text-[#1c1a17]/70 sm:px-9">Editorial design studies.</p>
           <nav aria-label="Ways to shop" className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-center gap-x-6 px-5 pt-8 pb-12 font-sans sm:gap-x-10 sm:pt-12 sm:pb-16">
             {[
               ["Shop sets", "/collection#shop-sets"],

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LAUNCH_SUIT_PRICE, formatCollectionPrice, tonalStudioPhoto } from "@/lib/launch-assortment";
-import { collectionSetHref } from "@/lib/collection-sets";
+import Image from "next/image";
 import { ShopFooter } from "@/components/shop/chrome";
 import { Mast } from "@/components/house/mast";
 import { HomeHero } from "@/components/house/home-hero";
@@ -30,27 +29,64 @@ export const metadata: Metadata = {
   },
 };
 
+const HOME_EDITORIAL = [
+  {
+    label: "The Signature Leisure Suit",
+    href: "/collection/sets/signature-leisure-suit/carbon",
+    image: "/home/editorial-hero/signature-leisure-suit.webp",
+    alt: "The Carbon Signature Leisure Suit during a private fitting study",
+  },
+  {
+    label: "The Private Wardrobe",
+    href: "/wardrobe",
+    image: "/home/editorial-hero/private-fitting.webp",
+    alt: "A private fitting of a checked MADE SAiNT jacket",
+  },
+  {
+    label: "The Collection",
+    href: "/collection",
+    image: "/home/editorial-hero/collection.webp",
+    alt: "A black MADE SAiNT zip blouson and pleated tailoring",
+  },
+  {
+    label: "Footwear",
+    href: "/collection#footwear",
+    image: "/home/editorial-hero/footwear.webp",
+    alt: "A fitting study of the trouser break above a wave-panel MADE SAiNT runner",
+  },
+] as const;
+
 export default function Home() {
   return (
     <div className="bg-[#f5f0e8] text-[#1c1a17]">
       <Mast />
       <main>
-        <section aria-labelledby="signature-suit-heading" className="bg-[#e8d9c9]">
-          <div className="relative grid overflow-hidden lg:aspect-video lg:content-center lg:bg-[#382820]">
-            <picture className="block aspect-[4/5] lg:absolute lg:inset-0 lg:aspect-auto">
-              <source media="(min-width: 1024px)" srcSet={tonalStudioPhoto("Carbon", "wide")} />
-              <img src={tonalStudioPhoto("Carbon", "mobile")} alt="The Carbon Signature Leisure Suit with a notch-lapel jacket and pleated trouser, styled with taupe runners in a warm brown studio" width={752} height={940} fetchPriority="high" className="h-full w-full object-cover object-top" />
-            </picture>
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-[#211610]/45 via-transparent to-transparent lg:block" />
-            <div className="relative mx-auto w-full max-w-[1440px] px-5 py-8 md:px-10 lg:py-20">
-              <div className="max-w-[25rem] lg:max-w-[38%]">
-                <p className="ms-kicker lg:text-[#e7c8b0]">The Tonal Collection</p>
-                <h1 id="signature-suit-heading" className="ms-display mt-3 lg:text-[#f5f0e8]">The Signature Leisure Suit</h1>
-                <p className="ms-lede mt-4 lg:text-[#f5f0e8]/90">A notch-lapel jacket and pleated trouser in Italian stretch cloth, in Carbon and Olive.</p>
-                <Link href={collectionSetHref("signature-leisure-suit", "Carbon")} className="ms-cta mt-6 bg-[#1c1a17] text-[#f5f0e8] lg:bg-[#f5f0e8] lg:text-[#1c1a17]">Explore the suit · {formatCollectionPrice(LAUNCH_SUIT_PRICE)}</Link>
-              </div>
-            </div>
+        <section aria-labelledby="editorial-hero-heading">
+          <h1 id="editorial-hero-heading" className="sr-only">MADE SAiNT — Made for the individual</h1>
+          <div className="grid w-full grid-cols-1 bg-[#171717] sm:grid-cols-2 lg:grid-cols-4">
+            {HOME_EDITORIAL.map((chapter, index) => (
+              <Link
+                key={chapter.href}
+                href={chapter.href}
+                className="group relative isolate block aspect-[4/5] w-full min-w-0 overflow-hidden text-white focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+              >
+                <Image
+                  src={chapter.image}
+                  alt={chapter.alt}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  priority={index === 0}
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transform-none"
+                />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 px-5 pb-6 pt-16 lg:px-7 lg:pb-7">
+                  <span className="font-serif text-xl leading-tight sm:text-2xl lg:text-[clamp(1.25rem,1.8vw,2rem)]">{chapter.label}</span>
+                  <span aria-hidden="true" className="text-xl transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none">↗</span>
+                </span>
+              </Link>
+            ))}
           </div>
+          <p className="bg-[#f5f0e8] px-4 py-2 text-right text-[10px] text-[#1c1a17]/70">AI-assisted editorial design studies.</p>
           <nav aria-label="Ways to shop" className="grid grid-cols-2 divide-x divide-[#1c1a17]/10 border-y border-[#1c1a17]/15 bg-[#f5f0e8] sm:grid-cols-5">
             {[
               ["Shop sets", "/collection#shop-sets"],

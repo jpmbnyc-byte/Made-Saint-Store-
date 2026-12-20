@@ -51,8 +51,8 @@ const HOME_EDITORIAL = [
   {
     label: "Footwear",
     href: "/collection#footwear",
-    image: "/home/editorial-hero/footwear.webp",
-    alt: "A fitting study of the trouser break above a wave-panel MADE SAiNT runner",
+    image: "/home/editorial-hero/1101-design-sketch.webp",
+    alt: "1101 Runner design sketch showing the side profile, heel and outsole beside material swatches",
   },
 ] as const;
 
@@ -68,7 +68,7 @@ export default function Home() {
               <Link
                 key={chapter.href}
                 href={chapter.href}
-                className="group relative isolate block aspect-[3/4] sm:aspect-[4/5] w-full min-w-0 overflow-hidden text-white focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+                className={`group relative isolate block w-full min-w-0 overflow-hidden sm:aspect-[4/5] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 ${chapter.label === "Footwear" ? "aspect-video bg-[#d9bca0] text-white sm:text-[#1c1a17] focus-visible:outline-[#1c1a17]" : "aspect-[3/4] text-white focus-visible:outline-white"}`}
               >
                 <Image
                   src={chapter.image}
@@ -76,11 +76,11 @@ export default function Home() {
                   fill
                   sizes="(min-width: 640px) 50vw, 100vw"
                   priority={index < 2}
-                  className="object-cover object-center"
+                  className={chapter.label === "Footwear" ? "object-contain object-center" : "object-cover object-center"}
                 />
-                <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-black/60 to-transparent" />
+                <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-black/60 to-transparent ${chapter.label === "Footwear" ? "sm:hidden" : ""}`} />
                 <span className="absolute inset-x-0 bottom-0 px-5 pb-5 pt-12 font-sans text-[13px] font-normal leading-snug tracking-[0.015em] sm:px-7 sm:pb-7 sm:text-sm lg:px-9 lg:pb-8">
-                  <span className="border-b border-transparent pb-0.5 group-hover:border-white group-focus-visible:border-white">{chapter.label}</span>
+                  <span className="border-b border-transparent pb-0.5 group-hover:border-current group-focus-visible:border-current">{chapter.label}</span>
                 </span>
               </Link>
             ))}

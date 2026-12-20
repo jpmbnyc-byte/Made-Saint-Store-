@@ -31,6 +31,12 @@ export const metadata: Metadata = {
 
 const HOME_EDITORIAL = [
   {
+    label: "The Signature Leisure Suit",
+    href: "/collection/sets/signature-leisure-suit/carbon",
+    image: "/home/editorial-hero/signature-leisure-suit.webp",
+    alt: "The Carbon Signature Leisure Suit during a private fitting study",
+  },
+  {
     label: "The Private Wardrobe",
     href: "/wardrobe",
     image: "/home/editorial-hero/private-fitting.webp",
@@ -57,7 +63,7 @@ export default function Home() {
       <main>
         <section aria-labelledby="editorial-hero-heading">
           <h1 id="editorial-hero-heading" className="sr-only">MADE SAiNT — Made for the individual</h1>
-          <div className="grid w-full grid-cols-1 bg-[#171717] lg:grid-cols-3">
+          <div className="grid w-full grid-cols-1 bg-[#171717] sm:grid-cols-2 lg:grid-cols-4">
             {HOME_EDITORIAL.map((chapter, index) => (
               <Link
                 key={chapter.href}
@@ -68,7 +74,7 @@ export default function Home() {
                   src={chapter.image}
                   alt={chapter.alt}
                   fill
-                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   priority={index === 0}
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transform-none"
                 />

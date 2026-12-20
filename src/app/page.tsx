@@ -49,6 +49,12 @@ const HOME_EDITORIAL = [
     alt: "A black MADE SAiNT zip blouson and pleated tailoring",
   },
   {
+    label: "1212 Runner",
+    href: "/collection/sculpted-runner-black-bone",
+    image: "/home/editorial-hero/footwear.webp",
+    alt: "A monochrome fitting study of the wave-panel runner and tailored trouser break",
+  },
+  {
     label: "Footwear",
     href: "/collection#footwear",
     image: "/home/editorial-hero/1101-design-sketch.webp",
@@ -68,13 +74,13 @@ export default function Home() {
               <Link
                 key={chapter.href}
                 href={chapter.href}
-                className={`group relative isolate block w-full min-w-0 overflow-hidden sm:aspect-[4/5] focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 ${chapter.label === "Footwear" ? "aspect-video bg-[#d9bca0] text-white sm:text-[#1c1a17] focus-visible:outline-[#1c1a17]" : "aspect-[3/4] text-white focus-visible:outline-white"}`}
+                className={`group relative isolate block w-full min-w-0 overflow-hidden focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 ${chapter.label === "Footwear" ? "aspect-video bg-[#d9bca0] text-white sm:col-span-2 sm:max-h-[650px] sm:text-[#1c1a17] focus-visible:outline-[#1c1a17]" : "aspect-[3/4] sm:aspect-[4/5] text-white focus-visible:outline-white"}`}
               >
                 <Image
                   src={chapter.image}
                   alt={chapter.alt}
                   fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
+                  sizes={chapter.label === "Footwear" ? "100vw" : "(min-width: 640px) 50vw, 100vw"}
                   priority={index < 2}
                   className={chapter.label === "Footwear" ? "object-contain object-center" : "object-cover object-center"}
                 />

@@ -46,7 +46,7 @@ const HOME_EDITORIAL = [
     label: "Footwear",
     href: "/collection#footwear",
     image: "/home/editorial-hero/footwear.webp",
-    alt: "A client lacing a wave-panel MADE SAiNT runner",
+    alt: "A fitting study of the trouser break above a wave-panel MADE SAiNT runner",
   },
 ] as const;
 
@@ -80,6 +80,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <p className="bg-[#f5f0e8] px-4 py-2 text-right text-[10px] text-[#1c1a17]/70">AI-assisted editorial design studies.</p>
           <nav aria-label="Ways to shop" className="grid grid-cols-2 divide-x divide-[#1c1a17]/10 border-y border-[#1c1a17]/15 bg-[#f5f0e8] sm:grid-cols-5">
             {[
               ["Shop sets", "/collection#shop-sets"],

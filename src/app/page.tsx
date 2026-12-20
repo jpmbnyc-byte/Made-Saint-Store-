@@ -60,43 +60,44 @@ export default function Home() {
   return (
     <div className="bg-[#f5f0e8] text-[#1c1a17]">
       <Mast />
-      <main>
+      <main style={{ padding: 0 }}>
         <section aria-labelledby="editorial-hero-heading">
           <h1 id="editorial-hero-heading" className="sr-only">MADE SAiNT — Made for the individual</h1>
-          <div className="grid w-full grid-cols-1 bg-[#171717] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid w-full grid-cols-1 bg-[#171717] sm:grid-cols-2">
             {HOME_EDITORIAL.map((chapter, index) => (
               <Link
                 key={chapter.href}
                 href={chapter.href}
-                className="group relative isolate block aspect-[4/5] w-full min-w-0 overflow-hidden text-white focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+                className="group relative isolate block aspect-[3/4] sm:aspect-[4/5] w-full min-w-0 overflow-hidden text-white focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
               >
                 <Image
                   src={chapter.image}
                   alt={chapter.alt}
                   fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  priority={index === 0}
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transform-none"
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  priority={index < 2}
+                  className="object-cover object-center"
                 />
-                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 px-5 pb-6 pt-16 lg:px-7 lg:pb-7">
-                  <span className="font-serif text-xl leading-tight sm:text-2xl lg:text-[clamp(1.25rem,1.8vw,2rem)]">{chapter.label}</span>
-                  <span aria-hidden="true" className="text-xl transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none">↗</span>
+                <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-black/60 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 px-5 pb-5 pt-12 font-sans text-[13px] font-normal leading-snug tracking-[0.015em] sm:px-7 sm:pb-7 sm:text-sm lg:px-9 lg:pb-8">
+                  <span className="border-b border-transparent pb-0.5 group-hover:border-white group-focus-visible:border-white">{chapter.label}</span>
                 </span>
               </Link>
             ))}
           </div>
-          <p className="bg-[#f5f0e8] px-4 py-2 text-right text-[10px] text-[#1c1a17]/70">AI-assisted editorial design studies.</p>
-          <nav aria-label="Ways to shop" className="grid grid-cols-2 divide-x divide-[#1c1a17]/10 border-y border-[#1c1a17]/15 bg-[#f5f0e8] sm:grid-cols-5">
+          <p className="bg-[#f5f0e8] px-5 py-3 text-right font-sans text-[11px] text-[#1c1a17]/70 sm:px-9">Editorial design studies.</p>
+          <nav aria-label="Ways to shop" className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-center gap-x-6 px-5 pt-8 pb-12 font-sans sm:gap-x-10 sm:pt-12 sm:pb-16">
             {[
               ["Shop sets", "/collection#shop-sets"],
               ["Shop pieces", "/collection"],
               ["Shop curated looks", "/pieces"],
               ["Build a look", "/look"],
               ["Build a wardrobe", "/wardrobe"],
-            ].map(([label, href]) => <Link key={href} href={href} className="flex min-h-14 items-center justify-center px-3 text-center text-sm hover:text-[#9b2930] focus-visible:outline-2 focus-visible:-outline-offset-2 last:max-sm:col-span-2">{label}</Link>)}
+            ].map(([label, href]) => <Link key={href} href={href} className="inline-flex min-h-11 items-center justify-center text-center text-[13px] underline decoration-[#1c1a17]/25 underline-offset-4 hover:text-[#9b2930] focus-visible:outline-2 focus-visible:outline-offset-2">{label}</Link>)}
           </nav>
         </section>
+        <div className="px-3 lg:px-5">
+        <WardrobeChapter />
         <EditorialCategoryGrid />
         <ArrivalSlideshow headingLevel="h2" />
         <HomeHero />
@@ -104,10 +105,10 @@ export default function Home() {
         <ColourEdit />
         <PiecesTogether />
         <MakeItYourLook />
-        <WardrobeChapter />
         <HomeArchive />
         <TheHouse />
         <ClientServices />
+        </div>
       </main>
       <ShopFooter />
     </div>

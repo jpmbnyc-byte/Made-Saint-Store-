@@ -176,3 +176,18 @@ test("Downtown Denim products have a front and back in the linked colour", async
   assert.equal(jacket?.image, "/house-products/source-views/gabriel-denim-front.webp");
   assert.ok(!exists("/house-products/gabriel-denim-back.webp"));
 });
+
+
+test("mineral blue suede shorts are an independent enquiry product linked to Amara", async () => {
+  const { catalogueHref, enquiryHref, houseProductById, framesForColor } = await import("./house-catalogue");
+  const { lookBySlug: collectionLook } = await import("./line-shop");
+  const shorts = houseProductById("mineral-blue-suede-shorts");
+  assert.ok(shorts);
+  assert.equal(shorts.status, "enquiry");
+  assert.equal(shorts.priceUsd, undefined);
+  assert.deepEqual([...shorts.colors], ["Mineral Blue"]);
+  assert.equal(framesForColor(shorts, "Mineral Blue").length, 2);
+  assert.equal(catalogueHref(shorts.id), "/collection/mineral-blue-suede-shorts");
+  assert.match(enquiryHref(shorts, "Mineral Blue", "W32"), /house=mineral-blue-suede-shorts&color=Mineral\+Blue&size=W32/);
+  assert.ok(collectionLook("amara")?.offers?.some((offer) => offer.href.startsWith(catalogueHref(shorts.id))));
+});

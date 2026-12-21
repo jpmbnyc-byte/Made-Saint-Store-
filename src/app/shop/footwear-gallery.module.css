@@ -9,28 +9,30 @@
   color: var(--gallery-ink);
 }
 .main { padding: 0; }
-.gallery { overflow-x: clip; background: var(--gallery); scroll-margin-top: 96px; padding-block: 56px 40px; }
-.heading { text-align: center; padding-inline: 20px; }
+.gallery { overflow: hidden; background: var(--gallery); scroll-margin-top: 96px; padding: 56px 0 24px; }
+.heading { text-align: center; padding: 0 20px; }
 .heading h1 { font-family: var(--font-instrument), ui-serif, Georgia, serif; font-size: clamp(58px, 5.25vw, 88px); font-weight: 400; line-height: .92; letter-spacing: -.035em; }
 .heading p { margin-top: 16px; font-size: 16px; line-height: 1.5; }
-.mobileModels { display: flex; justify-content: center; gap: clamp(8px, 3vw, 24px); padding: 32px 8px 0; }
+.mobileModels { display: flex; justify-content: center; padding: 32px 8px 0; }
+.mobileModels a + a { margin-left: clamp(8px, 3vw, 24px); }
 .mobileModels a { display: flex; align-items: center; justify-content: center; min-height: 44px; white-space: nowrap; font-size: 14px; }
-.lineup { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; padding: 40px 16px 0; gap: 8px; list-style: none; margin: 0; }
+.lineup { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding: 0 16px; padding: 40px 16px 0; list-style: none; margin: 0; }
 .lineup::-webkit-scrollbar { display: none; }
+.model + .model { margin-left: 8px; }
 .model { min-width: 0; flex: 0 0 88%; scroll-snap-align: center; scroll-margin-top: 96px; }
 .productLink { display: block; text-decoration: none; min-height: 44px; color: inherit; }
-.frame { position: relative; width: 100%; aspect-ratio: 10 / 7; display: block; isolation: isolate; }
+.frame { position: relative; width: 100%; height: 0; padding-top: 70%; display: block; isolation: isolate; }
 .frame picture { position: absolute; width: 138%; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; }
 .frame img { display: block; width: 100%; height: auto; max-width: none; }
 .shadow { position: absolute; z-index: -1; left: 8%; width: 84%; top: 79.6%; height: 1px; box-shadow: 0 3px 12px 4px rgb(28 26 23 / 16%); border-radius: 50%; }
 .caption { text-align: center; padding: 0 4px 8px; }
 .caption h2 { font-family: var(--font-instrument), ui-serif, Georgia, serif; font-weight: 400; font-size: clamp(27px, 3.4vw, 46px); line-height: 1.02; letter-spacing: -.02em; }
 .caption p { font-size: 14px; line-height: 1.5; margin-top: 8px; }
-.caption span { padding-inline: 3px; color: #716b63; }
-.endnote { text-align: center; margin: 48px auto 0; padding-inline: 16px; }
+.caption span { padding: 0 3px; color: #716b63; }
+.endnote { text-align: center; margin: 32px auto 0; padding: 0 16px; }
 .endnote a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .endnote p { font-size: 14px; line-height: 1.5; margin-top: 12px; color: #625d57; }
-.care { border-top: 1px solid var(--gallery-hairline); padding: 56px 24px 72px; background: var(--gallery-soft); scroll-margin-top: 96px; }
+.care { border-top: 1px solid var(--gallery-hairline); padding: 32px 24px 72px; background: var(--gallery-soft); scroll-margin-top: 96px; }
 .careIntro { max-width: 900px; margin: auto; text-align: center; }
 .careIntro h2 { font-family: var(--font-instrument), ui-serif, Georgia, serif; font-weight: 400; font-size: clamp(34px, 4vw, 58px); line-height: 1; letter-spacing: -.02em; }
 .careIntro p { margin: 16px 0 0; font-size: 16px; }
@@ -41,12 +43,12 @@
 .questions details p { padding: 0 0 20px; font-size: 16px; line-height: 1.5; }
 .page a:focus-visible, .page summary:focus-visible { outline: 2px solid var(--gallery-red); outline-offset: 4px; }
 @media (min-width: 768px) {
-  .gallery { padding-block: 96px 56px; }
+  .gallery { padding: 64px 0 40px; }
   .mobileModels { display: none; }
-  .lineup { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); overflow: visible; max-width: 1600px; margin-inline: auto; padding: 72px 5% 0; gap: 32px; }
+  .lineup { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); overflow: visible; max-width: 1600px; margin: 0 auto; padding: 72px 5% 0; grid-gap: 32px; }
   .model { scroll-snap-align: none; }
-  .frame { aspect-ratio: 10 / 7; }
-  .endnote { margin-top: 72px; }
-  .care { padding: 72px 40px 96px; }
+  .model + .model { margin-left: 0; }
+  .endnote { margin-top: 40px; }
+  .care { padding: 40px 40px 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .page * { scroll-behavior: auto !important; } }

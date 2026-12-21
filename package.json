@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-shoe-alignment && next build",
     "export:static": "node scripts/export-static.mjs",
     "start": "next start",
     "lint": "eslint",
@@ -12,7 +12,8 @@
     "atelier:work": "node --experimental-strip-types --import ./scripts/register-alias.mjs scripts/atelier-work.ts",
     "imagery:audit": "node scripts/studio-audit.mjs",
     "imagery:release": "node scripts/studio-audit.mjs --release",
-    "test:studio": "node --test scripts/studio-audit.test.mjs"
+    "test:studio": "node --test scripts/studio-audit.test.mjs",
+    "footwear:alignment": "node scripts/check-shoe-alignment"
   },
   "engines": {
     "node": "24.x"

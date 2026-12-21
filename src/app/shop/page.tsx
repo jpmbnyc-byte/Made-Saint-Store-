@@ -1,83 +1,73 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { isArchived, productsIn, runnerHref, statusLine, type Product } from "@/lib/business";
-import { QUESTIONS } from "@/lib/questions";
-import { SeriesPlate } from "@/components/shop/series-plate";
-import { ShopFooter, ShopHeader } from "@/components/shop/chrome";
+import { SiteHeader } from "@/components/house/site-chrome";
+import { ShopFooter } from "@/components/shop/chrome";
 import { HashScroll } from "@/components/shop/hash-scroll";
 import { copy } from "@/lib/copy";
-import { seriesStory } from "@/lib/series-story";
-
-const colorOf = (name: string) => name.split("—").pop()?.trim() ?? name;
-
-function Listing({ product, frame }: { product: Product; frame: string }) {
-  return (
-    <Link href={runnerHref(product.id)} className="block">
-      <span className={`relative block bg-[#f3efe8] ${frame}`}>
-        <Image src={product.image} alt={product.name} fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-contain" />
-      </span>
-      <SeriesPlate series={product.series} size="sm" className="mt-3" />
-      <span className="mt-2 block font-serif text-2xl leading-none">{colorOf(product.name)}</span>
-      {isArchived(product) ? null : <span className="mt-2 block text-sm tabular-nums">{"$" + product.usd.toLocaleString("en-US")} · Made to Order</span>}
-      <span className="mt-2 block text-[11px] tracking-[0.14em] uppercase">{isArchived(product) ? copy.footwearCollection.cardAction : "Order"}</span>
-    </Link>
-  );
-}
+import { QUESTIONS } from "@/lib/questions";
+import { galleryModels } from "@/lib/footwear-gallery";
+import styles from "./footwear-gallery.module.css";
 
 export const metadata: Metadata = {
   title: { absolute: copy.seo.shop.title },
   description: copy.seo.shop.description,
 };
 
-export default async function ShopPage() {
-  const lead = productsIn("1101");
+export default function ShopPage() {
+  const models = galleryModels();
   return (
-    <div className="min-h-screen bg-[#f5f0e8] text-[#1c1a17]">
-      <ShopHeader status={statusLine()} />
+    <div className={styles.page}>
+      <SiteHeader active="shop" />
       <HashScroll />
-
-      <section className="mx-auto max-w-[1100px] px-5 pt-12 md:px-8 md:pt-16">
-        <h1 className="font-serif text-[44px] leading-[0.95] text-[#1c1a17] md:text-[64px]">Footwear</h1>
-        <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">
-          Order the 1101 Runner below, or choose Saint Fold and 0101 Genesis from the{" "}
-          <Link href="/collection#footwear" className="underline underline-offset-4">collection</Link>.
-        </p>
-      </section>
-
-      <section id="1101" className="scroll-mt-36 border-t border-[#1c1a17]/10 bg-[#f6f4ef] md:scroll-mt-28">
-        <div className="mx-auto max-w-[1100px] px-5 py-12 md:px-8 md:py-16">
-          <SeriesPlate series="1101" size="md" />
-          <p className="mt-4 max-w-xl font-serif text-[22px] italic">{seriesStory("1101").quote}</p>
-          <p className="mt-2 text-[13px] uppercase tracking-[0.08em] text-[#1c1a17]/60">{seriesStory("1101").date} · {seriesStory("1101").feast}</p>
-          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/75">
-            Taupe, Brown Mesh, Teal, Navy, Blush and Onyx. $550, made to order.
-          </p>
-          <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {lead.map((p) => (
-              <li key={p.id}>
-                <Listing product={p} frame="aspect-square" />
+      <main className={styles.main}>
+        <section className={styles.gallery} id="1101" aria-labelledby="footwear-heading">
+          <div className={styles.heading}>
+            <h1 id="footwear-heading">Footwear</h1>
+            <p>Made to order. Made with conviction.</p>
+          </div>
+          <nav className={styles.mobileModels} aria-label="Footwear models">
+            {models.map((model) => <a key={model.id} href={"#model-" + model.id}>{model.name}</a>)}
+          </nav>
+          <ul className={styles.lineup} aria-label="Three footwear models">
+            {models.map((model, index) => (
+              <li key={model.id} id={"model-" + model.id} className={styles.model}>
+                <Link href={model.href} className={styles.productLink}>
+                  <div className={styles.frame}>
+                    <span className={styles.shadow} aria-hidden="true" />
+                    <picture>
+                      <source type="image/avif" srcSet={`/footwear/lineup/${model.asset}.avif`} />
+                      {/* An exact shared source canvas; no server recrop or image mirroring. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/footwear/lineup/${model.asset}.webp`} width={2000} height={1200}
+                        alt={`${model.name}, ${model.color}, side profile`}
+                        loading="eager" fetchPriority={index === 0 ? "high" : "auto"} />
+                    </picture>
+                  </div>
+                  <div className={styles.caption}>
+                    <h2>{model.name}</h2>
+                    <p>From ${model.fromUsd.toLocaleString("en-US")} <span aria-hidden="true">·</span> {model.colorwayCount} colorways</p>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section id="faq" className="mx-auto max-w-[900px] scroll-mt-28 px-5 py-20 md:px-8">
-        <h2 className="font-serif text-4xl md:text-5xl">Questions</h2>
-        <div className="mt-8 divide-y divide-[#1c1a17]/12 border-y border-[#1c1a17]/12">
-          {QUESTIONS.map((f) => (
-            <details key={f.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px]">
-                {f.q}
-                <span className="text-xl leading-none text-[#1c1a17]/40 transition group-open:rotate-45">+</span>
-              </summary>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#1c1a17]/70">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
+          <div className={styles.endnote}>
+            <Link href="/collection/sculpted-runner-black-bone">In development: 1212 Runner</Link>
+            <p>Design reference, not a photograph of a finished production sample.</p>
+          </div>
+        </section>
+        <section id="faq" className={styles.care} aria-labelledby="care-heading">
+          <div className={styles.careIntro}>
+            <h2 id="care-heading">Made for you after you order.</h2>
+            <p>Size, total price and delivery are confirmed before payment.</p>
+          </div>
+          <div className={styles.questions}>
+            {QUESTIONS.map((question) => (
+              <details key={question.q}><summary>{question.q}</summary><p>{question.a}</p></details>
+            ))}
+          </div>
+        </section>
+      </main>
       <ShopFooter />
     </div>
   );

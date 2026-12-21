@@ -1,4 +1,5 @@
 import { houseProductById, type HouseProduct } from "@/lib/house-catalogue";
+import { alignedFootwearImage } from "@/lib/footwear-assets";
 import { PRODUCTS } from "@/lib/business";
 import { WARDROBE_LOOKS, piecesForLook } from "@/lib/pieces";
 import { garmentView } from "@/lib/garment-views";
@@ -13,7 +14,7 @@ export type SlotId = "trouser" | "knit" | "runner" | "layer";
 export const SLOTS: readonly { id: SlotId; number: string; label: string; plural: string; options: readonly string[]; optional?: boolean }[] = [
   { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["tonal-leisure-trouser", "burgundy-check-pleated-trouser", "cream-petrol-pleated-trouser", "black-crushed-nylon-trouser", "forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", LOOK_JEANS.id] },
   { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["fine-gauge-roll-neck", "smooth-turtleneck", "cable-turtleneck", "open-weave-polo"] },
-  { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather"] },
+  { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather", "0101-genesis-textile"] },
   { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["tonal-leisure-jacket", "burgundy-check-zip-jacket", "cream-petrol-zip-jacket", "gabriel-denim", "forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
 ];
 
@@ -49,6 +50,8 @@ const CUTOUTS: Record<string, { src: string; color: string }> = {
 
 /** The best image for a product in a colour: its own photograph, then a cut-out, then the product image. */
 export function imageFor(product: HouseProduct, color: string): string | undefined {
+  const aligned = alignedFootwearImage(product.id, color);
+  if (aligned) return aligned;
   const front = product.gallery?.find((frame) => frame.color === color && frame.label === "Front");
   if (front) return front.src;
   const view = garmentView(product.id, color);
@@ -66,6 +69,7 @@ export function imageFor(product: HouseProduct, color: string): string | undefin
 
 /** When the image shows a different colour from the one chosen, the colour it shows. */
 export function picturedColor(product: HouseProduct, color: string): string | null {
+  if (alignedFootwearImage(product.id, color)) return null;
   if (garmentView(product.id, color)) return null;
   if (product.id === "1101-runner" && RUNNER_1101[color]) return null;
   if (product.gallery?.some((f) => f.color === color && !/^(?:worn|full look)\b/i.test(f.label))) return null;

@@ -35,7 +35,7 @@ function CatalogueCard({ product, heading: Heading = "h3" }: { product: HousePro
             alt={`${product.name} — design reference`}
             fill
             sizes={denim ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
-            className={footwear ? "object-cover" : "object-contain"}
+            className={product.id === "mineral-blue-suede-shorts" ? "object-cover object-[center_55%]" : footwear ? "object-cover" : "object-contain"}
           />
         ) : (
           <div className="flex h-full items-center justify-center p-8 text-center">

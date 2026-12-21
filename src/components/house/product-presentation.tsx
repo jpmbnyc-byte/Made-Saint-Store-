@@ -28,6 +28,7 @@ const EXTRA_TONES: Record<string, string | [string, string]> = {
   Chocolate: "#4a2f23",
   Sand: "#cdb892",
   "Dusty Blue": "#8fa4ba",
+  "Mineral Blue": "#506E90",
   "Ivory Oxblood": ["#efe8da", "#5b2124"],
   "Ink Slate": ["#1e2433", "#5f6f80"],
   "Olive Cacao": ["#6b7a3a", "#4a2f23"],
@@ -178,6 +179,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           <ZoomGallery
             key={color}
             compact
+            fit={p.id === "mineral-blue-suede-shorts" ? "cover" : "contain"}
             singlePreview={isMantle}
             thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook)}
             images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}

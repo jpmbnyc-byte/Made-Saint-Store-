@@ -191,7 +191,14 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
     alt: "Amara in the printed jersey, tie, blue suede shorts, and cream socks",
     frames: [],
     pieces: [piece("R010", "Jersey")],
-    styling: ["The shorts and the socks are styling. They are not included with the jersey."],
+    styling: ["The jersey and shorts are offered separately. The socks and runners complete the styling."],
+    offers: [{
+      href: "/collection/mineral-blue-suede-shorts?color=Mineral+Blue",
+      name: "Suede Drawstring Shorts — Mineral Blue",
+      price: "Enquire",
+      detail: "Relaxed knee-length suede shorts. Made to order by enquiry.",
+      kind: "enquire",
+    }],
   },
   {
     slug: "cobalt",

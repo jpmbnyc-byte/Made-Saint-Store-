@@ -11,6 +11,11 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // The lineup is validated before build and served directly from public.
+  // Avoid duplicating it in server functions that trace dynamic public paths.
+  ...(process.env.NETLIFY === "true"
+    ? { outputFileTracingExcludes: { "/*": ["./public/footwear/lineup/**/*"] } }
+    : {}),
   // Apex → www is handled in the Vercel domain settings. Do not bounce the other way.
   ...(staticExport
     ? {}

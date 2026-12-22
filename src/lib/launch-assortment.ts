@@ -123,7 +123,7 @@ const assortment = [
       image: "/footwear/lineup/1212-cognac.webp",
       gallery: [
         ...runner1212Colors.map(color => ({
-          src: `/footwear/lineup/1212-${color.toLowerCase()}.webp`, label: "Side profile", color, aspect: "4 / 3",
+          src: `/footwear/lineup/1212-${color.toLowerCase()}.webp`, label: "Side profile", color, aspect: "5 / 3",
         })),
         { src: "/footwear/lineup/1212-chocolate-closeup.webp", label: "Panel detail", color: "Chocolate", aspect: "1600 / 786" },
       ],

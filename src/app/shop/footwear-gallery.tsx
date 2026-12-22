@@ -21,10 +21,10 @@ function readSelection(models: GalleryExperience, model?: string | null, color?:
 
 function Shoe({ asset, name, color, eager = false, priority = false }: { asset: string; name: string; color: string; eager?: boolean; priority?: boolean }) {
   return <picture>
-    {!asset.startsWith("1212-") && <source type="image/avif" srcSet={`/footwear/lineup/${asset}.avif`} />}
+    <source type="image/avif" srcSet={`/footwear/lineup/${asset}.avif`} />
     {/* Exact source canvas: do not use a recrop or reflect the image. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={`/footwear/lineup/${asset}.webp`} width={2000} height={asset.startsWith("1212-") ? 1500 : 1200} alt={`${name}, ${color}, side profile`} loading={eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} />
+    <img src={`/footwear/lineup/${asset}.webp`} width={2000} height={1200} alt={`${name}, ${color}, side profile`} loading={eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} />
   </picture>;
 }
 

@@ -5,6 +5,7 @@ const sharp = require("sharp");
 
 const dir = path.resolve(__dirname, "../public/footwear/lineup");
 const expected = [
+  "1212-black", "1212-butter", "1212-chocolate", "1212-cobalt", "1212-cognac", "1212-petrol", "1212-stone",
   "1101-taupe", "1101-brown-mesh", "1101-teal", "1101-navy", "1101-blush", "1101-onyx",
   "genesis-butter-yellow", "genesis-vintage-black", "genesis-oxblood", "genesis-midnight-navy", "genesis-onyx-ivory",
   "saint-fold-navy", "saint-fold-espresso",

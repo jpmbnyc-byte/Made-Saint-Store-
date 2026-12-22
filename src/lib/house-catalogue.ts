@@ -137,6 +137,12 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
   details:["Round oxblood case with perimeter stitching","Silver-tone push-button retraction","White flexible tape with black measurement markings","Silver-tone end tip"],
 },
 {
+  id:"brooklyn-heritage-cap", name:"Brooklyn Heritage Cap", category:"Accessories",
+  colors:["Midnight Navy","Black","Saint Red","Petrol Teal"], status:"enquiry", priceUsd:195,
+  description:"Fine-wale corduroy with a miniature bridge crest and Brooklyn script in champagne thread.",
+  image:"/brooklyn/red-front-v2.webp",
+},
+{
   id:"mantle-cap", name:"Mantle Cap", category:"Accessories", status:"development",priceUsd:195,
   description:"An adjustable, reversible scarf cap with a sheer overlay and a gathered back.",
   image:"/house-products/mantle-teal-worn.webp",

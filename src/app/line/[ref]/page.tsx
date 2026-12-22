@@ -79,11 +79,11 @@ export default async function LineProductPage({
   const still = !isJersey && frames.length === 0 ? productHero(product.ref) : null;
 
   return (
-    <div className={`min-h-screen ${isLigaRetro ? "bg-white" : "bg-[#f5f0e8]"} text-[#111]`}>
+    <div className={`min-h-screen w-full max-w-full overflow-x-clip ${isLigaRetro ? "bg-white" : "bg-[#f5f0e8]"} text-[#111]`}>
       <CollectionChrome view="product" />
-      <main className="mx-auto max-w-[1440px] px-4 pb-20 md:px-8">
-        <div className="grid min-w-0 gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.7fr)] md:gap-16">
-          <div className="grid gap-4">
+      <main className="mx-auto w-full min-w-0 max-w-[1440px] px-4 pb-20 md:px-8">
+        <div className="grid min-w-0 grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.7fr)] md:gap-16">
+          <div className="grid min-w-0 grid-cols-1 gap-4">
             {isJersey && heroImage && (
               <ZoomGallery
                 key={`${product.ref}-${activeColor}`}
@@ -134,7 +134,7 @@ export default async function LineProductPage({
             )}
 
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] tracking-[0.18em] uppercase text-[#111]/65">
               {isJersey ? <Link href="/collection#printed-jerseys" className="underline underline-offset-4">Printed Jerseys</Link> : product.category}
             </p>

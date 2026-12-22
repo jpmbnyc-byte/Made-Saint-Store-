@@ -45,7 +45,7 @@
 @media (min-width: 768px) {
   .gallery { padding: 64px 0 40px; }
   .mobileModels { display: none; }
-  .lineup { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); overflow: visible; max-width: 1600px; margin: 0 auto; padding: 72px 5% 0; grid-gap: 32px; }
+  .lineup { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); overflow: visible; max-width: 1600px; margin: 0 auto; padding: 72px 5% 0; grid-gap: 32px; }
   .model { scroll-snap-align: none; }
   .model + .model { margin-left: 0; }
   .endnote { margin-top: 40px; }
@@ -110,7 +110,7 @@
 .mobileBar a { font-size:14px; padding:8px 18px; min-height:44px; white-space:nowrap; }
 .page label:has(input:focus-visible),.page button:focus-visible,.page a:focus-visible { outline:2px solid var(--gallery-red); outline-offset:3px; }
 @media (min-width:768px) {
-  .hasSelection { grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr); align-items:end; }
+  .hasSelection { grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) repeat(2,minmax(0,1fr)); align-items:end; }
   .hasSelection .model { order:var(--model-order); }
   .hasSelection .model:first-child { order:-2; }
   .hasSelection .activeModel { order:-1 !important; }

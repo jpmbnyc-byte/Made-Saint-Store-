@@ -7,11 +7,14 @@ import { StoreUnavailableError, closeStore, recordStore, storeMode } from "@/lib
 
 type Row = { id: string; n?: number; note?: string };
 
-test("store mode: Postgres with DATABASE_URL, never a file on Vercel", () => {
+test("store mode: Postgres with DATABASE_URL, never a file on serverless hosts", () => {
   assert.equal(storeMode({ DATABASE_URL: "postgres://x" }), "postgres");
   assert.equal(storeMode({ DATABASE_URL: "postgres://x", VERCEL: "1" }), "postgres");
   assert.equal(storeMode({ VERCEL: "1" }), "unavailable");
   assert.equal(storeMode({ VERCEL_ENV: "production" }), "unavailable");
+  assert.equal(storeMode({ NETLIFY: "true" }), "unavailable");
+  assert.equal(storeMode({ AWS_LAMBDA_FUNCTION_NAME: "ssr" }), "unavailable");
+  assert.equal(storeMode({ DATABASE_URL: "postgres://x", NETLIFY: "true" }), "postgres");
   assert.equal(storeMode({}), "file");
 });
 

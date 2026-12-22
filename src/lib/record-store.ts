@@ -9,7 +9,7 @@ import postgres from "postgres";
  *   so record shapes can grow without migrations. Writes take a per-collection
  *   transaction lock, so numbering and read-modify-write stay consistent.
  * - Local development without DATABASE_URL: a JSON file under data/ (gitignored).
- * - Hosted (Vercel) without DATABASE_URL: refuses with StoreUnavailableError. The
+ * - Serverless hosting without DATABASE_URL: refuses with StoreUnavailableError. The
  *   filesystem there does not persist, and silently losing a client's request is worse
  *   than an error the form can show.
  */
@@ -35,7 +35,7 @@ export type StoreMode = "postgres" | "file" | "unavailable";
 
 export function storeMode(env: Record<string, string | undefined> = process.env): StoreMode {
   if (env.DATABASE_URL) return "postgres";
-  if (env.VERCEL || env.VERCEL_ENV) return "unavailable";
+  if (env.VERCEL || env.VERCEL_ENV || env.NETLIFY || env.AWS_LAMBDA_FUNCTION_NAME) return "unavailable";
   return "file";
 }
 

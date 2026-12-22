@@ -1,3 +1,4 @@
+import { BrooklynCap } from "@/components/house/brooklyn-cap";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,7 +34,7 @@ export default async function ProductPage({ params }: Props) {
         <nav aria-label="Breadcrumb" className="mb-8 text-xs">
           <Link href="/collection" className="underline underline-offset-4">Collection</Link> / {product.category} / {product.name}
         </nav>
-        <ProductPresentation product={product} />
+        {product.id === "brooklyn-heritage-cap" ? <BrooklynCap product={product} /> : <ProductPresentation product={product} />}
         {jacket && worn && (
           <section aria-labelledby="oversized-jacket-heading" className="mt-16 grid items-center gap-7 border-t border-black/10 pt-10 sm:grid-cols-[minmax(0,280px)_1fr] sm:gap-10">
             <Link href={`${catalogueHref(jacket.id)}?color=Black`}>

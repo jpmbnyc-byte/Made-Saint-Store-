@@ -1,3 +1,4 @@
+import { BrooklynLook } from "@/components/house/brooklyn-look";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/house/page-intro";
 import Image from "next/image";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   description: `${WARDROBE_LOOKS.length} complete MADE SAiNT looks, photographed as worn. Request a look as shown, or make it your own through Private Wardrobe.`,
 };
 
-const lookSections = WARDROBE_LOOKS.map(({ slug, title }) => ({ id: slug, label: title }));
+const lookSections = [{ id: "brooklyn", label: "Brooklyn in Saint Red" }, ...WARDROBE_LOOKS.map(({ slug, title }) => ({ id: slug, label: title }))];
 
 /** The Looks: one photograph per complete look, in sequence, each with its pieces and a request. */
 export default function TheLooksPage() {
@@ -27,6 +28,7 @@ export default function TheLooksPage() {
           links={[{ href: "/campaign", label: "Explore the campaigns" }, { href: "/look", label: "Build a look" }]}
         />
 
+        <BrooklynLook expanded />
         <ol className="border-t border-[#1c1a17]/10">
           {WARDROBE_LOOKS.map((look, index) => {
             const pieces = piecesForLook(look);

@@ -64,7 +64,9 @@ export function LookBuilder() {
   const params = useSearchParams();
   const [state, setState] = useState<LookState>(() => decodeState(params));
   const [tab, setTab] = useState<SlotId>("trouser");
-  const [saved, setSaved] = useState<{ name: string; group: string } | null>(null);
+  const receipt = useRef<HTMLDivElement>(null);
+  const [lastSaved, setLastSaved] = useState("");
+  const [draftName, setDraftName] = useState("");
   const closet = useCloset();
   const optionsRef = useRef<HTMLDivElement>(null);
   useReveal();
@@ -76,7 +78,7 @@ export function LookBuilder() {
   }, [state]);
 
   const update = useCallback((fn: (s: LookState) => LookState) => {
-    setSaved(null);
+
     const doc = document as ViewTransitionDoc;
     if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       doc.startViewTransition(() => setState(fn));
@@ -94,6 +96,8 @@ export function LookBuilder() {
 
   function reset() {
     setTab("trouser");
+    setDraftName("");
+    setLastSaved("");
     update(() => startLook("blank"));
   }
 
@@ -115,15 +119,28 @@ export function LookBuilder() {
     setTab(slot);
     optionsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
+  const title = look?.title ?? [...new Set(pieces.map(p => p.color))].slice(0, 3).join(" / ");
+  const saved = pieces.length ? [...closet.data.groups].reverse().find(group => {
+    if (group.lookId) return false;
+    const members = closet.data.pieces.filter(p => p.groupIds.includes(group.id));
+    return members.length === pieces.length && members.every(p =>
+      p.kind === "house" && p.lookId === "build-" + state.start &&
+      pieces.some(x => x.id === p.productRef && x.color === p.color && (x.size ?? "") === p.size));
+  }) : undefined;
+  useEffect(() => { if (saved) setLastSaved(saved.id); }, [saved]);
+  const summary = pieces.length + (pieces.length === 1 ? " piece" : " pieces") + " · " +
+    (total ? (priced ? "" : "From ") + formatCollectionPrice(total) : "Price on request");
+
   function saveLook() {
+    if (!pieces.length || saved) return;
     const now = new Date().toISOString();
     let data = closet.data;
     for (const p of pieces) data = addPiece(data, { productRef: p.id, kind: "house", color: p.color, size: p.size ?? "", lookId: `build-${state.start}` }, now);
-    const name = look?.title ?? "My look";
+    const name = (draftName.trim() || title).slice(0, 60);
     data = createGroup(data, name, now, data.pieces.filter((p) => p.lookId === `build-${state.start}` && pieces.some((x) => x.id === p.productRef && x.color === p.color && (x.size ?? "") === p.size)));
     closet.commit(data);
     const group = data.groups.at(-1);
-    if (group) setSaved({ name: group.name, group: group.id });
+    if (group) { setLastSaved(group.id); setDraftName(""); receipt.current?.focus(); }
   }
 
   return (
@@ -155,7 +172,7 @@ export function LookBuilder() {
                   type="button"
                   aria-pressed={l.slug === state.start}
                   aria-label={`Start from ${l.title}`}
-                  onClick={() => update(() => startLook(l.slug))}
+                  onClick={() => { setDraftName(""); setLastSaved(""); update(() => startLook(l.slug)); }}
                   className={`relative block h-24 w-[4.5rem] overflow-hidden transition-opacity ${l.slug === state.start ? "outline outline-1 outline-offset-2 outline-[#a3262b]" : "opacity-60 hover:opacity-100"}`}
                 >
                   <Image src={l.image} alt="" fill sizes="72px" className="object-cover object-top" />
@@ -242,7 +259,7 @@ export function LookBuilder() {
                         className="mt-1 block min-h-11 w-full border border-[#1c1a17]/20 bg-transparent px-3 text-base"
                         onChange={(event) => {
                           const size = event.currentTarget.value;
-                          setSaved(null);
+
                           setState((current) => ({
                             ...current,
                             slots: { ...current.slots, [s.id]: { ...c, size } },
@@ -268,12 +285,12 @@ export function LookBuilder() {
                 const color = active ? current!.color : product.colors[0]!;
                 const img = imageFor(product, color);
                 return (
-                  <li key={product.id} className={`p-2 transition-colors ${active ? "bg-[#e6ddd0]" : ""}`}>
-                    <button type="button" onClick={() => choose(tab, product, color)} className="group block w-full text-left" aria-pressed={active}>
+                  <li key={product.id} className={`flex flex-col border p-2 transition-colors ${active ? "border-[#a3262b] bg-[#ede5da]" : "border-transparent"}`}>
+                    <button type="button" onClick={() => choose(tab, product, color)} className="group block w-full flex-1 text-left" aria-pressed={active}>
                       <span className="relative block aspect-[4/5] overflow-hidden bg-[#ebe3d6]">
-                        {img ? <Image src={img} alt={`${product.name} in ${color}`} fill sizes="(min-width: 1024px) 15vw, 45vw" className="object-contain p-3 transition-transform duration-700 group-hover:scale-[1.04]" /> : null}
+                        {img ? <Image src={img} alt={`${product.name} in ${color}`} fill sizes="(min-width: 1024px) 15vw, 45vw" className="object-contain p-3 mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.04]" /> : null}
                       </span>
-                      <span className="mt-3 block font-serif text-[1.1rem] leading-tight">{product.name}</span>
+                      <span className="mt-3 block min-h-[2.6em] font-serif text-[1.1rem] leading-tight">{product.name}</span>
                       <span className="mt-0.5 block text-[12px] text-[#1c1a17]/60">{`${product.status === "development" ? "Design preview" : "Made to order"}${product.priceUsd ? ` · ${formatCollectionPrice(product.priceUsd)}` : ""}`}</span>
                     </button>
                     <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={`${product.name} colours`}>
@@ -281,7 +298,7 @@ export function LookBuilder() {
                         <Swatch key={col} color={col} label={product.name} active={active && current!.color === col} onPick={() => choose(tab, product, col)} />
                       ))}
                     </div>
-                    {active ? <p className="mt-2 text-[12px]">{current!.color}</p> : null}
+                    <p className="mt-2 text-xs">{active ? <strong className="text-[#94242a]">✓ Selected · </strong> : null}{color}</p>
                     {picturedColor(product, color) ? <p className="mt-1 text-[11px] text-[#1c1a17]/55">Pictured in {picturedColor(product, color)}</p> : null}
                   </li>
                 );
@@ -290,22 +307,35 @@ export function LookBuilder() {
           </div>
 
           <div className="mt-10 grid gap-3">
-            <button type="button" onClick={saveLook} disabled={!pieces.length} className="flex h-14 items-center justify-center gap-3 bg-[#a3262b] text-[16px] text-[#f5f0e8] transition-opacity hover:opacity-90 disabled:opacity-40">
-              Save this look <span aria-hidden>→</span>
-            </button>
-            {pieces.length > 0 && <Link href={enquiryHrefFor(state)} className="flex h-14 items-center justify-center gap-3 border border-[#1c1a17] text-[16px] transition-colors hover:bg-[#1c1a17] hover:text-[#f3ede4]">
-              Enquire about this look <span aria-hidden>→</span>
-            </Link>}
-            <p role="status" className="min-h-6 text-center text-[13px]">
-              {saved ? (
-                <>
-                  Saved as “{saved.name}”.{" "}
-                  <Link href={`/closet?${new URLSearchParams({ group: saved.group })}#saved-looks`} className="text-[#a3262b] underline underline-offset-4">Open My Closet</Link>
-                </>
-              ) : (
-                <span className="text-[#1c1a17]/55">Saved looks stay on this browser. Nothing is ordered until you enquire.</span>
-              )}
-            </p>
+            {pieces.length > 0 && <div className="border-y border-black/20 py-5">
+              <div role="status" ref={receipt} tabIndex={-1} aria-live="polite" className="scroll-mt-32 focus:outline-none">
+                <p className="text-[11px] uppercase tracking-[.16em] text-[#932329]">{closet.warning ? "Storage unavailable" : saved ? "✓ Saved in My Closet" : lastSaved ? "Unsaved changes" : "Your selection"}</p>
+                <h3 className="mt-2 break-words font-serif text-2xl">{saved?.name || draftName.trim() || title}</h3>
+                <p className="mt-1 text-sm tabular-nums">{summary}</p>
+              </div>
+              <ol className="mt-4 divide-y divide-black/10">
+                {pieces.map(p => {
+                  const src = imageFor(p.product, p.color);
+                  return <li key={p.slot} className="flex items-center gap-3 py-2">
+                    <span className="relative h-16 w-14 shrink-0 bg-[#ede6db]">{src && <Image fill sizes="56px" src={src} alt="" className="object-contain p-1 mix-blend-multiply" />}</span>
+                    <div className="min-w-0 flex-1"><p className="font-serif text-base leading-tight">{p.product.name}</p>
+                    <p className="mt-1 break-words text-xs text-black/70">{p.color}{p.size && " · " + p.size}</p></div>
+                    <span className="text-xs tabular-nums">{p.product.priceUsd ? formatCollectionPrice(p.product.priceUsd) : "Enquire"}</span>
+                  </li>;
+                })}
+              </ol>
+              {!saved && <label className="mt-4 block text-sm">Name this look (optional)
+                <input className="mt-2 block h-12 w-full border border-black/30 bg-transparent px-3 text-base" placeholder={title} maxLength={60} value={draftName} onChange={e => setDraftName(e.target.value)} />
+              </label>}
+            </div>}
+            {closet.warning && <p role="alert" className="text-sm text-[#94242a]">{closet.warning}</p>}
+            {saved && !closet.warning ?
+              <Link href={"/closet?" + new URLSearchParams({group:saved.id}) + "#saved-looks"} className="flex min-h-14 items-center justify-center bg-[#a3262b] text-[#f5f0e8]">View saved look in My Closet →</Link> :
+              <button type="button" onClick={saveLook} disabled={!pieces.length || !!saved} className="flex min-h-14 items-center justify-center bg-[#a3262b] text-[#f5f0e8] disabled:opacity-40">
+                {lastSaved ? "Save as a new look" : "Save this look"} →
+              </button>}
+            {pieces.length > 0 && <Link href={enquiryHrefFor(state)} className="flex min-h-14 items-center justify-center border border-[#1c1a17]">Enquire about this look →</Link>}
+            <p className="text-center text-xs text-black/65">Saved on this browser only. Saving a look does not place an order.</p>
           </div>
         </section>
       </div>

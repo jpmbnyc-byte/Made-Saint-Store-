@@ -96,26 +96,6 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
     }
     if (center) centerMobile(model);
   }
-  function chooseModel(model: Model) {
-    const swatch = model.id === active?.id ? color ?? model.colors[0] : model.colors[0];
-    select(model, swatch, true);
-  }
-  function onScroll() {
-    if (!matchMedia("(max-width: 767px)").matches || Date.now() < ignoreScroll.current) return;
-    clearTimeout(scrollTimeout.current);
-    scrollTimeout.current = setTimeout(() => {
-      const row = lineup.current;
-      if (!row || Date.now() < ignoreScroll.current) return;
-      const center = row.getBoundingClientRect().left + row.clientWidth / 2;
-      const closest = [...row.children].sort((a,b) => {
-        const d = (el: Element) => Math.abs(el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2 - center);
-        return d(a) - d(b);
-      })[0];
-      const model = models.find(m => "model-" + m.id === closest?.id);
-      if (model && model.id !== choice?.model) select(model, model.colors[0]);
-    }, 180);
-  }
-
   function addLook() {
     if (!active || !color || !look) return;
     const now = new Date().toISOString();
@@ -134,35 +114,18 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
         <h1 id="footwear-heading">Footwear</h1>
         <p>Made to order. Made with conviction.</p>
       </div>
-      <fieldset className={styles.mobileModels}>
-        <legend className="sr-only">Choose model</legend>
-        {models.map(model => <label key={model.id} className={choice?.model === model.id ? styles.chosen : ""}>
-          <input className="sr-only" type="radio" name="mobile-model" checked={choice?.model === model.id} onChange={() => chooseModel(model)} />
-          {model.name}
-        </label>)}
-      </fieldset>
-      <fieldset className={styles.stage}>
-        <legend className="sr-only">Choose model</legend>
-        <ul ref={lineup} onScroll={onScroll} className={`${styles.lineup} ${active ? styles.hasSelection : ""}`} aria-label="Footwear models">
-          {models.map((model, index) => {
-            const current = active?.id === model.id && color ? color : model.colors[0];
-            const selected = active?.id === model.id;
-            return <li key={model.id} id={"model-" + model.id} className={`${styles.model} ${selected ? styles.activeModel : ""}`} style={{ "--model-order": index } as React.CSSProperties}>
-              <label className={styles.productLink}>
-                <input className="sr-only" type="radio" name="gallery-model" checked={selected} onChange={() => chooseModel(model)} />
-                <div className={styles.frame}>
-                  <span className={styles.shadow} aria-hidden="true" />
-                  <Shoe key={current.asset} asset={current.asset} name={model.name} color={current.color} eager priority={index === 0} />
-                </div>
-                <div className={`${styles.caption} ${selected ? styles.chosen : ""}`}>
-                  <h2>{model.name}</h2>
-                  <p>From {formatCollectionPrice(model.fromUsd)} <span aria-hidden="true">·</span> {model.colorwayCount} colorways</p>
-                </div>
-              </label>
-            </li>;
-          })}
-        </ul>
-      </fieldset>
+      <div style={{maxWidth: 1440, margin: "0 auto", padding: "0 20px"}}>
+        {models.map(model => <section key={model.id} style={{borderTop: "1px solid #dedbd6", padding: "24px 0 32px"}}>
+          <h2 style={{fontSize: "clamp(24px, 3vw, 36px)", textAlign: "left", marginBottom: 8}}>{model.name}</h2>
+          <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, max(145px, 30%)), 1fr))", gap: "24px 16px", maxWidth: 1100}}>
+            {model.colors.map(swatch => <Link key={swatch.slug} href={swatch.href} style={{display: "block", textAlign: "center", color: "inherit", textDecoration: "none", minWidth: 0}}>
+              <div style={{width: "100%", maxWidth: 320, margin: "0 auto"}}><Shoe asset={swatch.asset} name={model.name} color={swatch.color} /></div>
+              <span style={{display: "block", fontSize: 14}}>{swatch.color}</span>
+              <span style={{display: "block", fontSize: 13, marginTop: 4}}>{formatCollectionPrice(swatch.priceUsd)}</span>
+            </Link>)}
+          </div>
+        </section>)}
+      </div>
       <div className={styles.endnote}>
         <p className={styles.houseLine}>Once sinner. Made Saint.</p>
         <p>Design reference, not a photograph of a finished production sample.</p>

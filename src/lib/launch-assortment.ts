@@ -22,6 +22,17 @@ function suitGallery(piece: "jacket" | "trouser") {
 
 export const runner1212Colors = ["Cognac", "Butter", "Chocolate", "Stone", "Black", "Cobalt", "Petrol"] as const;
 
+const runner1212Views = [
+  ["01-outer", "Outer profile"],
+  ["02-inner", "Inner profile"],
+  ["03-front-quarter", "Front three-quarter"],
+  ["04-rear-quarter", "Rear three-quarter"],
+  ["05-front", "Front"],
+  ["06-heel", "Heel"],
+  ["07-top", "Top"],
+  ["08-outsole", "Outsole"],
+] as const;
+
 type LaunchEntry = {
   baseRetailUsd?: number;
   retailUsd?: number;
@@ -122,9 +133,9 @@ const assortment = [
       colors: runner1212Colors, status: "order",
       image: "/footwear/lineup/1212-cognac.webp",
       gallery: [
-        ...runner1212Colors.map(color => ({
-          src: `/footwear/lineup/1212-${color.toLowerCase()}.webp`, label: "Side profile", color, aspect: "5 / 3",
-        })),
+        ...runner1212Colors.flatMap(color => runner1212Views.map(([view, label]) => ({
+          src: `/footwear/1212/1212-${color.toLowerCase()}-${view}.webp`, label, color, aspect: "3 / 2",
+        }))),
         { src: "/footwear/lineup/1212-chocolate-closeup.webp", label: "Panel detail", color: "Chocolate", aspect: "1600 / 786" },
       ],
       description: "Perforated overlays follow the curve of the mesh upper. A sculpted ivory sole carries the wave through the heel. Made to order in seven colors.",

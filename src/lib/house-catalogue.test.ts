@@ -191,3 +191,20 @@ test("mineral blue suede shorts are an independent enquiry product linked to Ama
   assert.match(enquiryHref(shorts, "Mineral Blue", "W32"), /house=mineral-blue-suede-shorts&color=Mineral\+Blue&size=W32/);
   assert.ok(collectionLook("amara")?.offers?.some((offer) => offer.href.startsWith(catalogueHref(shorts.id))));
 });
+
+test("1212 Runner has eight color-specific views per pair", () => {
+  const runner = HOUSE_PRODUCTS.find(p => p.id === "sculpted-runner-black-bone")!;
+  assert.equal(runner.colors.length, 7);
+  for (const color of runner.colors) {
+    const views = framesForColor(runner, color).filter(f => f.label !== "Panel detail");
+    assert.deepEqual(views.map(f => f.label), [
+      "Outer profile", "Inner profile", "Front three-quarter", "Rear three-quarter",
+      "Front", "Heel", "Top", "Outsole",
+    ]);
+    assert.equal(new Set(views.map(f => f.src)).size, 8);
+    for (const view of views) {
+      assert.ok(view.src.startsWith(`/footwear/1212/1212-${color.toLowerCase()}-`));
+      assert.ok(exists(view.src), view.src);
+    }
+  }
+});

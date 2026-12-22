@@ -17,6 +17,7 @@ import { capsuleBySlug, enquireCapsuleHref } from "@/lib/capsules";
 import { archiveChapterBySlug } from "@/lib/archive-chapters";
 import { removePiece, renameGroup, restorePiece, setPieceSize, type OutfitGroup, type PieceSelection } from "@/lib/closet";
 import { useCloset } from "@/components/line/store";
+import { formatCollectionPrice } from "@/lib/launch-assortment";
 import { AddToLook } from "@/components/house/add-to-look";
 
 const keyOf = (p: PieceSelection) => `${p.productRef}|${p.color}|${p.size}|${p.lookId}`;
@@ -213,7 +214,7 @@ export function ClosetWorkspace() {
           </div>
         ) : (
           <ul className="grid gap-x-6 gap-y-12 py-10 sm:grid-cols-2 lg:grid-cols-3">
-            {groups.map((g) => {
+            {[...groups].reverse().sort((a,b) => Number(b.id === activeGroup) - Number(a.id === activeGroup)).map((g) => {
               const gp = groupPieces.get(g.id) ?? [];
               const capsule = g.lookId.startsWith("capsule-") ? capsuleBySlug(g.lookId.slice(8)) : undefined;
               const lead = capsule ? archiveChapterBySlug(capsule.slug)?.primary : undefined;
@@ -223,8 +224,11 @@ export function ClosetWorkspace() {
               const ligaLook = LIGA_RETRO_LOOKS.find((item) => item.closetId === g.lookId);
               const previewLookHref = g.lookId === INTEGRATED_LOOK_ID ? INTEGRATED_LOOK_PATH : ligaLook?.href;
               const board = previewLookHref ? [] : boardOf(gp);
+              const prices = gp.map(p => p.kind === "house" ? houseProductById(houseChoice(p).id)?.priceUsd : undefined);
+              const sum = prices.reduce<number>((n,price) => n + (price ?? 0), 0);
+              const estimate = sum ? (prices.every(Boolean) ? "" : "From ") + formatCollectionPrice(sum) : "";
               return (
-                <li key={g.id} className={`flex flex-col ${g.id === activeGroup ? "outline outline-2 outline-offset-4 outline-[#a3262b]" : ""}`}>
+                <li key={g.id} className={`flex min-w-0 flex-col border border-black/10 bg-[#faf8f4] p-3 ${g.id === activeGroup ? "outline outline-2 outline-offset-4 outline-[#a3262b]" : ""}`}>
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
                     {board.length ? (
                       <OutfitBoard pieces={board} variant="card" />
@@ -239,19 +243,26 @@ export function ClosetWorkspace() {
                       </ul>
                     )}
                   </div>
+                  <div className="mt-4 flex flex-wrap justify-between gap-2 text-[11px] uppercase tracking-[.1em]">
+                    <span className="text-[#94242a]">✓ Saved{gp.length ? " · " + gp.length + (gp.length === 1 ? " piece" : " pieces") : ""}</span>
+                    <span className="tabular-nums">{estimate}</span>
+                  </div>
                   <label className="sr-only" htmlFor={`name-${g.id}`}>Look name</label>
                   <input
                     id={`name-${g.id}`}
                     value={g.name}
                     onChange={(e) => closet.commit(renameGroup(closet.data, g.id, e.target.value))}
-                    className="mt-3 w-full border-b border-transparent bg-transparent font-serif text-[1.3rem] focus:border-[#1c1a17]/30 focus:outline-none"
+                    className="mt-2 w-full border-b border-black/15 bg-transparent font-serif text-[1.3rem] focus:border-[#1c1a17]/30 focus:outline-none"
                   />
-                  <ol className="mt-2 space-y-0.5 text-[13px] text-[#1c1a17]/70">
+                  <ol className="mt-2 flex-1 divide-y divide-black/10 text-sm">
                     {capsule ? <li>Private Wardrobe capsule</li> : gp.length ? gp.map((p) => (
-                      <li key={keyOf(p)}>{nameOf(p)}{p.color ? <span className="text-[#1c1a17]/50"> · {p.color}</span> : null}</li>
+                      <li key={keyOf(p)} className="py-2">
+                        <Link href={hrefOf(p)} className="block hover:underline">{nameOf(p)}</Link>
+                        <span className="block break-words text-xs text-black/65">{[p.color,p.size].filter(Boolean).join(" · ")}</span>
+                      </li>
                     )) : <li>No pieces yet</li>}
                   </ol>
-                  <div className="mt-4 flex flex-wrap gap-3">
+                  <div className="mt-4 grid gap-2 [&>a]:min-h-11 [&>a]:justify-center [&>a]:text-center">
                     {previewLookHref && <Link href={previewLookHref} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">View look</Link>}
                     {look ? <Link href={look.edit} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">{capsule ? "View capsule" : "Edit look"}</Link> : null}
                     <Link href={capsule ? enquireCapsuleHref(capsule.slug) : enquiryFor(gp, g.name)} className="inline-flex h-10 items-center bg-[#a3262b] px-4 text-[13px] text-[#f5f0e8]">Enquire about look →</Link>

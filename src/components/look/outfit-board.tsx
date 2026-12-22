@@ -41,10 +41,10 @@ export function OutfitBoard({
     { piece: by.knit, box: [67, 10, 29, 44], z: 1 },
     { piece: by.runner, box: [67, 59, 29, 27], z: 2 },
   ] : [
-    { piece: top, box: second ? [5, 5, 56, 46] : [6, 10, 56, 56], z: 2 },
-    { piece: second, box: [6, 49, 52, 44], z: 3 },
-    { piece: by.trouser, box: [55, 6, 40, 74], z: 1 },
-    { piece: by.runner, box: [58, 77, 38, 19], z: 4 },
+    { piece: top, box: second ? [4, 5, 49, 43] : [4, 15, 49, 62], z: 2 },
+    { piece: second, box: [4, 51, 49, 44], z: 3 },
+    { piece: by.trouser, box: [56, 5, 40, 68], z: 1 },
+    { piece: by.runner, box: [56, 76, 40, 20], z: 4 },
   ];
   const numberOf = (slot: SlotId) => SLOTS.find((s) => s.id === slot)!.number;
 
@@ -82,7 +82,7 @@ export function OutfitBoard({
                 alt={`${piece.product.name} in ${piece.color}`}
                 fill
                 sizes={pieces.length === 1 ? "(min-width: 1024px) 38vw, 82vw" : hero ? "(min-width: 1024px) 26vw, 60vw" : "(min-width: 1024px) 16vw, 40vw"}
-                className="motion-safe:animate-[msfade_600ms_ease] object-contain drop-shadow-[0_10px_14px_rgba(28,26,23,0.12)]"
+                className="motion-safe:animate-[msfade_600ms_ease] object-contain mix-blend-multiply"
               />
               {hero ? (
                 <span className={`absolute -top-1 -left-1 text-[10px] tabular-nums tracking-[0.2em] transition-colors ${active === piece.slot ? "text-[#a3262b]" : "text-[#1c1a17]/55"}`}>{n}</span>

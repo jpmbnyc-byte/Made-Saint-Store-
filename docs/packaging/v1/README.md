@@ -1,0 +1,1 @@
+V1 design review only. Use the color label sheet in place of the illustrative silhouette. EU 42 is sample data. Confirm fit, finishes, dielines and barcode data before production. Rebuild with proof.py using Pillow and Liberation Sans Bold.

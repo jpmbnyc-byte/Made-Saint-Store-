@@ -1,3 +1,4 @@
+import { BrooklynLook } from "@/components/house/brooklyn-look";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -103,6 +104,7 @@ export default function Home() {
           </nav>
         </section>
         <div className="px-3 lg:px-5">
+        <BrooklynLook />
         <WardrobeChapter />
         <EditorialCategoryGrid />
         <ArrivalSlideshow headingLevel="h2" />

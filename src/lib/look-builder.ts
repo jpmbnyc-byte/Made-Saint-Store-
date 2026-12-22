@@ -14,7 +14,7 @@ export type SlotId = "trouser" | "knit" | "runner" | "layer";
 export const SLOTS: readonly { id: SlotId; number: string; label: string; plural: string; options: readonly string[]; optional?: boolean }[] = [
   { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["tonal-leisure-trouser", "burgundy-check-pleated-trouser", "cream-petrol-pleated-trouser", "black-crushed-nylon-trouser", "forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", LOOK_JEANS.id] },
   { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["fine-gauge-roll-neck", "smooth-turtleneck", "cable-turtleneck", "open-weave-polo"] },
-  { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather", "0101-genesis-textile"] },
+  { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather", "0101-genesis-textile", "sculpted-runner-black-bone"] },
   { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["tonal-leisure-jacket", "burgundy-check-zip-jacket", "cream-petrol-zip-jacket", "gabriel-denim", "forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
 ];
 

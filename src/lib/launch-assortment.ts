@@ -20,8 +20,11 @@ function suitGallery(piece: "jacket" | "trouser") {
   ]);
 }
 
+export const runner1212Colors = ["Cognac", "Butter", "Chocolate", "Stone", "Black", "Cobalt", "Petrol"] as const;
+
 type LaunchEntry = {
-  baseRetailUsd: number;
+  baseRetailUsd?: number;
+  retailUsd?: number;
   unitShare: number;
   product: HouseProduct;
 };
@@ -113,16 +116,18 @@ const assortment = [
     },
   },
   {
-    baseRetailUsd: 295, unitShare: 12,
+    retailUsd: 550, unitShare: 12,
     product: {
       id: "sculpted-runner-black-bone", name: "1212 Runner", category: "Footwear",
-      colors: ["Cognac / Oxblood / Ivory"], status: "development",
-      image: "/house-products/launch/1212-hero.webp",
+      colors: runner1212Colors, status: "order",
+      image: "/footwear/lineup/1212-cognac.webp",
       gallery: [
-        { src: "/house-products/launch/1212-hero.webp", label: "Three-quarter design visualization", color: "Cognac / Oxblood / Ivory", aspect: "4 / 5" },
-        { src: "/house-products/launch/1212-angles.webp", label: "Multiple angles, design visualization", color: "Cognac / Oxblood / Ivory", aspect: "4 / 5" },
+        ...runner1212Colors.map(color => ({
+          src: `/footwear/lineup/1212-${color.toLowerCase()}.webp`, label: "Side profile", color, aspect: "4 / 3",
+        })),
+        { src: "/footwear/lineup/1212-chocolate-closeup.webp", label: "Panel detail", color: "Chocolate", aspect: "1600 / 786" },
       ],
-      description: "A sculptural runner with cognac perforated overlays, oxblood and ivory mesh panels, dark wave detailing and an ivory sole. Register interest in the 1212 Runner.",
+      description: "Perforated overlays follow the curve of the mesh upper. A sculpted ivory sole carries the wave through the heel. Made to order in seven colors.",
       details: [
         "Proposed full-grain leather overlays with breathable engineered mesh",
         "Dual-density foam midsole with a sculpted sidewall and rubber at high-wear zones",
@@ -149,9 +154,9 @@ const assortment = [
   },
 ] satisfies readonly LaunchEntry[];
 
-export const LAUNCH_ASSORTMENT = assortment.map(({ baseRetailUsd, unitShare, product }) => ({
+export const LAUNCH_ASSORTMENT = assortment.map(({ baseRetailUsd, retailUsd, unitShare, product }) => ({
   unitShare,
-  product: { ...product, priceUsd: baseRetailUsd * 1.5 } satisfies HouseProduct,
+  product: { ...product, priceUsd: retailUsd ?? baseRetailUsd! * 1.5 } satisfies HouseProduct,
 }));
 
 export const [launchJacket, launchTrouser] = LAUNCH_ASSORTMENT.map(({ product }) => product);

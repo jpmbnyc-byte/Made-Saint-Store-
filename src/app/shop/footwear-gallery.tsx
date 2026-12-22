@@ -21,10 +21,10 @@ function readSelection(models: GalleryExperience, model?: string | null, color?:
 
 function Shoe({ asset, name, color, eager = false, priority = false }: { asset: string; name: string; color: string; eager?: boolean; priority?: boolean }) {
   return <picture>
-    <source type="image/avif" srcSet={`/footwear/lineup/${asset}.avif`} />
+    {!asset.startsWith("1212-") && <source type="image/avif" srcSet={`/footwear/lineup/${asset}.avif`} />}
     {/* Exact source canvas: do not use a recrop or reflect the image. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={`/footwear/lineup/${asset}.webp`} width={2000} height={1200} alt={`${name}, ${color}, side profile`} loading={eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} />
+    <img src={`/footwear/lineup/${asset}.webp`} width={2000} height={asset.startsWith("1212-") ? 1500 : 1200} alt={`${name}, ${color}, side profile`} loading={eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} />
   </picture>;
 }
 
@@ -143,7 +143,7 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
       </fieldset>
       <fieldset className={styles.stage}>
         <legend className="sr-only">Choose model</legend>
-        <ul ref={lineup} onScroll={onScroll} className={`${styles.lineup} ${active ? styles.hasSelection : ""}`} aria-label="Three footwear models">
+        <ul ref={lineup} onScroll={onScroll} className={`${styles.lineup} ${active ? styles.hasSelection : ""}`} aria-label="Footwear models">
           {models.map((model, index) => {
             const current = active?.id === model.id && color ? color : model.colors[0];
             const selected = active?.id === model.id;
@@ -165,7 +165,6 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
       </fieldset>
       <div className={styles.endnote}>
         <p className={styles.houseLine}>Once sinner. Made Saint.</p>
-        <Link href="/collection/sculpted-runner-black-bone">In development: 1212 Runner</Link>
         <p>Design reference, not a photograph of a finished production sample.</p>
       </div>
       {active && color && <div className={styles.selection}>

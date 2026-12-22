@@ -68,7 +68,7 @@ test("collection prices follow the Revision E list and opening assortment", () =
     "smooth-turtleneck": 350, "cable-turtleneck": 620, "open-weave-polo": 650, "gabriel-denim": 637.50, "textured-blouson": 850, "oversized-jacket": 890,
     "saint-fold-jacket": 790, "saint-fold-trouser": 350, "forerunner-jacket": 1450, "forerunner-trouser": 1095, "saint-art-suit": 1250,
     "tonal-leisure-jacket": 562.50, "tonal-leisure-trouser": 397.50, "fine-gauge-roll-neck": 292.50,
-    "black-crushed-nylon-trouser": 367.50, "sculpted-runner-black-bone": 442.50, "butter-crescent-sling": 337.50,
+    "black-crushed-nylon-trouser": 367.50, "sculpted-runner-black-bone": 550, "butter-crescent-sling": 337.50,
     "mantle-cap": 195, "tailors-tape": 50,
   };
   for (const p of HOUSE_PRODUCTS) assert.equal(p.priceUsd, list[p.id], p.id);

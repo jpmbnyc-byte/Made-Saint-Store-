@@ -3,12 +3,17 @@ import assert from "node:assert/strict";
 import { galleryExperience } from "@/lib/footwear-experience";
 import { decodeState, selected } from "@/lib/look-builder";
 
-test("all 13 available footwear variants and 14 look combinations resolve", () => {
+test("all 20 available footwear variants and 14 look combinations resolve", () => {
   const models = galleryExperience();
-  assert.deepEqual(models.map(m => m.colors.length), [6,5,2]);
-  assert.deepEqual(models.map(m => m.fromUsd), [550,420,450]);
+  assert.deepEqual(models.map(m => m.colors.length), [6,5,2,7]);
+  assert.deepEqual(models.map(m => m.fromUsd), [550,420,450,550]);
   const all = models.flatMap(model => model.colors);
-  assert.equal(new Set(all.map(color => color.asset)).size, 13);
+  assert.equal(new Set(all.map(color => color.asset)).size, 20);
+  const runner = models.find(m => m.id === "1212")!;
+  for (const variant of runner.colors) {
+    assert.equal(variant.priceUsd, 550);
+    assert.equal(variant.orderId, "sculpted-runner-black-bone--" + variant.slug);
+  }
   assert.equal(all.flatMap(color => color.looks).length, 14);
   assert.deepEqual(all.flatMap(c => c.looks.map(l => l.totalUsd)), [3095,1802.5,1240,1550,1162.5,1555,1240,1802.5,1690,1690,1102.5,1590,1590,2995]);
   for (const color of all) for (const look of color.looks) {

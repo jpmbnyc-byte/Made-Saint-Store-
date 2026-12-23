@@ -13,7 +13,7 @@ type MenuSection = "shop" | "editorial" | "services";
 
 const collection = { href: "/collection", label: "The Collection" };
 const sets = { href: "/collection#shop-sets", label: "Shop Sets" };
-const categories = COLLECTION_SECTIONS.map(({ id, label }) => ({ href: `/collection#${id}`, label }));
+const categories = COLLECTION_SECTIONS.map(({ id, label }) => ({ href: id === "footwear" ? "/shop" : `/collection#${id}`, label }));
 const arrival = { href: "/#arrival-looks", label: "Arrival Looks" };
 const ligaRetro = { href: LIGA_RETRO_PATH, label: "Liga Retro Denim Edit" };
 const looks = { href: "/pieces", label: "The Looks" };
@@ -188,7 +188,7 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
 }
 
 const footerGroups = [
-  { label: "Shop", links: [{ ...collection, label: "The Collection" }, sets, ...categories.filter(({ href }) => ["/collection#footwear", "/collection#denim", "/collection#printed-jerseys"].includes(href)), bag] },
+  { label: "Shop", links: [{ ...collection, label: "The Collection" }, sets, ...categories.filter(({ href }) => ["/shop", "/collection#denim", "/collection#printed-jerseys"].includes(href)), bag] },
   { label: "Editorial", links: menus.editorial.links },
   { label: "Client Services", links: [wardrobe, builder, closet, clientCare, fit] },
 ];

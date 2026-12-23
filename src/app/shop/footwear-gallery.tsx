@@ -143,7 +143,7 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
       </fieldset>
       <fieldset className={styles.stage}>
         <legend className="sr-only">Choose model</legend>
-        <ul ref={lineup} onScroll={onScroll} className={`${styles.lineup} ${active ? styles.hasSelection : ""}`} aria-label="Three footwear models">
+        <ul ref={lineup} onScroll={onScroll} className={`${styles.lineup} ${active ? styles.hasSelection : ""}`} aria-label="Four footwear models">
           {models.map((model, index) => {
             const current = active?.id === model.id && color ? color : model.colors[0];
             const selected = active?.id === model.id;
@@ -165,7 +165,6 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
       </fieldset>
       <div className={styles.endnote}>
         <p className={styles.houseLine}>Once sinner. Made Saint.</p>
-        <Link href="/collection/sculpted-runner-black-bone">In development: 1212 Runner</Link>
         <p>Design reference, not a photograph of a finished production sample.</p>
       </div>
       {active && color && <div className={styles.selection}>

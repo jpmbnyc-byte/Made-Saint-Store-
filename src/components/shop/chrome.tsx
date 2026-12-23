@@ -6,6 +6,7 @@ const footwearLinks = [
   { href: "/shop?model=1101", label: "1101 Runners" },
   { href: "/shop?model=genesis", label: "Genesis" },
   { href: "/shop?model=saint-fold", label: "Saint Fold" },
+  { href: "/shop?model=1212", label: "1212 Runner" },
   { href: "/pieces", label: "The Looks" },
   { href: "/shop#faq", label: "Care & Fit" },
 ];

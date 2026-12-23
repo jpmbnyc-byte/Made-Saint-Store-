@@ -150,7 +150,7 @@ export default function CollectionPage() {
                   ))}
                 </p>
               )}
-              {id === "footwear" ? <FootwearEntry showDevelopment /> : id === "printed-jerseys" ? <PrintedJerseys /> : (
+              {id === "footwear" ? <FootwearEntry /> : id === "printed-jerseys" ? <PrintedJerseys /> : (
                 <div className={id === "denim" ? "mt-4" : "mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
                   {HOUSE_PRODUCTS.filter((product) => product.category === label && !LAUNCH_ASSORTMENT.slice(2).some((entry) => entry.product.id === product.id)).map((product) => (
                     <CatalogueCard key={product.id} product={product} heading="h4" />

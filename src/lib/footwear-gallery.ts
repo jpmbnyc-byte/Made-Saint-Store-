@@ -2,7 +2,7 @@ import { isArchived, productsIn, runnerHref } from "@/lib/business";
 import { catalogueHref, houseProductById } from "@/lib/house-catalogue";
 
 export type GalleryModel = {
-  id: "1101" | "genesis" | "saint-fold";
+  id: "1212" | "1101" | "genesis" | "saint-fold";
   name: string;
   color: string;
   asset: string;
@@ -11,7 +11,7 @@ export type GalleryModel = {
   href: string;
 };
 
-/** The first three frames are approval-stage design studies, not production photographs. */
+/** The lineup frames are approval-stage design studies, not production photographs. */
 export function galleryModels(): GalleryModel[] {
   const runners = productsIn("1101").filter((p) => !isArchived(p));
   const taupe = runners.find((p) => p.id === "ms-runner-1101-taupe");
@@ -35,6 +35,12 @@ export function galleryModels(): GalleryModel[] {
     id: "saint-fold", name: "Saint Fold", color: "Santorini Navy", asset: "saint-fold-navy",
     fromUsd: fold.priceUsd, colorwayCount: fold.colors.length,
     href: catalogueHref(fold.id) + "?color=Santorini+Navy",
+  });
+  const runner1212 = houseProductById("sculpted-runner-black-bone");
+  if (runner1212?.status === "order" && runner1212.priceUsd != null) models.push({
+    id: "1212", name: runner1212.name, color: "Cognac", asset: "1212-cognac",
+    fromUsd: runner1212.priceUsd, colorwayCount: runner1212.colors.length,
+    href: catalogueHref(runner1212.id),
   });
   return models;
 }

@@ -202,7 +202,7 @@ function LookBill({ look }: { look: Look }) {
               <p className="mt-2 max-w-md text-sm leading-relaxed text-[#1c1a17]/65">
                 Made to order. Size, total price and estimated delivery are confirmed before payment.
               </p>
-              <Link href={orderable[0].offer.kind === "order" ? orderable[0].offer.href : "/collection#footwear"} className="mt-5 inline-flex h-12 items-center bg-[#1c1a17] px-6 text-sm text-[#f6f4ef]">
+              <Link href={orderable[0].offer.kind === "order" ? orderable[0].offer.href : "/shop"} className="mt-5 inline-flex h-12 items-center bg-[#1c1a17] px-6 text-sm text-[#f6f4ef]">
                 Continue to the pair
               </Link>
             </>

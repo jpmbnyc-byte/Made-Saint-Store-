@@ -52,12 +52,12 @@ const HOME_EDITORIAL = [
   {
     label: "1212 Runner",
     href: "/collection/sculpted-runner-black-bone",
-    image: "/home/editorial-hero/footwear.webp",
-    alt: "A monochrome fitting study of the wave-panel runner and tailored trouser break",
+    image: "/house-products/launch/1212-hero.webp",
+    alt: "1212 Runner in Cognac / Oxblood / Ivory, three-quarter design visualization",
   },
   {
     label: "Footwear",
-    href: "/collection#footwear",
+    href: "/shop",
     image: "/home/editorial-hero/1101-design-sketch.webp",
     alt: "1101 Runner design sketch showing the side profile, heel and outsole beside material swatches",
   },

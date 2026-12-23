@@ -125,7 +125,7 @@ export default function TheLooksPage() {
                 The runners are the 1101 in Taupe and the Saint Fold Sneaker in Espresso; some earlier photographs show
                 archive pairs. All current footwear is in the collection.
               </p>
-              <Link href="/collection#footwear" className="mt-5 inline-block border-b border-[#1c1a17]/40 pb-1 text-[14px]">
+              <Link href="/shop" className="mt-5 inline-block border-b border-[#1c1a17]/40 pb-1 text-[14px]">
                 Current footwear
               </Link>
             </div>

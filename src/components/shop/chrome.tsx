@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
-import { seriesHref } from "@/lib/business";
 
 const footwearLinks = [
   { href: "/shop", label: "Footwear" },
-  { href: seriesHref("1101"), label: "1101 Runners" },
-  { href: "/collection#footwear", label: "Saint Fold & Genesis" },
+  { href: "/shop?model=1101", label: "1101 Runners" },
+  { href: "/shop?model=genesis", label: "Genesis" },
+  { href: "/shop?model=saint-fold", label: "Saint Fold" },
   { href: "/pieces", label: "The Looks" },
   { href: "/shop#faq", label: "Care & Fit" },
 ];

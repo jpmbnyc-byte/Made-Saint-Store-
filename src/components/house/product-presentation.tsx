@@ -181,10 +181,10 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             compact
             fit={p.id === "mineral-blue-suede-shorts" ? "cover" : "contain"}
             singlePreview={isMantle}
-            thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook)}
+            thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook) || p.id === "sculpted-runner-black-bone"}
             images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={p.name}
-            background={isLookJeans ? "transparent" : "#e9e3d8"}
+            background={isLookJeans ? "transparent" : p.id === "sculpted-runner-black-bone" ? "#fff" : "#e9e3d8"}
             viewerBackground={isLookJeans ? "#fff" : undefined}
           />
         ) : (

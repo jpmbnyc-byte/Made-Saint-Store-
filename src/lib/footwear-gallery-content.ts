@@ -1,3 +1,4 @@
+import { runner1212Colors } from "@/lib/launch-assortment";
 import { collectionSetHref } from "@/lib/collection-sets";
 import { footwearOrderById, footwearVariantId } from "@/lib/footwear-orders";
 import { houseProductById } from "@/lib/house-catalogue";
@@ -14,6 +15,7 @@ type ColorwayDraft = { shoeId: string; looks: readonly DraftLook[] };
 
 /** Approved founder words; draft content only until the static gallery is approved. */
 export const GALLERY_FOUNDER_COPY = {
+  "1212": { text: "A sweeping line connects the mesh upper to the sculpted sole. Choose from seven colors, each made to order." },
   "1101": { text: seriesStory("1101").quote },
   genesis: { text: "Genesis is a coming into being. Each color is a step into the unknown beauty of creation." },
   "saint-fold": {
@@ -27,6 +29,9 @@ const draft = (shoeId: string, pieces: readonly Piece[], editorial?: DraftLook["
 
 /** Only exact-shoe editorial frames are attached; no inferred or mismatched outfit imagery. */
 export const GALLERY_LOOK_DRAFTS = {
+  "1212": Object.fromEntries(runner1212Colors.map(color => [color, {
+    shoeId: footwearVariantId("sculpted-runner-black-bone", color), looks: [],
+  }])),
   "1101": {
     "Taupe": draft("ms-runner-1101-taupe", [["forerunner-jacket","Camel"],["forerunner-trouser","Camel"]], { src: "/house-products/forerunner/coast-portrait.webp", alt: "Forerunner in Camel with 1101 in Taupe — Look 06" }),
     "Brown Mesh": draft("ms-runner-1101-butter", [["tonal-leisure-jacket","Olive"],["tonal-leisure-trouser","Olive"],["fine-gauge-roll-neck","Butter"]]),

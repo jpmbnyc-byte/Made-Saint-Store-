@@ -5,6 +5,7 @@ const sharp = require("sharp");
 
 const dir = path.resolve(__dirname, "../public/footwear/lineup");
 const expected = [
+  "1212-black", "1212-butter", "1212-chocolate", "1212-cobalt", "1212-cognac", "1212-petrol", "1212-stone",
   "1101-taupe", "1101-brown-mesh", "1101-teal", "1101-navy", "1101-blush", "1101-onyx",
   "genesis-butter-yellow", "genesis-vintage-black", "genesis-oxblood", "genesis-midnight-navy", "genesis-onyx-ivory",
   "saint-fold-navy", "saint-fold-espresso",
@@ -13,15 +14,18 @@ const target = { left: 300, right: 1700, bottom: 900 };
 const tolerance = 4;
 
 async function check() {
-  const masters = fs.readdirSync(dir).filter((name) => name.endsWith(".png"));
+  // The 1212 profiles use their transparent WebP as the alignment reference.
+  const masters = fs.readdirSync(dir).filter((name) =>
+    name.endsWith(".png") || (name.endsWith(".webp") && expected.includes(name.slice(0, -5)) && name.startsWith("1212-"))
+  );
   for (const name of expected) {
-    if (!masters.includes(name + ".png")) throw new Error("Missing master: " + name);
+    if (!masters.includes(name + (name.startsWith("1212-") ? ".webp" : ".png"))) throw new Error("Missing master: " + name);
   }
   for (const name of masters) {
     const file = path.join(dir, name);
     const meta = await sharp(file).metadata();
     if (!meta.hasAlpha || meta.width !== 2000 || meta.height !== 1200) {
-      throw new Error(name + ": must be a 2000 × 1200 transparent PNG");
+      throw new Error(name + ": must be a 2000 × 1200 transparent image");
     }
     const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     let left = info.width, right = -1, bottom = -1;
@@ -37,7 +41,7 @@ async function check() {
       throw new Error(name + ": alpha bounds outside tolerance: " + [left, right, bottom].join(", "));
     }
     for (const format of ["avif", "webp"]) {
-      const exportPath = file.replace(/\.png$/, "." + format);
+      const exportPath = file.replace(/\.(png|webp)$/, "." + format);
       const m = await sharp(exportPath).metadata();
       if (m.width !== 2000 || m.height !== 1200 || !m.hasAlpha) throw new Error(exportPath + ": invalid export");
       if (fs.statSync(exportPath).size > 180000) throw new Error(exportPath + ": exceeds 180 KB");

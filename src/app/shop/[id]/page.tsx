@@ -150,7 +150,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 {series}
               </Link>
             ))}
-            <Link href="/collection#footwear" className="text-[13px] tracking-[0.16em] text-[#75695d] uppercase hover:text-[#352a23]">
+            <Link href="/shop" className="text-[13px] tracking-[0.16em] text-[#75695d] uppercase hover:text-[#352a23]">
               Saint Fold · 0101 Genesis
             </Link>
           </div>

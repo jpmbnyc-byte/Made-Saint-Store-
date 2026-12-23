@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/house/page-intro";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionIndex } from "@/components/house/section-index";
+import { FootwearEntry } from "@/components/house/footwear-entry";
 import { PrintedJerseys } from "@/components/house/printed-jerseys";
 import { SiteHeader, SiteFooter } from "@/components/house/site-chrome";
 import { COLLECTION_SECTIONS, HOUSE_PRODUCTS, MADE_TO_ORDER, catalogueHref, type HouseProduct } from "@/lib/house-catalogue";
@@ -135,21 +136,21 @@ export default function CollectionPage() {
           <section id="opening-edit" aria-labelledby="opening-edit-title" className="scroll-mt-28 py-10 md:py-14">
             <h2 id="opening-edit-title" className="ms-title">The opening edit</h2>
             <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {LAUNCH_ASSORTMENT.slice(2).map(({ product }) => <CatalogueCard key={product.id} product={product} />)}
+              {LAUNCH_ASSORTMENT.slice(2).filter(({ product }) => product.category !== "Footwear").map(({ product }) => <CatalogueCard key={product.id} product={product} />)}
             </div>
           </section>
           <h2 className="ms-title border-t border-black/10 pt-10 pb-5">Browse the full collection</h2>
           {COLLECTION_SECTIONS.map(({ id, label }) => (
             <section key={id} id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-32 border-t border-black/10 py-6 focus:outline-none md:py-9">
               <h3 id={`${id}-title`} className="font-serif text-3xl md:text-4xl">{label}</h3>
-              {LAUNCH_ASSORTMENT.slice(2).some(({ product }) => product.category === label) && (
+              {id !== "footwear" && LAUNCH_ASSORTMENT.slice(2).some(({ product }) => product.category === label) && (
                 <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
                   {LAUNCH_ASSORTMENT.slice(2).filter(({ product }) => product.category === label).map(({ product }) => (
                     <Link key={product.id} href={catalogueHref(product.id)} className="inline-flex min-h-11 items-center underline underline-offset-4">{product.name}</Link>
                   ))}
                 </p>
               )}
-              {id === "printed-jerseys" ? <PrintedJerseys /> : (
+              {id === "footwear" ? <FootwearEntry showDevelopment /> : id === "printed-jerseys" ? <PrintedJerseys /> : (
                 <div className={id === "denim" ? "mt-4" : "mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
                   {HOUSE_PRODUCTS.filter((product) => product.category === label && !LAUNCH_ASSORTMENT.slice(2).some((entry) => entry.product.id === product.id)).map((product) => (
                     <CatalogueCard key={product.id} product={product} heading="h4" />

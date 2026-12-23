@@ -4,7 +4,7 @@ import Link from "next/link";
 /**
  * Editorial category navigation. Every image is a checked-in Made Saint asset,
  * so this section makes no calls to the image-generation pipeline.
- * Destinations match the existing collection anchor IDs.
+ * Destinations match collection anchors, except Footwear which has its own gallery.
  */
 const EDITORIAL_CATEGORIES = [
   {
@@ -37,7 +37,7 @@ const EDITORIAL_CATEGORIES = [
   },
   {
     title: "Footwear",
-    href: "/collection#footwear",
+    href: "/shop",
     src: "/home/tile-1101.webp",
     alt: "Made Saint 1101 runner in navy and ivory",
     position: "center",
@@ -88,7 +88,7 @@ export function EditorialCategoryGrid() {
                     {category.title}
                   </span>
                   <span className="flex items-center gap-2 text-[11px] font-medium tracking-[0.04em] sm:text-[13px]">
-                    Explore collection <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none">→</span>
+                    {category.title === "Footwear" ? "Explore footwear" : "Explore collection"} <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none">→</span>
                   </span>
                 </span>
               </Link>

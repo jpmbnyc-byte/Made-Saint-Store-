@@ -27,5 +27,5 @@ export function ProductGallery({
     ];
   }, [views, editorialHero, productName]);
 
-  return <ZoomGallery id="gallery" images={images} productName={productName} aspect="0.765" fit="cover" background="#ece3d5" />;
+  return <ZoomGallery id="gallery" images={images} productName={productName} aspect="0.765" fit="cover" background="#ece3d5" footwearMobile />;
 }

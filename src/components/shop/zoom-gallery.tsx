@@ -23,6 +23,7 @@ export function ZoomGallery({
   compact = false,
   singlePreview = false,
   thumbnailRail = false,
+  footwearMobile = false,
 }: {
   images: GalleryImage[];
   productName: string;
@@ -34,6 +35,8 @@ export function ZoomGallery({
   compact?: boolean;
   singlePreview?: boolean;
   thumbnailRail?: boolean | "editorial";
+  /** Compact mobile presentation for footwear, without changing desktop galleries. */
+  footwearMobile?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const [selected, setSelected] = useState(0);
@@ -42,6 +45,7 @@ export function ZoomGallery({
   if (images.length === 0) return null;
   const showThumbnails = thumbnailRail && compact && !singlePreview && images.length > 1;
 
+  const mobilePreviewRail = footwearMobile && !compact && !singlePreview && images.length > 1;
   const editorialRail = thumbnailRail === "editorial";
   const railColumns = editorialRail ? "lg:grid-cols-[clamp(76px,10.6vw,124px)_minmax(0,1fr)]" : "lg:grid-cols-[76px_minmax(0,1fr)]";
   const railHeight = editorialRail ? "lg:max-h-[min(75svh,800px)]" : "lg:max-h-[min(71svh,720px)]";
@@ -50,7 +54,7 @@ export function ZoomGallery({
     <div id={id} className={`min-w-0 scroll-mt-36 md:scroll-mt-28 ${showThumbnails ? `lg:grid lg:items-start lg:gap-4 ${railColumns}` : ""}`}>
       <ul className={`space-y-2 ${showThumbnails ? "lg:col-start-2 lg:row-start-1" : ""}`} aria-label={`${productName} images`}>
         {images.map((image, index) => (singlePreview ? index === 0 : !compact || selected === index) && (
-          <li key={`${image.src}-${index}`} className="relative">
+          <li key={`${image.src}-${index}`} className={`relative ${mobilePreviewRail && selected !== index ? "hidden md:block" : ""}`}>
             <button
               type="button"
               onClick={(event) => { opener.current = event.currentTarget; setOpen(index); }}
@@ -91,12 +95,12 @@ export function ZoomGallery({
           </li>
         ))}
       </ul>
-      {compact && !singlePreview && images.length > 1 ? (
+      {(compact || mobilePreviewRail) && !singlePreview && images.length > 1 ? (
         <div
           ref={viewControls}
           className={showThumbnails
             ? `mt-3 flex gap-2 overflow-x-auto p-1 lg:col-start-1 lg:row-start-1 lg:flex-col lg:overflow-y-auto ${editorialRail ? "lg:mt-10" : "lg:mt-0"} ${railHeight}`
-            : "mt-3 flex flex-wrap gap-2"}
+            : mobilePreviewRail ? "mt-2 flex gap-2 overflow-x-auto p-1 md:hidden" : "mt-3 flex flex-wrap gap-2"}
           aria-label="Product views"
           role="group"
         >
@@ -106,16 +110,16 @@ export function ZoomGallery({
               type="button"
               aria-pressed={selected === index}
               onClick={() => setSelected(index)}
-              className={`min-h-11 shrink-0 border transition-colors ${showThumbnails ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
-              style={showThumbnails ? { background } : undefined}
+              className={`min-h-11 shrink-0 border transition-colors ${showThumbnails || mobilePreviewRail ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
+              style={showThumbnails || mobilePreviewRail ? { background } : undefined}
             >
-              {showThumbnails && <Image src={image.src} alt="" fill sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}
-              {showThumbnails ? <span className="sr-only">{image.label ?? image.alt}</span> : image.label}
+              {(showThumbnails || mobilePreviewRail) && <Image src={image.src} alt="" fill sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}
+              {showThumbnails || mobilePreviewRail ? <span className="sr-only">{image.label ?? image.alt}</span> : image.label}
             </button>
           ))}
         </div>
       ) : null}
-      {open !== null ? <ZoomViewer images={images} start={open} productName={productName} background={viewerBackground} onClose={() => { setOpen(null); opener.current?.focus({ preventScroll: true }); }} /> : null}
+      {open !== null ? <ZoomViewer images={images} start={open} productName={productName} background={viewerBackground} footwearMobile={footwearMobile} onClose={() => { setOpen(null); opener.current?.focus({ preventScroll: true }); }} /> : null}
     </div>
   );
 }
@@ -125,12 +129,14 @@ function ZoomViewer({
   start,
   productName,
   background,
+  footwearMobile,
   onClose,
 }: {
   images: GalleryImage[];
   start: number;
   productName: string;
   background?: string;
+  footwearMobile: boolean;
   onClose: () => void;
 }) {
   const viewer = useRef<HTMLDivElement>(null);
@@ -148,8 +154,8 @@ function ZoomViewer({
     style.left = "0";
     style.right = "0";
     style.overflow = "hidden";
-    scroller.current?.querySelector<HTMLElement>(`[data-index="${start}"]`)?.scrollIntoView({ block: "start" });
-    closeButton.current?.focus();
+    scroller.current?.querySelector<HTMLElement>(`[data-index="${start}"]`)?.scrollIntoView({ block: footwearMobile && matchMedia("(max-width: 767px)").matches ? "center" : "start" });
+    closeButton.current?.focus({ preventScroll: true });
     return () => {
       style.position = "";
       style.top = "";
@@ -158,7 +164,7 @@ function ZoomViewer({
       style.overflow = "";
       window.scrollTo(0, y);
     };
-  }, [start]);
+  }, [start, footwearMobile]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -184,6 +190,20 @@ function ZoomViewer({
   useEffect(() => {
     const root = scroller.current;
     if (!root) return;
+    if (footwearMobile && matchMedia("(max-width: 767px)").matches) {
+      const update = () => {
+        const center = root.getBoundingClientRect().top + root.clientHeight / 2;
+        const figures = [...root.querySelectorAll<HTMLElement>("[data-index]")];
+        const nearest = figures.reduce<HTMLElement | undefined>((best, el) => {
+          const distance = (item: HTMLElement) => Math.abs(item.getBoundingClientRect().top + item.offsetHeight / 2 - center);
+          return !best || distance(el) < distance(best) ? el : best;
+        }, undefined);
+        if (nearest) setCurrent(Number(nearest.dataset.index));
+      };
+      root.addEventListener("scroll", update, { passive: true });
+      update();
+      return () => root.removeEventListener("scroll", update);
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -194,11 +214,11 @@ function ZoomViewer({
     );
     root.querySelectorAll("[data-index]").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [footwearMobile]);
 
   return (
-    <div ref={viewer} role="dialog" aria-modal="true" aria-label={`${productName} images`} className="fixed inset-0 z-[100] bg-[#f6f2eb]" style={{ background }}>
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 py-3 md:px-6">
+    <div ref={viewer} role="dialog" aria-modal="true" aria-label={`${productName} images`} className={`fixed inset-0 z-[100] bg-[#f6f2eb] ${footwearMobile ? "max-md:h-dvh" : ""}`} style={{ background }}>
+      <div className={`pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 py-3 md:px-6 ${footwearMobile ? "max-md:pt-[max(12px,env(safe-area-inset-top))]" : ""}`}>
         <span className="pointer-events-auto bg-[#f6f2eb]/85 px-2 py-1 text-[11px] tracking-[0.16em] text-[#352a23] tabular-nums">
           {String(current + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
         </span>
@@ -212,13 +232,16 @@ function ZoomViewer({
           ×
         </button>
       </div>
-      <div ref={scroller} className={`h-full ${zoomed === null ? "overflow-y-auto" : "overflow-hidden"} overscroll-contain`}>
+      <div ref={scroller} className={`h-full ${zoomed === null ? "overflow-y-auto" : "overflow-hidden"} overscroll-contain ${footwearMobile ? "max-md:space-y-1 max-md:pt-16 max-md:pb-[max(16px,env(safe-area-inset-bottom))]" : ""}`}>
         {images.map((image, index) => (
-          <figure key={`${image.src}-${index}`} data-index={index} className="flex min-h-full items-center justify-center py-14 md:py-16">
+          <figure key={`${image.src}-${index}`} data-index={index} className={`flex items-center justify-center ${footwearMobile ? "min-h-0 py-0 md:min-h-full md:py-16" : "min-h-full py-14 md:py-16"}`}>
             <ZoomableImage
               image={image}
               zoomed={zoomed === index}
-              onToggle={(on) => setZoomed(on ? index : null)}
+              onToggle={(on) => {
+                if (on && footwearMobile && matchMedia("(max-width: 767px)").matches) scroller.current?.querySelector<HTMLElement>(`[data-index="${index}"]`)?.scrollIntoView({ block: "center" });
+                setZoomed(on ? index : null);
+              }}
             />
           </figure>
         ))}

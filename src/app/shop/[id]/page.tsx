@@ -46,37 +46,37 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <ShopHeader />
       <HashScroll />
       <main>
-        <section className="mx-auto grid max-w-[1600px] items-start gap-8 px-[4.5%] pt-8 pb-6 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] lg:gap-14 lg:pb-10" aria-label={`${product.series} ${colourway}`}>
+        <section className="mx-auto grid max-w-[1600px] items-start gap-4 px-[4.5%] pt-4 pb-6 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] lg:gap-14 lg:pb-10" aria-label={`${product.series} ${colourway}`}>
           <ProductGallery views={views} editorialHero={editorialHero} productName={product.name} />
 
-          <div className="min-w-0 pb-8 lg:sticky lg:top-28 lg:self-start lg:pb-0">
-            <div id="title" className="scroll-mt-36 md:scroll-mt-28">
+          <div className="contents md:block md:min-w-0 md:pb-8 lg:sticky lg:top-28 lg:self-start lg:pb-0">
+            <div id="title" className="order-[-2] scroll-mt-36 md:scroll-mt-28">
               <p className="text-[11px] tracking-[0.22em] text-[#352a23] uppercase md:text-[12px]">Series</p>
-              <p className="mt-2 font-serif text-[clamp(4.5rem,9vw,7.5rem)] leading-none tracking-[-0.04em] text-[#352a23]">
+              <p className="mt-2 font-serif text-[clamp(2.75rem,9vw,4rem)] md:text-[clamp(4.5rem,9vw,7.5rem)] leading-none tracking-[-0.04em] text-[#352a23]">
                 {product.series}
               </p>
-              <h1 className="mt-3 font-serif text-[clamp(2.4rem,4.5vw,3.6rem)] leading-[1.05] tracking-[-0.02em]">
+              <h1 className="mt-1 font-serif text-[clamp(2rem,4.5vw,3rem)] md:mt-3 md:text-[clamp(2.4rem,4.5vw,3.6rem)] leading-[1.05] tracking-[-0.02em]">
                 {colourway}
               </h1>
             </div>
 
-            <p className="mt-6 text-[11px] tracking-[0.18em] text-[#352a23] uppercase">{archived ? "Archive study" : "Made to Order"}</p>
-            <p className="mt-3 max-w-md text-[16px] leading-relaxed text-[#352a23] md:text-[17px]">
+            <p className="md:mt-6 text-[11px] tracking-[0.18em] text-[#352a23] uppercase">{archived ? "Archive study" : "Made to Order"}</p>
+            <p className="md:mt-3 max-w-md text-[16px] leading-relaxed text-[#352a23] md:text-[17px]">
               {leadColorway ? product.line : `${colourway} · Series ${product.series}`}
             </p>
             {product.notice ? (
               <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#75695d]">{product.notice}</p>
             ) : null}
             {archived ? null : (
-              <p className="mt-6 font-serif text-[clamp(2rem,3vw,2.6rem)] tabular-nums tracking-[-0.02em]">
+              <p className="md:mt-6 font-serif text-[clamp(2rem,3vw,2.6rem)] tabular-nums tracking-[-0.02em]">
                 {"$" + product.usd.toLocaleString("en-US")}
               </p>
             )}
-            <div className="mt-9">
+            <div className="order-[-1] md:mt-9">
               <p className="text-[11px] tracking-[0.18em] uppercase">
                 Colour <span className="tracking-[0.08em] text-[#75695d]">/ {colourway}</span>
               </p>
-              <div className="mt-3 flex min-w-0 gap-2 overflow-x-auto pb-1">
+              <div className="mt-2 flex min-w-0 gap-2 overflow-x-auto pb-1 md:mt-3">
                 <Link
                   href={runnerHref(product.id)}
                   aria-current="page"

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ZoomViewer } from "@/components/shop/zoom-gallery";
 import { OrderRequestForm } from "@/components/shop/order-request";
 import { useCloset } from "@/components/line/store";
 import { addPiece, createGroup } from "@/lib/closet";
@@ -33,6 +34,8 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
   const [firstLight, setFirstLight] = useState(false);
   const [saved, setSaved] = useState("");
   const [lookIndex, setLookIndex] = useState(0);
+  const [photoOpen, setPhotoOpen] = useState(false);
+  const photoOpener = useRef<HTMLButtonElement | null>(null);
   const lineup = useRef<HTMLUListElement>(null);
   const scrollTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const ignoreScroll = useRef(0);
@@ -57,7 +60,7 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
   useEffect(() => {
     function onPop() {
       const params = new URLSearchParams(window.location.search);
-      const next = readSelection(models, params.get("model"), params.get("color"));
+      const next = readSelection(models, params.get("model"), params.get("color")) ?? (matchMedia("(max-width: 767px)").matches ? readSelection(models, models[0]?.id) : null);
       setChoice(next);
       const nextModel = models.find(m => m.id === next?.model);
       if (nextModel) centerMobile(nextModel);
@@ -79,7 +82,7 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
   }
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const actual = readSelection(models, params.get("model"), params.get("color"));
+    const actual = readSelection(models, params.get("model"), params.get("color")) ?? (matchMedia("(max-width: 767px)").matches ? readSelection(models, models[0]?.id) : null);
     if (actual?.model !== choice?.model || actual?.color !== choice?.color) setChoice(actual);
     const selected = models.find(model => model.id === actual?.model);
     if (selected) centerMobile(selected);
@@ -111,9 +114,13 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
       url.searchParams.set("model", model.id);
       url.searchParams.set("color", swatch.slug);
       url.hash = "";
-      window.history.pushState(null, "", url);
+      window.history.pushState(window.history.state, "", url);
     }
     if (center) centerMobile(model);
+  }
+  function openPhotos(event: React.MouseEvent<HTMLButtonElement>) {
+    photoOpener.current = event.currentTarget;
+    setPhotoOpen(true);
   }
   function chooseModel(model: Model) {
     const swatch = model.id === active?.id ? color ?? model.colors[0] : model.colors[0];
@@ -182,6 +189,12 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
           })}
         </ul>
       </fieldset>
+      {active && color && <div className={styles.quickPhotos}>
+        <button type="button" onClick={openPhotos} aria-label={`View all ${color.photos.length} photos of ${active.name}, ${color.color}`}>
+          <span className={styles.photoPreviews} aria-hidden="true">{color.photos.slice(0, 2).map(photo => <img key={photo.src} src={photo.src} alt="" />)}</span>
+          <span>View all {color.photos.length} photos</span><span aria-hidden="true">→</span>
+        </button>
+      </div>}
       <div className={styles.endnote}>
         <p className={styles.houseLine}>Once sinner. Made Saint.</p>
         <p>Design reference, not a photograph of a finished production sample.</p>
@@ -189,7 +202,7 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
       {active && color && <div className={styles.selection}>
         <div className={styles.selectionHeader}><h2>{active.name}</h2><span>{formatCollectionPrice(color.priceUsd)}</span></div>
         <fieldset className={styles.colorways}>
-          <legend className={styles.controlLabel}>Choose colorway</legend>
+          <legend className={styles.controlLabel}>Choose colorway · {active.colors.length} colors</legend>
           <div className={styles.swatchRow}>
             {active.colors.map(swatch => <label key={swatch.slug} className={`${styles.swatch} ${swatch.slug === color.slug ? styles.chosen : ""}`}>
               <input className="sr-only" type="radio" name="colorway" checked={swatch.slug === color.slug} onChange={() => select(active, swatch)} />
@@ -243,7 +256,8 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
         <h2 id="meaning-title">{active.name}</h2><p>{active.founder.text}</p>
         {active.founder.link && <Link href={active.founder.link.href}>{active.founder.link.label}</Link>}
       </section>
-      <div className={styles.mobileBar}><div>{color.color}<small>{formatCollectionPrice(color.priceUsd)}</small></div><a href="#footwear-order">Choose size</a></div>
+      <div className={styles.mobileBar}><div>{color.color}<small>{formatCollectionPrice(color.priceUsd)}</small></div><button type="button" onClick={openPhotos}>Photos ({color.photos.length})</button><a href="#footwear-order">Choose size</a></div>
+      {photoOpen && <ZoomViewer images={color.photos} start={0} productName={`${active.name} — ${color.color}`} background="#fff" footwearMobile onClose={() => { setPhotoOpen(false); photoOpener.current?.focus({ preventScroll: true }); }} />}
     </>}
   </>;
 }

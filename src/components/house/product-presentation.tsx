@@ -124,6 +124,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const styledLook = featuredJeans ? { href: INTEGRATED_LOOK_PATH, number: "01" } : ligaLook;
   const isMantle = p.id === "mantle-cap";
   const isFootwear = p.category === "Footwear";
+  const is1212 = p.id === "sculpted-runner-black-bone";
+  const runnerTones: Record<string,string> = { Cognac: "#b85e27", Butter: "#e8d08c", Chocolate: "#533522", Stone: "#a99c88", Black: "#1c1a17", Cobalt: "#254c95", Petrol: "#22525a" };
   const frames = framesForColor(p, color);
   const frame = frames[0];
   const pictured = frames.some((f) => f.color === color);
@@ -159,7 +161,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
               <p className="text-[10px] tracking-[0.16em] text-black/70 uppercase" aria-live="polite">
                 Colour <span className="text-black">· {color}</span>
               </p>
-              <div role="group" aria-label="Colour" className="mt-1.5 flex min-w-0 gap-2.5 overflow-x-auto py-1 pl-1 pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div role="group" aria-label="Colour" className={`mt-1.5 min-w-0 py-1 px-1 ${is1212 ? "grid grid-cols-7 gap-1" : "flex gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}`}>
                 {p.colors.map((c) => (
                   <button
                     key={c}
@@ -168,8 +170,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                     aria-label={c}
                     title={c}
                     onClick={() => pickFromRail(c)}
-                    className={`relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
-                    style={toneStyle(c)}
+                    className={`relative h-11 ${is1212 ? "w-full max-w-11 justify-self-center" : "w-11 shrink-0"} rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
+                    style={is1212 ? { background: runnerTones[c] ?? "#d8d0c4" } : toneStyle(c)}
                   />
                 ))}
               </div>
@@ -187,7 +189,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={p.name}
             background={isLookJeans ? "transparent" : p.id === "sculpted-runner-black-bone" ? "#fff" : "#e9e3d8"}
-            viewerBackground={isLookJeans ? "#fff" : undefined}
+            viewerBackground={isLookJeans || is1212 ? "#fff" : undefined}
+            preserveOriginal={is1212}
           />
         ) : (
           <div className="flex aspect-[4/5] items-center justify-center bg-[#e9e3d8] p-10 text-center font-serif text-3xl">Imagery in development</div>

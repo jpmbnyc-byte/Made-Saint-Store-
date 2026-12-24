@@ -16,14 +16,14 @@ export default function LigaRetroPage() {
     <div className={styles.shell}>
       <DenimEditHeader />
       <main>
-        <DenimEditRunway />
-        <LigaRetroStory />
-        <section id="collection" className="mx-auto max-w-[1440px] border-t border-black/15 px-5 py-12 md:px-10" aria-labelledby="liga-retro-collection">
-          <div className="mb-7">
-            <h2 id="liga-retro-collection" className="font-serif text-5xl italic">Liga Retro · Gen 2</h2>
+        <section id="collection" className="mx-auto max-w-[1440px] border-t border-black/15 px-5 pb-12 pt-6 md:px-10 md:pt-10" aria-labelledby="liga-retro-collection">
+          <div className="mb-5 md:mb-7">
+            <h1 id="liga-retro-collection" className="font-serif text-5xl italic">Liga Retro · Gen 2</h1>
           </div>
           <LigaRetroRail />
         </section>
+        <DenimEditRunway />
+        <LigaRetroStory />
       </main>
       <SiteFooter />
     </div>

@@ -42,7 +42,7 @@ const piece = (ref: string, role: string, color?: string): LookPiece => {
   if (color && product?.colors.toLowerCase().includes(color.toLowerCase())) {
     return { ref, role, color };
   }
-  return { ref, role, color: product?.colors ?? "Color not confirmed" };
+  return { ref, role, color: product ? customerColors(product) : "On enquiry" };
 };
 
 /** A runner worn in a look: priced when its series is live, an archive study otherwise. */

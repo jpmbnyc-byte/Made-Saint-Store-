@@ -141,6 +141,12 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
   colors:["Midnight Navy","Black","Saint Red","Petrol Teal"], status:"enquiry", priceUsd:195,
   description:"Fine-wale corduroy with a miniature bridge crest and Brooklyn script in champagne thread.",
   image:"/brooklyn/red-front-v2.webp",
+  gallery:[
+    {src:"/brooklyn/navy-front-v2.webp",label:"Front",color:"Midnight Navy"},
+    {src:"/brooklyn/black-front-v2.webp",label:"Front",color:"Black"},
+    {src:"/brooklyn/red-front-v2.webp",label:"Front",color:"Saint Red"},
+    {src:"/brooklyn/teal-front-v2.webp",label:"Front",color:"Petrol Teal"},
+  ],
 },
 {
   id:"mantle-cap", name:"Mantle Cap", category:"Accessories", status:"development",priceUsd:195,

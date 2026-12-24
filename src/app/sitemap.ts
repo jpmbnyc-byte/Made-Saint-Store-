@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(LIGA_RETRO_PATH, 0.7),
     ...LIGA_RETRO_LOOKS.map((look) => entry(look.href, 0.6)),
     ...COLLECTION_LOOKS.map((l) => entry(`/line/looks/${l.slug}`, 0.4)),
-    ...LINE.map((item) => entry(`/line/${item.ref.toLowerCase()}`, 0.3)),
+    ...LINE.filter((item) => item.status !== "held").map((item) => entry(`/line/${item.ref.toLowerCase()}`, 0.3)),
     entry("/pieces", 0.7),
     entry("/look", 0.7),
     ...WARDROBE_LOOKS.map((l) => entry(`/pieces/looks/${l.slug}`, 0.5)),

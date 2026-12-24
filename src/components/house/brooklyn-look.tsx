@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 const pieces = [
-  ["Essential black top", "$145", "/line/r020"],
+  ["Essential Shirt · Washed Black", "$145", "/collection/essential-shirt?color=Washed%20Black"],
   ["Ivory crew knit", "$350 est.", "/pieces/looks/ivory-forest"],
   ["Column Trouser · Black", "$390", "/collection/column-trouser?color=Black"],
   ["1101 Runner · Navy", "$550", "/shop/ms-runner-1101-navy"],

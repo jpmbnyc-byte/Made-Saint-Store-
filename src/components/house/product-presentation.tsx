@@ -204,7 +204,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           <p className="mt-3 text-xs text-black/65">
             {frame.label === "Styling visualization" ? "Styling visualization. Fit, branding and garment details are illustrative." : rendered
               ? `${color} is rendered digitally from the house photograph; the finished colour is confirmed with a fabric swatch before you order.`
-              : <>{sale ? "Design reference, not a photograph of a finished production sample. " : ""}{frame.color ? `Shown: ${frame.color}. ` : ""}</>}
+              : <>{sale || p.id === "essential-shirt" ? "Design reference, not a photograph of a finished production sample. " : ""}{frame.color ? `Shown: ${frame.color}. ` : ""}</>}
             {!pictured && p.colors.length > 1 ? "Selected colour is not pictured." : ""}
           </p>
         ) : null}
@@ -312,6 +312,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             p.id === launchTrouser.id ? "e.g. waist 34, inseam 32" :
             p.category === "Footwear" ? "e.g. US men’s 12" :
             p.category === "Accessories" ? "e.g. a looser fit" :
+            p.category === "Essentials" ? "e.g. M, relaxed fit" :
             "e.g. waist 34, longer inseam"
           }
           className="mt-3 block h-12 w-full border border-black/20 bg-transparent px-3 text-base"

@@ -17,7 +17,7 @@ const navigation = [
 
 const pages = [
   { label: `MADE SAiNT Jeans · ${LOOK_JEANS.color}`, href: LOOK_JEANS.href },
-  { label: "Look 01 · Oxblood Sash", href: INTEGRATED_LOOK_PATH },
+  { label: "Look 03 · Oxblood Sash", href: INTEGRATED_LOOK_PATH },
   { label: "The Collection", href: "/collection" },
 ];
 

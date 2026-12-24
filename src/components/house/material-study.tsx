@@ -48,7 +48,7 @@ export function MaterialStudy() {
             will tell you first.
           </h2>
           <p className="ms-lede mt-5">
-            Close frames of woven calf, bouclé suede, perforated mesh, and nub-lug rubber. Design previews until a physical sample is confirmed.
+            Close frames of woven calf, bouclé suede, perforated mesh, and nub-lug rubber.
           </p>
         </div>
 

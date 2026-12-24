@@ -89,7 +89,7 @@ export const LOOKS: Look[] = [
     read: "A dusty rose blouson, the matching trouser, and a petrol teal turtleneck.",
     listed: false,
     whole: true,
-    aside: "Design preview. The shoes in the photograph are styling. Cloth and price are confirmed with your quotation.",
+    aside: "The shoes in the photograph are styling. Cloth and price are confirmed with your quotation.",
     pieces: [
       { id: "p06", role: "Blouson", shown: true },
       { id: "p07", role: "Trouser", shown: true },

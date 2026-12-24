@@ -51,10 +51,10 @@ export function JerseyCompleteLook({ jerseyRef, jerseyColor, jerseyName, jerseyI
     : (jerseyWay ? jerseyHrefFor(jerseyWay) : "/line/r010");
   const jerseyStatus = lineByRef(jerseyRef) ? customerStatus(lineByRef(jerseyRef)!) : null;
   const capStatus = customerStatus(cap);
-  const denimPrice = denim.priceUsd ? `${formatUsd(denim.priceUsd)} · target retail` : "Price confirmed by enquiry";
+  const denimPrice = denim.priceUsd ? `${formatUsd(denim.priceUsd)} · by enquiry` : "Price confirmed by enquiry";
   const runnerPrice = `${runnerPriceLabel(runner.id)} · available to order`;
-  const jerseyPrice = jerseyStatus?.price ? `${jerseyStatus.price} · enquiry list price` : jerseyStatus?.label ?? "Design preview";
-  const capPrice = capStatus.price ? `${capStatus.price} · proposed list price` : capStatus.label;
+  const jerseyPrice = jerseyStatus?.price ? `${jerseyStatus.price} · enquiry list price` : jerseyStatus?.label ?? "Made to order";
+  const capPrice = capStatus.price ? `${capStatus.price} · enquiry list price` : capStatus.label;
 
   return (
     <section className="mt-16 border-t border-[#1c1a17]/15 pt-10" aria-labelledby="complete-jersey-look-title">

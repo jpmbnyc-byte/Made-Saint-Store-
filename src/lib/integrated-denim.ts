@@ -9,6 +9,9 @@ export const LOOK_JEANS = {
 } as const;
 
 export const INTEGRATED_LOOK_PATH = "/liga-retro/integrated-jersey";
+/** Matches the jersey's place on the Liga Retro rack. */
+export const INTEGRATED_LOOK_NUMBER = "03";
+/** Saved closets use this id; keep it stable. */
 export const INTEGRATED_LOOK_ID = "integrated-jersey-look-01";
 
 export const LOOK_JERSEY = {
@@ -19,5 +22,5 @@ export const LOOK_JERSEY = {
   image: "/liga-retro/lr03.webp",
   href: "/line/r068?color=Bitter+Yellow",
   description: "A breathable oxblood viscose jersey base with a sewn Bitter Yellow sash. Cream pinstripe 50s cotton poplin forms the integrated dress-shirt sleeves and collar accent, with buttoned cuffs.",
-  material: "Breathable viscose jersey base with cream pinstripe 50s cotton poplin sleeves and collar.",
+  material: "Breathable oxblood viscose jersey with a sewn Bitter Yellow sash. Collar and long sleeves in cream pinstripe 50s cotton poplin.",
 } as const;

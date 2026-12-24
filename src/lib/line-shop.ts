@@ -483,7 +483,7 @@ export const JERSEY_COLORWAYS: readonly JerseyColorway[] = [
   { color: "Sage", label: "Sage, burgundy, and pink", image: "/collection/jersey-sage-pack.webp" },
 ];
 
-/** R068 is a design preview. These swatches are not orderable stock or confirmed fabric approvals. */
+/** R068 is offered by enquiry only; it has no list price and never reaches checkout. */
 export const LIGA_RETRO_COLORWAYS: readonly JerseyColorway[] = LIGA_RETRO_LOOKS;
 
 export function jerseyHref(colorway: JerseyColorway) {
@@ -674,7 +674,7 @@ export const CAMPAIGN_BLOCKS: EditorialBlock[] = [
 
 export function customerStatus(product: LineProduct) {
   if (product.status === "preview") {
-    return { buyable: false as const, label: "Design preview", price: null as string | null, detail: "Design preview only. Register interest; no payment is taken." };
+    return { buyable: false as const, label: "Made to order", price: null as string | null, detail: "Made to order by enquiry. Price, size and delivery are confirmed with your quotation; no payment is taken now." };
   }
   if (product.status === "held" || product.retail == null) {
     return { buyable: false as const, label: "Held", price: null as string | null, detail: "This style is not offered." };
@@ -683,7 +683,9 @@ export function customerStatus(product: LineProduct) {
     buyable: false as const,
     label: "Enquire",
     price: usd(product.retail),
-    detail: "Listed for enquiry. Materials, size and delivery are confirmed with your quotation.",
+    detail: product.ref === "R010"
+      ? "Made to order by enquiry. Size and delivery are confirmed with your quotation."
+      : "Listed for enquiry. Materials, size and delivery are confirmed with your quotation.",
   };
 }
 

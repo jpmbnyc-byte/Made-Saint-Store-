@@ -14,7 +14,7 @@ import { footwearVariantId } from "@/lib/footwear-orders";
 import { alignedFootwearImage } from "@/lib/footwear-assets";
 import { AddToLook } from "@/components/house/add-to-look";
 import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
-import { INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
+import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
 import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { SWATCH } from "@/lib/look-builder";
 import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER, saintFoldFitHref } from "@/lib/house-catalogue";
@@ -122,7 +122,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const isLookJeans = p.id === LOOK_JEANS.id;
   const ligaLook = isLookJeans ? LIGA_RETRO_LOOKS.find((look) => look.wash === color) : undefined;
   const featuredJeans = isLookJeans && color === LOOK_JEANS.color;
-  const styledLook = featuredJeans ? { href: INTEGRATED_LOOK_PATH, number: "01" } : ligaLook;
+  const styledLook = featuredJeans ? { href: INTEGRATED_LOOK_PATH, number: INTEGRATED_LOOK_NUMBER } : ligaLook;
   const isMantle = p.id === "mantle-cap";
   const isFootwear = p.category === "Footwear";
   const is1212 = p.id === "sculpted-runner-black-bone";
@@ -142,7 +142,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const action = sale ? "Order this pair" : p.status === "development" ? "Register interest" : "Request this piece";
   const href = sale ? "#order-pair" : enquiryHref(p, color, size);
   const priceLabel = p.priceUsd
-    ? `${formatCollectionPrice(p.priceUsd)} · ${p.status === "development" ? "target retail" : "made to order"}`
+    ? `${formatCollectionPrice(p.priceUsd)} · ${p.status === "development" ? "by enquiry" : "made to order"}`
     : "Price and availability confirmed by Client Services.";
   const fitHref = p.fitHref ? saintFoldFitHref(p.id, color, size) : undefined;
   const showFit = !sale && p.id !== "tailors-tape" && p.category !== "Accessories";
@@ -202,7 +202,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           <p className="mt-3 text-xs text-black/65">
             {frame.label === "Styling visualization" ? "Styling visualization. Fit, branding and garment details are illustrative." : rendered
               ? `${color} is rendered digitally from the house photograph; the finished colour is confirmed with a fabric swatch before you order.`
-              : <>Design reference, not a photograph of a finished production sample. {frame.color ? `Shown: ${frame.color}. ` : ""}</>}
+              : <>{sale ? "Design reference, not a photograph of a finished production sample. " : ""}{frame.color ? `Shown: ${frame.color}. ` : ""}</>}
             {!pictured && p.colors.length > 1 ? "Selected colour is not pictured." : ""}
           </p>
         ) : null}
@@ -244,7 +244,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
       </section>
 
       <section id="product-selection" className="scroll-mt-32 lg:sticky lg:top-24 lg:self-start">
-        <p className="text-xs tracking-[.18em] text-black/60 uppercase">{sale ? "Made to order" : p.status === "development" ? "Design preview" : "Made to order · Enquiry"}</p>
+        <p className="text-xs tracking-[.18em] text-black/60 uppercase">{sale ? "Made to order" : "Made to order · Enquiry"}</p>
         <h1 className="mt-4 hidden font-serif text-5xl lg:block">{p.name}</h1>
         <p className="mt-5 leading-relaxed">{featuredJeans ? LOOK_JEANS.description : p.description}</p>
         <p className="mt-4 hidden text-sm lg:block">{priceLabel}</p>

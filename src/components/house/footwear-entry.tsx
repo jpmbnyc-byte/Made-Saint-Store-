@@ -27,7 +27,6 @@ export function FootwearEntry() {
         <p className="font-sans text-xs text-black/60">{models.reduce((sum, model) => sum + model.colorwayCount, 0)} colorways · Made to order</p>
         <Link href="/shop" className="inline-flex min-h-11 items-center gap-2 border-b border-[#1c1a17]/60 text-sm hover:text-[#B03236] focus-visible:outline-2 focus-visible:outline-offset-2">Explore footwear <span aria-hidden="true">→</span></Link>
       </div>
-      <p className="mt-3 font-sans text-[11px] text-black/55">Design references, not photographs of finished production samples.</p>
     </div>
   );
 }

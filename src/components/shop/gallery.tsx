@@ -9,10 +9,12 @@ export function ProductGallery({
   views,
   editorialHero,
   productName,
+  alignedProfile,
 }: {
   views: CatalogView[];
   editorialHero?: string | null;
   productName: string;
+  alignedProfile?: string;
 }) {
   const images = useMemo(() => {
     const preferred = ["hero", "product", "threequarter", "reverse", "detail", "study"];
@@ -22,10 +24,11 @@ export function ProductGallery({
       return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
     });
     return [
+      ...(alignedProfile ? [{ src: alignedProfile, alt: `${productName}, outer profile`, label: "Outer profile", aspect: "5 / 3" }] : []),
       ...(editorialHero ? [{ src: editorialHero, alt: `${productName}, the pair`, label: "The pair" }] : []),
-      ...ordered.map((view) => ({ src: view.src, alt: view.alt, label: view.label })),
+      ...ordered.filter(view => view.src !== alignedProfile).map((view) => ({ src: view.src, alt: view.alt, label: view.label })),
     ];
-  }, [views, editorialHero, productName]);
+  }, [views, editorialHero, productName, alignedProfile]);
 
-  return <ZoomGallery images={images} productName={productName} aspect="0.765" fit="cover" background="#ece3d5" footwearMobile />;
+  return <ZoomGallery images={images} productName={productName} aspect="0.765" fit={alignedProfile ? "contain" : "cover"} background={alignedProfile ? "#fff" : "#ece3d5"} viewerBackground={alignedProfile ? "#fff" : undefined} footwearMobile thumbnailRail />;
 }

@@ -11,6 +11,7 @@ import { ZoomGallery } from "@/components/shop/zoom-gallery";
 import { OrderRequestForm } from "@/components/shop/order-request";
 import { SIZES } from "@/lib/business";
 import { footwearVariantId } from "@/lib/footwear-orders";
+import { alignedFootwearImage } from "@/lib/footwear-assets";
 import { AddToLook } from "@/components/house/add-to-look";
 import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
 import { INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
@@ -125,8 +126,10 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const isMantle = p.id === "mantle-cap";
   const isFootwear = p.category === "Footwear";
   const is1212 = p.id === "sculpted-runner-black-bone";
-  const runnerTones: Record<string,string> = { Cognac: "#b85e27", Butter: "#e8d08c", Chocolate: "#533522", Stone: "#a99c88", Black: "#1c1a17", Cobalt: "#254c95", Petrol: "#22525a" };
-  const frames = framesForColor(p, color);
+  const shoeProfile = alignedFootwearImage(p.id, color);
+  const shoeSwatch = (c: string) => alignedFootwearImage(p.id, c);
+  const originalFrames = framesForColor(p, color);
+  const frames: typeof originalFrames = shoeProfile ? [{ src: shoeProfile, label: "Outer profile", color, aspect: "5 / 3" }, ...originalFrames.filter(f => f.src !== shoeProfile)] : originalFrames;
   const frame = frames[0];
   const pictured = frames.some((f) => f.color === color);
   const cutout = garmentView(p.id, color);
@@ -161,7 +164,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
               <p className="text-[10px] tracking-[0.16em] text-black/70 uppercase" aria-live="polite">
                 Colour <span className="text-black">· {color}</span>
               </p>
-              <div role="group" aria-label="Colour" className={`mt-1.5 min-w-0 py-1 px-1 ${is1212 ? "grid grid-cols-7 gap-1" : "flex gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}`}>
+              <div role="group" aria-label="Colour" style={isFootwear && p.colors.every(c => shoeSwatch(c)) ? { gridTemplateColumns: `repeat(${p.colors.length}, minmax(0, 1fr))` } : undefined} className={`mt-1.5 min-w-0 py-1 px-1 ${isFootwear && p.colors.every(c => shoeSwatch(c)) ? "grid gap-1" : "flex gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}`}>
                 {p.colors.map((c) => (
                   <button
                     key={c}
@@ -170,9 +173,9 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                     aria-label={c}
                     title={c}
                     onClick={() => pickFromRail(c)}
-                    className={`relative h-11 ${is1212 ? "w-full max-w-11 justify-self-center" : "w-11 shrink-0"} rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
-                    style={is1212 ? { background: runnerTones[c] ?? "#d8d0c4" } : toneStyle(c)}
-                  />
+                    className={shoeSwatch(c) ? `relative h-11 w-full min-w-0 overflow-hidden border bg-white ${c === color ? "border-[#a3262b]" : "border-black/20"}` : `relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
+                    style={shoeSwatch(c) ? undefined : toneStyle(c)}
+                  >{shoeSwatch(c) && <Image src={shoeSwatch(c)!} alt="" fill sizes="62px" className="object-contain scale-125" />}</button>
                 ))}
               </div>
             </div>
@@ -185,11 +188,11 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             footwearMobile={isFootwear}
             fit={p.id === "mineral-blue-suede-shorts" ? "cover" : "contain"}
             singlePreview={isMantle}
-            thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook) || p.id === "sculpted-runner-black-bone"}
+            thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook) || isFootwear}
             images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={p.name}
-            background={isLookJeans ? "transparent" : p.id === "sculpted-runner-black-bone" ? "#fff" : "#e9e3d8"}
-            viewerBackground={isLookJeans || is1212 ? "#fff" : undefined}
+            background={isLookJeans ? "transparent" : isFootwear ? "#fff" : "#e9e3d8"}
+            viewerBackground={isLookJeans || isFootwear ? "#fff" : undefined}
             preserveOriginal={is1212}
           />
         ) : (
@@ -279,8 +282,9 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                   type="button"
                   aria-pressed={c === color}
                   onClick={() => setColor(c)}
-                  className={`min-h-11 border px-4 text-sm transition-colors ${c === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20 hover:border-black/60"}`}
+                  className={shoeSwatch(c) ? `flex min-w-[68px] flex-col items-center gap-1 border px-1 pb-1 text-xs ${c === color ? "border-[#a3262b]" : "border-black/20"}` : `min-h-11 border px-4 text-sm transition-colors ${c === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20 hover:border-black/60"}`}
                 >
+                  {shoeSwatch(c) && <span className="relative block h-12 w-full bg-white"><Image src={shoeSwatch(c)!} alt="" fill sizes="90px" className="object-contain" /></span>}
                   {c}
                 </button>
               ))}

@@ -36,7 +36,7 @@ export function ZoomGallery({
   compact?: boolean;
   singlePreview?: boolean;
   thumbnailRail?: boolean | "editorial";
-  /** Compact mobile presentation for footwear, without changing desktop galleries. */
+  /** Unified footwear navigation: swipe on mobile, sticky image rail on desktop. */
   footwearMobile?: boolean;
   preserveOriginal?: boolean;
 }) {
@@ -44,36 +44,75 @@ export function ZoomGallery({
   const [selected, setSelected] = useState(0);
   const viewControls = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
-  if (images.length === 0) return null;
-  const showThumbnails = thumbnailRail && compact && !singlePreview && images.length > 1;
+  const imageList = useRef<HTMLUListElement>(null);
+  const gesture = useRef<{x: number; y: number} | null>(null);
+  const lastSwipe = useRef(0);
+  const footwearRail = footwearMobile && !singlePreview && images.length > 1;
+  const showThumbnails = (footwearRail || (thumbnailRail && compact)) && !singlePreview && images.length > 1;
 
-  function stepView(step: number) {
-    const next = Math.max(0, Math.min(images.length - 1, selected + step));
+  // On desktop, the selected thumbnail follows the image being inspected in the stacked gallery.
+  useEffect(() => {
+    if (!footwearRail) return;
+    let frame = 0;
+    function update() {
+      if (!matchMedia("(min-width: 1024px)").matches) return;
+      const list = imageList.current;
+      if (!list) return;
+      const center = Math.max(120, window.innerHeight * 0.48);
+      const items = [...list.querySelectorAll<HTMLElement>("[data-gallery-index]")];
+      const visible = items.filter(el => { const r = el.getBoundingClientRect(); return r.bottom > 100 && r.top < window.innerHeight; });
+      if (!visible.length) return;
+      const closest = visible.reduce((a,b) => {
+        const distance = (el: HTMLElement) => Math.abs(el.getBoundingClientRect().top + el.offsetHeight / 2 - center);
+        return distance(a) < distance(b) ? a : b;
+      });
+      const next = Number(closest.dataset.galleryIndex);
+      setSelected(next);
+      const rail = viewControls.current;
+      const thumb = rail?.querySelectorAll("button")[next];
+      if (rail && thumb && (thumb.offsetTop < rail.scrollTop || thumb.offsetTop + thumb.offsetHeight > rail.scrollTop + rail.clientHeight)) {
+        rail.scrollTo({ top: Math.max(0, thumb.offsetTop - rail.clientHeight / 2), behavior: "auto" });
+      }
+    }
+    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(frame); };
+  }, [footwearRail]);
+
+  if (images.length === 0) return null;
+
+  function chooseView(index: number) {
+    const next = Math.max(0, Math.min(images.length - 1, index));
     setSelected(next);
+    if (footwearRail && matchMedia("(min-width: 1024px)").matches) {
+      imageList.current?.querySelector<HTMLElement>(`[data-gallery-index="${next}"]`)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      return;
+    }
     const rail = viewControls.current;
     const thumb = rail?.querySelectorAll("button")[next];
     if (rail && thumb) rail.scrollTo({ left: rail.scrollLeft + thumb.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - thumb.clientWidth) / 2, behavior: "auto" });
   }
-  const mobilePreviewRail = footwearMobile && !compact && !singlePreview && images.length > 1;
+  function stepView(step: number) { chooseView(selected + step); }
   const editorialRail = thumbnailRail === "editorial";
   const railColumns = editorialRail ? "lg:grid-cols-[clamp(76px,10.6vw,124px)_minmax(0,1fr)]" : "lg:grid-cols-[76px_minmax(0,1fr)]";
   const railHeight = editorialRail ? "lg:max-h-[min(75svh,800px)]" : "lg:max-h-[min(71svh,720px)]";
 
   return (
     <div id={id} className={`min-w-0 scroll-mt-36 md:scroll-mt-28 ${showThumbnails ? `lg:grid lg:items-start lg:gap-4 ${railColumns}` : ""}`}>
-      <ul className={`space-y-2 ${showThumbnails ? "lg:col-start-2 lg:row-start-1" : ""}`} aria-label={`${productName} images`}>
-        {images.map((image, index) => (singlePreview ? index === 0 : !compact || selected === index) && (
-          <li key={`${image.src}-${index}`} className={`relative ${mobilePreviewRail && selected !== index ? "hidden md:block" : ""}`}>
+      <ul ref={imageList} onTouchStart={event => { if (footwearRail) gesture.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }} onTouchEnd={event => { const start = gesture.current; gesture.current = null; if (!start || !footwearRail || matchMedia("(min-width: 1024px)").matches) return; const t = event.changedTouches[0]; const dx = t.clientX - start.x; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(t.clientY - start.y) * 1.4) { lastSwipe.current = Date.now(); stepView(dx < 0 ? 1 : -1); } }} className={`space-y-2 ${footwearRail ? "touch-pan-y" : ""} ${showThumbnails ? "lg:col-start-2 lg:row-start-1" : ""}`} aria-label={`${productName} images`}>
+        {images.map((image, index) => (singlePreview ? index === 0 : footwearRail || !compact || selected === index) && (
+          <li key={`${image.src}-${index}`} data-gallery-index={index} className={`relative scroll-mt-32 ${footwearRail && selected !== index ? "hidden lg:block" : ""}`}>
             <button
               type="button"
-              onClick={(event) => { opener.current = event.currentTarget; setOpen(index); }}
+              onClick={(event) => { if (Date.now() - lastSwipe.current < 300) return; opener.current = event.currentTarget; setOpen(index); }}
               aria-label={`View ${image.label ?? image.alt} full screen`}
               className={`group relative mx-auto block w-full cursor-zoom-in overflow-hidden ${showThumbnails ? railHeight : ""} ${image.src.startsWith("/footwear/1212/") ? "max-w-[543px]" : ""}`}
               style={{ aspectRatio: image.aspect ?? aspect, background }}
             >
               <Image
                 fill
-                unoptimized={preserveOriginal}
+                unoptimized={preserveOriginal || image.src.startsWith("/footwear/lineup/")}
                 sizes="(min-width: 1440px) 800px, (min-width: 1024px) 55vw, calc(100vw - 40px)"
                 src={image.src}
                 alt={image.alt}
@@ -93,7 +132,7 @@ export function ZoomGallery({
                 onClick={() => {
                   const detail = images.findIndex((frame) => frame.src === image.detail?.src);
                   if (detail >= 0) {
-                    setSelected(detail);
+                    chooseView(detail);
                     viewControls.current?.querySelectorAll("button")[detail]?.focus({ preventScroll: true });
                   }
                 }}
@@ -105,17 +144,17 @@ export function ZoomGallery({
           </li>
         ))}
       </ul>
-      {footwearMobile && !singlePreview && images.length > 1 && <div className="mt-2 flex items-center justify-between gap-1 md:hidden" aria-label="Image navigation">
+      {footwearMobile && !singlePreview && images.length > 1 && <div className="mt-2 flex items-center justify-between gap-1 lg:hidden" aria-label="Image navigation">
         <button type="button" aria-label="Previous image" disabled={selected === 0} onClick={() => stepView(-1)} className="min-h-11 min-w-11 border border-black/15 disabled:opacity-30">←</button>
         <button type="button" onClick={event => { opener.current = event.currentTarget; setOpen(selected); }} className="min-h-11 px-2 text-sm underline underline-offset-4">View all {images.length} images · {selected + 1}/{images.length}</button>
         <button type="button" aria-label="Next image" disabled={selected === images.length - 1} onClick={() => stepView(1)} className="min-h-11 min-w-11 border border-black/15 disabled:opacity-30">→</button>
       </div>}
-      {(compact || mobilePreviewRail) && !singlePreview && images.length > 1 ? (
+      {(compact || footwearRail) && !singlePreview && images.length > 1 ? (
         <div
           ref={viewControls}
           className={showThumbnails
-            ? `mt-3 flex gap-2 overflow-x-auto p-1 lg:col-start-1 lg:row-start-1 lg:flex-col lg:overflow-y-auto ${editorialRail ? "lg:mt-10" : "lg:mt-0"} ${railHeight}`
-            : mobilePreviewRail ? "mt-2 flex gap-2 overflow-x-auto p-1 md:hidden" : "mt-3 flex flex-wrap gap-2"}
+            ? `mt-3 flex gap-2 overflow-x-auto p-1 lg:col-start-1 lg:row-start-1 lg:flex-col lg:overflow-y-auto ${footwearRail ? "lg:sticky lg:top-28 lg:self-start" : ""} ${editorialRail ? "lg:mt-10" : "lg:mt-0"} ${railHeight}`
+            : "mt-3 flex flex-wrap gap-2"}
           aria-label="Product views"
           role="group"
         >
@@ -124,12 +163,12 @@ export function ZoomGallery({
               key={image.src}
               type="button"
               aria-pressed={selected === index}
-              onClick={() => setSelected(index)}
-              className={`min-h-11 shrink-0 border transition-colors ${showThumbnails || mobilePreviewRail ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
-              style={showThumbnails || mobilePreviewRail ? { background } : undefined}
+              onClick={() => chooseView(index)}
+              className={`min-h-11 shrink-0 border transition-colors ${showThumbnails ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
+              style={showThumbnails ? { background } : undefined}
             >
-              {(showThumbnails || mobilePreviewRail) && <Image src={image.src} alt="" fill unoptimized={preserveOriginal} sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}
-              {showThumbnails || mobilePreviewRail ? <span className="sr-only">{image.label ?? image.alt}</span> : image.label}
+              {(showThumbnails) && <Image src={image.src} alt="" fill unoptimized={preserveOriginal} sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}
+              {showThumbnails ? <span className="sr-only">{image.label ?? image.alt}</span> : image.label}
             </button>
           ))}
         </div>
@@ -160,7 +199,12 @@ export function ZoomViewer({
   const [current, setCurrent] = useState(start);
   const [zoomed, setZoomed] = useState<number | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  function move(step: number) { setZoomed(null); setCurrent(n => Math.max(0, Math.min(images.length - 1, n + step))); }
+  function moveTo(index: number) {
+    const next = Math.max(0, Math.min(images.length - 1, index));
+    setZoomed(null); setCurrent(next);
+    if (footwearMobile && matchMedia("(min-width: 768px)").matches) scroller.current?.querySelector<HTMLElement>(`[data-index="${next}"]`)?.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  function move(step: number) { moveTo(current + step); }
 
   // Lock page scroll, start at the tapped image, focus the close button.
   useEffect(() => {
@@ -236,7 +280,7 @@ export function ZoomViewer({
           ×
         </button>
       </div>
-      <div ref={scroller} onTouchStart={event => { if (footwearMobile && zoomed === null) touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }} onTouchEnd={event => { const from = touchStart.current; touchStart.current = null; if (!from || zoomed !== null || !matchMedia("(max-width: 767px)").matches) return; const t = event.changedTouches[0]; const dx = t.clientX - from.x; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(t.clientY - from.y) * 1.4) move(dx < 0 ? 1 : -1); }} className={`h-full ${zoomed === null ? "overflow-y-auto" : "overflow-hidden"} overscroll-contain ${footwearMobile ? "max-md:flex max-md:flex-col max-md:justify-center max-md:overflow-hidden max-md:pt-16 max-md:pb-24" : ""}`}>
+      <div ref={scroller} onTouchStart={event => { if (footwearMobile && zoomed === null) touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }} onTouchEnd={event => { const from = touchStart.current; touchStart.current = null; if (!from || zoomed !== null || !matchMedia("(max-width: 767px)").matches) return; const t = event.changedTouches[0]; const dx = t.clientX - from.x; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(t.clientY - from.y) * 1.4) move(dx < 0 ? 1 : -1); }} className={`h-full ${zoomed === null ? "overflow-y-auto" : "overflow-hidden"} overscroll-contain ${footwearMobile ? "md:pl-24 max-md:flex max-md:flex-col max-md:justify-center max-md:overflow-hidden max-md:pt-16 max-md:pb-24" : ""}`}>
         {images.map((image, index) => (
           <figure key={`${image.src}-${index}`} data-index={index} className={`flex items-center justify-center ${footwearMobile ? `${current !== index ? "max-md:hidden" : ""} min-h-0 py-0 md:min-h-full md:py-16` : "min-h-full py-14 md:py-16"}`}>
             <ZoomableImage
@@ -250,6 +294,9 @@ export function ZoomViewer({
           </figure>
         ))}
       </div>
+      {footwearMobile && images.length > 1 && <div className="absolute left-4 top-1/2 z-10 hidden max-h-[70dvh] -translate-y-1/2 flex-col gap-2 overflow-y-auto p-1 md:flex" role="group" aria-label="All image views">
+        {images.map((image,index) => <button key={image.src + index} type="button" aria-label={image.label ?? image.alt} aria-pressed={current === index} onClick={() => moveTo(index)} className={`relative size-14 shrink-0 overflow-hidden border bg-white ${current === index ? "border-[#a3262b]" : "border-black/20"}`}><Image src={image.src} alt="" fill sizes="56px" className="object-contain" /></button>)}
+      </div>}
       {footwearMobile && <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-2 bg-white/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:hidden">
         <button type="button" onClick={() => move(-1)} disabled={current === 0} aria-label="Previous image" className="min-h-11 min-w-11 border border-black/20 disabled:opacity-30">←</button>
         <span className="text-center text-sm" aria-live="polite">{images[current]?.label ?? "Image"}<span className="block text-xs text-black/60">{current + 1} of {images.length}</span></span>

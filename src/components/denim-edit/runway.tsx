@@ -47,7 +47,6 @@ export function DenimEditRunway() {
           alt="Oxblood Sash Liga Retro jersey with a yellow sash and cream pinstripe sleeves"
           fill
           sizes="(max-width: 767px) 100vw, 62vw"
-          priority
           aria-hidden={showsJeans}
           className={styles.outfitJersey}
         />
@@ -56,14 +55,13 @@ export function DenimEditRunway() {
           alt="Oxblood MADE SAiNT Jeans with a straight leg"
           fill
           sizes="(max-width: 767px) 100vw, 62vw"
-          loading="eager"
           aria-hidden={!showsJeans}
           className={styles.outfitJeans}
         />
       </figure>
 
       <div className={styles.caption}>
-        <h1 id="look-hero-title">Look {INTEGRATED_LOOK_NUMBER}</h1>
+        <h2 id="look-hero-title">Look {INTEGRATED_LOOK_NUMBER}</h2>
         <p>Liga Retro · {LOOK_JERSEY.label}</p>
         <Link href={INTEGRATED_LOOK_PATH} className={styles.outlineButton}>
           Shop the Look <ArrowRight size={17} aria-hidden="true" />

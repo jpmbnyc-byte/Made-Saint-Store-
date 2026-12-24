@@ -480,7 +480,7 @@ type JerseyColorway = { color: string; label: string; image: string; look?: stri
 export const JERSEY_COLORWAYS: readonly JerseyColorway[] = [
   { color: "Sand", label: "Sand and brown", image: "/collection/sand-jersey.webp", look: "sand-jersey" },
   { color: "Blue", label: "Blue, white, and navy", image: "/collection/blue-jersey.webp", look: "blue-jersey" },
-  { color: "Sage", label: "Sage, burgundy, and pink", image: "/collection/jersey-sage-pack.webp" },
+  { color: "Sage", label: "Sage, burgundy, and pink", image: "/collection/jersey-sage-drape.webp" },
 ];
 
 /** R068 is offered by enquiry only; it has no list price and never reaches checkout. */

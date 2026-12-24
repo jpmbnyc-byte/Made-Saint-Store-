@@ -23,7 +23,7 @@ function CatalogueCard({ product, anchor = true }: { product: HouseProduct; anch
   const price = product.priceUsd ? formatCollectionPrice(product.priceUsd) : preview ? null : "Enquiry";
   return (
     <li id={anchor ? product.id : undefined}>
-      <Link href={href} className={`group block ${focus}`} aria-label={`Explore ${product.name}`}>
+      <Link href={href} className={`group block ${focus}`} aria-label={`Explore ${product.name}${price ? `, ${price}` : ""}${product.colors.length ? `, ${product.colors.length} colorways` : ""}`}>
         <div className="relative aspect-[4/5] overflow-hidden bg-white">
           {product.image ? <Image src={product.image}
             alt={product.id === "brooklyn-heritage-cap" ? "Brooklyn Heritage Cap in Saint Red" : product.name}
@@ -32,8 +32,8 @@ function CatalogueCard({ product, anchor = true }: { product: HouseProduct; anch
             : <div className="flex h-full items-center justify-center p-4 text-center text-sm">{preview ? "In development" : product.name}</div>}
         </div>
         <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline group-hover:underline-offset-4 md:text-2xl">{product.name}</h3>
-        <p className="mt-1 text-sm">{price ?? "In development"}{price && preview ? " · In development" : ""}</p>
-        <p className="mt-1 text-sm text-black/65">{product.colors.length === 1 ? product.colors[0] : product.colors.length > 1 ? `${product.colors.length} colorways` : ""}</p>
+        <p className="mt-1 font-sans text-sm">{price ?? "In development"}{price && preview ? " · In development" : ""}</p>
+        <p className="mt-1 font-sans text-sm text-black/65">{product.colors.length === 1 ? product.colors[0] : product.colors.length > 1 ? `${product.colors.length} colorways` : ""}</p>
       </Link>
       {product.category === "Denim" && (
         <div className="mt-2 flex flex-wrap gap-x-3 text-sm">
@@ -60,8 +60,8 @@ function SetRail() {
                 <Image src={tonalStudioPhoto(name)} alt={`The Signature Leisure Suit in ${name}`} fill sizes={sizes} className="object-cover" />
               </div>
               <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline md:text-2xl">Signature Leisure Suit</h3>
-              <p className="mt-1 text-sm">{formatCollectionPrice(LAUNCH_SUIT_PRICE)}</p>
-              <p className="mt-1 text-sm text-black/65">{name}</p>
+              <p className="mt-1 font-sans text-sm">{formatCollectionPrice(LAUNCH_SUIT_PRICE)}</p>
+              <p className="mt-1 font-sans text-sm text-black/65">{name}</p>
             </Link>
           </li>
         ))}
@@ -72,7 +72,7 @@ function SetRail() {
                 <Image src={hero.src} alt={`${set.name} in ${set.color}`} fill sizes={sizes} className="object-contain" />
               </div>
               <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline md:text-2xl">{set.name}</h3>
-              <p className="mt-1 text-sm">{set.total === undefined ? "Price on enquiry" : formatCollectionPrice(set.total)}</p>
+              <p className="mt-1 font-sans text-sm">{set.total === undefined ? "Price on enquiry" : formatCollectionPrice(set.total)}</p>
             </Link>
             <div className="flex flex-wrap gap-x-3 text-sm text-black/75">
               {set.colors.map((color) => <Link key={color} href={collectionSetHref(id, color)} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>{color}</Link>)}
@@ -113,7 +113,7 @@ export default function CollectionPage() {
       <main className="mx-auto max-w-[1200px] px-4 md:px-8">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-5 md:py-8">
           <h1 className="ms-display">The Collection</h1>
-          <p className="text-sm text-black/70">Made to order.</p>
+          <p className="font-sans text-sm text-black/70">Made to order.</p>
         </div>
         <CollectionBrowse sections={sections} aliases={aliases} />
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-black/15 py-5">

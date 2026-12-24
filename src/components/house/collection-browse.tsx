@@ -32,10 +32,18 @@ export function CollectionBrowse({ sections, aliases }: { sections: Section[]; a
       }
     }
     sync();
+    // A direct fragment should open the category at the top, not hide its selector
+    // beneath the sticky site header. Product-level fragments retain their target.
+    const initialId = location.hash.slice(1);
+    let frame = 0;
+    if (sections.some((section) => section.id === initialId) || ["tonal-launch", "tonal-launch-title", "matched-sets-title"].includes(initialId)) {
+      frame = requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "auto" }));
+    }
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);
     document.addEventListener("click", followLink, true);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", sync);
       window.removeEventListener("popstate", sync);
       document.removeEventListener("click", followLink, true);
@@ -54,7 +62,7 @@ export function CollectionBrowse({ sections, aliases }: { sections: Section[]; a
 
   return (
     <div ref={browse} className="scroll-mt-24">
-      <nav aria-label="Collection categories" className="border-y border-black/15">
+      <nav aria-label="Collection categories" className="border-y border-black/15 font-sans">
         <div className="flex items-center gap-3 py-2 lg:hidden">
           <label htmlFor="collection-category" className="shrink-0 text-sm">Category</label>
           <select id="collection-category" value={active} onChange={(event) => select(event.target.value)}
@@ -111,13 +119,13 @@ export function CollectionRail({ children, label, count }: { children: ReactNode
   return (
     <div className="mt-2">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <span className="text-sm text-black/65">{count} {count === 1 ? "piece" : "pieces"}</span>
+        <span className="font-sans text-sm text-black/65">{count} {count === 1 ? "piece" : "pieces"}</span>
         {count > 1 && <div className="flex gap-2" aria-label={`${label} gallery controls`}>
           <button type="button" aria-label="Previous products" aria-controls={id} disabled={edges.start} onClick={() => step(-1)} className={control}><ChevronLeft size={20} aria-hidden="true" /></button>
           <button type="button" aria-label="Next products" aria-controls={id} disabled={edges.end} onClick={() => step(1)} className={control}><ChevronRight size={20} aria-hidden="true" /></button>
         </div>}
       </div>
-      <ul id={id} ref={rail} aria-label={label} tabIndex={0} className={`relative grid grid-flow-col auto-cols-[minmax(0,66%)] snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-4 sm:auto-cols-[minmax(0,44%)] sm:gap-4 lg:auto-cols-[minmax(0,calc((100%_-_3rem)/4))] [&>li]:min-w-0 [&>li]:snap-start ${focus}`}>
+      <ul id={id} ref={rail} aria-label={label} tabIndex={0} className={`relative grid grid-flow-col auto-cols-[66%] snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-4 sm:auto-cols-[44%] sm:gap-4 lg:auto-cols-[calc((100%_-_3rem)/4)] [&>li]:min-w-0 [&>li]:snap-start ${focus}`}>
         {children}
       </ul>
     </div>

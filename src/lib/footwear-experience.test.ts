@@ -32,3 +32,14 @@ test("all 1212 colours use the original aligned profile and retain their own gal
     assert.ok(c.photos.slice(1).every(p => p.src.includes("1212-" + c.slug + "-")));
   }
 });
+
+test("every footwear product photograph is transparent and exists", async () => {
+  const { existsSync } = await import("node:fs");
+  const { cutoutFor, isCutout } = await import("@/lib/footwear-cutouts");
+  const scenes = ["Worn", "In motion", "In daylight", "In the studio", "In the atelier", "Panel detail"];
+  for (const model of galleryExperience()) for (const color of model.colors) for (const photo of color.photos) {
+    assert.ok(existsSync("public" + photo.src), photo.src);
+    if (!scenes.includes(photo.label)) assert.ok(isCutout(photo.src), color.asset + ": " + photo.src);
+    assert.equal(cutoutFor(photo.src), photo.src);
+  }
+});

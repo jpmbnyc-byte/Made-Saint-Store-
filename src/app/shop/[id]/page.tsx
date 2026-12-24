@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { cutoutFor } from "@/lib/footwear-cutouts";
 import { ARCHIVED_SERIES, PRODUCTS, SERIES_ORDER, SIZES, isArchived, productById, runnerHref, seriesHref } from "@/lib/business";
 import { viewsFor } from "@/lib/catalog";
 import { alignedFootwearImage } from "@/lib/footwear-assets";
@@ -85,8 +86,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                   aria-label={colourway}
                   className="w-[57px] min-w-[57px] shrink-0 overflow-hidden ring-1 ring-[#352a23]"
                 >
-                  <span className="relative block aspect-square bg-[#ece3d5]">
-                    <Image src={alignedProfile ?? product.image} alt="" fill sizes="57px" className="object-contain p-1" />
+                  <span className="relative block aspect-square">
+                    <Image src={alignedProfile ?? cutoutFor(product.image)} alt="" fill sizes="57px" className="object-contain p-1" />
                   </span>
                 </Link>
                 {siblings.map((p) => (
@@ -97,8 +98,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                     title={color(p.name)}
                     aria-label={color(p.name)}
                   >
-                    <span className="relative block aspect-square bg-[#ece3d5]">
-                      <Image src={(product.series === "1101" ? alignedFootwearImage("1101-runner", color(p.name)) : undefined) ?? p.image} alt="" fill sizes="57px" className="object-contain p-1" />
+                    <span className="relative block aspect-square">
+                      <Image src={(product.series === "1101" ? alignedFootwearImage("1101-runner", color(p.name)) : undefined) ?? cutoutFor(p.image)} alt="" fill sizes="57px" className="object-contain p-1" />
                     </span>
                   </Link>
                 ))}

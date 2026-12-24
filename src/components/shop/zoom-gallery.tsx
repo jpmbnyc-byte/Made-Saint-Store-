@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type GalleryImage = { src: string; alt: string; label?: string; /** Per-image aspect ratio, e.g. "16 / 9"; defaults to the gallery aspect. */ aspect?: string; detail?: { src: string; x: number; y: number } };
 
@@ -280,9 +280,9 @@ export function ZoomViewer({
           ×
         </button>
       </div>
-      <div ref={scroller} onTouchStart={event => { if (footwearMobile && zoomed === null) touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }} onTouchEnd={event => { const from = touchStart.current; touchStart.current = null; if (!from || zoomed !== null || !matchMedia("(max-width: 767px)").matches) return; const t = event.changedTouches[0]; const dx = t.clientX - from.x; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(t.clientY - from.y) * 1.4) move(dx < 0 ? 1 : -1); }} className={`h-full ${zoomed === null ? "overflow-y-auto" : "overflow-hidden"} overscroll-contain ${footwearMobile ? "md:pl-24 max-md:flex max-md:flex-col max-md:justify-center max-md:overflow-hidden max-md:pt-16 max-md:pb-24" : ""}`}>
+      <div ref={scroller} data-zoom-stage onTouchStart={event => { if (footwearMobile && zoomed === null) touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }} onTouchEnd={event => { const from = touchStart.current; touchStart.current = null; if (!from || zoomed !== null || !matchMedia("(max-width: 767px)").matches) return; const t = event.changedTouches[0]; const dx = t.clientX - from.x; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(t.clientY - from.y) * 1.4) move(dx < 0 ? 1 : -1); }} className={`h-full ${zoomed === null ? "overflow-y-auto" : "overflow-hidden"} overscroll-contain ${footwearMobile ? "md:pl-24 max-md:flex max-md:flex-col max-md:justify-center max-md:overflow-hidden max-md:pt-16 max-md:pb-24" : ""}`}>
         {images.map((image, index) => (
-          <figure key={`${image.src}-${index}`} data-index={index} className={`flex items-center justify-center ${footwearMobile ? `${current !== index ? "max-md:hidden" : ""} min-h-0 py-0 md:min-h-full md:py-16` : "min-h-full py-14 md:py-16"}`}>
+          <figure key={`${image.src}-${index}`} data-index={index} className={`flex items-center justify-center ${zoomed !== null && zoomed !== index ? "invisible" : ""} ${footwearMobile ? `${current !== index ? "max-md:hidden" : ""} min-h-0 py-0 md:min-h-full md:py-16` : "min-h-full py-14 md:py-16"}`}>
             <ZoomableImage
               image={image}
               zoomed={zoomed === index}
@@ -306,64 +306,108 @@ export function ZoomViewer({
   );
 }
 
+type Offset = { x: number; y: number };
+
+/** Keeps an enlarged image inside the viewer: centred when it fits, otherwise never past its own edge. */
+function settle(want: number, imageStart: number, imageSize: number, stageStart: number, stageSize: number) {
+  const size = imageSize * ZOOM;
+  const start = imageStart - (size - imageSize) / 2;
+  if (size <= stageSize) return stageStart + (stageSize - size) / 2 - start;
+  return Math.min(stageStart - start, Math.max(stageStart + stageSize - size - start, want));
+}
+
 function ZoomableImage({ image, zoomed, onToggle }: { image: GalleryImage; zoomed: boolean; onToggle: (on: boolean) => void }) {
   const frame = useRef<HTMLDivElement>(null);
-  const [origin, setOrigin] = useState({ x: 50, y: 50 });
-  const drag = useRef<{ x: number; y: number; ox: number; oy: number; moved: boolean } | null>(null);
+  const [offset, setOffset] = useState<Offset>({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef<{ x: number; y: number; from: Offset; moved: boolean } | null>(null);
 
-  const pointAt = useCallback((clientX: number, clientY: number) => {
-    const rect = frame.current?.getBoundingClientRect();
-    if (!rect) return { x: 50, y: 50 };
-    const clamp = (v: number) => Math.min(100, Math.max(0, v));
-    return { x: clamp(((clientX - rect.left) / rect.width) * 100), y: clamp(((clientY - rect.top) / rect.height) * 100) };
-  }, []);
+  /** The image at its normal size, and the clear area between the viewer's controls. */
+  function measure() {
+    const element = frame.current;
+    const stage = element?.closest<HTMLElement>("[data-zoom-stage]");
+    if (!element || !stage) return null;
+    const box = stage.getBoundingClientRect();
+    const style = getComputedStyle(stage);
+    const left = box.left + parseFloat(style.paddingLeft);
+    const top = box.top + Math.max(64, parseFloat(style.paddingTop));
+    return {
+      image: element.getBoundingClientRect(),
+      stage: { left, top, width: box.right - parseFloat(style.paddingRight) - left, height: box.bottom - parseFloat(style.paddingBottom) - top },
+    };
+  }
+
+  function moveTo(x: number, y: number) {
+    const at = measure();
+    if (!at) return;
+    setOffset({
+      x: settle(x, at.image.left, at.image.width, at.stage.left, at.stage.width),
+      y: settle(y, at.image.top, at.image.height, at.stage.top, at.stage.height),
+    });
+  }
+
+  // Sizes change when a phone is turned, so return to the whole image.
+  useEffect(() => {
+    if (!zoomed) return;
+    const reset = () => onToggle(false);
+    window.addEventListener("orientationchange", reset);
+    return () => window.removeEventListener("orientationchange", reset);
+  }, [zoomed, onToggle]);
 
   return (
     <div
       ref={frame}
-      className={`relative w-full ${image.src.startsWith("/footwear/1212/") ? "max-w-[543px]" : "max-w-[min(100vw,1100px)]"} overflow-hidden ${zoomed ? "cursor-zoom-out touch-none" : "cursor-zoom-in"}`}
+      className={`relative w-full ${image.src.startsWith("/footwear/1212/") ? "max-w-[543px]" : "max-w-[min(100vw,1100px)]"} ${zoomed ? "cursor-zoom-out touch-none" : "cursor-zoom-in overflow-hidden"}`}
       onPointerDown={(event) => {
-        drag.current = { x: event.clientX, y: event.clientY, ox: origin.x, oy: origin.y, moved: false };
+        drag.current = { x: event.clientX, y: event.clientY, from: offset, moved: false };
       }}
       onPointerMove={(event) => {
-        if (!zoomed) {
-          if (drag.current && Math.abs(event.clientX - drag.current.x) + Math.abs(event.clientY - drag.current.y) > 8) drag.current.moved = true;
-          return;
-        }
+        const start = drag.current;
+        if (start && Math.abs(event.clientX - start.x) + Math.abs(event.clientY - start.y) > 8) start.moved = true;
+        if (!zoomed) return;
         if (event.pointerType === "mouse") {
           // Desktop: the zoomed view follows the cursor.
-          setOrigin(pointAt(event.clientX, event.clientY));
+          const at = measure();
+          if (!at) return;
+          const across = (event.clientX - at.stage.left) / at.stage.width - 0.5;
+          const down = (event.clientY - at.stage.top) / at.stage.height - 0.5;
+          moveTo(-across * at.image.width * ZOOM, -down * at.image.height * ZOOM);
           return;
         }
-        const start = drag.current;
-        const rect = frame.current?.getBoundingClientRect();
-        if (!start || !rect) return;
-        // Touch: drag pans the image the way the finger moves.
-        const dx = ((event.clientX - start.x) / rect.width) * 100;
-        const dy = ((event.clientY - start.y) / rect.height) * 100;
-        if (Math.abs(dx) + Math.abs(dy) > 2) start.moved = true;
-        const clamp = (v: number) => Math.min(100, Math.max(0, v));
-        setOrigin({ x: clamp(start.ox - dx / (ZOOM - 1)), y: clamp(start.oy - dy / (ZOOM - 1)) });
+        // Touch: the image stays under the finger.
+        if (!start?.moved) return;
+        setDragging(true);
+        moveTo(start.from.x + event.clientX - start.x, start.from.y + event.clientY - start.y);
       }}
       onPointerUp={(event) => {
         const start = drag.current;
         drag.current = null;
+        setDragging(false);
         if (start?.moved) return;
-        if (zoomed) onToggle(false);
-        else {
-          setOrigin(pointAt(event.clientX, event.clientY));
-          onToggle(true);
+        if (zoomed) {
+          onToggle(false);
+          return;
         }
+        // Enlarge around the tapped point.
+        const before = frame.current?.getBoundingClientRect();
+        if (!before) return;
+        const x = event.clientX - (before.left + before.width / 2);
+        const y = event.clientY - (before.top + before.height / 2);
+        onToggle(true);
+        moveTo((1 - ZOOM) * x, (1 - ZOOM) * y);
       }}
+      onPointerCancel={() => { drag.current = null; setDragging(false); }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={image.src}
         alt={image.alt}
         draggable={false}
-        className="block h-auto max-h-[calc(100vh-7rem)] w-full object-contain transition-transform duration-300 ease-out select-none motion-reduce:transition-none"
-        style={{ transform: zoomed ? `scale(${ZOOM})` : "scale(1)", transformOrigin: `${origin.x}% ${origin.y}%` }}
+        className={`block h-auto max-h-[calc(100vh-7rem)] w-full object-contain select-none motion-reduce:transition-none ${dragging ? "" : "transition-transform duration-300 ease-out"}`}
+        style={{ transform: zoomed ? `translate(${offset.x}px, ${offset.y}px) scale(${ZOOM})` : "none" }}
       />
+      {/* While enlarged, the whole viewer pans and closes, not only the image's original box. */}
+      {zoomed && <span className="fixed inset-0 touch-none" aria-hidden="true" />}
     </div>
   );
 }

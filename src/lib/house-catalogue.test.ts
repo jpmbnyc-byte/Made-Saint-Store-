@@ -69,7 +69,7 @@ test("collection prices follow the Revision E list and opening assortment", () =
     "saint-fold-jacket": 790, "saint-fold-trouser": 350, "forerunner-jacket": 1450, "forerunner-trouser": 1095, "saint-art-suit": 1250,
     "tonal-leisure-jacket": 562.50, "tonal-leisure-trouser": 397.50, "fine-gauge-roll-neck": 292.50,
     "black-crushed-nylon-trouser": 367.50, "sculpted-runner-black-bone": 550, "butter-crescent-sling": 337.50,
-    "mantle-cap": 195, "tailors-tape": 50,
+    "mantle-cap": 195, "tailors-tape": 50, "essential-shirt": 145,
   };
   for (const p of HOUSE_PRODUCTS) assert.equal(p.priceUsd, list[p.id], p.id);
   const price = (id: string) => HOUSE_PRODUCTS.find((p) => p.id === id)!.priceUsd!;
@@ -210,4 +210,20 @@ test("1212 Runner has eight color-specific views per pair", () => {
       assert.ok(exists(view.src), view.src);
     }
   }
+});
+
+
+test("Essential Shirt is a three-colour made-to-order listing at the existing line price", async () => {
+  const { houseProductById, catalogueHref, enquiryHref } = await import("./house-catalogue");
+  const { lineByRef } = await import("./line");
+  const shirt = houseProductById("essential-shirt");
+  assert.ok(shirt);
+  assert.equal(shirt.category, "Essentials");
+  assert.equal(shirt.status, "enquiry");
+  assert.equal(shirt.priceUsd, lineByRef("R020")?.retail);
+  assert.deepEqual([...shirt.colors], ["Washed Black", "Washed Indigo", "Butter Yellow"]);
+  for (const color of shirt.colors) assert.equal(framesForColor(shirt, color)[0]?.label, "Front");
+  assert.equal(framesForColor(shirt, "Washed Indigo").length, 3);
+  assert.equal(catalogueHref(shirt.id), "/collection/essential-shirt");
+  assert.match(enquiryHref(shirt, "Washed Black", "M"), /house=essential-shirt&color=Washed\+Black&size=M/);
 });

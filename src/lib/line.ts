@@ -27,7 +27,7 @@ export type Frame = {
 };
 
 export const LINE: LineProduct[] = [
-  { ref: "R020", name: "Essential black top", tier: "CORE", category: "Essentials", colors: "Black", material: "Long-staple cotton jersey, heavyweight; proposed", retail: 145, status: "proposed" },
+  { ref: "R020", name: "Essential Shirt", tier: "CORE", category: "Essentials", colors: "Washed Black; Washed Indigo; Butter Yellow", material: "Long-staple cotton jersey, heavyweight; proposed", retail: 145, status: "proposed" },
   { ref: "R043", name: "Arch script dad hat", tier: "CORE", category: "Headwear", colors: "Black; stone", material: "Cotton twill cap with stitched wordmark; proposed", retail: 110, status: "proposed" },
   { ref: "R042", name: "Triangle chenille patch cap", tier: "CORE", category: "Headwear", colors: "Ivory; stone", material: "Cotton twill cap with chenille patch; proposed", retail: 125, status: "proposed" },
   { ref: "R045", name: "Triangle trucker cap", tier: "CORE", category: "Headwear", colors: "TBC", material: "Cotton-poly mesh trucker construction; blend TBC", retail: 115, status: "proposed" },

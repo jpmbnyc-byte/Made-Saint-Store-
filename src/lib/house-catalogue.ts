@@ -37,6 +37,30 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
   ...TERRACE_PRODUCTS,
   ...SUEDE_CROSSBODY_BAGS,
   {
+    id: "essential-shirt",
+    name: "Essential Shirt",
+    category: "Essentials",
+    colors: ["Washed Black", "Washed Indigo", "Butter Yellow"],
+    status: "enquiry",
+    priceUsd: 145,
+    description: "A relaxed crew-neck shirt with dropped shoulders, generous short sleeves and a washed finish. The MADE SAiNT signature sits in Saint red at the neckline.",
+    image: "/house-products/essential-shirt/washed-black-front.webp",
+    gallery: [
+      { src: "/house-products/essential-shirt/washed-black-front.webp", label: "Front", color: "Washed Black", aspect: "3 / 4" },
+      { src: "/house-products/essential-shirt/washed-indigo-front.webp", label: "Front", color: "Washed Indigo", aspect: "3 / 4" },
+      { src: "/house-products/essential-shirt/butter-yellow-front.webp", label: "Front", color: "Butter Yellow", aspect: "3 / 4" },
+      { src: "/house-products/essential-shirt/washed-indigo-paris.webp", label: "Styling visualization", color: "Washed Indigo", aspect: "1024 / 1285" },
+      { src: "/house-products/essential-shirt/washed-indigo-studio.webp", label: "Styling visualization", color: "Washed Indigo", aspect: "1125 / 1398" },
+    ],
+    details: [
+      "Long-staple cotton jersey, heavyweight — proposed; composition and weight confirmed before order.",
+      "Relaxed, dropped-shoulder silhouette with a ribbed crew neck.",
+      "Saint red neckline wordmark.",
+      "Washed finish; final fabric and colour approved with Client Services.",
+      "Shirt only. Styling pieces are not included.",
+    ],
+  },
+  {
     id: "mineral-blue-suede-shorts",
     name: "Suede Drawstring Shorts",
     category: "Trousers",
@@ -164,7 +188,7 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
   ],
 },
 ];
-export const HOUSE_CATEGORIES=["Footwear","Trousers","Denim","Knitwear","Leisure & Tailoring","Outerwear","Accessories"] as const;
+export const HOUSE_CATEGORIES=["Footwear","Trousers","Denim","Essentials","Knitwear","Leisure & Tailoring","Outerwear","Accessories"] as const;
 export const COLLECTION_SECTIONS = ["Denim", "Printed Jerseys", ...HOUSE_CATEGORIES.filter((category) => category !== "Denim")]
   .map((label) => ({ id: label.toLowerCase().replace(/[^a-z]+/g, "-"), label }));
 export const MADE_TO_ORDER="Each accepted order is made for you. Size, colour, total price, estimated delivery and applicable cancellation and return terms are confirmed before payment.";

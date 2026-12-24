@@ -54,6 +54,10 @@ export default async function LineProductPage({
   const isJersey = product.ref === "R010" || product.ref === "R068";
   const isLigaRetro = product.ref === "R068";
   const query = await searchParams;
+  if (product.ref === "R020") {
+    const color = ["Washed Black", "Washed Indigo", "Butter Yellow"].includes(query.color ?? "") ? query.color! : "Washed Black";
+    redirect(`/collection/essential-shirt?${new URLSearchParams({ color })}`);
+  }
   // Retired Gen 1 colorway: old shared links return to the current jersey lineup.
   if (product.ref === "R010" && /^sage\b/i.test(query.color?.trim() ?? "")) redirect("/line/r010");
   const fromLook = query.from ? lookBySlug(query.from) : undefined;

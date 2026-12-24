@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ref: stri
       ? `${customerName(product)}. ${status.price}. Enquire with the house.`
       : product?.status === "preview"
         ? `${customerName(product)}. Made to order. Price and delivery are confirmed with your enquiry.`
-        : "The Line",
+        : product ? `${customerName(product)} is not currently offered.` : "The Line",
   };
 }
 

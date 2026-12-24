@@ -164,7 +164,7 @@ export function ZoomGallery({
               type="button"
               aria-pressed={selected === index}
               onClick={() => chooseView(index)}
-              className={`min-h-11 shrink-0 border transition-colors ${showThumbnails ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
+              className={`min-h-11 border transition-colors ${showThumbnails ? "relative size-15 shrink-0 overflow-hidden lg:size-auto lg:aspect-square" : "max-w-full px-3 py-2 text-left text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
               style={showThumbnails ? { background } : undefined}
             >
               {(showThumbnails) && <Image src={image.src} alt="" fill unoptimized={preserveOriginal} sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}

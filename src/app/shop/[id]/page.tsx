@@ -22,7 +22,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const p = productById((await params).id);
   if (!p?.launch) return { title: "Footwear" };
-  return { title: isArchived(p) ? `${p.name} · Archive` : p.name };
+  return {
+    title: isArchived(p) ? `${p.name} · Archive` : p.name,
+    description: isArchived(p) ? `${p.name}, from the MADE SAiNT footwear archive.` : `${p.name}. ${p.line}. Made to order, $${p.usd}.`,
+  };
 }
 
 const short = (name: string) => name.replace("Runner, ", "");
@@ -48,7 +51,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <ShopHeader />
       <HashScroll />
       <main>
-        <section id="gallery" className="scroll-mt-24 md:scroll-mt-28 mx-auto grid max-w-[1600px] items-start gap-4 px-[4.5%] pt-4 pb-6 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] lg:gap-14 lg:pb-10" aria-label={`${product.series} ${colourway}`}>
+        <section id="gallery" className="scroll-mt-24 md:scroll-mt-28 mx-auto grid max-w-[1600px] grid-cols-1 items-start gap-4 px-[4.5%] pt-4 pb-6 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] lg:gap-14 lg:pb-10" aria-label={`${product.series} ${colourway}`}>
           <ProductGallery views={views} editorialHero={editorialHero} productName={product.name} alignedProfile={alignedProfile} />
 
           <div className="contents md:block md:min-w-0 md:pb-8 lg:sticky lg:top-28 lg:self-start lg:pb-0">

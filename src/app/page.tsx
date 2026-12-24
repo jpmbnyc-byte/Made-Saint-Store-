@@ -13,6 +13,7 @@ import { WardrobeChapter } from "@/components/house/wardrobe-chapter";
 import { HomeArchive } from "@/components/house/home-archive";
 import { TheHouse } from "@/components/house/the-house";
 import { ClientServices } from "@/components/house/client-services";
+import { LigaRetroFilm } from "@/components/house/liga-retro-film";
 import { copy } from "@/lib/copy";
 
 export const metadata: Metadata = {
@@ -105,6 +106,7 @@ export default function Home() {
         </section>
         <div className="px-3 lg:px-5">
         <BrooklynLook />
+        <div className="-mx-3 mb-8 lg:-mx-5"><LigaRetroFilm /></div>
         <WardrobeChapter />
         <EditorialCategoryGrid />
         <ArrivalSlideshow headingLevel="h2" />

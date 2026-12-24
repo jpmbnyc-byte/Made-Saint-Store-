@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JerseyRail } from "@/components/house/jersey-rail";
+import { BEGIN_AGAIN_PATH } from "@/lib/cities";
 import { INTEGRATED_JERSEYS } from "@/lib/integrated-jerseys";
 import { LIGA_RETRO_PATH } from "@/lib/liga-retro";
 
@@ -51,6 +52,9 @@ export function PrintedJerseys() {
             </li>
           ))}
         </ul>
+        <Link href={BEGIN_AGAIN_PATH} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">
+          Next, the seven city jerseys <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </section>
     </>
   );

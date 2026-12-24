@@ -1,0 +1,84 @@
+/* The house header scrolls away here so each city can fill the screen. */
+.page { background: #0f0e0d; color: #f5f0e8; }
+.page > header { position: relative; }
+.page > main { padding: 0; }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100svh - 92px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.angel { flex: 1 1 0; min-height: 240px; width: 100%; object-fit: contain; object-position: 60% 50%; padding-top: 16px; }
+.heroText { position: relative; padding: 8px 20px 36px; }
+.title { font-size: clamp(5.4rem, 17vw, 17rem); line-height: .8; letter-spacing: -.035em; }
+.serif { font-family: var(--font-instrument), Georgia, serif; font-style: italic; font-weight: 400; }
+
+.city {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 14px;
+  padding: 22px 20px 30px;
+}
+.stage { position: relative; min-height: 0; display: grid; place-items: center; perspective: 1500px; }
+.turner {
+  position: relative;
+  /* Whichever is smaller: the full column, or the height left for it. */
+  width: min(100%, 50svh);
+  aspect-ratio: 1142 / 1377;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.3, .05, .2, 1);
+}
+.turned { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; filter: drop-shadow(0 22px 26px rgb(0 0 0 / .28)); }
+.front { transform: rotateY(180deg); }
+.line { font-size: clamp(2.35rem, 5.4vw, 5.4rem); line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+
+/* Each city slides over the one before, like pulling on another jersey. */
+@media (min-height: 600px) {
+  .city { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+}
+
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(245 240 232 / .5);
+  padding: 10px 0 14px;
+  color: inherit;
+  text-align: center;
+  font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+  line-height: 1.12;
+  resize: none;
+}
+.field::placeholder { color: rgb(245 240 232 / .5); }
+.field:focus { outline: none; border-bottom: 2px solid #f5f0e8; }
+.leaving { animation: leave 2.4s ease forwards; }
+.arriving { animation: arrive 1.6s ease both; }
+@keyframes leave { 35% { opacity: 1; filter: none; } to { opacity: 0; filter: blur(14px); transform: translateY(-70px) scale(1.04); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(18px); } }
+
+@media (min-width: 800px) {
+  .heroText { padding: 0 48px 56px; }
+  .hero { display: block; }
+  .heroText { position: absolute; left: 0; bottom: 0; }
+  .angel { position: absolute; right: 7vw; top: 3%; height: 92%; width: auto; padding: 0; }
+  .city { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 40px; padding: 36px 48px; }
+  .stage { order: 2; height: 100%; }
+  .turner { width: min(100%, 70svh, 720px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turner { transition: none; }
+  .leaving, .arriving { animation-duration: .01s; }
+}
+
+/* Home page moment */
+.fan { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 10px; padding-inline: 8px; }
+.fan > * { flex: 0 0 auto; width: 26vw; margin-inline: -1.4vw; filter: drop-shadow(0 12px 18px rgb(0 0 0 / .5)); transition: transform .35s ease; }
+@media (min-width: 700px) { .fan { flex-wrap: nowrap; } .fan > * { width: min(16.4vw, 270px); margin-inline: max(-1.3vw, -20px); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .fan > *:hover { transform: translateY(-10px); } }

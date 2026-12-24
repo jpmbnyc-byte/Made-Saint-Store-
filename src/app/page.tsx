@@ -13,6 +13,7 @@ import { WardrobeChapter } from "@/components/house/wardrobe-chapter";
 import { HomeArchive } from "@/components/house/home-archive";
 import { TheHouse } from "@/components/house/the-house";
 import { ClientServices } from "@/components/house/client-services";
+import { BeginAgainMoment } from "@/components/begin-again/home-moment";
 import { copy } from "@/lib/copy";
 
 export const metadata: Metadata = {
@@ -103,6 +104,7 @@ export default function Home() {
             ].map(([label, href]) => <Link key={href} href={href} className="inline-flex min-h-11 items-center justify-center text-center text-[13px] underline decoration-[#1c1a17]/25 underline-offset-4 hover:text-[#9b2930] focus-visible:outline-2 focus-visible:outline-offset-2">{label}</Link>)}
           </nav>
         </section>
+        <BeginAgainMoment />
         <div className="px-3 lg:px-5">
         <BrooklynLook />
         <WardrobeChapter />

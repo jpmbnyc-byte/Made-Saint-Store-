@@ -24,3 +24,11 @@ test("all 20 available footwear variants and 14 look combinations resolve", () =
     assert.equal(pieces.find(p => p.slot === "runner")?.color, color.color);
   }
 });
+
+test("all 1212 colours use the original aligned profile and retain their own gallery views", () => {
+  for (const c of galleryExperience().find(m => m.id === "1212")!.colors) {
+    assert.equal(c.photos[0].src, "/footwear/lineup/" + c.asset + ".webp");
+    assert.equal(c.photos.length, c.color === "Chocolate" ? 9 : 8);
+    assert.ok(c.photos.slice(1).every(p => p.src.includes("1212-" + c.slug + "-")));
+  }
+});

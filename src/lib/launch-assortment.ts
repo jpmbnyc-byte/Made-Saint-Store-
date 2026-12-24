@@ -134,7 +134,7 @@ const assortment = [
       image: "/footwear/lineup/1212-cognac.webp",
       gallery: [
         ...runner1212Colors.flatMap(color => runner1212Views.map(([view, label]) => ({
-          src: `/footwear/1212/1212-${color.toLowerCase()}-${view}.webp`, label, color, aspect: "3 / 2",
+          src: view === "01-outer" ? `/footwear/lineup/1212-${color.toLowerCase()}.webp` : `/footwear/1212/1212-${color.toLowerCase()}-${view}.webp`, label, color, aspect: view === "01-outer" ? "5 / 3" : "3 / 2",
         }))),
         { src: "/footwear/lineup/1212-chocolate-closeup.webp", label: "Panel detail", color: "Chocolate", aspect: "1600 / 786" },
       ],

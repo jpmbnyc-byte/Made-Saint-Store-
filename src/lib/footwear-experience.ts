@@ -2,7 +2,8 @@ import { assets } from "@/lib/footwear-assets";
 import { galleryModels } from "@/lib/footwear-gallery";
 import { GALLERY_FOUNDER_COPY, GALLERY_LOOK_DRAFTS, galleryLookDrafts } from "@/lib/footwear-gallery-content";
 import { footwearOrderById } from "@/lib/footwear-orders";
-import { houseProductById, catalogueHref } from "@/lib/house-catalogue";
+import { houseProductById, catalogueHref, framesForColor } from "@/lib/house-catalogue";
+import { viewsFor } from "@/lib/catalog";
 import { PRODUCTS, runnerHref } from "@/lib/business";
 import { encodeState, slotOf, type LookState } from "@/lib/look-builder";
 
@@ -47,7 +48,10 @@ export function galleryExperience() {
         }
         return { ...look, pieces, label: index === 0 ? "Recommended look" : "Second look · Look 04", reason: index === 1 ? "Camel warms the espresso while the pale side wave bridges the two." : reasons[asset], href: "/look?" + encodeState({ start: "blank", slots }) };
       });
-      return [{ color, slug: colorSlug(color), asset, orderId: entry.shoeId, priceUsd: order.usd,
+      const profile = { src: "/footwear/lineup/" + asset + ".webp", alt: model.name + " — " + color + ", outer profile", label: "Outer profile" };
+      const sourceViews = runner ? viewsFor(runner).map(v => ({ src: v.src, label: v.label, alt: v.alt })) : house ? framesForColor(house, color).filter(v => v.color === color).map(v => ({ src: v.src, label: v.label, alt: model.name + " — " + color + ", " + v.label })) : [];
+      const photos = [profile, ...sourceViews.filter(v => v.src !== profile.src)];
+      return [{ color, photos, slug: colorSlug(color), asset, orderId: entry.shoeId, priceUsd: order.usd,
         edition: model.id === "genesis" ? (houseId === "0101-genesis-textile" ? "Textile Edition" : "Leather Edition") : undefined,
         material: runner?.line ?? house?.description ?? "", 
         href: runner ? runnerHref(runner.id) : catalogueHref(houseId) + "?" + new URLSearchParams({ color }).toString(), looks }];

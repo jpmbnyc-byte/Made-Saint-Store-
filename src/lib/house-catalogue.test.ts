@@ -202,7 +202,10 @@ test("1212 Runner has eight color-specific views per pair", () => {
       "Front", "Heel", "Top", "Outsole",
     ]);
     assert.equal(new Set(views.map(f => f.src)).size, 8);
-    for (const view of views) {
+    assert.equal(views[0].src, `/footwear/lineup/1212-${color.toLowerCase()}.webp`);
+    assert.equal(views[0].aspect, "5 / 3");
+    assert.ok(exists(views[0].src), views[0].src);
+    for (const view of views.slice(1)) {
       assert.ok(view.src.startsWith(`/footwear/1212/1212-${color.toLowerCase()}-`));
       assert.ok(exists(view.src), view.src);
     }

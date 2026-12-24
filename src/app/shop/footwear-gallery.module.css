@@ -128,5 +128,20 @@
   .meaning { padding:96px 40px; }
   .mobileBar { display:none; }
 }
-@media(max-width:767px){ .mobileModels { flex-wrap:wrap; column-gap:8px; } .mobileModels label + label { margin-left:0; } .page { padding-bottom:72px; } .lineup { position:relative; } .swatchRow { gap:8px; } }
+@media(max-width:767px){
+  .gallery { padding:24px 0 20px; }
+  .heading p { margin-top:8px; }
+  .mobileModels { flex-wrap:wrap; column-gap:8px; padding-top:12px; }
+  .mobileModels label + label { margin-left:0; }
+  .page { padding-bottom:72px; }
+  .lineup { position:relative; padding-top:8px; }
+  .caption p { margin-top:4px; }
+  .endnote { margin-top:10px; }
+  .endnote p { margin-top:6px; }
+  .selection { margin-top:16px; padding:16px 20px 24px; }
+  .colorways { margin-top:12px; }
+  .swatchRow { gap:8px; padding-top:4px; padding-bottom:4px; }
+  .swatch { padding-bottom:4px; }
+  .details { margin-top:12px; }
+}
 @media(prefers-reduced-motion:reduce){ .page *,.page *::before,.page *::after { animation:none!important; transition:none!important; } }

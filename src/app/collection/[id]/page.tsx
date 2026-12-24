@@ -30,8 +30,8 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className={`min-h-screen ${background} text-[#1c1a17]`}>
       <SiteHeader active="collection" />
-      <main className="mx-auto max-w-[1440px] px-5 py-8 md:px-10 md:py-12">
-        <nav aria-label="Breadcrumb" className="mb-8 text-xs">
+      <main className={`mx-auto max-w-[1440px] px-5 ${product.category === "Footwear" ? "py-4 md:py-12" : "py-8 md:py-12"} md:px-10`}>
+        <nav aria-label="Breadcrumb" className={`${product.category === "Footwear" ? "mb-3 md:mb-8" : "mb-8"} text-xs`}>
           <Link href="/collection" className="underline underline-offset-4">Collection</Link> / {product.category} / {product.name}
         </nav>
         {product.id === "brooklyn-heritage-cap" ? <BrooklynCap product={product} /> : <ProductPresentation product={product} />}

@@ -123,6 +123,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const featuredJeans = isLookJeans && color === LOOK_JEANS.color;
   const styledLook = featuredJeans ? { href: INTEGRATED_LOOK_PATH, number: "01" } : ligaLook;
   const isMantle = p.id === "mantle-cap";
+  const isFootwear = p.category === "Footwear";
   const frames = framesForColor(p, color);
   const frame = frames[0];
   const pictured = frames.some((f) => f.color === color);
@@ -142,7 +143,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const showFit = !sale && p.id !== "tailors-tape" && p.category !== "Accessories";
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+    <div className={`grid ${isFootwear ? "gap-4 md:gap-10" : "gap-10"} lg:grid-cols-[1.35fr_1fr] lg:gap-16`}>
       <div className="lg:hidden">
         <h1 className="ms-title">{p.name}</h1>
         <p className="mt-2 text-sm">{priceLabel}</p>
@@ -179,6 +180,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           <ZoomGallery
             key={color}
             compact
+            footwearMobile={isFootwear}
             fit={p.id === "mineral-blue-suede-shorts" ? "cover" : "contain"}
             singlePreview={isMantle}
             thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook) || p.id === "sculpted-runner-black-bone"}

@@ -80,6 +80,22 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
   useEffect(() => {
     const selected = models.find(model => model.id === initialModel);
     if (selected) centerMobile(selected);
+    // Restore the exact lineup and page position when coming back from a detail link.
+    try {
+      const key = "ms-footwear-return:" + location.pathname + location.search;
+      const raw = sessionStorage.getItem(key);
+      if (raw) {
+        sessionStorage.removeItem(key);
+        const saved = JSON.parse(raw) as { y: number; x: number; time: number };
+        if (Date.now() - saved.time < 600000 && Number.isFinite(saved.y) && Number.isFinite(saved.x)) {
+          ignoreScroll.current = Date.now() + 1000;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            lineup.current?.scrollTo({ left: saved.x, behavior: "instant" });
+            window.scrollTo({ top: saved.y, behavior: "instant" });
+          }));
+        }
+      }
+    } catch { /* native history restoration remains available */ }
     // The initial URL is the only mount-time scroll target.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -182,7 +198,11 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
         <div aria-live="polite" className={styles.details}>
           <p>{color.color}{color.edition ? " · " + color.edition : ""} · {formatCollectionPrice(color.priceUsd)}</p>
           <p>{color.material}</p>
-          <Link href={color.href}>View product details</Link>
+          <Link href={color.href} onClick={() => {
+            try {
+              sessionStorage.setItem("ms-footwear-return:" + location.pathname + location.search, JSON.stringify({ y: window.scrollY, x: lineup.current?.scrollLeft ?? 0, time: Date.now() }));
+            } catch { /* native history restoration remains available */ }
+          }}>View product details</Link>
         </div>
       </div>}
     </section>

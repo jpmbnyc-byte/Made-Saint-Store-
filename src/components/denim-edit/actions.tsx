@@ -22,12 +22,12 @@ export function SaveIntegratedLook() {
         <button
           type="button"
           className={styles.darkButton}
-          onClick={() => closet.commit(saveMixedLook(closet.data, { slug: INTEGRATED_LOOK_ID, title: "Look 01 · Oxblood Sash", pieces }, new Date().toISOString()))}
+          onClick={() => closet.commit(saveMixedLook(closet.data, { slug: INTEGRATED_LOOK_ID, title: "Look 03 · Oxblood Sash", pieces }, new Date().toISOString()))}
         >
           Save Look
         </button>
       )}
-      <p role="status" className={closet.warning ? "mt-2 text-sm" : "sr-only"}>{closet.warning || (saved ? "Look 01 saved to Closet" : "")}</p>
+      <p role="status" className={closet.warning ? "mt-2 text-sm" : "sr-only"}>{closet.warning || (saved ? "Look 03 saved to Closet" : "")}</p>
     </div>
   );
 }

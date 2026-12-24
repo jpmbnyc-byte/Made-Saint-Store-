@@ -101,7 +101,7 @@
     "helpAction": "Ask about fit"
   },
   "runnerProduct": {
-    "previewLabel": "Design preview",
+    "previewLabel": "Made to order",
     "primaryAction": "Enquire about this pair",
     "body": "Share your preferred size. We will confirm availability, the final quotation and delivery before you order. No payment is taken with this enquiry.",
     "detailsHeading": "Details",
@@ -181,7 +181,7 @@
   "bagProduct": {
     "duffelTitle": "Denim-trim duffel",
     "duffelDescription": "Butter yellow, peach and pale green, each with denim trim.",
-    "previewLabel": "Design preview",
+    "previewLabel": "Made to order",
     "materialLabel": "Materials",
     "dimensionsLabel": "Dimensions",
     "primaryAction": "Enquire about this bag",

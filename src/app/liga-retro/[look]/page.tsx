@@ -59,7 +59,7 @@ export default async function LigaRetroLookPage({ params }: Props) {
                   <Image src={look.image} alt={`Liga Retro jersey in ${look.label}`} fill priority sizes="(max-width: 767px) 46vw, 31vw" className="object-contain p-3 md:p-5" />
                 </div>
                 <h2 className="mt-2 flex items-center justify-between gap-1 font-serif text-xl group-hover:underline md:text-2xl">Liga Retro Jersey <ArrowUpRight size={17} className="shrink-0" aria-hidden="true" /></h2>
-                <p className="mt-1 text-xs text-black/65">{look.label} · Design preview</p>
+                <p className="mt-1 text-xs text-black/65">{look.label}</p>
               </Link>
             </article>
             <article className="min-w-0">
@@ -68,14 +68,13 @@ export default async function LigaRetroLookPage({ params }: Props) {
                   <Image src={look.denimImage} alt={`MADE SAiNT Jeans in ${look.wash}`} fill priority sizes="(max-width: 767px) 46vw, 31vw" className="object-contain p-3 md:p-5" />
                 </div>
                 <h2 className="mt-2 flex items-center justify-between gap-1 font-serif text-xl group-hover:underline md:text-2xl">MADE SAiNT Jeans <ArrowUpRight size={17} className="shrink-0" aria-hidden="true" /></h2>
-                <p className="mt-1 text-xs text-black/65">{look.wash} · Design preview</p>
+                <p className="mt-1 text-xs text-black/65">{look.wash}</p>
               </Link>
             </article>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-black/15 pt-4">
-          <Link href={`${jerseyHref}#integration`} className="inline-flex min-h-11 items-center gap-2 text-sm hover:underline">Integration Wiki <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <div className="mt-10 flex justify-end border-t border-black/15 pt-4">
           <Link href={next.href} className="inline-flex min-h-11 items-center gap-2 text-sm hover:underline">Next look · {next.number} <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </main>

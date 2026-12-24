@@ -46,7 +46,7 @@ function AlternateCard({
           <PreviewTrigger
             src={piece.image}
             alt={piece.name}
-            caption={`${IMAGE_STATUS_LABEL[status]}. Click stays a study — not a checkout.`}
+            caption={`${IMAGE_STATUS_LABEL[status]}. By enquiry.`}
             className="relative block w-full"
             imgClassName="h-44 w-full object-contain sm:h-52"
             onOpen={onPreview}

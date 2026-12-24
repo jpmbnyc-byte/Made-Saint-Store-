@@ -20,7 +20,7 @@ test("the printed jersey collection links each registered color to its own enqui
   assert.equal(jerseyColorway("Oxblood"), null);
 });
 
-test("Liga Retro is registered as a six-colour preview, never a checkout product", () => {
+test("Liga Retro is registered as a six-colour enquiry piece, never a checkout product", () => {
   const product = lineByRef("R068");
   assert.ok(product);
   assert.equal(product.status, "preview");
@@ -30,7 +30,7 @@ test("Liga Retro is registered as a six-colour preview, never a checkout product
   assert.equal(customerStatus(product).price, null);
   assert.equal(listPriceFor("R068"), null);
   assert.equal(listPriceFor("R010"), 390);
-  assert.match(customerStatus(product).label, /design preview/i);
+  assert.match(customerStatus(product).label, /made to order/i);
   for (const way of LIGA_RETRO_COLORWAYS) {
     const href = new URL(ligaRetroHref(way), "https://madesaint.store");
     assert.equal(href.pathname, "/line/r068");

@@ -232,7 +232,6 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
           {look.editorial && <div className={styles.editorial}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={look.editorial.src} alt={look.editorial.alt} loading="lazy" />
-            <p>Design reference, not a photograph of a finished production sample.</p>
           </div>}
           <div className={styles.lookList}>
             {look.pieces.map((piece, i) => <div className={styles.piece} key={piece.id + piece.color}>

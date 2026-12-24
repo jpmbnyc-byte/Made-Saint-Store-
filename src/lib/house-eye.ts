@@ -3,7 +3,7 @@
 export const HOUSE_EYE = {
   kicker: "The house eye",
   title: "Read the cloth clearly.",
-  lede: "Full looks establish the day. Close frames show the material. A design-preview mark means the photograph is a visualization.",
+  lede: "Full looks establish the day. Close frames show the material.",
   principles: [
     {
       n: "01",
@@ -17,8 +17,8 @@ export const HOUSE_EYE = {
     },
     {
       n: "03",
-      title: "Preview before sale",
-      body: "Full looks establish the day. Close frames show the cloth. Design preview means the photograph is a visualization.",
+      title: "The whole, then the part",
+      body: "Full looks establish the day. Close frames show the cloth.",
     },
   ],
   closing: "MADE SAiNT. Once sinner. Made Saint.",

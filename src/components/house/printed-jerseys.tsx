@@ -51,9 +51,9 @@ export function PrintedJerseys() {
       <section className="mt-16 border-t border-[#1c1a17]/15 pt-10" aria-labelledby="liga-retro-heading">
         <header className="mb-5 flex flex-wrap items-end justify-between gap-x-7 gap-y-3 md:mb-7">
           <div>
-            <p className="text-[10px] tracking-[.2em] text-[#1c1a17]/65 uppercase">Gen 2 · Design preview</p>
+            <p className="text-[10px] tracking-[.2em] text-[#1c1a17]/65 uppercase">Gen 2 · Integrated Jersey</p>
             <h2 id="liga-retro-heading" className="mt-2 font-serif text-5xl italic">Liga Retro</h2>
-            <p className="mt-2 text-sm text-[#1c1a17]/75">A vintage Italian-inspired integrated jersey study.</p>
+            <p className="mt-2 text-sm text-[#1c1a17]/75">Six integrated jerseys in the spirit of vintage Italian football.</p>
           </div>
           <Link href={LIGA_RETRO_PATH} className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">
             View denim animation <Play size={15} aria-hidden="true" />

@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { CollectionChrome } from "@/components/line/chrome";
 import { ProductActions } from "@/components/line/product-actions";
 import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
-import { JerseyIntegrationWiki } from "@/components/line/jersey-integration-wiki";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
 import {
   customerColors,
@@ -23,7 +22,7 @@ import {
 import { LINE, frameSrc, lineByRef } from "@/lib/line";
 import { FRAME_PX, largeFramesFor, productHero } from "@/lib/imagery";
 import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
-import { INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
+import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
 import { formatUsd } from "@/lib/pricing";
 
 export function generateStaticParams() {
@@ -38,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ref: stri
     description: product && status?.price
       ? `${customerName(product)}. ${status.price}. Enquire with the house.`
       : product?.status === "preview"
-        ? `${customerName(product)}. Design preview only. Register interest; no payment is taken.`
+        ? `${customerName(product)}. Made to order. Price and delivery are confirmed with your enquiry.`
         : "The Line",
   };
 }
@@ -69,7 +68,7 @@ export default async function LineProductPage({
   const activeColor = selectedColorway?.color ?? (isJersey ? (isLigaRetro ? "Saint Red" : "Sand") : customerColors(product));
   const ligaLook = isLigaRetro ? LIGA_RETRO_LOOKS.find((look) => look.color === activeColor) : undefined;
   const featuredJersey = product.ref === LOOK_JERSEY.ref && activeColor === LOOK_JERSEY.color;
-  const styledLook = featuredJersey ? { href: INTEGRATED_LOOK_PATH, number: "01", wash: LOOK_JEANS.color } : ligaLook;
+  const styledLook = featuredJersey ? { href: INTEGRATED_LOOK_PATH, number: INTEGRATED_LOOK_NUMBER, wash: LOOK_JEANS.color } : ligaLook;
   const heroImage = selectedColorway?.image ?? fromLook?.image ?? looks.find((look) => look.slug === "sand-jersey")?.image;
   const lookSlug = selectedColorway?.look ?? fromLook?.slug;
   const jerseyTitle = isJersey && selectedColorway
@@ -91,8 +90,8 @@ export default async function LineProductPage({
                 images={[
                   {
                     src: heroImage,
-                    alt: selectedColorway ? `${selectedColorway.label} ${isLigaRetro ? "Liga Retro integrated jersey design preview" : "Integrated Dress Shirt Jersey"}` : fromLook?.alt ?? "Integrated Dress Shirt Jersey",
-                    label: isLigaRetro ? "Collection design preview" : "Product view",
+                    alt: selectedColorway ? `${selectedColorway.label} ${isLigaRetro ? "Liga Retro integrated jersey" : "Integrated Dress Shirt Jersey"}` : fromLook?.alt ?? "Integrated Dress Shirt Jersey",
+                    label: "Product view",
                   },
                   ...frames.map((frame) => ({
                     src: frameSrc(frame.n),
@@ -142,13 +141,13 @@ export default async function LineProductPage({
               {jerseyTitle}
             </h1>
             <p className="mt-5 font-serif text-[1.75rem] tabular-nums">
-              {product.retail != null ? formatUsd(product.retail) : status.price ?? (product.status === "preview" ? "Register interest" : "Not offered")}
+              {product.retail != null ? formatUsd(product.retail) : status.price ?? (product.status === "preview" ? "Price on enquiry" : "Not offered")}
             </p>
             <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#111]/70">{status.detail}</p>
             {isJersey && (
               <p className="mt-3 max-w-md text-[14px] leading-relaxed text-[#111]/70">
                 {featuredJersey ? LOOK_JERSEY.description : isLigaRetro
-                  ? "A collection design preview. Final materials, construction, sizing, sample imagery and pricing will be confirmed before this style is offered."
+                  ? ligaLook?.detail
                   : "The enquiry is for the jersey with its dress shirt and tie built in. Trousers in the photographs are styling and are not included."}
               </p>
             )}
@@ -181,14 +180,14 @@ export default async function LineProductPage({
               </div>
               <div>
                 <dt className="text-[11px] tracking-[0.14em] uppercase text-[#111]/45">Material</dt>
-                <dd className="mt-1 leading-relaxed">{featuredJersey ? LOOK_JERSEY.material : customerMaterial(product)}</dd>
+                <dd className="mt-1 leading-relaxed">{featuredJersey ? LOOK_JERSEY.material : ligaLook?.material ?? customerMaterial(product)}</dd>
               </div>
               <div>
                 <dt className="text-[11px] tracking-[0.14em] uppercase text-[#111]/45">Included</dt>
                 <dd className="mt-1 leading-relaxed">
                   {isJersey
                     ? isLigaRetro
-                      ? "Integrated shirt details shown in the design preview. Final included elements will be confirmed after sampling."
+                      ? "The jersey with its pinstripe collar, long shirt sleeves and buttoned cuffs built in, and the Saint Michael emblem above the left cuff. Jeans are not included."
                       : "The jersey with its dress shirt and tie built in, and an embroidered shirt sleeve. Trousers in photographs are not included."
                     : "Confirmed with the enquiry."}
                 </dd>
@@ -243,7 +242,6 @@ export default async function LineProductPage({
 
         {isJersey && (
           <>
-            <JerseyIntegrationWiki productRef={product.ref} color={activeColor} />
             <JerseyCompleteLook
               jerseyRef={product.ref}
               jerseyColor={activeColor}

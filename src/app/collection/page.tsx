@@ -33,7 +33,7 @@ function CatalogueCard({ product, heading: Heading = "h3" }: { product: HousePro
         {product.image ? (
           <Image
             src={product.image}
-            alt={product.id === "brooklyn-heritage-cap" ? "Brooklyn Heritage Cap in Saint Red" : `${product.name} — design reference`}
+            alt={product.id === "brooklyn-heritage-cap" ? "Brooklyn Heritage Cap in Saint Red" : `${product.name}`}
             fill
             sizes={denim ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
             className={product.id === "mineral-blue-suede-shorts" ? "object-cover object-[center_55%]" : footwear ? "object-cover" : "object-contain"}
@@ -46,7 +46,7 @@ function CatalogueCard({ product, heading: Heading = "h3" }: { product: HousePro
       </Link>
       <div>
         <p className="mt-4 text-xs uppercase tracking-[.15em] text-black/60">
-          {preview ? "Design preview" : "Made to Order"}{price && ` · ${price}`}
+          Made to Order{price && ` · ${price}`}
         </p>
         <Heading className="mt-2 font-serif text-2xl"><Link href={href}>{product.name}</Link></Heading>
         <p className="mt-2 text-sm">{product.description}</p>

@@ -11,7 +11,7 @@ import { LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
 import { LIGA_RETRO_PATH } from "@/lib/liga-retro";
 
 export const metadata: Metadata = {
-  title: "Shop Look 01 · Oxblood Sash",
+  title: "Shop Look 03 · Oxblood Sash",
   description: "The Oxblood Sash Liga Retro jersey in breathable viscose, styled with Oxblood selvedge jeans.",
 };
 
@@ -23,7 +23,7 @@ export default function IntegratedJerseyLookPage() {
     <div className={styles.shell}>
       <DenimEditHeader />
       <main className={styles.interior}>
-        <nav aria-label="Breadcrumb" className={styles.breadcrumb}><Link href={LIGA_RETRO_PATH}>Looks</Link> / Look 01</nav>
+        <nav aria-label="Breadcrumb" className={styles.breadcrumb}><Link href={LIGA_RETRO_PATH}>Looks</Link> / Look 03</nav>
         <div className={styles.lookGrid}>
           <figure className={styles.lookFigure}>
             <Image
@@ -37,7 +37,7 @@ export default function IntegratedJerseyLookPage() {
           </figure>
           <section aria-labelledby="shop-look-title">
             <h1 id="shop-look-title" className={styles.lookTitle}>Shop the Look</h1>
-            <p className="text-sm">Look 01 · Oxblood Sash</p>
+            <p className="text-sm">Look 03 · Oxblood Sash</p>
             <div className={styles.lookPieces}>
               <article id="jersey">
                 <Link href={LOOK_JERSEY.href} className="block hover:underline">

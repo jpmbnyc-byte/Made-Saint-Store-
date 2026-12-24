@@ -18,6 +18,8 @@ export function StatusMark({
   full?: boolean;
   className?: string;
 }) {
+  // House designs are the default, so they carry no mark.
+  if (status === "study") return null;
   const label = full ? IMAGE_STATUS_LABEL[status] : IMAGE_STATUS_MARK[status];
   const tone = dark
     ? status === "proposed"

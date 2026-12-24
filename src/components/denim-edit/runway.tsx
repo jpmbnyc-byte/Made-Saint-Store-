@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
-import { INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
+import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
 import styles from "./denim-edit.module.css";
 
 const views = [
@@ -63,7 +63,7 @@ export function DenimEditRunway() {
       </figure>
 
       <div className={styles.caption}>
-        <h1 id="look-hero-title">Look 01</h1>
+        <h1 id="look-hero-title">Look {INTEGRATED_LOOK_NUMBER}</h1>
         <p>Liga Retro · {LOOK_JERSEY.label}</p>
         <Link href={INTEGRATED_LOOK_PATH} className={styles.outlineButton}>
           Shop the Look <ArrowRight size={17} aria-hidden="true" />

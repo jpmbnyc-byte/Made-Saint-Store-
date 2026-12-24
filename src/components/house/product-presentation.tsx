@@ -1,5 +1,6 @@
 "use client";
 
+import { MeasureCard } from "@/components/house/measure-card";
 import Image from "next/image";
 import { formatCollectionPrice, launchJacket, launchTrouser } from "@/lib/launch-assortment";
 import { garmentView } from "@/lib/garment-views";
@@ -17,7 +18,6 @@ import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
 import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
 import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { SWATCH } from "@/lib/look-builder";
-import { MeasureCard } from "@/components/house/measure-card";
 import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER, saintFoldFitHref } from "@/lib/house-catalogue";
 
 /** Tones for colours the look builder does not carry; two-tone colourways are split. */

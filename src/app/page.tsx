@@ -35,19 +35,19 @@ const HOME_EDITORIAL = [
   {
     label: "The Signature Leisure Suit",
     href: "/collection/sets/signature-leisure-suit/carbon",
-    image: "/home/editorial-hero/signature-leisure-suit.webp",
+    image: "/home/editorial-hero/signature-leisure-suit-atelier.webp",
     alt: "The Carbon Signature Leisure Suit during a private fitting study",
   },
   {
     label: "The Private Wardrobe",
     href: "/wardrobe",
-    image: "/home/editorial-hero/private-fitting.webp",
+    image: "/home/editorial-hero/private-fitting-atelier.webp",
     alt: "A private fitting of a checked MADE SAiNT jacket",
   },
   {
     label: "The Collection",
     href: "/collection",
-    image: "/home/editorial-hero/collection.webp",
+    image: "/home/editorial-hero/collection-atelier.webp",
     alt: "A black MADE SAiNT zip blouson and pleated tailoring",
   },
   {

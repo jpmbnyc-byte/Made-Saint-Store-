@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ARCHIVED_SERIES, PRODUCTS, SERIES_ORDER, SIZES, isArchived, productById, runnerHref, seriesHref } from "@/lib/business";
 import { viewsFor } from "@/lib/catalog";
+import { alignedFootwearImage } from "@/lib/footwear-assets";
 import { withPublished } from "@/lib/atelier/publish";
 import { ShopFooter, ShopHeader } from "@/components/shop/chrome";
 import { ProductGallery } from "@/components/shop/gallery";
@@ -38,6 +39,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   // A colourway with its own image set does not take the series hero on top of it.
   const editorialHero = leadColorway && !views.some((v) => v.src === story.editorialHero) && views.length < 2 ? story.editorialHero : null;
   const colourway = color(product.name);
+  const alignedProfile = product.series === "1101" ? alignedFootwearImage("1101-runner", colourway) : undefined;
   const archived = isArchived(product);
   const breakdown = breakdownForProduct(story, product.id, product.materials, colourway);
 
@@ -47,7 +49,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <HashScroll />
       <main>
         <section id="gallery" className="scroll-mt-24 md:scroll-mt-28 mx-auto grid max-w-[1600px] items-start gap-4 px-[4.5%] pt-4 pb-6 md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] lg:gap-14 lg:pb-10" aria-label={`${product.series} ${colourway}`}>
-          <ProductGallery views={views} editorialHero={editorialHero} productName={product.name} />
+          <ProductGallery views={views} editorialHero={editorialHero} productName={product.name} alignedProfile={alignedProfile} />
 
           <div className="contents md:block md:min-w-0 md:pb-8 lg:sticky lg:top-28 lg:self-start lg:pb-0">
             <div id="title" className="order-[-2] scroll-mt-36 md:scroll-mt-28">
@@ -80,10 +82,11 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 <Link
                   href={runnerHref(product.id)}
                   aria-current="page"
+                  aria-label={colourway}
                   className="w-[57px] min-w-[57px] shrink-0 overflow-hidden ring-1 ring-[#352a23]"
                 >
                   <span className="relative block aspect-square bg-[#ece3d5]">
-                    <Image src={product.image} alt="" fill sizes="57px" className="object-contain p-1" />
+                    <Image src={alignedProfile ?? product.image} alt="" fill sizes="57px" className="object-contain p-1" />
                   </span>
                 </Link>
                 {siblings.map((p) => (
@@ -92,9 +95,10 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                     href={runnerHref(p.id)}
                     className="w-[57px] min-w-[57px] shrink-0 overflow-hidden opacity-75 hover:opacity-100"
                     title={color(p.name)}
+                    aria-label={color(p.name)}
                   >
                     <span className="relative block aspect-square bg-[#ece3d5]">
-                      <Image src={p.image} alt="" fill sizes="57px" className="object-contain p-1" />
+                      <Image src={(product.series === "1101" ? alignedFootwearImage("1101-runner", color(p.name)) : undefined) ?? p.image} alt="" fill sizes="57px" className="object-contain p-1" />
                     </span>
                   </Link>
                 ))}

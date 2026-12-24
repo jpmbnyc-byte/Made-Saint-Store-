@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CollectionChrome } from "@/components/line/chrome";
 import { ProductActions } from "@/components/line/product-actions";
 import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
@@ -54,6 +54,8 @@ export default async function LineProductPage({
   const isJersey = product.ref === "R010" || product.ref === "R068";
   const isLigaRetro = product.ref === "R068";
   const query = await searchParams;
+  // Retired Gen 1 colorway: old shared links return to the current jersey lineup.
+  if (product.ref === "R010" && /^sage\b/i.test(query.color?.trim() ?? "")) redirect("/line/r010");
   const fromLook = query.from ? lookBySlug(query.from) : undefined;
   const jerseyColorways = isLigaRetro ? LIGA_RETRO_COLORWAYS : JERSEY_COLORWAYS;
   const selectedColorway = isJersey

@@ -18,8 +18,6 @@ export type IntegratedJersey = {
   shirt: string;
   price: string;
   image: string;
-  /** Optional large front view; the rail retains its aligned hanger thumbnail. */
-  front?: { src: string; width: number; height: number };
   back?: string;
   cuff: string;
   href: string;
@@ -30,7 +28,6 @@ export type IntegratedJersey = {
 const GEN_1: Record<string, { id: string; short: string; text: string }> = {
   Sand: { id: "sand", short: "Sand", text: "Saint Michael across the whole cloth, among crowns and script, over a pale blue shirt." },
   Blue: { id: "blue", short: "Blue", text: "White angels on blue, over a white shirt, with a navy tie and navy bands at neck and sleeve." },
-  Sage: { id: "sage", short: "Sage", text: "Burgundy angels on sage, over a pink striped shirt." },
 };
 
 const enquire = (ref: string, color: string, image: string, look?: string) =>
@@ -51,7 +48,6 @@ export const INTEGRATED_JERSEYS: IntegratedJersey[] = [
       shirt: "Dress shirt and tie built in, with an embroidered shirt sleeve",
       price: price("R010"),
       image: `/jerseys/${id}.webp`,
-      ...(id === "sage" ? { front: { src: way.image, width: 1024, height: 1536 } } : {}),
       cuff: `/jerseys/cuffs/${id}.webp`,
       href: jerseyHref(way),
       enquireHref: enquire("R010", way.color, way.image, way.look),

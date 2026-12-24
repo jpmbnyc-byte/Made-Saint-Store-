@@ -16,6 +16,7 @@ const sets = { href: "/collection#shop-sets", label: "Shop Sets" };
 const categories = COLLECTION_SECTIONS.map(({ id, label }) => ({ href: id === "footwear" ? "/shop" : `/collection#${id}`, label }));
 const arrival = { href: "/#arrival-looks", label: "Arrival Looks" };
 const ligaRetro = { href: LIGA_RETRO_PATH, label: "Liga Retro Denim Edit" };
+const beginAgain = { href: "/begin-again", label: "Begin Again" };
 const looks = { href: "/pieces", label: "The Looks" };
 const campaigns = { href: "/campaign", label: "Campaigns" };
 const archive = { href: "/wardrobe/capsules", label: "Capsules" };
@@ -29,7 +30,7 @@ const bag = { href: "/bag", label: "Bag" };
 
 const menus = {
   shop: { label: "Shop", links: [collection, sets, ...categories] },
-  editorial: { label: "Editorial", links: [arrival, ligaRetro, campaigns, looks, archive, house] },
+  editorial: { label: "Editorial", links: [beginAgain, arrival, ligaRetro, campaigns, looks, archive, house] },
   services: { label: "Client Services", links: [builder, clientCare, fit] },
 } satisfies Record<MenuSection, { label: string; links: readonly { href: string; label: string }[] }>;
 
@@ -55,7 +56,7 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
   const [section, setSection] = useState<MenuSection | null>(null);
   const isShopping = active === "collection" || active === "shop" || active === "jerseys" ||
     pathname.startsWith("/collection") || pathname.startsWith("/shop") || pathname.startsWith("/line/");
-  const isEditorial = active === "house" || pathname.startsWith("/pieces") || pathname === "/campaign" || pathname.startsWith(LIGA_RETRO_PATH) || pathname.startsWith("/wardrobe/capsules");
+  const isEditorial = active === "house" || pathname.startsWith("/pieces") || pathname === "/campaign" || pathname === beginAgain.href || pathname.startsWith(LIGA_RETRO_PATH) || pathname.startsWith("/wardrobe/capsules");
   const isServices = active === "wardrobe" || active === "closet" || active === "enquire" || pathname === "/look";
 
   useEffect(() => {

@@ -5,6 +5,7 @@ import { PRODUCTS, isArchived } from "@/lib/business";
 import { CAPSULES } from "@/lib/capsules";
 import { COLLECTION_LOOKS } from "@/lib/line-shop";
 import { LIGA_RETRO_LOOKS, LIGA_RETRO_PATH } from "@/lib/liga-retro";
+import { BEGIN_AGAIN_PATH, CITY_JERSEY_REF } from "@/lib/cities";
 import { LINE } from "@/lib/line";
 import { WARDROBE_LOOKS } from "@/lib/pieces";
 import { HOUSE_PRODUCTS, catalogueHref } from "@/lib/house-catalogue";
@@ -30,10 +31,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/wardrobe/capsules", 0.6),
     ...CAPSULES.map((c) => entry(`/wardrobe/capsules/${c.slug}`, 0.5)),
     entry("/campaign", 0.7),
+    entry(BEGIN_AGAIN_PATH, 0.9),
     entry(LIGA_RETRO_PATH, 0.7),
     ...LIGA_RETRO_LOOKS.map((look) => entry(look.href, 0.6)),
     ...COLLECTION_LOOKS.map((l) => entry(`/line/looks/${l.slug}`, 0.4)),
-    ...LINE.filter((item) => item.status !== "held").map((item) => entry(`/line/${item.ref.toLowerCase()}`, 0.3)),
+    ...LINE.filter((item) => item.status !== "held" && item.ref !== CITY_JERSEY_REF).map((item) => entry(`/line/${item.ref.toLowerCase()}`, 0.3)),
     entry("/pieces", 0.7),
     entry("/look", 0.7),
     ...WARDROBE_LOOKS.map((l) => entry(`/pieces/looks/${l.slug}`, 0.5)),

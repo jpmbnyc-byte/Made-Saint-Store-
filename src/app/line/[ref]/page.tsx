@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CollectionChrome } from "@/components/line/chrome";
 import { ProductActions } from "@/components/line/product-actions";
 import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
@@ -23,6 +23,7 @@ import { LINE, frameSrc, lineByRef } from "@/lib/line";
 import { FRAME_PX, largeFramesFor, productHero } from "@/lib/imagery";
 import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
+import { BEGIN_AGAIN_PATH, CITY_JERSEY_REF } from "@/lib/cities";
 import { formatUsd } from "@/lib/pricing";
 
 export function generateStaticParams() {
@@ -51,6 +52,7 @@ export default async function LineProductPage({
 }) {
   const product = lineByRef((await params).ref);
   if (!product) notFound();
+  if (product.ref === CITY_JERSEY_REF) redirect(BEGIN_AGAIN_PATH);
   const isJersey = product.ref === "R010" || product.ref === "R068";
   const isLigaRetro = product.ref === "R068";
   const query = await searchParams;

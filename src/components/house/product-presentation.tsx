@@ -17,6 +17,7 @@ import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
 import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
 import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { SWATCH } from "@/lib/look-builder";
+import { footwearViews } from "@/lib/footwear-cutouts";
 import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER, saintFoldFitHref } from "@/lib/house-catalogue";
 
 /** Tones for colours the look builder does not carry; two-tone colourways are split. */
@@ -129,7 +130,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const shoeProfile = alignedFootwearImage(p.id, color);
   const shoeSwatch = (c: string) => alignedFootwearImage(p.id, c);
   const originalFrames = framesForColor(p, color);
-  const frames: typeof originalFrames = shoeProfile ? [{ src: shoeProfile, label: "Outer profile", color, aspect: "5 / 3" }, ...originalFrames.filter(f => f.src !== shoeProfile)] : originalFrames;
+  const frames: typeof originalFrames = shoeProfile ? footwearViews([{ src: shoeProfile, label: "Outer profile", color, aspect: "5 / 3" }, ...originalFrames.filter(f => f.src !== shoeProfile)], shoeProfile) : originalFrames;
   const frame = frames[0];
   const pictured = frames.some((f) => f.color === color);
   const cutout = garmentView(p.id, color);
@@ -173,7 +174,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                     aria-label={c}
                     title={c}
                     onClick={() => pickFromRail(c)}
-                    className={shoeSwatch(c) ? `relative h-11 w-full min-w-0 overflow-hidden border bg-white ${c === color ? "border-[#a3262b]" : "border-black/20"}` : `relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
+                    className={shoeSwatch(c) ? `relative h-11 w-full min-w-0 overflow-hidden border ${c === color ? "border-[#a3262b]" : "border-black/20"}` : `relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
                     style={shoeSwatch(c) ? undefined : toneStyle(c)}
                   >{shoeSwatch(c) && <Image src={shoeSwatch(c)!} alt="" fill sizes="62px" className="object-contain scale-125" />}</button>
                 ))}
@@ -191,8 +192,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook) || isFootwear}
             images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={p.name}
-            background={isLookJeans ? "transparent" : isFootwear ? "#fff" : "#e9e3d8"}
-            viewerBackground={isLookJeans || isFootwear ? "#fff" : undefined}
+            background={isLookJeans || isFootwear ? "transparent" : "#e9e3d8"}
+            viewerBackground={isLookJeans ? "#fff" : isFootwear ? "#f5f0e8" : undefined}
             preserveOriginal={is1212}
           />
         ) : (
@@ -284,7 +285,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                   onClick={() => setColor(c)}
                   className={shoeSwatch(c) ? `flex min-w-[68px] flex-col items-center gap-1 border px-1 pb-1 text-xs ${c === color ? "border-[#a3262b]" : "border-black/20"}` : `min-h-11 border px-4 text-sm transition-colors ${c === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20 hover:border-black/60"}`}
                 >
-                  {shoeSwatch(c) && <span className="relative block h-12 w-full bg-white"><Image src={shoeSwatch(c)!} alt="" fill sizes="90px" className="object-contain" /></span>}
+                  {shoeSwatch(c) && <span className="relative block h-12 w-full"><Image src={shoeSwatch(c)!} alt="" fill sizes="90px" className="object-contain" /></span>}
                   {c}
                 </button>
               ))}

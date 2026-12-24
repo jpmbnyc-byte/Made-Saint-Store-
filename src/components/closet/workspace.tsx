@@ -1,5 +1,6 @@
 "use client";
 
+import { cutoutFor } from "@/lib/footwear-cutouts";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -47,7 +48,7 @@ function imageOf(p: PieceSelection) {
     if (!product) return undefined;
     return imageFor(product, color);
   }
-  if (p.kind === "runner") return PRODUCTS.find((x) => x.id === p.productRef)?.image;
+  if (p.kind === "runner") return cutoutFor(PRODUCTS.find((x) => x.id === p.productRef)?.image ?? "") || undefined;
   const ref = lineByRef(p.productRef)?.ref;
   if (!ref) return undefined;
   if (ref === "R068") return ligaRetroColorway(p.color)?.image ?? productHero(ref)?.src;

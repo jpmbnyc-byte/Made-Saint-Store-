@@ -1,3 +1,4 @@
+import { footwearViews } from "@/lib/footwear-cutouts";
 import { assets } from "@/lib/footwear-assets";
 import { galleryModels } from "@/lib/footwear-gallery";
 import { GALLERY_FOUNDER_COPY, GALLERY_LOOK_DRAFTS, galleryLookDrafts } from "@/lib/footwear-gallery-content";
@@ -50,7 +51,7 @@ export function galleryExperience() {
       });
       const profile = { src: "/footwear/lineup/" + asset + ".webp", alt: model.name + " — " + color + ", outer profile", label: "Outer profile" };
       const sourceViews = runner ? viewsFor(runner).map(v => ({ src: v.src, label: v.label, alt: v.alt })) : house ? framesForColor(house, color).filter(v => v.color === color).map(v => ({ src: v.src, label: v.label, alt: model.name + " — " + color + ", " + v.label })) : [];
-      const photos = [profile, ...sourceViews.filter(v => v.src !== profile.src)];
+      const photos = footwearViews([profile, ...sourceViews.filter(v => v.src !== profile.src)], profile.src);
       return [{ color, photos, slug: colorSlug(color), asset, orderId: entry.shoeId, priceUsd: order.usd,
         edition: model.id === "genesis" ? (houseId === "0101-genesis-textile" ? "Textile Edition" : "Leather Edition") : undefined,
         material: runner?.line ?? house?.description ?? "", 

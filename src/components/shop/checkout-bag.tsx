@@ -1,5 +1,6 @@
 "use client";
 
+import { cutoutFor } from "@/lib/footwear-cutouts";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useBag } from "@/components/line/store";
@@ -19,7 +20,7 @@ export function CheckoutBag() {
       const label = runner?.name ?? (line ? customerName(line) : item.productId);
       const href = runner ? runnerHref(runner.id) : line ? `/line/${line.ref.toLowerCase()}` : "/collection";
       const archived = runner ? isArchived(runner) : false;
-      return { item, kind, label, href, archived, image: runner?.image ?? null };
+      return { item, kind, label, href, archived, image: runner ? cutoutFor(runner.image) : null };
     });
   }, [bag.data.items]);
 
@@ -50,7 +51,7 @@ export function CheckoutBag() {
           <li key={`${row.kind}-${row.item.productId}-${row.item.size}-${row.item.color ?? ""}`} className="flex flex-wrap items-center gap-4 py-5">
             {row.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={row.image} alt="" className="h-20 w-20 object-contain bg-[#efefed]" />
+              <img src={row.image} alt="" className="h-20 w-20 object-contain" />
             ) : (
               <span className="inline-flex h-20 w-20 items-center justify-center bg-[#efefed] text-[10px] tracking-[0.14em] uppercase text-[#1c1a17]/45">
                 {row.kind}

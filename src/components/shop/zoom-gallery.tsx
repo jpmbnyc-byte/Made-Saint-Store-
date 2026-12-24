@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import { isCutout } from "@/lib/footwear-cutouts";
+
 export type GalleryImage = { src: string; alt: string; label?: string; /** Per-image aspect ratio, e.g. "16 / 9"; defaults to the gallery aspect. */ aspect?: string; detail?: { src: string; x: number; y: number } };
 
 const ZOOM = 2.5;
@@ -107,7 +109,7 @@ export function ZoomGallery({
               type="button"
               onClick={(event) => { if (Date.now() - lastSwipe.current < 300) return; opener.current = event.currentTarget; setOpen(index); }}
               aria-label={`View ${image.label ?? image.alt} full screen`}
-              className={`group relative mx-auto block w-full cursor-zoom-in overflow-hidden ${showThumbnails ? railHeight : ""} ${image.src.startsWith("/footwear/1212/") ? "max-w-[543px]" : ""}`}
+              className={`group relative mx-auto block w-full cursor-zoom-in overflow-hidden ${showThumbnails ? railHeight : ""} ${image.src.startsWith("/footwear/cut/1212/") ? "max-w-[543px]" : ""}`}
               style={{ aspectRatio: image.aspect ?? aspect, background }}
             >
               <Image
@@ -117,7 +119,7 @@ export function ZoomGallery({
                 src={image.src}
                 alt={image.alt}
                 loading={index === 0 ? "eager" : "lazy"}
-                className={`h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"}`}
+                className={`h-full w-full ${fit === "cover" && !isCutout(image.src) ? "object-cover" : "object-contain"}`}
               />
               <span className="pointer-events-none absolute right-3 bottom-3 bg-[#f6f2eb]/90 px-2 py-1.5 text-[10px] tracking-[0.16em] text-[#352a23] uppercase opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
                 Zoom
@@ -295,9 +297,9 @@ export function ZoomViewer({
         ))}
       </div>
       {footwearMobile && images.length > 1 && <div className="absolute left-4 top-1/2 z-10 hidden max-h-[70dvh] -translate-y-1/2 flex-col gap-2 overflow-y-auto p-1 md:flex" role="group" aria-label="All image views">
-        {images.map((image,index) => <button key={image.src + index} type="button" aria-label={image.label ?? image.alt} aria-pressed={current === index} onClick={() => moveTo(index)} className={`relative size-14 shrink-0 overflow-hidden border bg-white ${current === index ? "border-[#a3262b]" : "border-black/20"}`}><Image src={image.src} alt="" fill sizes="56px" className="object-contain" /></button>)}
+        {images.map((image,index) => <button key={image.src + index} type="button" aria-label={image.label ?? image.alt} aria-pressed={current === index} onClick={() => moveTo(index)} className={`relative size-14 shrink-0 overflow-hidden border ${current === index ? "border-[#a3262b]" : "border-black/20"}`}><Image src={image.src} alt="" fill sizes="56px" className="object-contain" /></button>)}
       </div>}
-      {footwearMobile && <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-2 bg-white/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:hidden">
+      {footwearMobile && <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-2 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:hidden">
         <button type="button" onClick={() => move(-1)} disabled={current === 0} aria-label="Previous image" className="min-h-11 min-w-11 border border-black/20 disabled:opacity-30">←</button>
         <span className="text-center text-sm" aria-live="polite">{images[current]?.label ?? "Image"}<span className="block text-xs text-black/60">{current + 1} of {images.length}</span></span>
         <button type="button" onClick={() => move(1)} disabled={current === images.length - 1} aria-label="Next image" className="min-h-11 min-w-11 border border-black/20 disabled:opacity-30">→</button>
@@ -357,7 +359,7 @@ function ZoomableImage({ image, zoomed, onToggle }: { image: GalleryImage; zoome
   return (
     <div
       ref={frame}
-      className={`relative w-full ${image.src.startsWith("/footwear/1212/") ? "max-w-[543px]" : "max-w-[min(100vw,1100px)]"} ${zoomed ? "cursor-zoom-out touch-none" : "cursor-zoom-in overflow-hidden"}`}
+      className={`relative w-full ${image.src.startsWith("/footwear/cut/1212/") ? "max-w-[543px]" : "max-w-[min(100vw,1100px)]"} ${zoomed ? "cursor-zoom-out touch-none" : "cursor-zoom-in overflow-hidden"}`}
       onPointerDown={(event) => {
         drag.current = { x: event.clientX, y: event.clientY, from: offset, moved: false };
       }}

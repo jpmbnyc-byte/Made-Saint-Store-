@@ -12,7 +12,7 @@ export function FootwearEntry() {
         {models.map((model) => (
           <li key={model.id} className="min-w-0">
             <Link href={`/shop?model=${model.id}`} className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B03236]">
-              <div className="relative aspect-[5/3] overflow-hidden bg-white">
+              <div className="relative aspect-[5/3] overflow-hidden">
                 <Image src={`/footwear/lineup/${model.asset}.webp`} alt={`${model.name}, ${model.color}, side profile`} fill sizes="(min-width: 1200px) 290px, (min-width: 640px) 25vw, 50vw" className="object-contain" />
               </div>
               <div className="px-0.5 pt-2 sm:pt-3">

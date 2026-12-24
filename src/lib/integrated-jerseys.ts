@@ -18,6 +18,8 @@ export type IntegratedJersey = {
   shirt: string;
   price: string;
   image: string;
+  /** Optional large front view; the rail retains its aligned hanger thumbnail. */
+  front?: { src: string; width: number; height: number };
   back?: string;
   cuff: string;
   href: string;
@@ -49,6 +51,7 @@ export const INTEGRATED_JERSEYS: IntegratedJersey[] = [
       shirt: "Dress shirt and tie built in, with an embroidered shirt sleeve",
       price: price("R010"),
       image: `/jerseys/${id}.webp`,
+      ...(id === "sage" ? { front: { src: way.image, width: 1024, height: 1536 } } : {}),
       cuff: `/jerseys/cuffs/${id}.webp`,
       href: jerseyHref(way),
       enquireHref: enquire("R010", way.color, way.image, way.look),

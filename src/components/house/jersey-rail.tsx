@@ -16,6 +16,7 @@ export function JerseyRail({ jerseys }: { jerseys: IntegratedJersey[] }) {
   const closet = useCloset();
   const jersey = jerseys[selected];
   const back = showBack && jersey.back;
+  const front = jersey.front ?? { src: jersey.image, width: 1088, height: 1450 };
   const piece = { productRef: jersey.ref, color: jersey.color, size: "", lookId: "" };
   const saved = hasPiece(closet.data, piece);
   const facts = [["Body", jersey.body], ["Shirt", jersey.shirt], ["Price", jersey.price]];
@@ -48,11 +49,11 @@ export function JerseyRail({ jerseys }: { jerseys: IntegratedJersey[] }) {
       <div className="grid items-center gap-6 py-10 md:grid-cols-[1.15fr_1fr] md:gap-14 md:py-14 lg:gap-20">
         <div className="mx-auto w-full max-w-[560px]">
           <Image
-            key={back || jersey.image}
-            src={back || jersey.image}
+            key={back || front.src}
+            src={back || front.src}
             alt={`${jersey.name} integrated jersey, ${back ? "back" : "front"}`}
-            width={1088}
-            height={1450}
+            width={back ? 1088 : front.width}
+            height={back ? 1450 : front.height}
             sizes="(min-width: 768px) 560px, 92vw"
             className="h-auto w-full"
           />

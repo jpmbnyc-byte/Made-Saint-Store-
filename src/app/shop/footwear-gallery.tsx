@@ -78,7 +78,10 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
     row.scrollTo({ left: item.offsetLeft - row.offsetLeft - (row.clientWidth - item.clientWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
   useEffect(() => {
-    const selected = models.find(model => model.id === initialModel);
+    const params = new URLSearchParams(window.location.search);
+    const actual = readSelection(models, params.get("model"), params.get("color"));
+    if (actual?.model !== choice?.model || actual?.color !== choice?.color) setChoice(actual);
+    const selected = models.find(model => model.id === actual?.model);
     if (selected) centerMobile(selected);
     // Restore the exact lineup and page position when coming back from a detail link.
     try {

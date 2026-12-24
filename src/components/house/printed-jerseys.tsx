@@ -1,96 +1,57 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Play } from "lucide-react";
-import { catalogueHref, houseProductById } from "@/lib/house-catalogue";
-import { LigaRetroRail } from "@/components/line/liga-retro-rail";
+import { ArrowRight } from "lucide-react";
+import { JerseyRail } from "@/components/house/jersey-rail";
+import { INTEGRATED_JERSEYS } from "@/lib/integrated-jerseys";
 import { LIGA_RETRO_PATH } from "@/lib/liga-retro";
-import { lineByRef } from "@/lib/line";
-import { customerStatus, JERSEY_COLORWAYS, jerseyHref } from "@/lib/line-shop";
 
-const DENIM_LOOKS = [
-  { jersey: "Oxblood", wash: "Oxblood" },
-  { jersey: "Black and red", wash: "Washed Black" },
+const WORN = [
+  { src: "/collection/sand-jersey.webp", alt: "Sand jersey over a pale blue shirt and brown tie, with charcoal pleated trousers", caption: "Sand, with charcoal trousers", href: "/line/looks/sand-jersey" },
+  { src: "/jerseys/worn-blue.webp", alt: "Blue jersey over a white shirt and navy tie, with light wash jeans", caption: "Blue, with light wash jeans", href: "/line/looks/blue-jersey-denim" },
 ];
 
+/** Both generations of the integrated jersey, tied together by the Saint Michael above the left cuff. */
 export function PrintedJerseys() {
-  const jersey = lineByRef("R010");
-  const price = jersey ? customerStatus(jersey).price : null;
-  const jeans = houseProductById("made-saint-jeans");
-
   return (
     <>
-      <p className="mt-2 text-[10px] tracking-[.2em] text-[#1c1a17]/50 uppercase">Gen 1 · Integrated Dress Shirt Jersey</p>
-      <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#1c1a17]/75">
-        Angel-print jerseys with the dress shirt and tie built in. The registered R010 colourways are available by enquiry.
+      <p className="mt-3 max-w-lg leading-relaxed text-[#1c1a17]/80">
+        A football jersey and a dress shirt, made as one garment. Gen 1 wore the angel everywhere. Gen 2 keeps him at the wrist.
       </p>
-      <ul className="mt-5 grid gap-x-5 gap-y-7 sm:grid-cols-3">
-        {JERSEY_COLORWAYS.map((colorway) => (
-          <li key={colorway.color}>
-            <Link href={jerseyHref(colorway)} className="group block focus-visible:outline-2 focus-visible:outline-[#B03236] focus-visible:outline-offset-4">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#e9e3d8]">
-                <Image
-                  src={colorway.image}
-                  alt={`Integrated Dress Shirt Jersey in ${colorway.label.toLowerCase()}`}
-                  fill
-                  sizes="(min-width: 1440px) 440px, (min-width: 640px) 33vw, 100vw"
-                  className="object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]"
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between gap-2 border-b border-[#1c1a17]/15 pb-3">
-                <div>
-                  <h3 className="font-serif text-2xl">{colorway.label}</h3>
-                  <p className="mt-0.5 text-xs text-[#1c1a17]/70">{price ? `${price} · Enquire` : "Enquire"}</p>
-                </div>
-                <ArrowUpRight className="size-5 shrink-0 text-[#B03236]" aria-hidden="true" />
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
 
-      <section className="mt-16 border-t border-[#1c1a17]/15 pt-10" aria-labelledby="liga-retro-heading">
-        <header className="mb-5 flex flex-wrap items-end justify-between gap-x-7 gap-y-3 md:mb-7">
-          <div>
-            <p className="text-[10px] tracking-[.2em] text-[#1c1a17]/65 uppercase">Gen 2 · Integrated Jersey</p>
-            <h2 id="liga-retro-heading" className="mt-2 font-serif text-5xl italic">Liga Retro</h2>
-            <p className="mt-2 text-sm text-[#1c1a17]/75">Six integrated jerseys in the spirit of vintage Italian football.</p>
-          </div>
-          <Link href={LIGA_RETRO_PATH} className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">
-            View denim animation <Play size={15} aria-hidden="true" />
-          </Link>
-        </header>
-        <LigaRetroRail />
+      <JerseyRail jerseys={INTEGRATED_JERSEYS} />
+
+      <section className="border-t border-[#1c1a17]/15 pt-10 md:pt-14" aria-labelledby="angel-wrist-heading">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
+          <h4 id="angel-wrist-heading" className="font-serif text-4xl leading-none italic md:text-5xl">The Angel at the Wrist</h4>
+          <p className="max-w-sm leading-relaxed text-[#1c1a17]/80">Nine jerseys, one emblem. Saint Michael, above the left cuff, where he has always been.</p>
+        </div>
+        <ul className="mt-7 grid grid-cols-3 gap-1.5 lg:grid-cols-9 lg:gap-2">
+          {INTEGRATED_JERSEYS.map((jersey) => (
+            <li key={jersey.id} className="bg-[#e9e3d8]">
+              <Image src={jersey.cuff} alt={`Saint Michael above the left cuff, ${jersey.name}`} width={480} height={600} sizes="(min-width: 1024px) 150px, 32vw" className="h-auto w-full" />
+            </li>
+          ))}
+        </ul>
+        <Link href={LIGA_RETRO_PATH} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">
+          Read the story on Liga Retro <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </section>
 
-      {jeans && (
-        <div className="mt-8 border-t border-[#1c1a17]/10 pt-5">
-          <h3 className="font-serif text-2xl">Worn with denim</h3>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-            {DENIM_LOOKS.map(({ jersey, wash }) => {
-              const look = jeans.looks?.find((item) => item.color === wash);
-              if (!look) return null;
-
-              return (
-                <li key={wash}>
-                  <Link
-                    href={`${catalogueHref(jeans.id)}?color=${encodeURIComponent(wash)}`}
-                    className="flex items-center gap-3 border border-[#1c1a17]/15 p-2 hover:border-[#B03236] focus-visible:outline-2 focus-visible:outline-[#B03236]"
-                  >
-                    <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-[#e9e3d8]">
-                      <Image src={look.src} alt={look.alt} fill sizes="64px" className="object-cover object-top" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-serif text-xl">{jersey} printed jersey</h4>
-                      <p className="text-xs text-[#1c1a17]/70">View denim styling</p>
-                    </div>
-                    <ArrowUpRight className="mr-1 size-4 shrink-0 text-[#B03236]" aria-hidden="true" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+      <section className="mt-12 md:mt-16" aria-labelledby="gen-1-worn-heading">
+        <h4 id="gen-1-worn-heading" className="font-serif text-4xl leading-none italic">Gen 1, worn</h4>
+        <ul className="mt-6 grid grid-cols-2 gap-1.5 md:gap-4">
+          {WORN.map((look) => (
+            <li key={look.href}>
+              <Link href={look.href} className="group block">
+                <span className="relative block aspect-[4/5] overflow-hidden">
+                  <Image src={look.src} alt={look.alt} fill sizes="50vw" className="object-cover object-top" />
+                </span>
+                <span className="mt-2 block text-sm group-hover:underline">{look.caption}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

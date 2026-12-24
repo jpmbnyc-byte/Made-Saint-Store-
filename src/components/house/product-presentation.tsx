@@ -17,6 +17,7 @@ import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
 import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
 import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { SWATCH } from "@/lib/look-builder";
+import { MeasureCard } from "@/components/house/measure-card";
 import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER, saintFoldFitHref } from "@/lib/house-catalogue";
 
 /** Tones for colours the look builder does not carry; two-tone colourways are split. */
@@ -299,11 +300,6 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           <label htmlFor="fit-pref" className="text-xs tracking-[.14em] uppercase">
             Size or fit preference <span className="normal-case tracking-normal text-black/55">(optional)</span>
           </label>
-          {fitHref ? (
-            <a href={fitHref} className="shrink-0 border-b border-[#a3262b] pb-0.5 text-[13px] text-[#a3262b]">
-              Saint Fold Fit Guide →
-            </a>
-          ) : null}
         </div>
         <input
           id="fit-pref"
@@ -319,7 +315,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           }
           className="mt-3 block h-12 w-full border border-black/20 bg-transparent px-3 text-base"
         />
-        {showFit && (
+        {fitHref ? <MeasureCard href={fitHref} count="Four" /> : showFit && (
           <details className="mt-3 text-sm leading-relaxed text-black/70">
             <summary className="w-fit cursor-pointer py-2 underline underline-offset-4">How to choose your fit</summary>
             <p className="mt-2">
@@ -397,12 +393,6 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             <summary className="cursor-pointer text-sm">Fit and client care</summary>
             <p className="mt-3 text-sm leading-relaxed">
               Share your usual size and preferences. The house will discuss fit options and confirm the specification before you accept an order.
-              {fitHref ? (
-                <>
-                  {" "}
-                  <a href={fitHref} className="underline underline-offset-4">Open the fit guide</a> to record measurements for a private fitting.
-                </>
-              ) : null}
             </p>
           </details>
           <details className="border-t border-black/15 py-5">

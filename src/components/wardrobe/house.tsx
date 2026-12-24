@@ -480,8 +480,8 @@ export function PrivateHouse() {
       <WardrobeIntro />
       <WardrobePreview frame={preview} onClose={() => setPreview(null)} />
       <section className="mx-auto flex max-w-[1100px] items-center justify-between gap-4 border-b border-[#1c1a17]/15 px-5 py-7 md:px-8">
-        <div><h2 className="font-serif text-3xl">The Saint Fold</h2><p className="mt-1 text-sm">Three colorways · Jacket and track pant</p></div>
-        <a href="/saint-fold/index.html" className="text-sm underline underline-offset-4">Saint Fold Fit Guide →</a>
+        <div><h2 className="font-serif text-3xl">The Saint Fold</h2><p className="mt-1 text-sm">Made to order. Send your measurements with your request.</p></div>
+        <a href="/saint-fold/index.html" className="shrink-0 text-sm underline underline-offset-4">Take my measurements</a>
       </section>
       <CapsuleGrid limit={4} />
 

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { MeasureCard } from "@/components/house/measure-card";
 import { type collectionSet, pieceHrefInSet, setEnquiryHref } from "@/lib/collection-sets";
 import { saintFoldFitHref } from "@/lib/house-catalogue";
 import { formatCollectionPrice } from "@/lib/launch-assortment";
@@ -18,7 +19,7 @@ export function SetSelection({ set }: { set: Set }) {
         {set.pieces.map((piece, index) => {
           const size = sizes[index];
           const pieceHref = pieceHrefInSet(piece.id, set.color, size);
-          const fitHref = piece.hasFitGuide ? saintFoldFitHref(piece.id, set.color, size) : `${pieceHref}#product-selection`;
+          const fitHref = piece.hasFitGuide ? undefined : `${pieceHref}#product-selection`;
           const enquiry = new URLSearchParams({ house: piece.id, color: set.color, ...(size.trim() ? { size: size.trim() } : {}) });
           return (
             <li key={piece.id} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 py-5 min-[420px]:grid-cols-[6rem_minmax(0,1fr)]">
@@ -40,13 +41,14 @@ export function SetSelection({ set }: { set: Set }) {
                 </label>
                 <div className="mt-2 flex flex-wrap gap-x-4 text-sm">
                   <Link href={`/wardrobe?${enquiry}#introduction`} className="inline-flex min-h-11 items-center underline underline-offset-4">Request {piece.label.toLowerCase()}</Link>
-                  <Link href={fitHref} className="inline-flex min-h-11 items-center underline underline-offset-4">Fit guidance</Link>
+                  {fitHref && <Link href={fitHref} className="inline-flex min-h-11 items-center underline underline-offset-4">Fit guidance</Link>}
                 </div>
               </div>
             </li>
           );
         })}
       </ol>
+      {set.pieces.every((piece) => piece.hasFitGuide) && <MeasureCard href={saintFoldFitHref("saint-fold-set", set.color, "")} count="Seven" />}
       <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3">
         <p className="text-sm">Jacket and trouser</p>
         <p className="font-serif text-3xl">{set.total === undefined ? "On enquiry" : formatCollectionPrice(set.total)}</p>

@@ -116,3 +116,11 @@ header .fit-site-nav {
     grid-row:1;
   }
 }
+
+.how{list-style:none;counter-reset:how;margin:18px 0 22px;padding:0;border-top:1px solid var(--line)}
+.how li{counter-increment:how;display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.how li::before{content:counter(how);color:var(--red);min-width:12px}
+.product h1{font-size:clamp(40px,5vw,58px);line-height:1}
+.product .control-label{margin-top:16px}
+#fitting-title:focus{outline:none}
+main{padding-bottom:48px}

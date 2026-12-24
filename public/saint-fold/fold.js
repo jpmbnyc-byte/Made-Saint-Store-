@@ -29,9 +29,9 @@ const fields = {
 const views = ['front','side','back'];
 const sizes = {"ivory": {"jacket": [[477, 593], [196, 591], [468, 586]], "pants": [[266, 656], [163, 657], [267, 655]]}, "ink": {"jacket": [[534, 644], [230, 642], [521, 644]], "pants": [[262, 656], [161, 657], [263, 657]]}, "olive": {"jacket": [[535, 645], [230, 642], [521, 644]], "pants": [[264, 656], [164, 658], [265, 658]]}};
 const colors={
-  ivory:{name:'Ivory Oxblood',palette:['#e3d2b6','#60272a','#8199aa','#a5b29a','#a38463','#c19a54']},
-  ink:{name:'Ink Slate',palette:['#222334','#232325','#565d71','#99949c','#e4dbd0','#48454b']},
-  olive:{name:'Olive Cacao',palette:['#382a27','#404535','#899278','#ad806e','#e9d899','#795741']}
+  ivory:{name:'Ivory Oxblood'},
+  ink:{name:'Ink Slate'},
+  olive:{name:'Olive Cacao'}
 };
 const colorName=()=>colors[state.color].name;
 const assetPrefix=()=>state.color==='ivory'?'':state.color+'-';
@@ -58,11 +58,8 @@ function drawProduct(){
   placeFitInfo();
   for(const key of ['mode','view','piece']) $$('[data-'+key+']').forEach(b=>pressed(b,b.dataset[key]===state[key]));
   const isMap=state.mode==='map', part=state.part, point=points[part][state.point];
-  for(const el of [$('#plate-label'),$('.subtitle'),$('.section-head span')])el.textContent=colorName();
+  for(const el of [$('#plate-label')])el.textContent=colorName();
   $$('[data-color]').forEach(el=>pressed(el,el.dataset.color===state.color));
-  $$('.palette i').forEach((el,i)=>el.style.setProperty('--c',colors[state.color].palette[i]));
-  $('.palette').title=colorName();
-  $$('.details-grid img').forEach((el,i)=>{const name=['wave','collar','crest'][i];el.src='/saint-fold/assets/'+assetPrefix()+name+'.webp';el.alt=colorName()+' '+name+' detail';});
   $('#piece-map').innerHTML=isMap&&state.piece==='set'?['jacket','pants'].map(p=>'<button data-part="'+p+'" aria-pressed="'+(p===part)+'">'+pieceNames[p]+'</button>').join(''):'';
   $('#map-tools').hidden=!isMap;
   const picker=$('#point-picker');
@@ -88,8 +85,8 @@ function drawProduct(){
     start.textContent='Start with '+fields[related][0].toLowerCase()+' →';
     $('#fit-info').append(start);
   }
-  $('#main-action').innerHTML=(isMap?'Find my fit':'See the fit')+' <span>→</span>';
-  $('#second-action').innerHTML=(isMap?'Return to product view':'Go to measurements')+' <span>→</span>';
+  $('#main-action').innerHTML='Start measuring <span>→</span>';
+  $('#second-action').textContent=isMap?'Close the fit notes':'See how it should fit';
 }
 function resizeFigures(){
   const box=$('#figures'),items=$$('.figure'),idx=views.indexOf(state.view);
@@ -120,7 +117,7 @@ function next(){if(returnStep!==null){returnStep=null;stepTo(steps().length-1);}
 function choiceGroup(key,options,label){return '<p class="control-label">'+label+'</p><div class="choices" role="group" aria-label="'+label+'">'+options.map(v=>'<button class="choice" data-choice="'+key+'" data-value="'+v+'" aria-pressed="'+(state[key]===v)+'">'+v+'</button>').join('')+'</div>';}
 function measurement(key){
   const [label,guide]=fields[key];
-  return '<h2 id="fitting-title" tabindex="-1">'+label+'</h2><p class="fit-copy" id="guide">'+guide+'</p><div class="measure-row"><input aria-label="'+label+' in '+state.unit+'" aria-describedby="guide" id="reading" type="number" step="any" inputmode="decimal" placeholder="0.0" value="'+display(state.values[key])+'"><div class="units" role="group" aria-label="Measurement units">'+['cm','in'].map(u=>'<button data-unit="'+u+'" aria-pressed="'+(state.unit===u)+'">'+u+'</button>').join('')+'</div></div><button class="help" id="help" aria-expanded="'+state.help+'">No measuring tape?</button>'+(state.help?'<div class="helpbox">Use a non-stretch cord. Mark both ends of the distance, then lay it flat against a ruler. If you only have a phone, leave this reading for your fitting.<button class="help" id="defer">Add this measurement later →</button><button class="help" id="defer-all">Skip remaining measurements →</button></div>':'')+'<div class="error" role="alert"></div><div class="actions"><button class="primary" id="next">Continue <span>→</span></button></div>';
+  return '<h2 id="fitting-title" tabindex="-1">'+label+'</h2><p class="fit-copy" id="guide">'+guide+'</p><div class="measure-row"><input aria-label="'+label+' in '+state.unit+'" aria-describedby="guide" id="reading" type="number" step="any" inputmode="decimal" placeholder="0.0" value="'+display(state.values[key])+'"><div class="units" role="group" aria-label="Measurement units">'+['cm','in'].map(u=>'<button data-unit="'+u+'" aria-pressed="'+(state.unit===u)+'">'+u+'</button>').join('')+'</div></div><button class="help" id="help" aria-expanded="'+state.help+'">No tape, or want to skip this one?</button>'+(state.help?'<div class="helpbox">Use a non-stretch cord. Mark both ends of the distance, then lay it flat against a ruler. If you only have a phone, leave this reading for your fitting.<button class="help" id="defer">Add this measurement later →</button><button class="help" id="defer-all">Skip remaining measurements →</button></div>':'')+'<div class="error" role="alert"></div><div class="actions"><button class="primary" id="next">Continue <span>→</span></button></div>';
 }
 function preference(){
   return '<h2 id="fitting-title" tabindex="-1">How should it feel?</h2><p class="fit-copy">Choose the ease you like. The atelier will review it alongside your measurements.</p>'+choiceGroup('ease',['Closer','As designed','Roomier'],'Overall ease')+(state.piece!=='jacket'?choiceGroup('hem',['Above shoe','At shoe','Soft break'],'Trouser hem'):'')+'<label class="control-label" for="notes">Fit notes · optional</label><textarea id="notes" maxlength="240" rows="2" placeholder="Anything the atelier should know?">'+esc(state.notes)+'</textarea><div class="error" role="alert"></div><div class="actions"><button class="primary" id="next">Review fitting <span>→</span></button></div>';
@@ -136,7 +133,7 @@ function review(){
   const outstanding=b.readings.filter(([,v])=>v==='To measure').map(([label])=>label);
   const summary=outstanding.length?'Still to measure · '+outstanding.join(', '):'All requested measurements entered';
   const rows=[...b.readings,['Overall ease',state.ease],...(b.hem?[['Trouser hem',b.hem]]:[]),...(b.notes?[['Fit notes',b.notes]]:[])];
-  return '<h2 id="fitting-title" tabindex="-1">Review your fitting</h2><p class="fit-copy">'+colorName()+' · '+pieceNames[state.piece]+'</p><p class="helpbox">'+esc(summary)+'</p>'+rows.map(([k,v],i)=>'<div class="review-row"><span>'+esc(k)+'</span><span>'+esc(v)+' <button class="edit" data-edit="'+(i<activeKeys().length?steps().indexOf(activeKeys()[i]):activeKeys().length)+'" aria-label="Edit '+esc(k)+'">Edit</button></span></div>').join('')+'<p class="note">'+(inStore()?'Continue to Private Wardrobe to add contact details and send your fitting for review.':'Download your brief for Private Wardrobe. The brief lists the readings you supplied and anything still to measure.')+'</p><div class="error" role="alert"></div><button class="primary" id="'+(inStore()?'handoff':'download')+'">'+(inStore()?'Continue to Private Wardrobe':'Download fitting card')+' <span>→</span></button>'+(inStore()?'<button class="help" id="download">Download fitting card</button>':'<a class="help" href="https://www.madesaint.store/wardrobe#introduction" target="_blank" rel="noopener">Open Private Wardrobe →</a>');
+  return '<h2 id="fitting-title" tabindex="-1">Review your fitting</h2><p class="fit-copy">'+colorName()+' · '+pieceNames[state.piece]+'</p><p class="helpbox">'+esc(summary)+'</p>'+rows.map(([k,v],i)=>'<div class="review-row"><span>'+esc(k)+'</span><span>'+esc(v)+' <button class="edit" data-edit="'+(i<activeKeys().length?steps().indexOf(activeKeys()[i]):activeKeys().length)+'" aria-label="Edit '+esc(k)+'">Edit</button></span></div>').join('')+'<p class="note">'+(inStore()?'Next, add your name and email and send your request. Nothing is charged.':'Download your brief for Private Wardrobe. The brief lists the readings you supplied and anything still to measure.')+'</p><div class="error" role="alert"></div><button class="primary" id="'+(inStore()?'handoff':'download')+'">'+(inStore()?'Send with my request':'Download fitting card')+' <span>→</span></button>'+(inStore()?'<button class="help" id="download">Download fitting card</button>':'<a class="help" href="https://www.madesaint.store/wardrobe#introduction" target="_blank" rel="noopener">Open Private Wardrobe →</a>');
 }
 function drawForm(){
   const all=steps(),key=all[state.step],part=fittingPart(key);
@@ -211,8 +208,8 @@ document.addEventListener('click',e=>{
   if(d.view){state.view=d.view;return drawProduct();}
   if(d.part){state.part=d.part;state.point=0;return drawProduct();}
   if(d.point!=null||d.move){const n=points[state.part].length;state.point=d.point!=null?Number(d.point):(state.point+Number(d.move)+n)%n;drawProduct();const restore=d.move?'[data-move="'+d.move+'"]':'[data-point="'+d.point+'"]';$(restore)?.focus({preventScroll:true});return;}
-  if(id==='main-action')return state.mode==='product'?setMode('map',true):openFit(b);
-  if(id==='second-action')return state.mode==='map'?setMode('product',true):openFit(b);
+  if(id==='main-action')return openFit(b);
+  if(id==='second-action')return setMode(state.mode==='map'?'product':'map',true);
   if(b.hasAttribute('data-open'))return openFit(b);
   if(id==='close-fit')return finishPanel();
   if(d.unit){state.unit=d.unit;drawForm();$('[data-unit="'+d.unit+'"]').focus();return;}
@@ -262,8 +259,12 @@ if(Object.hasOwn(pieceNames,requestedPiece) && Object.hasOwn(colors,requestedCol
     Object.assign(state,{piece:requestedPiece,color:requestedColor,part:requestedPiece==='pants'?'pants':'jacket',view:'front',point:0,step:0,help:false});
     firstReading='';
   }
-  if(requestedPiece!=='set'){
-    const back=document.querySelector('#fit-return');
+  const back=document.querySelector('#fit-return');
+  if(requestedPiece==='set'){
+    back.href='/collection/sets/saint-fold/'+colors[requestedColor].name.toLowerCase().replace(' ','-');
+    back.textContent='Return to the set';
+    back.hidden=false;
+  }else{
     const slug=requestedPiece==='jacket'?'saint-fold-jacket':'saint-fold-trouser';
     const query=new URLSearchParams({color:colors[requestedColor].name});
     const preference=fitQuery.get('size')?.trim().slice(0,80);
@@ -273,3 +274,5 @@ if(Object.hasOwn(pieceNames,requestedPiece) && Object.hasOwn(colors,requestedCol
   }
 }
 drawProduct();
+// Product pages link straight to the first measurement.
+if(location.hash==='#measure')openFit($('#main-action'));

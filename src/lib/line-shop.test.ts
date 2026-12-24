@@ -16,7 +16,8 @@ test("the printed jersey collection links each registered color to its own enqui
     assert.equal(jerseyColorway(href.searchParams.get("color")), way);
     if (way.look) assert.equal(href.searchParams.get("from"), way.look);
   }
-  assert.equal(jerseyHref(jerseyColorway("Sage")!), "/line/r010?color=Sage");
+  assert.equal(jerseyColorway("Sage"), null);
+  assert.equal(jerseyColorway("Sage, burgundy, and pink"), null);
   assert.equal(jerseyColorway("Oxblood"), null);
 });
 

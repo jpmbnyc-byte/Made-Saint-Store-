@@ -104,6 +104,7 @@ export function parseCommission(raw: unknown): { ok: true; value: CommissionDraf
   if (capsuleSlug && !capsuleBySlug(capsuleSlug)) return { ok: false, error: "That capsule is not published." };
   if (capsuleSlug && !capsuleSide) return { ok: false, error: "Choose the men's or women's note for this capsule." };
   if (lineRef && !lineByRef(lineRef)) return { ok: false, error: "That style is not on the line." };
+  if (lineByRef(lineRef)?.ref === "R010" && /^sage\b/i.test(lineColor)) return { ok: false, error: "The Sage printed jersey is no longer offered. Choose Sand or Blue." };
   if (lineImage && !lineImage.startsWith("/")) return { ok: false, error: "That reference image is not valid." };
   for (const id of pieceIds) {
     if (!pieceById(id)) return { ok: false, error: "That piece is not available." };

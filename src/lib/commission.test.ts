@@ -145,3 +145,9 @@ test("measurements name a pathway and an empty profile does not", () => {
   assert.equal(reviewCommission({ ...EMPTY_FIT, height: "198", sleeve: "71" }).pathway, "technical-review");
   assert.equal(reviewCommission({ ...EMPTY_FIT, chest: "96" }).pathway, "made-to-measure");
 });
+
+test("retired Gen 1 Sage cannot be commissioned, but Gen 2 Pastel Sage remains available", () => {
+  assert.equal(parseCommission({ ...base, lineRef: "R010", lineColor: "Sage" }).ok, false);
+  assert.equal(parseCommission({ ...base, lineRef: "R010", lineColor: "Sage, burgundy, and pink" }).ok, false);
+  assert.equal(parseCommission({ ...base, lineRef: "R068", lineColor: "Pastel Sage" }).ok, true);
+});

@@ -23,9 +23,9 @@ export function PrintedJerseys() {
       <section className="border-t border-[#1c1a17]/15 pt-10 md:pt-14" aria-labelledby="angel-wrist-heading">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
           <h4 id="angel-wrist-heading" className="font-serif text-4xl leading-none italic md:text-5xl">The Angel at the Wrist</h4>
-          <p className="max-w-sm leading-relaxed text-[#1c1a17]/80">Nine jerseys, one emblem. Saint Michael, above the left cuff, where he has always been.</p>
+          <p className="max-w-sm leading-relaxed text-[#1c1a17]/80">Eight jerseys, one emblem. Saint Michael, above the left cuff, where he has always been.</p>
         </div>
-        <ul className="mt-7 grid grid-cols-3 gap-1.5 lg:grid-cols-9 lg:gap-2">
+        <ul className="mt-7 grid grid-cols-4 gap-1.5 lg:grid-cols-8 lg:gap-2">
           {INTEGRATED_JERSEYS.map((jersey) => (
             <li key={jersey.id} className="bg-[#e9e3d8]">
               <Image src={jersey.cuff} alt={`Saint Michael above the left cuff, ${jersey.name}`} width={480} height={600} sizes="(min-width: 1024px) 150px, 32vw" className="h-auto w-full" />

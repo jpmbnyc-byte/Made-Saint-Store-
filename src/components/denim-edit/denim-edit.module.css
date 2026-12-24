@@ -124,7 +124,7 @@
   z-index: 1;
 }
 
-.caption h1, .lookTitle {
+.caption :is(h1, h2), .lookTitle {
   font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
   font-weight: 400;
@@ -134,7 +134,7 @@
 
 .caption .outlineButton { min-width: clamp(155px, 22vw, 210px); }
 
-.caption h1 { font-size: clamp(46px, 6vw, 88px); white-space: nowrap; }
+.caption :is(h1, h2) { font-size: clamp(46px, 6vw, 88px); white-space: nowrap; }
 
 .caption p {
   margin: 16px 0 28px;
@@ -216,7 +216,7 @@
   .runway { min-height: 0; grid-template-rows: auto; padding-top: 12px; padding-inline: 16px; }
   .outfit { width: min(100%, 46svh); height: clamp(320px, 56svh, 500px); transform: none; }
   .caption { position: static; text-align: center; margin-top: 8px; }
-  .caption h1 { font-size: 49px; }
+  .caption :is(h1, h2) { font-size: 49px; }
   .caption p { margin: 9px 0 13px; }
   .caption p::before { margin: 0 auto 10px; }
   .controls { margin-top: 10px; }

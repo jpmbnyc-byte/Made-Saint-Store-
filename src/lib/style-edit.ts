@@ -7,7 +7,7 @@ export type Fit = "relaxed" | "structured" | "balanced";
 export type Palette = "dark" | "earth" | "light" | "blue" | "accent" | "open";
 export type Candidate = {
   id: string; name: string; color: string; price: number; role: Role;
-  image: string; href: string; status: "order" | "enquiry";
+  image: string; presentation?: "styled" | "product" | "footwear"; href: string; status: "order" | "enquiry";
   styles: Direction[]; fit: Fit; occasions: Occasion[]; tones: Palette[];
 };
 export type Brief = { budget: number; occasion: Occasion; direction: Direction; fit: Fit; palette: Palette; minimum: number; single: boolean; capsule: boolean };

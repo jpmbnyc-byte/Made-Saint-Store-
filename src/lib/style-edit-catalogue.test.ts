@@ -35,3 +35,13 @@ test("real catalogue feedback changes the next edit without exceeding the brief"
   assert.ok(next.total<=brief.budget);
   assert.deepEqual(curate(catalogue,brief,[],emptyTaste(false)),curate(catalogue,brief));
 });
+
+test("editorial rack uses only reviewed images and shows trousers in their exact colour",()=>{
+  const catalogue=stylingCatalogue();
+  assert.equal(catalogue.length,49);
+  assert.ok(catalogue.every(c=>c.presentation && !/\/(?:garments|cutouts)\//.test(c.image)));
+  assert.equal(catalogue.find(c=>c.id==="column-trouser"&&c.color==="Forest")?.image,"/looks/set12/ivory-forest.webp");
+  assert.equal(catalogue.find(c=>c.id==="column-trouser"&&c.color==="Forest")?.presentation,"styled");
+  assert.ok(!catalogue.some(c=>c.id==="black-crushed-nylon-trouser"));
+  assert.ok(catalogue.filter(c=>c.role==="bottom").every(c=>c.presentation!=="footwear"));
+});

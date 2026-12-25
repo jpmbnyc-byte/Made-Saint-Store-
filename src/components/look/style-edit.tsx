@@ -52,8 +52,9 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
     const alternatives=curate(catalogue,brief,locks);
     if(!alternatives.length){setMessage("No other complete edit meets these locked pieces and budget.");return;}
     const signature=edit?.pieces.map(keyOf).sort().join("|");
-    const next=alternatives.findIndex(x=>x.pieces.map(keyOf).sort().join("|")!==signature);
-    if(next<0){setMessage("This is the only matching edit in the current search.");return;}
+    const current=alternatives.findIndex(x=>x.pieces.map(keyOf).sort().join("|")===signature);
+    const next=current<0?0:(current+1)%alternatives.length;
+    if(alternatives[next].pieces.map(keyOf).sort().join("|")===signature){setMessage("This is the only matching edit in the current search.");return;}
     setResults(alternatives);setActive(next);setLookIndex(0);setMessage("");
   }
   function save() {

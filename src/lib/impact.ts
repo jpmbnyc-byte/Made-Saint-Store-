@@ -17,7 +17,7 @@ export const IMPACT = {
 } as const;
 
 export const FOUNDER = {
-  name: "Jean Pierre Bobo",
+  name: "Jean Bobo",
   role: "Founder",
 } as const;
 

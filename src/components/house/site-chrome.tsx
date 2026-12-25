@@ -190,7 +190,7 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
 const footerGroups = [
   { label: "Shop", links: [{ ...collection, label: "The Collection" }, sets, ...categories.filter(({ href }) => ["/shop", "/collection#denim", "/collection#printed-jerseys"].includes(href)), bag] },
   { label: "Editorial", links: menus.editorial.links },
-  { label: "Client Services", links: [wardrobe, builder, closet, clientCare] },
+  { label: "Client Services", links: [wardrobe, edit, builder, closet, clientCare] },
 ];
 
 export function SiteFooter() {

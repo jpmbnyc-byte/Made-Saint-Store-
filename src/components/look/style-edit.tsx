@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCloset } from "@/components/line/store";
@@ -15,7 +15,7 @@ const fields = [
  ["fit","Fit direction",[["balanced","Balanced"],["relaxed","Relaxed"],["structured","Structured"]]],
  ["palette","Color direction",[["earth","Earth & stone"],["dark","Dark tones"],["light","Light neutrals"],["blue","Blues"],["accent","Color accent"],["open","Open palette"]]],
 ] as const;
-const control="min-h-12 w-full border border-[#1c1a17]/25 bg-transparent px-3 text-base";
+const control="min-h-12 min-w-0 w-full border border-[#1c1a17]/25 bg-transparent px-3 text-base";
 const secondary="min-h-11 border border-[#1c1a17]/30 px-4 py-2 text-sm hover:border-[#B03236]";
 const primary="min-h-12 bg-[#1c1a17] px-5 py-3 text-sm text-white hover:bg-[#B03236] disabled:opacity-40";
 export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
@@ -67,6 +67,7 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
     b.minimum=b.capsule?Math.max(5,b.minimum):Math.min(5,b.minimum);
     setBrief(b);
   },[]);
+  const sample=useMemo(()=>curate(catalogue,initial)[0]?.pieces??[],[catalogue]);
   const edit=results[active];
   const displayed = edit?.looks[lookIndex] ?? edit?.looks[0] ?? [];
   const dirty=submitted!==null && JSON.stringify(submitted)!==JSON.stringify(brief);
@@ -123,25 +124,25 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
     try{await navigator.clipboard.writeText(value);setMessage("Edit copied. Share it with your circle.");}
     catch{setMessage("Copy unavailable. You can still save your edit to My Closet.");}
   }
-  return <section className="mx-auto max-w-[1340px] px-5 py-8 text-[#1c1a17] md:px-10 md:py-14">
+  return <section className="mx-auto max-w-[1340px] px-5 py-8 text-[#1c1a17] md:px-10 md:py-10">
     <div className="flex items-center justify-between border-b border-black/15 pb-4">
-      <span className="text-xs uppercase tracking-[.2em]">MADE SAiNT / Private styling</span>
+      <span className="text-xs uppercase tracking-[.2em]">Private styling</span>
       <Link href="/look" className="text-xs underline underline-offset-4">Manual builder</Link>
     </div>
-    <div className="grid gap-8 pt-8 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:gap-14">
+    <div className="grid gap-8 pt-8 lg:grid-cols-[minmax(340px,440px)_minmax(0,1fr)] lg:gap-14">
       <div>
         <h1 className="font-serif text-5xl tracking-tight md:text-6xl">The Edit.</h1>
         <p className="mt-3 max-w-sm text-sm leading-relaxed text-black/70">Set the brief. Discover what belongs together.</p>
-        <form className="mt-7 grid gap-4" onSubmit={generate}>
-          <label className="grid gap-2 text-xs uppercase tracking-wider">Budget ceiling · USD<input className={control} type="number" required min={1} max={100000} step={1} value={brief.budget||""} onChange={e=>setBrief({...brief,budget:Number(e.target.value)})}/></label>
-          {fields.map(([key,label,options])=><label key={key} className="grid gap-2 text-xs uppercase tracking-wider">{label}<select className={control} value={brief[key]} onChange={e=>setBrief(b=>({...b,[key]:e.target.value}))}>{options.map(([value,name])=><option key={value} value={value}>{name}</option>)}</select></label>)}
-          <fieldset className="grid gap-2"><legend className="mb-2 text-xs uppercase tracking-wider">Selection</legend>
+        <form className="mt-7 grid grid-cols-2 gap-x-3 gap-y-4" onSubmit={generate}>
+          <label className="grid min-w-0 gap-2 text-xs uppercase tracking-wider">Budget ceiling · USD<input className={control} type="number" required min={1} max={100000} step={1} value={brief.budget||""} onChange={e=>setBrief({...brief,budget:Number(e.target.value)})}/></label>
+          {fields.map(([key,label,options])=><label key={key} className="grid min-w-0 gap-2 text-xs uppercase tracking-wider">{label}<select className={control} value={brief[key]} onChange={e=>setBrief(b=>({...b,[key]:e.target.value}))}>{options.map(([value,name])=><option key={value} value={value}>{name}</option>)}</select></label>)}
+          <label className="grid min-w-0 gap-2 text-xs uppercase tracking-wider">Minimum pieces<select className={control} value={brief.minimum} onChange={e=>setBrief({...brief,minimum:Number(e.target.value)})}>{(brief.capsule?[5,6,7,8]:[3,4,5]).map(n=><option value={n} key={n}>{n} pieces</option>)}</select></label>
+          <fieldset className="col-span-2 grid gap-2"><legend className="mb-2 text-xs uppercase tracking-wider">Selection</legend>
             <div className="grid grid-cols-2 gap-2">{(["single","capsule"] as const).map(key=><button key={key} type="button" aria-pressed={brief[key]} onClick={()=>setBrief(b=>({...b,[key]:!b[key],minimum:key==="capsule"?(b.capsule?Math.min(5,b.minimum):Math.max(5,b.minimum)):b.minimum}))} className={secondary+(brief[key]?" border-[#B03236] text-[#B03236]":"")}>{key==="single"?"Single look":"Capsule"}</button>)}</div>
           </fieldset>
-          <label className="grid gap-2 text-xs uppercase tracking-wider">Minimum pieces<select className={control} value={brief.minimum} onChange={e=>setBrief({...brief,minimum:Number(e.target.value)})}>{(brief.capsule?[5,6,7,8]:[3,4,5]).map(n=><option value={n} key={n}>{n} pieces</option>)}</select></label>
-          <button className={primary+" w-full"} disabled={!brief.single&&!brief.capsule}>Compose my edit</button>
-          <p className="text-xs leading-relaxed text-black/65">Free to explore. Your budget is a ceiling, not a spending target. Listed prices exclude any tax, delivery or fit adjustments.</p>
-          <div className="border-t border-black/15 pt-4">
+          <button className={primary+" col-span-2 w-full"} disabled={!brief.single&&!brief.capsule}>Compose my edit</button>
+          <p className="col-span-2 text-xs leading-relaxed text-black/65">Free to explore. Your budget is a ceiling, not a spending target. Listed prices exclude any tax, delivery or fit adjustments.</p>
+          <div className="col-span-2 border-t border-black/15 pt-3">
             <div className="flex min-h-11 items-center justify-between gap-3">
               <label htmlFor="taste-memory" className="text-sm font-medium">Remember my taste</label>
               <button id="taste-memory" type="button" role="switch" aria-label="Remember my taste" aria-checked={taste.enabled} onClick={()=>updateTaste(emptyTaste(!taste.enabled),taste.enabled?"Taste memory turned off and cleared.":"Taste memory enabled.")} className={"relative h-7 w-12 shrink-0 rounded-full border transition-colors "+(taste.enabled?"border-[#1c1a17] bg-[#1c1a17]":"border-black/30 bg-transparent")}><span aria-hidden className={"absolute top-1 h-[18px] w-[18px] rounded-full transition-all "+(taste.enabled?"left-[25px] bg-white":"left-1 bg-black/40")}/></button>
@@ -153,10 +154,10 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
         </form>
       </div>
       <div ref={resultPanel} className="min-w-0 scroll-mt-28">
-      {!submitted?<div className="flex min-h-[380px] flex-col items-center justify-center border border-black/10 bg-[#ebe4d9] px-6 text-center">
+      {!submitted?<div className="flex min-h-[280px] flex-col items-center justify-center border border-black/10 bg-[#ebe4d9] p-4 text-center md:min-h-[380px] md:p-7">
         <div className="grid w-full max-w-xl grid-cols-3 gap-2">
-          {(["top","bottom","shoe"] as const).map(role=>{const p=catalogue.find(p=>p.role===role);return <div key={role} className="relative aspect-[3/4] bg-[#e7dfd3]">{p&&<Image src={p.image} alt={p.name} fill sizes="(min-width: 1024px) 22vw, 30vw" className="object-contain mix-blend-multiply"/>}</div>;})}
-        </div><p className="mt-6 font-serif text-2xl">Your brief, interpreted by the house.</p>
+          {(["top","bottom","shoe"] as const).map(role=>{const p=sample.find(p=>p.role===role)??catalogue.find(p=>p.role===role);return <div key={role} className="relative aspect-[3/4] bg-[#e7dfd3]">{p&&<Image src={p.image} alt={p.name+" in "+p.color} fill sizes="(min-width: 1024px) 22vw, 30vw" className="object-contain mix-blend-multiply"/>}</div>;})}
+        </div><p className="mt-5 font-serif text-xl md:text-2xl">Your brief, interpreted by the house.</p>
       </div>:!edit?<div role="status" className="border-y border-black/15 py-10"><h2 className="font-serif text-3xl">No complete edit found.</h2><p className="mt-3 text-sm">Try a smaller minimum, an open palette or a different direction. We will not exceed your budget or invent pieces.</p></div>:<>
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-black/15 pb-4">
           <div><p className="text-xs uppercase tracking-[.16em]">{format} · {edit.pieces.length} pieces</p><h2 className="mt-2 font-serif text-4xl">{money(edit.total)}</h2><p className="mt-1 text-sm text-black/65">{money(submitted.budget-edit.total)} under your ceiling</p></div>

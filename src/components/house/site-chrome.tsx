@@ -22,6 +22,7 @@ const archive = { href: "/wardrobe/capsules", label: "Capsules" };
 const house = { href: "/brand", label: "The House" };
 const wardrobe = { href: "/wardrobe", label: "Private Wardrobe" };
 const builder = { href: "/look", label: "Build a Look" };
+const edit = { href: "/look/edit", label: "The Edit" };
 const closet = { href: "/closet", label: "My Closet" };
 const clientCare = { href: "/wardrobe#introduction", label: "Client Care" };
 const bag = { href: "/bag", label: "Bag" };
@@ -29,7 +30,7 @@ const bag = { href: "/bag", label: "Bag" };
 const menus = {
   shop: { label: "Shop", links: [collection, sets, ...categories] },
   editorial: { label: "Editorial", links: [arrival, ligaRetro, campaigns, looks, archive, house] },
-  services: { label: "Client Services", links: [builder, clientCare] },
+  services: { label: "Client Services", links: [edit, builder, clientCare] },
 } satisfies Record<MenuSection, { label: string; links: readonly { href: string; label: string }[] }>;
 
 const menuSections: MenuSection[] = ["shop", "editorial", "services"];

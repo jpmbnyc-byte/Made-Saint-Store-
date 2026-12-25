@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCloset } from "@/components/line/store";
 import { saveMixedLook } from "@/lib/closet";
 import { curate, keyOf, type Brief, type Candidate, type Edit } from "@/lib/style-edit";
+import { emptyTaste, readTaste, recordTaste, rememberEdit, tasteVote, undoTaste, TASTE_STORAGE_KEY, type TasteProfile } from "@/lib/style-taste";
 import { formatCollectionPrice as money } from "@/lib/launch-assortment";
 
 const initial: Brief = {budget:2000,occasion:"arrival",direction:"minimal",fit:"balanced",palette:"earth",minimum:3,single:true,capsule:false};
@@ -26,6 +27,29 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
   const [message,setMessage]=useState("");
   const [lookIndex,setLookIndex]=useState(0);
   const closet=useCloset();
+  const [taste,setTaste]=useState<TasteProfile>(()=>emptyTaste());
+  const [tasteNotice,setTasteNotice]=useState("");
+  const resultPanel=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    try{setTaste(readTaste(localStorage.getItem(TASTE_STORAGE_KEY)));}
+    catch{setTasteNotice("Taste memory is available for this visit only.");}
+    const sync=(event:StorageEvent)=>{
+      if(event.key===TASTE_STORAGE_KEY || event.key===null)setTaste(readTaste(event.key===null?null:event.newValue));
+    };
+    window.addEventListener("storage",sync);
+    return()=>window.removeEventListener("storage",sync);
+  },[]);
+  function updateTaste(next:TasteProfile,notice="") {
+    setTaste(next);
+    try{localStorage.setItem(TASTE_STORAGE_KEY,JSON.stringify(next));setTasteNotice(notice);}
+    catch{setTasteNotice("Taste memory is available for this visit only.");}
+  }
+  useEffect(()=>{
+    if(submitted && window.matchMedia("(max-width: 1023px)").matches){
+      resultPanel.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    }
+  },[submitted]);
+
   useEffect(()=>{
     const q=new URLSearchParams(window.location.search);
     if(q.get("brief")!=="1")return;
@@ -46,10 +70,10 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
   const dirty=submitted!==null && JSON.stringify(submitted)!==JSON.stringify(brief);
   function generate(e:FormEvent) {
     e.preventDefault();
-    setSubmitted({...brief});setResults(curate(catalogue,brief));setActive(0);setLocks([]);setLookIndex(0);setMessage("");
+    setSubmitted({...brief});setResults(curate(catalogue,brief,[],taste));setActive(0);setLocks([]);setLookIndex(0);setMessage("");
   }
   function refine() {
-    const alternatives=curate(catalogue,brief,locks);
+    const alternatives=curate(catalogue,brief,locks,taste);
     if(!alternatives.length){setMessage("No other complete edit meets these locked pieces and budget.");return;}
     const signature=edit?.pieces.map(keyOf).sort().join("|");
     const current=alternatives.findIndex(x=>x.pieces.map(keyOf).sort().join("|")===signature);
@@ -62,7 +86,21 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
     const now=new Date().toISOString();
     const slug="style-edit-"+edit.pieces.map(keyOf).sort().join("|");
     closet.commit(saveMixedLook(closet.data,{slug,title:"The Edit — "+brief.occasion,pieces:edit.pieces.map(p=>({ref:p.id,kind:"house",color:p.color}))},now));
+    updateTaste(rememberEdit(taste,edit.pieces,submitted??brief),taste.enabled?"Saved choices will quietly inform your next edit.":"");
     setMessage("Saved to My Closet.");
+  }
+  function keepPiece(p:Candidate){
+    if(!submitted)return;
+    const kept=locks.includes(keyOf(p));
+    setLocks(prev=>kept?prev.filter(k=>k!==keyOf(p)):[...prev,keyOf(p)]);
+    if(taste.enabled)updateTaste(kept?undoTaste(taste,p,submitted,"keep"):recordTaste(taste,p,submitted,"keep"));
+  }
+  function passPiece(p:Candidate){
+    if(!submitted||!taste.enabled)return;
+    const passed=tasteVote(taste,p,submitted)==="pass";
+    setLocks(prev=>prev.filter(k=>k!==keyOf(p)));
+    updateTaste(passed?undoTaste(taste,p,submitted,"pass"):recordTaste(taste,p,submitted,"pass"));
+    setMessage(passed?"Preference removed.":"Noted. Your next edit will favor other pieces.");
   }
   const format = submitted?.capsule ? "Capsule" : "Single look";
   const summary=edit ? edit.pieces.map(p=>p.id+" / "+p.color).join("; ") : "";
@@ -91,14 +129,23 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
           <label className="grid gap-2 text-xs uppercase tracking-wider">Budget ceiling · USD<input className={control} type="number" required min={1} max={100000} step={1} value={brief.budget||""} onChange={e=>setBrief({...brief,budget:Number(e.target.value)})}/></label>
           {fields.map(([key,label,options])=><label key={key} className="grid gap-2 text-xs uppercase tracking-wider">{label}<select className={control} value={brief[key]} onChange={e=>setBrief(b=>({...b,[key]:e.target.value}))}>{options.map(([value,name])=><option key={value} value={value}>{name}</option>)}</select></label>)}
           <fieldset className="grid gap-2"><legend className="mb-2 text-xs uppercase tracking-wider">Selection</legend>
-            <div className="grid grid-cols-2 gap-2">{(["single","capsule"] as const).map(key=><button key={key} type="button" aria-pressed={brief[key]} onClick={()=>setBrief(b=>({...b,[key]:!b[key],minimum:key==="capsule"&&!b.capsule?Math.max(5,b.minimum):b.minimum}))} className={secondary+(brief[key]?" border-[#B03236] text-[#B03236]":"")}>{key==="single"?"Single look":"Capsule"}</button>)}</div>
+            <div className="grid grid-cols-2 gap-2">{(["single","capsule"] as const).map(key=><button key={key} type="button" aria-pressed={brief[key]} onClick={()=>setBrief(b=>({...b,[key]:!b[key],minimum:key==="capsule"?(b.capsule?Math.min(5,b.minimum):Math.max(5,b.minimum)):b.minimum}))} className={secondary+(brief[key]?" border-[#B03236] text-[#B03236]":"")}>{key==="single"?"Single look":"Capsule"}</button>)}</div>
           </fieldset>
-          <label className="grid gap-2 text-xs uppercase tracking-wider">Minimum pieces<select className={control} value={brief.minimum} onChange={e=>setBrief({...brief,minimum:Number(e.target.value)})}>{[3,4,5,6,7,8].map(n=><option value={n} key={n}>{n} pieces</option>)}</select></label>
-          <button className={primary} disabled={!brief.single&&!brief.capsule}>Compose my edit</button>
-          <p className="text-xs leading-relaxed text-black/65">No fee to play. Your budget is a ceiling, not a spending target. Listed prices exclude any tax, delivery or fit adjustments.</p>
+          <label className="grid gap-2 text-xs uppercase tracking-wider">Minimum pieces<select className={control} value={brief.minimum} onChange={e=>setBrief({...brief,minimum:Number(e.target.value)})}>{(brief.capsule?[5,6,7,8]:[3,4,5]).map(n=><option value={n} key={n}>{n} pieces</option>)}</select></label>
+          <button className={primary+" w-full"} disabled={!brief.single&&!brief.capsule}>Compose my edit</button>
+          <p className="text-xs leading-relaxed text-black/65">Free to explore. Your budget is a ceiling, not a spending target. Listed prices exclude any tax, delivery or fit adjustments.</p>
+          <div className="border-t border-black/15 pt-4">
+            <div className="flex min-h-11 items-center justify-between gap-3">
+              <label htmlFor="taste-memory" className="text-sm font-medium">Remember my taste</label>
+              <button id="taste-memory" type="button" role="switch" aria-checked={taste.enabled} onClick={()=>updateTaste(emptyTaste(!taste.enabled),taste.enabled?"Taste memory turned off and cleared.":"Taste memory enabled.")} className={"relative h-7 w-12 shrink-0 rounded-full border transition-colors "+(taste.enabled?"border-[#1c1a17] bg-[#1c1a17]":"border-black/30 bg-transparent")}><span aria-hidden className={"absolute top-1 h-[18px] w-[18px] rounded-full transition-all "+(taste.enabled?"left-[25px] bg-white":"left-1 bg-black/40")}/></button>
+            </div>
+            <p className="text-xs leading-relaxed text-black/65">{taste.enabled?"Keeps, passes and saved looks inform future edits on this device. Your brief always comes first.":"No choices are remembered or used to personalize future edits."}</p>
+            {taste.enabled&&taste.events.length>0&&<button type="button" onClick={()=>updateTaste(emptyTaste(),"Taste memory cleared.")} className="min-h-11 text-xs underline underline-offset-4">Clear taste memory</button>}
+            {tasteNotice&&<p role="status" className="mt-1 text-xs text-[#B03236]">{tasteNotice}</p>}
+          </div>
         </form>
       </div>
-      <div className="min-w-0">
+      <div ref={resultPanel} className="min-w-0 scroll-mt-28">
       {!submitted?<div className="flex min-h-[380px] flex-col items-center justify-center border border-black/10 bg-[#ebe4d9] px-6 text-center">
         <div className="grid w-full max-w-xl grid-cols-3 gap-2">
           {(["top","bottom","shoe"] as const).map(role=>{const p=catalogue.find(p=>p.role===role);return <div key={role} className="relative aspect-[3/4] bg-[#e7dfd3]">{p&&<Image src={p.image} alt={p.name} fill sizes="(min-width: 1024px) 22vw, 30vw" className="object-contain mix-blend-multiply"/>}</div>;})}
@@ -114,15 +161,18 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
           {(submitted.capsule?displayed:edit.pieces).map(p=><div key={keyOf(p)} className="relative aspect-[3/4] bg-[#ebe4d9]"><Image src={p.image} alt={p.name+" in "+p.color} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-contain mix-blend-multiply p-2"/></div>)}
         </div>
         <div className="mt-5 border-y border-black/15">
-          <div className="flex items-center justify-between py-3"><h3 className="font-serif text-xl">The pull list</h3><span className="text-xs text-black/65">Keep favorites to refine</span></div>
+          <div className="flex items-center justify-between py-3"><h3 className="font-serif text-xl">The pull list</h3><span className="text-xs text-black/65">Keep favorites · pass on others</span></div>
           {edit.pieces.map(p=><div key={keyOf(p)} className="flex items-center gap-3 border-t border-black/10 py-3">
             <div className="relative h-16 w-14 shrink-0 bg-[#ebe4d9]"><Image src={p.image} alt="" fill sizes="56px" className="object-contain mix-blend-multiply"/></div>
             <div className="min-w-0 flex-1"><Link href={p.href} className="font-serif text-lg leading-tight hover:underline">{p.name}</Link><p className="text-xs text-black/65">{p.color} · {p.status==="order"?"Orderable":"On enquiry"}</p></div>
             <span className="text-xs tabular-nums">{money(p.price)}</span>
-            <button disabled={dirty} aria-pressed={locks.includes(keyOf(p))} aria-label={(locks.includes(keyOf(p))?"Release ":"Keep ")+p.name} className="min-h-11 min-w-12 text-xs text-[#B03236]" onClick={()=>setLocks(prev=>prev.includes(keyOf(p))?prev.filter(k=>k!==keyOf(p)):[...prev,keyOf(p)])}>{locks.includes(keyOf(p))?"Kept":"Keep"}</button>
+            <div className="flex shrink-0 flex-col items-end">
+              <button disabled={dirty} aria-pressed={locks.includes(keyOf(p))} aria-label={(locks.includes(keyOf(p))?"Release ":"Keep ")+p.name} className="min-h-9 min-w-12 text-right text-xs font-medium text-[#B03236]" onClick={()=>keepPiece(p)}>{locks.includes(keyOf(p))?"Kept":"Keep"}</button>
+              {taste.enabled&&<button disabled={dirty} aria-pressed={tasteVote(taste,p,submitted)==="pass"} aria-label={"Less like "+p.name+" in "+p.color} className="min-h-9 text-right text-xs text-black/65 underline-offset-2 hover:underline" onClick={()=>passPiece(p)}>{tasteVote(taste,p,submitted)==="pass"?"Passed":"Pass"}</button>}
+            </div>
           </div>)}
         </div>
-        <p className="mt-4 text-sm text-black/70">Selected for {submitted.occasion==="arrival"?"arrival dressing":submitted.occasion}. Color and silhouette are ranked against your brief. {submitted.capsule?"The same pieces carry across multiple complete looks.":"Every edit includes a top, bottom and footwear."}</p>
+        <p className="mt-4 text-sm text-black/70">Selected for {submitted.occasion==="arrival"?"arrival dressing":submitted.occasion}. Color and silhouette are ranked against your brief. {taste.enabled&&taste.events.length>0?"Your remembered taste gently informs the next composition. ":""} {submitted.capsule?"The same pieces carry across multiple complete looks.":"Every edit includes a top, bottom and footwear."}</p>
         <div className="mt-5 grid gap-2 sm:grid-cols-2">
           <button disabled={dirty} className={secondary} onClick={save}>Save to My Closet</button>
           <button disabled={dirty} className={secondary} onClick={copy}>Share this edit</button>

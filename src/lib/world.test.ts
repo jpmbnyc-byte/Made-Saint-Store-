@@ -5,7 +5,7 @@ import { offerLine } from "@/lib/business";
 import { FOUNDER, IMPACT } from "@/lib/impact";
 
 test("the house names the founder", () => {
-  assert.equal(FOUNDER.name, "Jean Pierre Bobo");
+  assert.equal(FOUNDER.name, "Jean Bobo");
   assert.equal(FOUNDER.role, "Founder");
 });
 

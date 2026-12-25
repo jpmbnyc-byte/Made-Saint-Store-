@@ -165,6 +165,10 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
   colors:["Midnight Navy","Black","Saint Red","Petrol Teal"], status:"enquiry", priceUsd:195,
   description:"Fine-wale corduroy with a miniature bridge crest and Brooklyn script in champagne thread.",
   image:"/brooklyn/red-front-v2.webp",
+  gallery: ([["Midnight Navy","navy"],["Black","black"],["Saint Red","red"],["Petrol Teal","teal"]] as const).flatMap(([color,slug])=>[
+    {src:`/brooklyn/${slug}-front-v2.webp`,label:"Front",color},
+    {src:`/brooklyn/${slug}-rear-v2.webp`,label:"Rear",color},
+  ]),
 },
 {
   id:"mantle-cap", name:"Mantle Cap", category:"Accessories", status:"development",priceUsd:195,

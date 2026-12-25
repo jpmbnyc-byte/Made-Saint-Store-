@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
@@ -13,6 +14,7 @@ export default function LookPage() {
     <div className="min-h-screen bg-[#f3ede4]">
       <SiteHeader active="pieces" />
       <main>
+        <div className="mx-auto flex max-w-[1340px] items-center justify-between gap-3 border-b border-black/15 px-5 py-4 text-sm md:px-10"><span>Start with a personal styling brief.</span><Link className="shrink-0 text-[#B03236] underline underline-offset-4" href="/look/edit">Discover The Edit</Link></div>
         <Suspense fallback={<div className="min-h-[80vh]" />}>
           <LookBuilder />
         </Suspense>

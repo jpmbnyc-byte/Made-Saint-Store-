@@ -30,6 +30,7 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
   const [taste,setTaste]=useState<TasteProfile>(()=>emptyTaste());
   const [tasteNotice,setTasteNotice]=useState("");
   const resultPanel=useRef<HTMLDivElement>(null);
+  const rankSnapshot=useRef("");
   useEffect(()=>{
     try{setTaste(readTaste(localStorage.getItem(TASTE_STORAGE_KEY)));}
     catch{setTasteNotice("Taste memory is available for this visit only.");}
@@ -63,6 +64,7 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
     }
     b.single=q.get("single")!=="0";b.capsule=q.get("capsule")==="1";
     if(!b.single&&!b.capsule)b.single=true;
+    b.minimum=b.capsule?Math.max(5,b.minimum):Math.min(5,b.minimum);
     setBrief(b);
   },[]);
   const edit=results[active];
@@ -70,6 +72,7 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
   const dirty=submitted!==null && JSON.stringify(submitted)!==JSON.stringify(brief);
   function generate(e:FormEvent) {
     e.preventDefault();
+    rankSnapshot.current=JSON.stringify([[],taste]);
     setSubmitted({...brief});setResults(curate(catalogue,brief,[],taste));setActive(0);setLocks([]);setLookIndex(0);setMessage("");
   }
   function refine() {
@@ -77,7 +80,11 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
     if(!alternatives.length){setMessage("No other complete edit meets these locked pieces and budget.");return;}
     const signature=edit?.pieces.map(keyOf).sort().join("|");
     const current=alternatives.findIndex(x=>x.pieces.map(keyOf).sort().join("|")===signature);
-    const next=current<0?0:(current+1)%alternatives.length;
+    const snapshot=JSON.stringify([locks,taste]);
+    const changed=rankSnapshot.current!==snapshot;
+    rankSnapshot.current=snapshot;
+    // After feedback, start with the newly best-ranked alternative. Otherwise cycle the set.
+    const next=changed?(current===0&&alternatives.length>1?1:0):current<0?0:(current+1)%alternatives.length;
     if(alternatives[next].pieces.map(keyOf).sort().join("|")===signature){setMessage("This is the only matching edit in the current search.");return;}
     setResults(alternatives);setActive(next);setLookIndex(0);setMessage("");
   }
@@ -137,7 +144,7 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
           <div className="border-t border-black/15 pt-4">
             <div className="flex min-h-11 items-center justify-between gap-3">
               <label htmlFor="taste-memory" className="text-sm font-medium">Remember my taste</label>
-              <button id="taste-memory" type="button" role="switch" aria-checked={taste.enabled} onClick={()=>updateTaste(emptyTaste(!taste.enabled),taste.enabled?"Taste memory turned off and cleared.":"Taste memory enabled.")} className={"relative h-7 w-12 shrink-0 rounded-full border transition-colors "+(taste.enabled?"border-[#1c1a17] bg-[#1c1a17]":"border-black/30 bg-transparent")}><span aria-hidden className={"absolute top-1 h-[18px] w-[18px] rounded-full transition-all "+(taste.enabled?"left-[25px] bg-white":"left-1 bg-black/40")}/></button>
+              <button id="taste-memory" type="button" role="switch" aria-label="Remember my taste" aria-checked={taste.enabled} onClick={()=>updateTaste(emptyTaste(!taste.enabled),taste.enabled?"Taste memory turned off and cleared.":"Taste memory enabled.")} className={"relative h-7 w-12 shrink-0 rounded-full border transition-colors "+(taste.enabled?"border-[#1c1a17] bg-[#1c1a17]":"border-black/30 bg-transparent")}><span aria-hidden className={"absolute top-1 h-[18px] w-[18px] rounded-full transition-all "+(taste.enabled?"left-[25px] bg-white":"left-1 bg-black/40")}/></button>
             </div>
             <p className="text-xs leading-relaxed text-black/65">{taste.enabled?"Keeps, passes and saved looks inform future edits on this device. Your brief always comes first.":"No choices are remembered or used to personalize future edits."}</p>
             {taste.enabled&&taste.events.length>0&&<button type="button" onClick={()=>updateTaste(emptyTaste(),"Taste memory cleared.")} className="min-h-11 text-xs underline underline-offset-4">Clear taste memory</button>}
@@ -167,8 +174,8 @@ export function StyleEdit({catalogue}:{catalogue:Candidate[]}) {
             <div className="min-w-0 flex-1"><Link href={p.href} className="font-serif text-lg leading-tight hover:underline">{p.name}</Link><p className="text-xs text-black/65">{p.color} · {p.status==="order"?"Orderable":"On enquiry"}</p></div>
             <span className="text-xs tabular-nums">{money(p.price)}</span>
             <div className="flex shrink-0 flex-col items-end">
-              <button disabled={dirty} aria-pressed={locks.includes(keyOf(p))} aria-label={(locks.includes(keyOf(p))?"Release ":"Keep ")+p.name} className="min-h-9 min-w-12 text-right text-xs font-medium text-[#B03236]" onClick={()=>keepPiece(p)}>{locks.includes(keyOf(p))?"Kept":"Keep"}</button>
-              {taste.enabled&&<button disabled={dirty} aria-pressed={tasteVote(taste,p,submitted)==="pass"} aria-label={"Less like "+p.name+" in "+p.color} className="min-h-9 text-right text-xs text-black/65 underline-offset-2 hover:underline" onClick={()=>passPiece(p)}>{tasteVote(taste,p,submitted)==="pass"?"Passed":"Pass"}</button>}
+              <button disabled={dirty} aria-pressed={locks.includes(keyOf(p))} aria-label={(locks.includes(keyOf(p))?"Release ":"Keep ")+p.name} className="min-h-11 min-w-12 text-right text-xs font-medium text-[#B03236]" onClick={()=>keepPiece(p)}>{locks.includes(keyOf(p))?"Kept":"Keep"}</button>
+              {taste.enabled&&<button disabled={dirty} aria-pressed={tasteVote(taste,p,submitted)==="pass"} aria-label={"Less like "+p.name+" in "+p.color} className="min-h-11 text-right text-xs text-black/65 underline-offset-2 hover:underline" onClick={()=>passPiece(p)}>{tasteVote(taste,p,submitted)==="pass"?"Passed":"Pass"}</button>}
             </div>
           </div>)}
         </div>

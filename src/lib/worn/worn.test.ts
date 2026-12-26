@@ -9,7 +9,7 @@ import { curate, keyOf } from "@/lib/style-edit";
 import { stylingCatalogue } from "@/lib/style-edit-catalogue";
 import { DEFAULT_BRIEF } from "@/lib/style-link";
 import { isBundled, wornFile } from "./files";
-import { clientOf, readRequest, wornId, wornReferences } from "./make";
+import { clientOf, readRequest, wornId, wornMissing, wornReferences } from "./make";
 import { FIT_PRESETS, myFitPreset, WORN_MODELS, WORN_SCENES } from "./presets";
 import { wornPrompt } from "./prompt";
 import { dailyLimit, decide, leftFor, PER_CLIENT, RESERVE_USD, STALE_MS, wornStore, type WornRow } from "./store";
@@ -71,4 +71,13 @@ test("addresses are not stored, and measurements never leave with a fit", () => 
   const p = myFitPreset({ version: 1, shoulder: "structured", ease: "", hem: "", measures: { height: "185" }, unit: "cm" })!;
   assert.deepEqual(Object.keys(p.fit).sort(), ["ease", "hem", "shoulder"]); assert.equal(JSON.stringify(p).includes("185"), false);
   assert.equal(myFitPreset({ version: 1, shoulder: "", ease: "", hem: "", measures: { height: "185" }, unit: "cm" }), null);
+});
+test("a closed room can say which setting is missing, without its value", () => {
+  const keep = { ...process.env };
+  try {
+    delete process.env.OPENAI_API_KEY; delete process.env.DATABASE_URL; process.env.VERCEL = "1";
+    assert.deepEqual(wornMissing(), ["OPENAI_API_KEY is not set", "DATABASE_URL is not set"]);
+    process.env.OPENAI_API_KEY = "secret-value"; assert.deepEqual(wornMissing(), ["DATABASE_URL is not set"]);
+    process.env.DATABASE_URL = "postgres://secret"; assert.deepEqual(wornMissing(), []);
+  } finally { for (const k of ["OPENAI_API_KEY", "DATABASE_URL", "VERCEL"]) { if (keep[k] === undefined) delete process.env[k]; else process.env[k] = keep[k]; } }
 });

@@ -13,7 +13,13 @@ import { dailyLimit, RESERVE_USD, wornStore } from "./store";
 
 const ORDER = ["layer", "top", "bottom", "shoe", "accessory"];
 const rack = () => new Map(stylingCatalogue().map(p => [keyOf(p), p]));
-export const wornConfigured = () => providerConfigured() && storeMode() !== "unavailable" && dailyLimit() >= RESERVE_USD;
+/** What still has to be set before the room opens. Names only, for the house; never shown on the live site. */
+export const wornMissing = () => [
+  ...(providerConfigured() ? [] : ["OPENAI_API_KEY is not set"]),
+  ...(storeMode() === "unavailable" ? ["DATABASE_URL is not set"] : []),
+  ...(dailyLimit() < RESERVE_USD ? ["WORN_DAILY_LIMIT_USD is too low"] : []),
+];
+export const wornConfigured = () => wornMissing().length === 0;
 export function readRequest(body: unknown) { const all = rack(); return parseWorn(body, k => all.get(k)); }
 const lookOf = (req: WornRequest): Candidate[] => { const all = rack(); return req.pieces.map(k => all.get(k)!).sort((a, b) => ORDER.indexOf(a.role) - ORDER.indexOf(b.role)); };
 /** Same look, model, place and fit: same picture. A new product photograph makes a new one. */

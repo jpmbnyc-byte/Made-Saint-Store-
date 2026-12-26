@@ -1,6 +1,6 @@
 import { after, NextResponse } from "next/server";
 import { withStore } from "@/lib/api-store";
-import { clientOf, makeWorn, readRequest, wornConfigured, wornId } from "@/lib/worn/make";
+import { clientOf, makeWorn, readRequest, wornConfigured, wornId, wornMissing } from "@/lib/worn/make";
 import { wornStore } from "@/lib/worn/store";
 
 export const dynamic = "force-dynamic";
@@ -10,13 +10,13 @@ export const maxDuration = 300;
 /** `show` is false on the live site until the service is set up, so clients never meet a door that doesn't open. */
 export async function GET(request: Request) {
   const live = process.env.VERCEL_ENV === "production";
-  if (!wornConfigured()) return NextResponse.json({ show: !live, open: false, left: 0 });
+  if (!wornConfigured()) return NextResponse.json({ show: !live, open: false, left: 0, ...(live ? {} : { missing: wornMissing() }) });
   try {
     const state = await wornStore().state(clientOf(request));
     return NextResponse.json({ show: true, ...state });
   } catch (e) {
     console.error("worn state:", e);
-    return NextResponse.json({ show: !live, open: false, left: 0 });
+    return NextResponse.json({ show: !live, open: false, left: 0, ...(live ? {} : { missing: ["DATABASE_URL is set, but the database did not answer"] }) });
   }
 }
 

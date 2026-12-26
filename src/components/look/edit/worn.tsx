@@ -8,7 +8,7 @@ import { FIT_PRESETS, myFitPreset, WORN_MODELS, WORN_SCENES } from "@/lib/worn/p
 import { focus, PieceImage, primary, quiet } from "./parts";
 import styles from "./edit.module.css";
 
-export type WornState = { show: boolean; open: boolean; left: number };
+export type WornState = { show: boolean; open: boolean; left: number; missing?: string[] };
 type Made = { id: string; key: string; label: string; alt: string };
 const CLOSED: WornState = { show: false, open: false, left: 0 };
 
@@ -140,6 +140,7 @@ export function WornRoom({ open, look, fit, state, onRefresh, onClose }: { open:
         <div className="shrink-0 border-t border-[#1c1a17]/15 bg-[#f8f4ec] px-5 pt-3 pb-[max(.9rem,env(safe-area-inset-bottom))] lg:col-start-2 lg:px-12">
           <p role="status" aria-live="polite" className={message ? "mb-2 text-[14px] leading-snug text-[#B03236]" : "sr-only"}>{message || (current ? `${current.label}, ready` : "")}</p>
           <button type="button" disabled={!state.open || sending || Boolean(pending) || Boolean(same)} onClick={dress} className={`${primary} w-full`}>{!state.open ? "The dressing room isn’t open yet" : pending ? (waiting ? `Dressing ${person.name}` : `Finishing ${pending.label}`) : same ? `${person.name} is wearing it` : `Dress ${person.name}`}</button>
+          {!state.open && state.missing?.length ? <p className="mt-2 text-[13.5px] leading-snug text-[#1c1a17]">Preview only: {state.missing.join(", and ")} for this deployment. Add it in Vercel for Preview, then redeploy.</p> : null}
           {state.open && <p className="mt-2 text-center text-[12.5px] text-[#1c1a17]/75">{state.left > 0 ? `${state.left} new ${state.left === 1 ? "picture" : "pictures"} left today` : "No new pictures left today. Looks you’ve seen still open."}</p>}
         </div>
       </div>}

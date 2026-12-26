@@ -23,6 +23,8 @@ const house = { href: "/brand", label: "The House" };
 const wardrobe = { href: "/wardrobe", label: "Private Wardrobe" };
 const builder = { href: "/look", label: "Build a Look" };
 const edit = { href: "/look/edit", label: "The Edit" };
+const studies = { href: "/look/studies", label: "Styling Studies" };
+const myFit = { href: "/look/fit", label: "My Fit" };
 const closet = { href: "/closet", label: "My Closet" };
 const clientCare = { href: "/wardrobe#introduction", label: "Client Care" };
 const bag = { href: "/bag", label: "Bag" };
@@ -30,12 +32,12 @@ const bag = { href: "/bag", label: "Bag" };
 const menus = {
   shop: { label: "Shop", links: [collection, sets, ...categories] },
   editorial: { label: "Editorial", links: [arrival, ligaRetro, campaigns, looks, archive, house] },
-  services: { label: "Client Services", links: [edit, builder, clientCare] },
+  services: { label: "Client Services", links: [edit, studies, myFit, builder, clientCare] },
 } satisfies Record<MenuSection, { label: string; links: readonly { href: string; label: string }[] }>;
 
 const menuSections: MenuSection[] = ["shop", "editorial", "services"];
-const focusStyle = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b2930]";
-const barLink = `inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1.5 text-[13px] leading-tight transition-colors hover:text-[#9b2930] md:px-2.5 ${focusStyle}`;
+const focusStyle = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B03236]";
+const barLink = `inline-flex min-h-11 shrink-0 items-center gap-1.5 px-1.5 text-[13px] leading-tight transition-colors hover:text-[#B03236] md:px-2.5 ${focusStyle}`;
 
 function SiteBanner({ message = "ONCE SINNER. MADE SAINT." }: { message?: string }) {
   return (
@@ -56,7 +58,7 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
   const isShopping = active === "collection" || active === "shop" || active === "jerseys" ||
     pathname.startsWith("/collection") || pathname.startsWith("/shop") || pathname.startsWith("/line/");
   const isEditorial = active === "house" || pathname.startsWith("/pieces") || pathname === "/campaign" || pathname.startsWith(LIGA_RETRO_PATH) || pathname.startsWith("/wardrobe/capsules");
-  const isServices = active === "wardrobe" || active === "closet" || active === "enquire" || pathname === "/look";
+  const isServices = active === "wardrobe" || active === "closet" || active === "enquire" || pathname.startsWith("/look");
 
   useEffect(() => {
     if (!open) return;
@@ -92,17 +94,17 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
         </button>
         <nav className="hidden items-center gap-0 md:flex lg:gap-3" aria-label="Primary">
           <button type="button" aria-haspopup="dialog" aria-controls={dialogId} aria-expanded={open && section === "shop"}
-            className={`${barLink} ${isShopping ? "text-[#9b2930] underline underline-offset-8" : ""}`}
+            className={`${barLink} ${isShopping ? "text-[#B03236] underline underline-offset-8" : ""}`}
             onClick={(event) => openMenu("shop", event.currentTarget)}>
             Shop <ChevronDown size={14} aria-hidden="true" />
           </button>
           <button type="button" aria-haspopup="dialog" aria-controls={dialogId} aria-expanded={open && section === "editorial"}
-            className={`${barLink} ${isEditorial ? "text-[#9b2930] underline underline-offset-8" : ""}`}
+            className={`${barLink} ${isEditorial ? "text-[#B03236] underline underline-offset-8" : ""}`}
             onClick={(event) => openMenu("editorial", event.currentTarget)}>
             Editorial <ChevronDown size={14} aria-hidden="true" />
           </button>
           <button type="button" aria-haspopup="dialog" aria-controls={dialogId} aria-expanded={open && section === "services"}
-            className={`${barLink} ${isServices ? "text-[#9b2930] underline underline-offset-8" : ""}`}
+            className={`${barLink} ${isServices ? "text-[#B03236] underline underline-offset-8" : ""}`}
             onClick={(event) => openMenu("services", event.currentTarget)}>
             Client Services <ChevronDown size={14} aria-hidden="true" />
           </button>
@@ -114,11 +116,11 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
 
         <nav className="flex items-center justify-end gap-0 lg:gap-2" aria-label="Client links">
           <Link href={closet.href} aria-current={pathname === closet.href ? "page" : undefined}
-            className={`${barLink} whitespace-nowrap aria-[current=page]:text-[#9b2930]`}>
+            className={`${barLink} whitespace-nowrap aria-[current=page]:text-[#B03236]`}>
             {closet.label}
           </Link>
           <Link href={bag.href} aria-current={pathname === bag.href ? "page" : undefined}
-            className={`${barLink} aria-[current=page]:text-[#9b2930]`}>
+            className={`${barLink} aria-[current=page]:text-[#B03236]`}>
             {bag.label}
           </Link>
         </nav>
@@ -155,13 +157,13 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
                     <li key={item}>
                       {item === "services" && (
                         <Link href={wardrobe.href} onClick={closeMenu} aria-current={pathname === wardrobe.href ? "page" : undefined}
-                          className={`flex min-h-14 items-center border-b border-[#1c1a17]/15 font-serif text-[28px] hover:text-[#9b2930] aria-[current=page]:text-[#9b2930] ${focusStyle}`}>
+                          className={`flex min-h-14 items-center border-b border-[#1c1a17]/15 font-serif text-[28px] hover:text-[#B03236] aria-[current=page]:text-[#B03236] ${focusStyle}`}>
                           {wardrobe.label}
                         </Link>
                       )}
                       <button type="button" aria-expanded={expanded} aria-controls={panelId}
                         onClick={() => setSection(expanded ? null : item)}
-                        className={`flex min-h-14 w-full items-center justify-between gap-4 text-left font-serif text-[28px] hover:text-[#9b2930] aria-expanded:text-[#9b2930] ${focusStyle}`}>
+                        className={`flex min-h-14 w-full items-center justify-between gap-4 text-left font-serif text-[28px] hover:text-[#B03236] aria-expanded:text-[#B03236] ${focusStyle}`}>
                         {menus[item].label}
                         <ChevronDown size={17} strokeWidth={1.5} aria-hidden="true" className={expanded ? "rotate-180" : ""} />
                       </button>
@@ -169,7 +171,7 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
                         {menus[item].links.map(({ href, label }) => (
                           <li key={href} className="break-inside-avoid">
                             <Link href={href} onClick={closeMenu} aria-current={pathname === href ? "page" : undefined}
-                              className={`inline-flex min-h-11 items-center py-2 text-sm hover:text-[#9b2930] hover:underline hover:underline-offset-4 aria-[current=page]:text-[#9b2930] ${focusStyle}`}>
+                              className={`inline-flex min-h-11 items-center py-2 text-sm hover:text-[#B03236] hover:underline hover:underline-offset-4 aria-[current=page]:text-[#B03236] ${focusStyle}`}>
                               {label}
                             </Link>
                           </li>
@@ -207,7 +209,7 @@ export function SiteFooter() {
               <ul className="mt-1 font-sans">
                 {group.links.map(({ href, label }) => (
                   <li key={href}>
-                    <Link href={href} className={`inline-flex min-h-11 items-center py-2 text-[13px] leading-snug hover:text-[#9b2930] hover:underline hover:underline-offset-4 ${focusStyle}`}>
+                    <Link href={href} className={`inline-flex min-h-11 items-center py-2 text-[13px] leading-snug hover:text-[#B03236] hover:underline hover:underline-offset-4 ${focusStyle}`}>
                       {label}
                     </Link>
                   </li>

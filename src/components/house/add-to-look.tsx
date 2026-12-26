@@ -15,7 +15,7 @@ export function AddToLook({ productId, color, size = "" }: { productId: string; 
         if (saved) return;
         closet.commit(addPiece(closet.data, { productRef: productId, kind: "house", color, size, lookId: "home" }, new Date().toISOString()));
       }}
-      className="mt-1 text-[13px] text-[#a3262b] underline-offset-4 hover:underline"
+      className="mt-1 text-[13px] text-[#B03236] underline-offset-4 hover:underline"
     >
       {saved ? "✓ In your Closet" : "+ Add to look"}
     </button>

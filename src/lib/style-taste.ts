@@ -1,9 +1,9 @@
-import type { Brief, Candidate, Direction, Fit, Occasion, Palette, Role } from "@/lib/style-edit";
+import type { Brief, Candidate, Direction, Fit, Palette, Role } from "@/lib/style-edit";
 
 export const TASTE_STORAGE_KEY = "ms.style-taste.v1";
 const MAX_EVENTS = 120;
 const maxAffinity = 3;
-type Signal = "keep" | "pass" | "save";
+type Signal = "keep" | "pass" | "save" | "own";
 type Context = Pick<Brief, "occasion" | "direction">;
 type TasteEvent = Context & {
   id: string; color: string; role: Role; styles: Direction[]; fit: Fit; tones: Palette[];
@@ -17,7 +17,7 @@ const occasions = ["everyday","travel","arrival","dinner","work"] as const;
 const directions = ["minimal","tailored","sport","expressive"] as const;
 const fits = ["relaxed","structured","balanced"] as const;
 const palettes = ["dark","earth","light","blue","accent","open"] as const;
-const signals = ["keep","pass","save"] as const;
+const signals = ["keep","pass","save","own"] as const;
 const member = <T extends string>(values:readonly T[], value:unknown):value is T =>
   typeof value==="string" && (values as readonly string[]).includes(value);
 const bounded = (value:unknown):value is string =>
@@ -44,22 +44,24 @@ export function readTaste(raw:string|null):TasteProfile {
 function sameContext(e:TasteEvent,p:Candidate,b:Context) {
   return e.id===p.id && e.color===p.color && e.occasion===b.occasion && e.direction===b.direction;
 }
+/** A vote, a save and owning a piece are separate facts. A new vote only replaces the old vote. */
+const lane=(signal:Signal)=>signal==="keep"||signal==="pass"?"vote":signal;
 /** One explicit vote and one saved signal at most per variant and context. A later vote replaces the earlier vote. */
 export function recordTaste(profile:TasteProfile,p:Candidate,b:Context,signal:Signal):TasteProfile {
   if(!profile.enabled) return profile;
   const event:TasteEvent={id:p.id,color:p.color,role:p.role,styles:p.styles,fit:p.fit,tones:p.tones,occasion:b.occasion,direction:b.direction,signal};
   if(!validEvent(event)) return profile;
-  const equivalent=profile.events.find(e=>sameContext(e,p,b) && (e.signal==="save")===(signal==="save"));
-  if(equivalent?.signal===signal) return profile;
-  const events=profile.events.filter(e=>!(sameContext(e,p,b) && (e.signal==="save")===(signal==="save")));
+  const same=(e:TasteEvent)=>sameContext(e,p,b) && lane(e.signal)===lane(signal);
+  if(profile.events.find(same)?.signal===signal) return profile;
+  const events=profile.events.filter(e=>!same(e));
   return {...profile,events:[...events,event].slice(-MAX_EVENTS)};
 }
-export function undoTaste(profile:TasteProfile,p:Candidate,b:Context,signal:"keep"|"pass"):TasteProfile {
+export function undoTaste(profile:TasteProfile,p:Candidate,b:Context,signal:Signal):TasteProfile {
   return {...profile,events:profile.events.filter(e=>!(sameContext(e,p,b)&&e.signal===signal))};
 }
 export function tasteVote(profile:TasteProfile,p:Candidate,b:Context):"keep"|"pass"|undefined {
   if(!profile.enabled)return;
-  const recent=profile.events.findLast(e=>sameContext(e,p,b)&&e.signal!=="save");
+  const recent=profile.events.findLast(e=>sameContext(e,p,b)&&lane(e.signal)==="vote");
   return recent?.signal === "keep" || recent?.signal === "pass" ? recent.signal : undefined;
 }
 export function rememberEdit(profile:TasteProfile,pieces:Candidate[],b:Context):TasteProfile {
@@ -85,9 +87,32 @@ export function tasteAffinity(profile:TasteProfile,p:Candidate,b:Context):number
     const context=e.occasion===b.occasion&&e.direction===b.direction?1:
       e.occasion===b.occasion||e.direction===b.direction?0.55:0.25;
     const recency=0.5+0.5*(i+1)/profile.events.length;
-    const weight=e.signal==="keep"?2:e.signal==="pass"?-2.5:0.65;
+    const weight=e.signal==="keep"?2:e.signal==="pass"?-2.5:e.signal==="own"?1.2:0.65;
     net+=weight*similarity*context*recency;
   }
   // Saturation avoids repeated events overwhelming the customer's current brief.
   return maxAffinity*Math.tanh(net/maxAffinity);
+}
+
+const TONE_WORD:Record<Palette,string>={dark:"dark tones",earth:"earth and stone",light:"light neutrals",blue:"blues",accent:"a color accent",open:"open color"};
+const STYLE_WORD:Record<Direction,string>={minimal:"quiet dressing",tailored:"leisure tailoring",sport:"movement",expressive:"a statement"};
+const FIT_WORD:Record<Fit,string>={relaxed:"a relaxed line",structured:"a structured line",balanced:"a balanced line"};
+/** What has been learned, in plain words, so a client can see it, agree with it or clear it. */
+export function describeTaste(profile:TasteProfile):{drawn:string[];away:string[]} {
+  const sum=new Map<string,number>();
+  for(const e of profile.events){
+    const w=e.signal==="keep"?2:e.signal==="pass"?-2:e.signal==="own"?1.5:1;
+    for(const t of e.tones)if(t!=="open")sum.set(TONE_WORD[t],(sum.get(TONE_WORD[t])??0)+w);
+    for(const st of e.styles)sum.set(STYLE_WORD[st],(sum.get(STYLE_WORD[st])??0)+w*0.6);
+    if(e.fit!=="balanced")sum.set(FIT_WORD[e.fit],(sum.get(FIT_WORD[e.fit])??0)+w*0.6);
+  }
+  const ranked=[...sum].sort((a,b)=>b[1]-a[1]);
+  return {drawn:ranked.filter(([,n])=>n>=2).slice(0,3).map(([w])=>w),away:ranked.filter(([,n])=>n<=-2).reverse().slice(0,2).map(([w])=>w)};
+}
+
+/** Pieces the client says are already in their wardrobe. They anchor an edit and are never charged to it. */
+export const ownedKeys=(profile:TasteProfile)=>[...new Set(profile.events.filter(e=>e.signal==="own").map(e=>e.id+"~"+e.color))];
+export function setOwned(profile:TasteProfile,p:Candidate,b:Context,owned:boolean):TasteProfile {
+  const without={...profile,events:profile.events.filter(e=>!(e.signal==="own"&&e.id===p.id&&e.color===p.color))};
+  return owned?recordTaste(without,p,b,"own"):without;
 }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { stylingCatalogue } from "@/lib/style-edit-catalogue";
-import { curate, type Brief } from "@/lib/style-edit";
+import { curate, keyOf, type Brief } from "@/lib/style-edit";
 import { houseProductById } from "@/lib/house-catalogue";
 test("the edit only includes real priced catalogue variants",()=>{
   const catalogue=stylingCatalogue();
@@ -44,4 +44,18 @@ test("editorial rack uses only reviewed images and shows trousers in their exact
   assert.equal(catalogue.find(c=>c.id==="column-trouser"&&c.color==="Forest")?.presentation,"styled");
   assert.ok(!catalogue.some(c=>c.id==="black-crushed-nylon-trouser"));
   assert.ok(catalogue.filter(c=>c.role==="bottom").every(c=>c.presentation!=="footwear"));
+});
+
+test("every styling image is large enough for the tile it fills",async()=>{
+  // Longest side the board asks for, in CSS pixels on a desk. Caps are 500px originals, so they only ever fill the small tile.
+  const need={shoe:1400,layer:660,top:660,bottom:660,accessory:480} as const;
+  const {default:sharp}=await import("sharp");
+  for(const c of stylingCatalogue()){
+    const {width=0,height=0}=await sharp("public"+c.image).metadata();
+    assert.ok(Math.max(width,height)>=need[c.role],`${c.image} is ${width}x${height}`);
+  }
+});
+test("every rack piece has been read by the stylist",async()=>{
+  const {hasTraits}=await import("@/lib/style-traits");
+  for(const c of stylingCatalogue())assert.ok(hasTraits(c.id,c.color),keyOf(c));
 });

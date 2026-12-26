@@ -7,9 +7,10 @@ import { Mast } from "@/components/house/mast";
 import { HomeHero } from "@/components/house/home-hero";
 import { ArrivalSlideshow } from "@/components/house/arrival-slideshow";
 import { SignatureFootwear } from "@/components/house/signature-footwear";
-import { ColourEdit, MakeItYourLook, PiecesTogether } from "@/components/house/home-sections";
+import { ColourEdit, PiecesTogether } from "@/components/house/home-sections";
 import { EditorialCategoryGrid } from "@/components/house/editorial-category-grid";
 import { WardrobeChapter } from "@/components/house/wardrobe-chapter";
+import { EditEntry } from "@/components/house/edit-entry";
 import { HomeArchive } from "@/components/house/home-archive";
 import { TheHouse } from "@/components/house/the-house";
 import { ClientServices } from "@/components/house/client-services";
@@ -101,10 +102,11 @@ export default function Home() {
               ["Shop curated looks", "/pieces"],
               ["Build a look", "/look"],
               ["Build a wardrobe", "/wardrobe"],
-            ].map(([label, href]) => <Link key={href} href={href} className="inline-flex min-h-11 items-center justify-center text-center text-[13px] underline decoration-[#1c1a17]/25 underline-offset-4 hover:text-[#9b2930] focus-visible:outline-2 focus-visible:outline-offset-2">{label}</Link>)}
+            ].map(([label, href]) => <Link key={href} href={href} className="inline-flex min-h-11 items-center justify-center text-center text-[13px] underline decoration-[#1c1a17]/25 underline-offset-4 hover:text-[#B03236] focus-visible:outline-2 focus-visible:outline-offset-2">{label}</Link>)}
           </nav>
         </section>
-        <div className="px-3 lg:px-5">
+        <EditEntry />
+        <div className="px-3 pt-10 lg:px-5 lg:pt-16">
         <BrooklynLook />
         <div className="-mx-3 mb-8 lg:-mx-5"><LigaRetroFilm /></div>
         <WardrobeChapter />
@@ -114,7 +116,6 @@ export default function Home() {
         <SignatureFootwear />
         <ColourEdit />
         <PiecesTogether />
-        <MakeItYourLook />
         <HomeArchive />
         <TheHouse />
         <ClientServices />

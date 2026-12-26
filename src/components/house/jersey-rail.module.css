@@ -23,8 +23,8 @@
 .hanger { min-width: 0; cursor: pointer; text-align: center; }
 .hanger img { width: 100%; height: auto; transition: transform .3s ease; transform-origin: 50% 0; }
 .hanger span { display: block; padding: 12px 2px 9px; font-size: 13px; line-height: 1.3; border-bottom: 2px solid transparent; }
-.hanger[aria-pressed="true"] span { border-color: #b03236; }
-.hanger:focus-visible { outline: 2px solid #b03236; outline-offset: -2px; }
+.hanger[aria-pressed="true"] span { border-color: #B03236; }
+.hanger:focus-visible { outline: 2px solid #B03236; outline-offset: -2px; }
 
 .group { margin-top: -1px; padding-top: 10px; border-top: 1px solid #1c1a1730; font-size: 22px; }
 .first { grid-column: 1 / 3; }

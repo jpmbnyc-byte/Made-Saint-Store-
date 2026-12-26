@@ -45,8 +45,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} antialiased`}>
+    // The font rule is set on <html>, so the variables it reads have to be there too.
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}>
+      <body className="antialiased">
         {children}
       </body>
     </html>

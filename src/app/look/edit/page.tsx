@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { SiteHeader, SiteFooter } from "@/components/house/site-chrome";
-import { StyleEdit } from "@/components/look/style-edit";
+import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
+import { Salon } from "@/components/look/edit/salon";
 import { stylingCatalogue } from "@/lib/style-edit-catalogue";
-export const metadata: Metadata = {title:"The Edit",description:"Compose a personal look or capsule from the MADE SAiNT collection."};
-export default function EditPage(){
- return <div className="min-h-screen bg-[#f3ede4]"><SiteHeader active="pieces"/><main><StyleEdit catalogue={stylingCatalogue()}/></main><SiteFooter/></div>;
+
+export const metadata: Metadata = {
+  title: "The Edit",
+  description: "Tell the house where you are going. It composes a look or a capsule from pieces you can have made, within your ceiling.",
+};
+export default function EditPage() {
+  return <div className="min-h-screen bg-[#f3ede4]"><SiteHeader active="wardrobe" /><main className="!p-0"><Salon catalogue={stylingCatalogue()} /></main><SiteFooter /></div>;
 }

@@ -62,7 +62,7 @@ export function EditorialCategoryGrid() {
               Shop by category
             </h2>
           </div>
-          <Link href="/collection" className="inline-flex min-h-11 items-center gap-2 border-b border-[#1c1a17]/60 text-sm hover:border-[#a3262b] hover:text-[#a3262b]">
+          <Link href="/collection" className="inline-flex min-h-11 items-center gap-2 border-b border-[#1c1a17]/60 text-sm hover:border-[#B03236] hover:text-[#B03236]">
             View all pieces <span aria-hidden="true">↗</span>
           </Link>
         </div>
@@ -72,7 +72,7 @@ export function EditorialCategoryGrid() {
               <Link
                 href={category.href}
                 aria-label={`Shop ${category.title}`}
-                className="group relative block aspect-[4/5] overflow-hidden bg-[#d9d2c7] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3262b]"
+                className="group relative block aspect-[4/5] overflow-hidden bg-[#d9d2c7] text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B03236]"
               >
                 <Image
                   src={category.src}

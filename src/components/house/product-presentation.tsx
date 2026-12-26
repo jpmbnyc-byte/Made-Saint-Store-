@@ -175,7 +175,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                     aria-label={c}
                     title={c}
                     onClick={() => pickFromRail(c)}
-                    className={shoeSwatch(c) ? `relative h-11 w-full min-w-0 overflow-hidden border ${c === color ? "border-[#a3262b]" : "border-black/20"}` : `relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
+                    className={shoeSwatch(c) ? `relative h-11 w-full min-w-0 overflow-hidden border ${c === color ? "border-[#B03236]" : "border-black/20"}` : `relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
                     style={shoeSwatch(c) ? undefined : toneStyle(c)}
                   >{shoeSwatch(c) && <Image src={shoeSwatch(c)!} alt="" fill sizes="62px" className="object-contain scale-125" />}</button>
                 ))}
@@ -284,7 +284,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                   type="button"
                   aria-pressed={c === color}
                   onClick={() => setColor(c)}
-                  className={shoeSwatch(c) ? `flex min-w-[68px] flex-col items-center gap-1 border px-1 pb-1 text-xs ${c === color ? "border-[#a3262b]" : "border-black/20"}` : `min-h-11 border px-4 text-sm transition-colors ${c === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20 hover:border-black/60"}`}
+                  className={shoeSwatch(c) ? `flex min-w-[68px] flex-col items-center gap-1 border px-1 pb-1 text-xs ${c === color ? "border-[#B03236]" : "border-black/20"}` : `min-h-11 border px-4 text-sm transition-colors ${c === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20 hover:border-black/60"}`}
                 >
                   {shoeSwatch(c) && <span className="relative block h-12 w-full"><Image src={shoeSwatch(c)!} alt="" fill sizes="90px" className="object-contain" /></span>}
                   {c}
@@ -340,7 +340,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             <OrderRequestForm productId={footwearVariantId(p.id, color)} colourway={p.name + " — " + color} priceUsd={p.priceUsd!} sizes={SIZES} />
           </div>
         ) : (
-          <Link ref={ctaRef} href={href} className="mt-8 flex min-h-14 items-center justify-center bg-[#a3262b] px-4 text-center text-xs tracking-[.15em] text-white uppercase transition-opacity hover:opacity-90">
+          <Link ref={ctaRef} href={href} className="mt-8 flex min-h-14 items-center justify-center bg-[#B03236] px-4 text-center text-xs tracking-[.15em] text-white uppercase transition-opacity hover:opacity-90">
             {action}
           </Link>
         )}
@@ -377,7 +377,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
               <ul className="mt-3 space-y-1.5 text-sm leading-relaxed">
                 {p.details.map((d) => (
                   <li key={d} className="flex gap-2">
-                    <span aria-hidden className="text-[#a3262b]">·</span>
+                    <span aria-hidden className="text-[#B03236]">·</span>
                     {d}
                   </li>
                 ))}
@@ -428,7 +428,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             <p className="truncate font-serif text-[1.05rem] leading-tight">{p.name}</p>
             <p className="truncate text-xs text-black/60">{color}</p>
           </div>
-          <Link href={href} tabIndex={barVisible ? 0 : -1} className="flex h-11 shrink-0 items-center bg-[#a3262b] px-5 text-[11px] tracking-[.15em] text-white uppercase">
+          <Link href={href} tabIndex={barVisible ? 0 : -1} className="flex h-11 shrink-0 items-center bg-[#B03236] px-5 text-[11px] tracking-[.15em] text-white uppercase">
             {action}
           </Link>
         </div>

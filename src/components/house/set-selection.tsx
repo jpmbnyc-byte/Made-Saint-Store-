@@ -53,7 +53,7 @@ export function SetSelection({ set }: { set: Set }) {
         <p className="text-sm">Jacket and trouser</p>
         <p className="font-serif text-3xl">{set.total === undefined ? "On enquiry" : formatCollectionPrice(set.total)}</p>
       </div>
-      <Link href={setEnquiryHref(set, sizes)} className="mt-4 flex min-h-14 items-center justify-center bg-[#a3262b] px-5 text-center text-sm text-white hover:bg-[#872027]">Request both pieces</Link>
+      <Link href={setEnquiryHref(set, sizes)} className="mt-4 flex min-h-14 items-center justify-center bg-[#B03236] px-5 text-center text-sm text-white hover:bg-[#872027]">Request both pieces</Link>
       <p className="mt-3 text-sm text-[#1c1a17]/70">Size and delivery are confirmed before you place an order.</p>
     </div>
   );

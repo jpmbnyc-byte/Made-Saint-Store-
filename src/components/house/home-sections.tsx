@@ -20,7 +20,7 @@ export function CategoryBand() {
               <span className="relative block aspect-[45/32] overflow-hidden bg-[#2a2622]">
                 <Image src={c.src} alt={c.alt} fill sizes="(min-width: 640px) 31vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
               </span>
-              <span className="mt-4 block h-[2px] w-10 bg-[#a3262b]" aria-hidden />
+              <span className="mt-4 block h-[2px] w-10 bg-[#B03236]" aria-hidden />
               <span className="mt-3 block font-serif text-[1.75rem] leading-none">{c.title}</span>
               <span className="mt-2 block text-[14px] text-[#f3ede4]/80">
                 {c.action} <span aria-hidden>→</span>
@@ -48,7 +48,7 @@ export function ColourEdit() {
             <br />
             Set against the everyday wardrobe.
           </p>
-          <Link href="/wardrobe/capsules/weekend-residence" className="mt-8 inline-flex items-center gap-2 border-b border-[#a3262b] pb-1 font-serif text-[17px] text-[#a3262b]">
+          <Link href="/wardrobe/capsules/weekend-residence" className="mt-8 inline-flex items-center gap-2 border-b border-[#B03236] pb-1 font-serif text-[17px] text-[#B03236]">
             Explore the colour edit <span aria-hidden>→</span>
           </Link>
         </div>
@@ -85,7 +85,7 @@ export function PiecesTogether() {
           <h2 id="pieces-heading" className="font-serif text-[clamp(2rem,1.5rem+2vw,3.25rem)] tracking-[-0.02em]">
             Pieces that work together.
           </h2>
-          <Link href="/collection" className="border-b border-[#a3262b] pb-0.5 font-serif text-[16px] text-[#a3262b]">
+          <Link href="/collection" className="border-b border-[#B03236] pb-0.5 font-serif text-[16px] text-[#B03236]">
             View the collection <span aria-hidden>→</span>
           </Link>
         </div>
@@ -112,30 +112,6 @@ export function PiecesTogether() {
             );
           })}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-/** Red band into the Closet. */
-export function MakeItYourLook() {
-  return (
-    <section className="bg-[#a3262b] text-[#f5f0e8]" aria-labelledby="your-look-heading">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between md:px-8">
-        <h2 id="your-look-heading" className="font-serif text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] italic">
-          Make it your look.
-        </h2>
-        <p className="text-[15px] leading-relaxed md:border-l md:border-[#f5f0e8]/40 md:pl-8">
-          Save a piece. Add a layer.
-          <br />
-          Build your wardrobe.
-        </p>
-        <div className="flex flex-wrap items-center gap-5 self-start md:self-auto">
-          <Link href="/look" className="inline-flex h-12 items-center border border-[#f5f0e8] px-6 text-[12px] tracking-[0.2em] uppercase transition-colors hover:bg-[#f5f0e8] hover:text-[#a3262b]">
-            Build your look <span aria-hidden className="ml-2">→</span>
-          </Link>
-          <Link href="/closet" className="border-b border-[#f5f0e8]/60 pb-0.5 text-[14px]">My Closet</Link>
-        </div>
       </div>
     </section>
   );

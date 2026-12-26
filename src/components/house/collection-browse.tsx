@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Section = { id: string; label: string; content: ReactNode };
-const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b2930]";
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B03236]";
 
 export function CollectionBrowse({ sections, aliases }: { sections: Section[]; aliases: Record<string, string> }) {
   const [active, setActive] = useState(sections[0].id);
@@ -74,7 +74,7 @@ export function CollectionBrowse({ sections, aliases }: { sections: Section[]; a
           {sections.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}
               onClick={(event) => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); select(resolve(id)); } }}
-              className={`inline-flex min-h-12 items-center border-b-2 px-0.5 text-sm ${active === id ? "border-[#9b2930] font-semibold" : "border-transparent hover:border-black/40"} ${focus}`}>{label}</a>
+              className={`inline-flex min-h-12 items-center border-b-2 px-0.5 text-sm ${active === id ? "border-[#B03236] font-semibold" : "border-transparent hover:border-black/40"} ${focus}`}>{label}</a>
           ))}
         </div>
       </nav>

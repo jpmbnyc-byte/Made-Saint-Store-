@@ -96,7 +96,7 @@ export function ArrivalSlideshow({ headingLevel: Heading = "h1" }: { headingLeve
     >
       <div className="mx-auto max-w-[1600px]">
         <div
-          className="relative aspect-[3/2] max-h-[74svh] overflow-hidden bg-[#161513]"
+          className="relative mx-auto aspect-[3/2] max-h-[74svh] overflow-hidden bg-[#161513]"
           onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
           onPointerLeave={(event) => { if (event.pointerType === "mouse") setHovered(false); }}
         >

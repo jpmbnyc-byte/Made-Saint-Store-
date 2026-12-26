@@ -44,18 +44,18 @@ export default function BrandPage() {
             </div>
             <div className="absolute top-8 left-5 md:top-12 md:left-10">
               <nav aria-label="Breadcrumb" className="text-[12px] text-[#1c1a17]/70">
-                The House <span className="mx-1 text-[#a3262b]">/</span> About
+                The House <span className="mx-1 text-[#B03236]">/</span> About
               </nav>
-              <h1 id="house-heading" className="mt-5 font-serif text-[clamp(2.2rem,1.5rem+2.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-[#a3262b]">
+              <h1 id="house-heading" className="mt-5 font-serif text-[clamp(2.2rem,1.5rem+2.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-[#B03236]">
                 Made for the
                 <br />
                 way you live.
               </h1>
-              <span className="mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
+              <span className="mt-4 block h-px w-12 bg-[#B03236]" aria-hidden />
             </div>
             <p className="absolute top-[11.5rem] left-5 text-[10px] tracking-[0.34em] uppercase md:top-14 md:right-10 md:left-auto md:text-[11px]">
               About / SET12 — 08
-              <span className="mt-2 block h-px w-12 bg-[#a3262b]" aria-hidden />
+              <span className="mt-2 block h-px w-12 bg-[#B03236]" aria-hidden />
             </p>
           </div>
         </section>
@@ -68,7 +68,7 @@ export default function BrandPage() {
               <br />
               considered.
             </h2>
-            <span className="mt-6 block h-px w-12 bg-[#a3262b]" aria-hidden />
+            <span className="mt-6 block h-px w-12 bg-[#B03236]" aria-hidden />
             <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-[#1c1a17]/80">
               MADE SAiNT brings clothing, footwear and complete looks into one considered wardrobe. Shape, texture and proportion guide the edit.
             </p>
@@ -88,7 +88,7 @@ export default function BrandPage() {
           <ol className="grid border-y border-[#1c1a17]/15 py-10 md:grid-cols-3 md:divide-x md:divide-[#1c1a17]/15">
             {PRINCIPLES.map((p) => (
               <li key={p.n} className="py-4 md:px-10 md:first:pl-0">
-                <p className="font-serif text-[2.6rem] leading-none text-[#a3262b] tabular-nums">{p.n}</p>
+                <p className="font-serif text-[2.6rem] leading-none text-[#B03236] tabular-nums">{p.n}</p>
                 <h3 className="mt-3 font-serif text-[2rem] leading-tight">{p.title}</h3>
                 <p className="mt-2 text-[15px] text-[#1c1a17]/75">{p.body}</p>
               </li>
@@ -120,7 +120,7 @@ export default function BrandPage() {
           <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <h2 id="people-heading" className="font-serif text-[clamp(1.9rem,1.4rem+2vw,3rem)] tracking-[-0.02em]">The people give the clothes their presence.</h2>
-              <Link href="/pieces" className="border-b border-[#a3262b] pb-0.5 font-serif text-[16px] text-[#a3262b]">Explore the looks →</Link>
+              <Link href="/pieces" className="border-b border-[#B03236] pb-0.5 font-serif text-[16px] text-[#B03236]">Explore the looks →</Link>
             </div>
             <ul className="mt-10 grid gap-4 sm:grid-cols-3">
               {PEOPLE.map((p) => (
@@ -140,12 +140,12 @@ export default function BrandPage() {
         <section className="relative overflow-hidden bg-[#e2d9cb]" aria-labelledby="colour-intent-heading">
           <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 py-16 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] md:px-10 md:py-20">
             <div>
-              <h2 id="colour-intent-heading" className="font-serif text-[clamp(2.2rem,1.6rem+2.6vw,3.75rem)] leading-[1.02] text-[#a3262b]">
+              <h2 id="colour-intent-heading" className="font-serif text-[clamp(2.2rem,1.6rem+2.6vw,3.75rem)] leading-[1.02] text-[#B03236]">
                 Colour, with
                 <br />
                 intention.
               </h2>
-              <span className="mt-5 block h-px w-12 bg-[#a3262b]" aria-hidden />
+              <span className="mt-5 block h-px w-12 bg-[#B03236]" aria-hidden />
               <p className="mt-5 max-w-xs text-[16px] leading-relaxed">Quiet foundations. Deliberate moments of colour.</p>
             </div>
             <div className="relative grid grid-cols-[1.3fr_1fr] items-end gap-4">
@@ -171,7 +171,7 @@ export default function BrandPage() {
               Made Saint.
             </h2>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Link href="/collection" className="inline-flex h-12 items-center bg-[#a3262b] px-7 text-[12px] tracking-[0.2em] uppercase hover:opacity-90">Explore the collection →</Link>
+              <Link href="/collection" className="inline-flex h-12 items-center bg-[#B03236] px-7 text-[12px] tracking-[0.2em] uppercase hover:opacity-90">Explore the collection →</Link>
               <Link href="/wardrobe#introduction" className="inline-flex h-12 items-center border border-[#f3ede4] px-7 text-[12px] tracking-[0.2em] uppercase hover:bg-[#f3ede4] hover:text-[#1c1a17]">Begin a conversation →</Link>
             </div>
           </div>

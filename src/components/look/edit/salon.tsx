@@ -187,7 +187,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
         <div ref={stage} aria-busy={busy} className={`transition-opacity duration-300 ${busy ? "pointer-events-none opacity-40" : ""} lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)] lg:gap-12`}>
           <div>
             <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
-            <div className="px-5 pt-3 lg:px-0"><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the locker</button></div>
+            <div className="px-5 pt-3 lg:px-0"><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the Fit Locker</button></div>
             {wardrobe && looks.length > 1 && <Combine edit={edit} look={look} direction={brief.direction} occasion={wornFor} at={lookAt}
               onLook={(i, occasion) => { setLookAt(i); setWearing(occasion ?? null); }} onStep={another} />}
             {brief.capsule && !wardrobe && looks.length > 1 && (

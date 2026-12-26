@@ -45,7 +45,7 @@ export function Sheet({ open, title, onClose, children, footer }: { open: boolea
 export function PieceImage({ piece, sizes, className = "", alt }: { piece: Candidate; sizes: string; className?: string; alt?: string }) {
   const frame = frameOf(piece.image);
   const style: CSSProperties = { objectPosition: frame.position, transform: frame.zoom === 1 ? undefined : `scale(${frame.zoom})`, transformOrigin: frame.position, filter: frame.whiten ? "brightness(1.035)" : undefined };
-  return <Image src={piece.image} alt={alt ?? `${piece.name} in ${piece.color}${piece.presentation === "styled" ? ", shown styled" : ""}`} fill sizes={sizes} style={style}
+  return <Image src={piece.image} alt={alt ?? `${piece.name} in ${piece.colorLabel ?? piece.color}${piece.presentation === "styled" ? ", shown styled" : ""}`} fill sizes={sizes} style={style}
     className={`${frame.mode === "contain" ? "object-contain mix-blend-multiply" : "object-cover"} ${className}`} />;
 }
 
@@ -71,10 +71,10 @@ export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, labe
         const wide = p.role === "shoe";
         const body = <>
           <PieceImage piece={p} sizes={wide ? "(min-width: 1024px) 60vw, 100vw" : p.role === "layer" || p.role === "bottom" ? "(min-width: 1024px) 32vw, 90vw" : "(min-width: 1024px) 24vw, 50vw"} className="transition-opacity duration-500" />
-          <span className="absolute bottom-0 left-0 max-w-full truncate bg-[#f3ede4]/92 px-2.5 py-1.5 text-left text-[11.5px] leading-tight">{held && <span className="text-[#B03236]">Kept · </span>}{p.color}</span>
+          <span className="absolute bottom-0 left-0 max-w-full truncate bg-[#f3ede4]/92 px-2.5 py-1.5 text-left text-[11.5px] leading-tight">{held && <span className="text-[#B03236]">Kept · </span>}{p.editionName ?? p.colorLabel ?? p.color}</span>
         </>;
         return onPiece
-          ? <button key={keyOf(p)} type="button" style={{ animationDelay: `${i * 60}ms` }} className={`${styles[p.role]} ${styles.settle} block text-left ${focus} focus-visible:z-10 focus-visible:-outline-offset-4`} aria-label={`${p.name} in ${p.color}. Consider this piece`}
+          ? <button key={keyOf(p)} type="button" style={{ animationDelay: `${i * 60}ms` }} className={`${styles[p.role]} ${styles.settle} block text-left ${focus} focus-visible:z-10 focus-visible:-outline-offset-4`} aria-label={`${p.name} in ${p.colorLabel ?? p.color}. Consider this piece`}
               onClick={() => { if (!swiped.current) onPiece(p); swiped.current = false; }}>{body}</button>
           : <div key={keyOf(p)} style={{ animationDelay: `${i * 60}ms` }} className={`${styles[p.role]} ${styles.settle}`}>{body}</div>;
       })}
@@ -106,3 +106,4 @@ export function Flat({ shoulder = "natural", ease = "standard", hem = "clean", p
   const box = part === "jacket" ? "36 34 168 192" : part === "trouser" ? "50 196 140 222" : part === "hem" ? "58 316 124 102" : "36 34 168 386";
   return <svg viewBox={box} aria-hidden className={`block w-full max-w-full ${className}`} fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round">{part !== "jacket" && trouser}{(part === "both" || part === "jacket") && jacket}</svg>;
 }
+

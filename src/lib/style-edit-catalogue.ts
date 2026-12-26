@@ -1,4 +1,4 @@
-import { HOUSE_PRODUCTS, catalogueHref } from "@/lib/house-catalogue";
+import { HOUSE_PRODUCTS, catalogueHref, variantTitle, variantColorLabel } from "@/lib/house-catalogue";
 import type { Candidate, Palette, Role, Direction, Fit, Occasion } from "@/lib/style-edit";
 
 type Profile = [Role, Direction[], Fit, Occasion[]];
@@ -137,8 +137,9 @@ export function stylingCatalogue(): Candidate[] {
       const frame=editorialRack[p.id+"~"+color];
       if (!frame) return [];
       const [image,presentation]=frame;
-      return [{id:p.id,name:p.name,color,price:p.priceUsd!,role,image,presentation,href:catalogueHref(p.id),status:p.status as Candidate["status"],styles,fit,occasions,tones:photographedTones[p.id+"~"+color]??tonesFor(color)}];
+      return [{id:p.id,name:variantTitle(p,color),color,...(p.variants?.[color] ? {editionName:p.variants[color].name} : {}),...(p.variants?.[color]?.colorLabel ? {colorLabel:variantColorLabel(p,color)} : {}),price:p.priceUsd!,role,image,presentation,href:catalogueHref(p.id),status:p.status as Candidate["status"],styles,fit,occasions,tones:photographedTones[p.id+"~"+color]??tonesFor(color)}];
     });
   });
 }
+
 

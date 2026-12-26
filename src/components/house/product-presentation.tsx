@@ -19,7 +19,7 @@ import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY }
 import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { SWATCH } from "@/lib/look-builder";
 import { footwearViews } from "@/lib/footwear-cutouts";
-import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, MADE_TO_ORDER, saintFoldFitHref } from "@/lib/house-catalogue";
+import { type HouseProduct, framesForColor, productImages, enquiryHref, catalogueHref, houseProductById, variantTitle, variantColorLabel, variantChoiceLabel, MADE_TO_ORDER, saintFoldFitHref } from "@/lib/house-catalogue";
 
 /** Tones for colours the look builder does not carry; two-tone colourways are split. */
 const EXTRA_TONES: Record<string, string | [string, string]> = {
@@ -38,6 +38,9 @@ const EXTRA_TONES: Record<string, string | [string, string]> = {
   "Olive Botanical": ["#6b7a3a", "#c9b98f"],
   "Dusty Rose Floral": ["#c9a0a4", "#efe8da"],
   "Chocolate / Butter": ["#4a2f23", "#e8d08c"],
+  "Forest / Navy": ["#263d2c", "#172d44"],
+  "Cobalt / Ivory": ["#184398", "#f5f0e8"],
+  "Charcoal / Black": ["#44413f", "#1c1b1a"],
   "Onyx / Ivory": ["#1a1a1a", "#efe8da"],
   "Teal / Chocolate": ["#1f5458", "#4a2f23"],
 };
@@ -121,6 +124,9 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
     };
   }, [p.status]);
 
+  const displayTitle = variantTitle(p, color);
+  const displayColor = variantColorLabel(p, color);
+  const namedEdition = p.variants?.[color];
   const isLookJeans = p.id === LOOK_JEANS.id;
   const ligaLook = isLookJeans ? LIGA_RETRO_LOOKS.find((look) => look.wash === color) : undefined;
   const featuredJeans = isLookJeans && color === LOOK_JEANS.color;
@@ -152,7 +158,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   return (
     <div className={`grid ${isFootwear ? "gap-4 md:gap-10" : "gap-10"} lg:grid-cols-[1.35fr_1fr] lg:gap-16`}>
       <div className="lg:hidden">
-        <h1 className="ms-title">{p.name}</h1>
+        <h1 className="ms-title">{displayTitle}</h1>
         <p className="mt-2 text-sm">{priceLabel}</p>
         {showFit && <a href="#product-selection" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">Choose size or fit</a>}
       </div>
@@ -164,7 +170,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           >
             <div>
               <p className="text-[10px] tracking-[0.16em] text-black/70 uppercase" aria-live="polite">
-                Colour <span className="text-black">· {color}</span>
+                Colour <span className="text-black">· {namedEdition ? variantChoiceLabel(p,color) : displayColor}</span>
               </p>
               <div role="group" aria-label="Colour" style={isFootwear && p.colors.every(c => shoeSwatch(c)) ? { gridTemplateColumns: `repeat(${p.colors.length}, minmax(0, 1fr))` } : undefined} className={`mt-1.5 min-w-0 py-1 px-1 ${isFootwear && p.colors.every(c => shoeSwatch(c)) ? "grid gap-1" : "flex gap-2.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}`}>
                 {p.colors.map((c) => (
@@ -172,8 +178,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                     key={c}
                     type="button"
                     aria-pressed={c === color}
-                    aria-label={c}
-                    title={c}
+                    aria-label={variantChoiceLabel(p,c)}
+                    title={variantChoiceLabel(p,c)}
                     onClick={() => pickFromRail(c)}
                     className={shoeSwatch(c) ? `relative h-11 w-full min-w-0 overflow-hidden border ${c === color ? "border-[#B03236]" : "border-black/20"}` : `relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
                     style={shoeSwatch(c) ? undefined : toneStyle(c)}
@@ -191,8 +197,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             fit={p.id === "mineral-blue-suede-shorts" ? "cover" : "contain"}
             singlePreview={isMantle}
             thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook) || isFootwear}
-            images={frames.map((f) => ({ src: f.src, alt: `${p.name} — ${f.color ? `${f.color}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
-            productName={p.name}
+            images={frames.map((f) => ({ src: f.src, alt: `${f.color ? variantTitle(p,f.color) : displayTitle} — ${f.color ? `${variantColorLabel(p,f.color)}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
+            productName={displayTitle}
             background={isLookJeans || isFootwear ? "transparent" : "#e9e3d8"}
             viewerBackground={isLookJeans ? "#fff" : isFootwear ? "#f5f0e8" : undefined}
             preserveOriginal={is1212}
@@ -204,7 +210,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           <p className="mt-3 text-xs text-black/65">
             {frame.label === "Styling visualization" ? "Styling visualization. Fit, branding and garment details are illustrative." : rendered
               ? `${color} is rendered digitally from the house photograph; the finished colour is confirmed with a fabric swatch before you order.`
-              : <>{sale || p.id === "essential-shirt" ? "Design reference, not a photograph of a finished production sample. " : ""}{frame.color ? `Shown: ${frame.color}. ` : ""}</>}
+              : <>{sale || p.id === "essential-shirt" ? "Design reference, not a photograph of a finished production sample. " : ""}{frame.color ? `Shown: ${variantChoiceLabel(p,frame.color)}. ` : ""}</>}
             {!pictured && p.colors.length > 1 ? "Selected colour is not pictured." : ""}
           </p>
         ) : null}
@@ -247,7 +253,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
 
       <section id="product-selection" className="scroll-mt-32 lg:sticky lg:top-24 lg:self-start">
         <p className="text-xs tracking-[.18em] text-black/60 uppercase">{sale ? "Made to order" : "Made to order · Enquiry"}</p>
-        <h1 className="mt-4 hidden font-serif text-5xl lg:block">{p.name}</h1>
+        <h1 className="mt-4 hidden font-serif text-5xl lg:block">{displayTitle}</h1>
         <p className="mt-5 leading-relaxed">{featuredJeans ? LOOK_JEANS.description : p.description}</p>
         <p className="mt-4 hidden text-sm lg:block">{priceLabel}</p>
 
@@ -275,7 +281,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         ) : p.colors.length > 0 ? (
           <fieldset className="mt-8">
             <legend className="text-xs tracking-[.14em] uppercase">
-              Colour <span className="normal-case tracking-normal text-black/60">· {color}</span>
+              Colour <span className="normal-case tracking-normal text-black/60">· {displayColor}</span>
             </legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {p.colors.map((c) => (
@@ -287,7 +293,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                   className={shoeSwatch(c) ? `flex min-w-[68px] flex-col items-center gap-1 border px-1 pb-1 text-xs ${c === color ? "border-[#B03236]" : "border-black/20"}` : `min-h-11 border px-4 text-sm transition-colors ${c === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20 hover:border-black/60"}`}
                 >
                   {shoeSwatch(c) && <span className="relative block h-12 w-full"><Image src={shoeSwatch(c)!} alt="" fill sizes="90px" className="object-contain" /></span>}
-                  {c}
+                  {p.variants?.[c] ? <span className="block py-2 leading-tight"><span className="block">{p.variants[c].name}</span><span className="mt-1 block text-[11px] opacity-75">{variantColorLabel(p,c)}</span></span> : c}
                 </button>
               ))}
             </div>
@@ -425,8 +431,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
       >
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate font-serif text-[1.05rem] leading-tight">{p.name}</p>
-            <p className="truncate text-xs text-black/60">{color}</p>
+            <p className="truncate font-serif text-[1.05rem] leading-tight">{displayTitle}</p>
+            <p className="truncate text-xs text-black/60">{displayColor}</p>
           </div>
           <Link href={href} tabIndex={barVisible ? 0 : -1} className="flex h-11 shrink-0 items-center bg-[#B03236] px-5 text-[11px] tracking-[.15em] text-white uppercase">
             {action}
@@ -436,3 +442,4 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
     </div>
   );
 }
+

@@ -106,3 +106,21 @@ test("Saint Art Rugby variants share the same square frame and collar-to-hem sca
     assert.ok(left >= 85 && right <= 1354, c.color + ": side margin");
   }
 });
+
+test("Saint Art Rugby names follow the founder's edition mapping, without changing stable colour keys", () => {
+  const expected: Record<string, string> = {
+    "Cobalt": "St Anne Rugby",
+    "Black": "St Sebastian Rugby",
+    "Forest / Navy": "St Catherine of Alexandria Rugby",
+    "Cobalt / Ivory": "St John the Baptist Rugby",
+    "Charcoal / Black": "St George Rugby",
+  };
+  const rows = stylingCatalogue().filter(c => c.id === "saint-art-rugby");
+  assert.equal(rows.length, 5);
+  for (const c of rows) {
+    assert.equal(c.name, expected[c.color]);
+    assert.equal(c.price, 188);
+    assert.equal(keyOf(c), "saint-art-rugby~" + c.color);
+  }
+  assert.equal(rows.find(c => c.color === "Cobalt / Ivory")?.colorLabel, "Blue / White");
+});

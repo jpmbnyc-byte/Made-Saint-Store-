@@ -8,7 +8,7 @@ export type Direction = "minimal" | "tailored" | "sport" | "expressive";
 export type Fit = "relaxed" | "structured" | "balanced";
 export type Palette = "dark" | "earth" | "light" | "blue" | "accent" | "open";
 export type Candidate = {
-  id: string; name: string; color: string; price: number; role: Role;
+  id: string; name: string; color: string; colorLabel?: string; editionName?: string; price: number; role: Role;
   image: string; presentation?: "styled" | "product" | "footwear"; href: string; status: "order" | "enquiry";
   styles: Direction[]; fit: Fit; occasions: Occasion[]; tones: Palette[];
 };
@@ -245,3 +245,4 @@ export function workableCeiling(catalogue: Candidate[], brief: Brief, locked: st
   while (high - low > 1) { const mid = (low + high) >> 1; if (works(mid * 5)) high = mid; else low = mid; }
   return high * 5;
 }
+

@@ -6,7 +6,7 @@ export function MeasureCard({ href, count }: { href: string; count: "Four" | "Se
       <p className="mt-2 text-sm leading-relaxed text-[#1c1a17]/75">
         {count} measurements, one step at a time. Skip any you can’t take. We confirm your fit before you order.
       </p>
-      <a href={href} className="mt-4 flex min-h-12 items-center justify-center border border-[#a3262b] px-4 text-sm text-[#a3262b] transition-colors hover:bg-[#a3262b] hover:text-white">
+      <a href={href} className="mt-4 flex min-h-12 items-center justify-center border border-[#B03236] px-4 text-sm text-[#B03236] transition-colors hover:bg-[#B03236] hover:text-white">
         Take my measurements
       </a>
     </section>

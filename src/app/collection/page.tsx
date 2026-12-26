@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const sizes = "(min-width: 1200px) 280px, (min-width: 1024px) 25vw, (min-width: 640px) 44vw, 66vw";
-const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b2930]";
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B03236]";
 
 function CatalogueCard({ product, anchor = true }: { product: HouseProduct; anchor?: boolean }) {
   const href = catalogueHref(product.id);

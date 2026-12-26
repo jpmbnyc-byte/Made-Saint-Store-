@@ -23,7 +23,7 @@ export function ShopHeader({ status }: { status?: string }) {
           {footwearLinks.map(({ href, label }) => (
             <li key={href} className="shrink-0">
               <Link href={href} aria-current={status && href === "/shop" ? "page" : undefined}
-                className="inline-flex min-h-11 items-center gap-1.5 text-[13px] hover:text-[#9b2930] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#9b2930] aria-[current=page]:font-semibold aria-[current=page]:text-[#9b2930]">
+                className="inline-flex min-h-11 items-center gap-1.5 text-[13px] hover:text-[#B03236] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#B03236] aria-[current=page]:font-semibold aria-[current=page]:text-[#B03236]">
                 {label}
               </Link>
             </li>

@@ -15,7 +15,7 @@ export function PageIntro({
       <p className="ms-lede mt-4 max-w-prose">{description}</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-6">
         {links.map(({ href, label }) => (
-          <Link key={href} href={href} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-[#9b2930]">
+          <Link key={href} href={href} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-[#B03236]">
             {label}
           </Link>
         ))}

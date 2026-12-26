@@ -69,6 +69,12 @@ function groupLook(group: OutfitGroup, pieces: PieceSelection[]) {
     }
     return { image: wardrobe?.image, alt: wardrobe?.alt, edit: `/look?${encodeState(state)}` };
   }
+  if (group.lookId.startsWith("style-edit-")) {
+    const q = new URLSearchParams({ pieces: pieces.map((p) => `${p.productRef}~${p.color}`).join(","), ...(pieces.length > 5 ? { capsule: "1" } : {}) });
+    const occasion = /^The Edit: (?:capsule for )?(\w+)$/.exec(group.name)?.[1];
+    if (occasion) q.set("occasion", occasion);
+    return { image: undefined, alt: undefined, edit: `/look/edit?${q}` };
+  }
   const line = group.lookId ? lineLookBySlug(group.lookId) : undefined;
   return line ? { image: line.image, alt: line.alt, edit: `/line/looks/${line.slug}` } : null;
 }
@@ -128,7 +134,7 @@ export function ClosetWorkspace() {
             <h1 className="mt-6 font-serif text-[clamp(2.8rem,1.9rem+4vw,6rem)] leading-[0.98] tracking-[-0.035em]">
               Your wardrobe,
               <br />
-              <span className="text-[#a3262b]">taking shape.</span>
+              <span className="text-[#B03236]">taking shape.</span>
             </h1>
             <p className="mt-6 font-serif text-[1.25rem] italic text-[#1c1a17]/80">Keep the pieces and looks you return to.</p>
           </div>
@@ -152,7 +158,7 @@ export function ClosetWorkspace() {
               type="button"
               aria-selected={tab === id}
               onClick={() => setTab(id)}
-              className={`-mb-px border-b-2 pb-3 font-serif text-[1.35rem] transition-colors ${tab === id ? "border-[#a3262b] text-[#a3262b]" : "border-transparent hover:text-[#a3262b]"}`}
+              className={`-mb-px border-b-2 pb-3 font-serif text-[1.35rem] transition-colors ${tab === id ? "border-[#B03236] text-[#B03236]" : "border-transparent hover:text-[#B03236]"}`}
             >
               {text}
             </button>
@@ -165,7 +171,7 @@ export function ClosetWorkspace() {
             <div className="py-16">
               <p className="max-w-lg font-serif text-[1.6rem] leading-snug">Nothing saved yet. Save a piece from the collection, or build a look and keep it here.</p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/look" className="inline-flex h-12 items-center bg-[#a3262b] px-6 text-[14px] text-[#f5f0e8]">Make it your look →</Link>
+                <Link href="/look" className="inline-flex h-12 items-center bg-[#B03236] px-6 text-[14px] text-[#f5f0e8]">Make it your look →</Link>
                 <Link href="/collection" className="inline-flex h-12 items-center border border-[#1c1a17] px-6 text-[14px]">Explore the collection</Link>
               </div>
             </div>
@@ -177,7 +183,7 @@ export function ClosetWorkspace() {
                   <li key={keyOf(p)} className="flex flex-col">
                     <Link href={hrefOf(p)} className="group relative block aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
                       {img ? <Image src={img} alt={`${nameOf(p)}${p.color ? ` in ${p.color}` : ""}`} fill sizes="(min-width: 1024px) 23vw, 46vw" className={`transition-transform duration-700 group-hover:scale-[1.04] ${p.kind === "house" || /cutouts|liga-retro|\/home\/card|\/jeans\//.test(img) ? "object-contain p-[8%]" : "object-cover object-top"}`} /> : null}
-                      <svg aria-hidden viewBox="0 0 24 24" className="absolute top-3 right-3 h-5 w-5 fill-[#a3262b]">
+                      <svg aria-hidden viewBox="0 0 24 24" className="absolute top-3 right-3 h-5 w-5 fill-[#B03236]">
                         <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.1 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.8 0 6 3.8 4.5 7.2C19.5 16.4 12 21 12 21z" />
                       </svg>
                     </Link>
@@ -201,7 +207,7 @@ export function ClosetWorkspace() {
                       <button type="button" onClick={() => remove(p)} className="border-b border-[#1c1a17]/40 pb-0.5 hover:border-[#1c1a17]">
                         Remove
                       </button>
-                      <Link href={hrefOf(p)} className="border-b border-[#a3262b] pb-0.5 text-[#a3262b]">View piece →</Link>
+                      <Link href={hrefOf(p)} className="border-b border-[#B03236] pb-0.5 text-[#B03236]">View piece →</Link>
                     </div>
                   </li>
                 );
@@ -211,7 +217,7 @@ export function ClosetWorkspace() {
         ) : groups.length === 0 ? (
           <div className="py-16">
             <p className="max-w-lg font-serif text-[1.6rem] leading-snug">No saved looks yet. Build one and it will wait for you here.</p>
-            <Link href="/look" className="mt-8 inline-flex h-12 items-center bg-[#a3262b] px-6 text-[14px] text-[#f5f0e8]">Make it your look →</Link>
+            <Link href="/look" className="mt-8 inline-flex h-12 items-center bg-[#B03236] px-6 text-[14px] text-[#f5f0e8]">Make it your look →</Link>
           </div>
         ) : (
           <ul className="grid gap-x-6 gap-y-12 py-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -229,7 +235,7 @@ export function ClosetWorkspace() {
               const sum = prices.reduce<number>((n,price) => n + (price ?? 0), 0);
               const estimate = sum ? (prices.every(Boolean) ? "" : "From ") + formatCollectionPrice(sum) : "";
               return (
-                <li key={g.id} className={`flex min-w-0 flex-col border border-black/10 bg-[#faf8f4] p-3 ${g.id === activeGroup ? "outline outline-2 outline-offset-4 outline-[#a3262b]" : ""}`}>
+                <li key={g.id} className={`flex min-w-0 flex-col border border-black/10 bg-[#faf8f4] p-3 ${g.id === activeGroup ? "outline outline-2 outline-offset-4 outline-[#B03236]" : ""}`}>
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#e6ddd0]">
                     {board.length ? (
                       <OutfitBoard pieces={board} variant="card" />
@@ -245,7 +251,7 @@ export function ClosetWorkspace() {
                     )}
                   </div>
                   <div className="mt-4 flex flex-wrap justify-between gap-2 text-[11px] uppercase tracking-[.1em]">
-                    <span className="text-[#94242a]">✓ Saved{gp.length ? " · " + gp.length + (gp.length === 1 ? " piece" : " pieces") : ""}</span>
+                    <span className="text-[#B03236]">✓ Saved{gp.length ? " · " + gp.length + (gp.length === 1 ? " piece" : " pieces") : ""}</span>
                     <span className="tabular-nums">{estimate}</span>
                   </div>
                   <label className="sr-only" htmlFor={`name-${g.id}`}>Look name</label>
@@ -266,7 +272,7 @@ export function ClosetWorkspace() {
                   <div className="mt-4 grid gap-2 [&>a]:min-h-11 [&>a]:justify-center [&>a]:text-center">
                     {previewLookHref && <Link href={previewLookHref} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">View look</Link>}
                     {look ? <Link href={look.edit} className="inline-flex h-10 items-center border border-[#1c1a17] px-4 text-[13px]">{capsule ? "View capsule" : "Edit look"}</Link> : null}
-                    <Link href={capsule ? enquireCapsuleHref(capsule.slug) : enquiryFor(gp, g.name)} className="inline-flex h-10 items-center bg-[#a3262b] px-4 text-[13px] text-[#f5f0e8]">Enquire about look →</Link>
+                    <Link href={capsule ? enquireCapsuleHref(capsule.slug) : enquiryFor(gp, g.name)} className="inline-flex h-10 items-center bg-[#B03236] px-4 text-[13px] text-[#f5f0e8]">Enquire about look →</Link>
                     {gp.length > 0 && (
                       <Link href={enquiryFor(gp, g.name, "season")} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
                         Build a wardrobe from this look
@@ -282,7 +288,7 @@ export function ClosetWorkspace() {
         {undo ? (
           <p role="status" className="pb-6 text-[14px]">
             Removed {nameOf(undo)}.{" "}
-            <button type="button" className="text-[#a3262b] underline underline-offset-4" onClick={() => { closet.commit(restorePiece(closet.data, undo)); setUndo(null); }}>
+            <button type="button" className="text-[#B03236] underline underline-offset-4" onClick={() => { closet.commit(restorePiece(closet.data, undo)); setUndo(null); }}>
               Undo
             </button>
           </p>
@@ -309,7 +315,7 @@ export function ClosetWorkspace() {
               <p className="mt-4 text-[13px] text-[#1c1a17]/55">Saved on this browser. Nothing is reserved or charged until you enquire.</p>
             </div>
             <div className="grid gap-3 md:w-72">
-              <Link href={enquiryFor(pieces, "Wardrobe brief from My Closet", "season")} className="flex h-12 items-center justify-center bg-[#a3262b] text-[15px] text-[#f5f0e8]">Build a wardrobe from this selection →</Link>
+              <Link href={enquiryFor(pieces, "Wardrobe brief from My Closet", "season")} className="flex h-12 items-center justify-center bg-[#B03236] text-[15px] text-[#f5f0e8]">Build a wardrobe from this selection →</Link>
               <Link href="/collection" className="flex h-12 items-center justify-center border border-[#1c1a17] text-[15px]">Continue exploring →</Link>
             </div>
           </aside>
@@ -350,7 +356,7 @@ export function ClosetWorkspace() {
             <h2 id="wardrobe-band" className="font-serif text-[clamp(2.2rem,1.6rem+2.6vw,3.75rem)] leading-[1.02]">A wardrobe
               <br />around your life.</h2>
             <p className="mt-5 max-w-sm text-[15px] text-[#f3ede4]/80">Begin with a conversation about how you dress.</p>
-            <Link href="/wardrobe" className="mt-8 inline-flex h-12 items-center bg-[#a3262b] px-6 text-[12px] tracking-[0.2em] uppercase">Discover Private Wardrobe</Link>
+            <Link href="/wardrobe" className="mt-8 inline-flex h-12 items-center bg-[#B03236] px-6 text-[12px] tracking-[0.2em] uppercase">Discover Private Wardrobe</Link>
           </div>
         </div>
       </section>

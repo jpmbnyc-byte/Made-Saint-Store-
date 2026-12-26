@@ -1,4 +1,6 @@
 import { tasteAffinity, type TasteProfile } from "@/lib/style-taste";
+import { canLayer, colorPair, readLook } from "@/lib/style-reading";
+import { traitsOf } from "@/lib/style-traits";
 
 export type Role = "top" | "bottom" | "shoe" | "layer" | "accessory";
 export type Occasion = "everyday" | "travel" | "arrival" | "dinner" | "work";
@@ -12,73 +14,234 @@ export type Candidate = {
 };
 export type Brief = { budget: number; occasion: Occasion; direction: Direction; fit: Fit; palette: Palette; minimum: number; single: boolean; capsule: boolean };
 export type Edit = { pieces: Candidate[]; looks: Candidate[][]; total: number; score: number };
+export type CurateOptions = {
+  /** Pieces the client already has. They anchor the edit and cost nothing against the ceiling. */
+  owned?: readonly string[];
+  /** Pieces passed over in this sitting. They do not come back until the client asks. */
+  exclude?: readonly string[];
+};
 export const keyOf = (p: Candidate) => p.id + "~" + p.color;
 export const totalFor = (pieces: Candidate[]) => pieces.reduce((sum, p) => sum + Math.round(p.price * 100), 0) / 100;
 
-const neutral = (p: Candidate) => p.tones.includes("dark") || p.tones.includes("light") || p.tones.includes("earth");
-function compatible(a: Candidate,b: Candidate) {
-  return a.tones.some(t => t !== "open" && b.tones.includes(t)) || neutral(a) || neutral(b);
+const cents = (p: Candidate) => Math.round(p.price * 100);
+const costIn = (owned: ReadonlySet<string>) => (p: Candidate) => (owned.has(keyOf(p)) ? 0 : cents(p));
+/** What the client would pay: the pieces, less anything already in their wardrobe. */
+export const spendFor = (pieces: Candidate[], owned: readonly string[] = []) => {
+  const has = new Set(owned);
+  return pieces.reduce((sum, p) => sum + costIn(has)(p), 0) / 100;
+};
+const quietNeutral = (p: Candidate) => p.tones.some(t => t === "dark" || t === "light" || t === "earth");
+const VOLUME: Record<Fit, number> = { structured: 1.4, balanced: 2, relaxed: 2.8 };
+
+/** How well one piece answers the brief, before it meets the others. Price is not a term. */
+function affinity(p: Candidate, b: Brief) {
+  const palette = b.palette === "open" ? 1 : p.tones.includes(b.palette) ? 1 : 0;
+  const clothing = p.role !== "shoe" && p.role !== "accessory";
+  const fit = p.fit === b.fit ? 1 : b.fit === "balanced" || !clothing ? 0.7 : 1 - Math.min(1, Math.abs(traitsOf(p).volume - VOLUME[b.fit]) / 1.6);
+  return 3 * Number(p.occasions.includes(b.occasion)) + 4 * Number(p.styles.includes(b.direction)) + 2.5 * fit + 4 * palette;
 }
-function affinity(p: Candidate,b: Brief) {
-  return 5 * Number(p.occasions.includes(b.occasion)) + 5 * Number(p.styles.includes(b.direction)) +
-    3 * Number(p.fit === b.fit || b.fit === "balanced") +
-    4 * Number(b.palette === "open" || p.tones.includes(b.palette)) +
-    Number(p.status === "order");
-}
-function looksFor(pieces: Candidate[]) {
-  const looks: Candidate[][] = [];
-  for (const top of pieces.filter(p=>p.role==="top")) for (const bottom of pieces.filter(p=>p.role==="bottom"))
-    for (const shoe of pieces.filter(p=>p.role==="shoe")) {
-      const core = [top,bottom,shoe];
-      if (core.some((p,i)=>core.slice(i+1).some(q=>!compatible(p,q)))) continue;
-      looks.push(core);
-      for (const layer of pieces.filter(p=>p.role==="layer" && core.every(q=>compatible(p,q)))) looks.push([...core,layer]);
+const wearable = (a: Candidate, b: Candidate) => {
+  if (colorPair(a, b) < 0.5) return false;
+  const top = a.role === "top" ? a : b.role === "top" ? b : null, layer = a.role === "layer" ? a : b.role === "layer" ? b : null;
+  return !(top && layer) || canLayer(top, layer);
+};
+const allWearable = (pieces: Candidate[]) => pieces.every((p, i) => pieces.slice(i + 1).every(q => wearable(p, q)));
+
+/** Every outfit a rack can make: a top, a trouser and a shoe, with a layer and a finishing piece where they sit well. */
+export function looksFrom(pieces: Candidate[], brief: Pick<Brief, "occasion" | "direction">): Candidate[][] {
+  const by = (role: Role) => pieces.filter(p => p.role === role);
+  const out: { look: Candidate[]; score: number }[] = [];
+  for (const top of by("top")) for (const bottom of by("bottom")) for (const shoe of by("shoe")) {
+    const core = [top, bottom, shoe];
+    if (!allWearable(core)) continue;
+    for (const layer of [undefined, ...by("layer")]) {
+      const dressed = layer ? [layer, ...core] : core;
+      if (layer && !allWearable(dressed)) continue;
+      const bare = readLook(dressed, brief).score;
+      let best = { look: dressed, score: bare };
+      for (const extra of by("accessory")) {
+        const finished = [...dressed, extra];
+        if (!allWearable(finished)) continue;
+        const score = readLook(finished, brief).score + 0.02;
+        if (score > best.score || (best.look.length === dressed.length && score > bare - 0.05)) best = { look: finished, score };
+      }
+      out.push(best);
     }
-  return looks;
+  }
+  out.sort((a, b) => b.score - a.score || a.look.map(keyOf).join("|").localeCompare(b.look.map(keyOf).join("|")));
+  // Lead with looks that bring new pieces forward, so the first few show the whole capsule.
+  const seen = new Set<string>(), ordered: Candidate[][] = [], rest = [...out];
+  while (rest.length) {
+    let pick = 0, gain = -1;
+    rest.forEach((o, i) => { const g = o.look.filter(p => !seen.has(keyOf(p))).length; if (g > gain) { gain = g; pick = i; } });
+    if (gain <= 0) { ordered.push(...rest.map(o => o.look)); break; }
+    const [chosen] = rest.splice(pick, 1);
+    chosen.look.forEach(p => seen.add(keyOf(p)));
+    ordered.push(chosen.look);
+  }
+  return ordered;
 }
-/** Hard constraints: budget, distinct styles, minimum count, complete base outfit, and capsule reuse.
- * Preferences are ranked, never used as a reason to increase the customer's budget.
- * Bounded beam with cheapest and best-fitting choices retained at every stage.
+
+const ROLE_ORDER: Role[] = ["layer", "top", "bottom", "shoe", "accessory"];
+const inOrder = (pieces: Candidate[]) => [...pieces].sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
+const signature = (pieces: Candidate[]) => pieces.map(keyOf).sort().join("|");
+type Scored = { pieces: Candidate[]; score: number; spend: number };
+const byMerit = (a: Scored, b: Scored) => b.score - a.score || a.spend - b.spend || signature(a.pieces).localeCompare(signature(b.pieces));
+
+/** Six compositions that are really different, not one look with six shoes. */
+function distinct(sorted: Scored[], locked: ReadonlySet<string>, limit = 6): Scored[] {
+  const chosen: Scored[] = [];
+  for (const differ of [2, 1]) for (const next of sorted) {
+    if (chosen.length >= limit) return chosen;
+    if (chosen.includes(next)) continue;
+    const free = next.pieces.filter(p => !locked.has(keyOf(p))).length;
+    if (chosen.every(c => next.pieces.filter(p => !c.pieces.some(q => keyOf(q) === keyOf(p))).length >= Math.min(differ, Math.max(1, free)))) chosen.push(next);
+  }
+  return chosen;
+}
+
+/**
+ * Compose whole looks and judge them as looks.
+ *
+ * Hard limits, never traded: the ceiling, the pieces kept or already owned, the minimum count,
+ * a complete outfit, and what can physically be layered. Everything else is judgement: color,
+ * proportion, cloth and occasion for the look, then how each piece answers the brief and the
+ * client's own taste. Cheaper wins a tie. Nothing in the ranking rewards a higher price.
  */
-export function curate(catalogue: Candidate[], brief: Brief, locked: string[] = [], taste?: TasteProfile): Edit[] {
+export function curate(catalogue: Candidate[], brief: Brief, locked: string[] = [], taste?: TasteProfile, options: CurateOptions = {}): Edit[] {
   if (!Number.isFinite(brief.budget) || brief.budget <= 0 || !Number.isInteger(brief.minimum) ||
       brief.minimum < 3 || brief.minimum > 8 || (!brief.single && !brief.capsule)) return [];
   const count = Math.max(brief.minimum, brief.capsule ? 5 : 3);
   if (!brief.capsule && count > 5) return [];
-  const pool = catalogue.filter(p=>Number.isFinite(p.price) && p.price>0 && p.price<=brief.budget && p.image && (p.status==="order" || p.status==="enquiry") && (brief.palette==="open" || p.tones.includes(brief.palette) || neutral(p)));
-  const rankings = new Map(pool.map(p=>[keyOf(p),affinity(p,brief)+(taste?tasteAffinity(taste,p,brief):0)]));
-  const rank = (p:Candidate) => rankings.get(keyOf(p)) ?? affinity(p,brief);
-  // Each recipe is a deliberate rack plan. Capsules reuse the same footwear and vary tops/bottoms.
-  const roles: Role[] = brief.capsule ? ["top","bottom","shoe","top","bottom","layer","accessory","top"] : ["top","bottom","shoe","layer","accessory"];
-  const candidates = Object.fromEntries((["top","bottom","shoe","layer","accessory"] as Role[]).map(role=>{
-    const choices = pool.filter(p=>p.role===role);
-    const best = [...choices].sort((a,b)=>rank(b)-rank(a) || a.price-b.price || keyOf(a).localeCompare(keyOf(b))).slice(0,24);
-    const cheap = [...choices].sort((a,b)=>a.price-b.price || keyOf(a).localeCompare(keyOf(b))).slice(0,16);
-    return [role,[...new Map([...best,...cheap,...choices.filter(p=>locked.includes(keyOf(p)))].map(p=>[keyOf(p),p])).values()]];
-  })) as Record<Role,Candidate[]>;
-  type PartialEdit = {pieces:Candidate[]; score:number; cents:number};
-  let beam: PartialEdit[] = [{pieces:[],score:0,cents:0}];
-  for (const role of roles.slice(0,count)) {
-    const next = new Map<string,PartialEdit>();
-    for (const path of beam) for (const item of candidates[role]) {
-      if (path.pieces.some(p=>p.id===item.id || !compatible(p,item))) continue;
-      const cents = path.cents + Math.round(item.price*100);
-      if (cents > Math.floor(brief.budget*100)) continue;
-      const pieces = [...path.pieces,item];
-      const score = path.score + rank(item) + 100 * Number(locked.includes(keyOf(item))) +
-        path.pieces.reduce((n,p)=>n+Number(p.tones.some(t=>item.tones.includes(t))),0);
-      const signature = pieces.map(keyOf).sort().join("|");
-      const old = next.get(signature);
-      if (!old || old.score < score) next.set(signature,{pieces,score,cents});
+  const ceiling = Math.floor(brief.budget * 100 + 1e-6);
+  const cost = costIn(new Set(options.owned ?? []));
+  const lockSet = new Set(locked), excluded = new Set((options.exclude ?? []).filter(k => !lockSet.has(k)));
+  const pool = catalogue.filter(p => Number.isFinite(p.price) && p.price > 0 && cost(p) <= ceiling && p.image && !excluded.has(keyOf(p)) &&
+    (p.status === "order" || p.status === "enquiry") &&
+    (lockSet.has(keyOf(p)) || brief.palette === "open" || p.tones.includes(brief.palette) || quietNeutral(p)));
+  const held = [...lockSet].map(k => pool.find(p => keyOf(p) === k));
+  if (held.some(p => !p)) return [];
+  const kept = held as Candidate[];
+  const ranks = new Map(pool.map(p => [keyOf(p), affinity(p, brief) + (taste ? 2 * tasteAffinity(taste, p, brief) : 0)]));
+  const rank = (p: Candidate) => ranks.get(keyOf(p)) ?? 0;
+  const inPalette = (pieces: Candidate[]) => brief.palette === "open" || pieces.some(p => p.tones.includes(brief.palette));
+  const merit = (pieces: Candidate[]) => pieces.reduce((n, p) => n + rank(p), 0) / pieces.length;
+  const found = brief.capsule ? capsules() : single();
+  return distinct(found.sort(byMerit), lockSet).map(x => ({
+    pieces: inOrder(x.pieces), total: x.spend / 100, score: x.score,
+    looks: brief.capsule ? looksFrom(x.pieces, brief).map(inOrder) : [inOrder(x.pieces)],
+  }));
+
+  function single(): Scored[] {
+    const keptBy = (role: Role) => kept.filter(p => p.role === role);
+    if (ROLE_ORDER.some(role => keptBy(role).length > 1)) return [];
+    const options = (role: Role) => { const k = keptBy(role); return k.length ? k : pool.filter(p => p.role === role); };
+    // A kept layer or finishing piece always has a place, even when only three pieces were asked for.
+    const extras = (["layer", "accessory"] as Role[]).filter(role => keptBy(role).length);
+    const plans: Role[][] = count === 5 || extras.length === 2 ? [["layer", "accessory"]]
+      : extras.length === 1 ? [extras] : count === 4 ? [["layer"], ["accessory"]] : [[]];
+    const out: Scored[] = [];
+    const tops = options("top"), bottoms = options("bottom"), shoes = options("shoe");
+    const judge = (pieces: Candidate[], spend: number) => {
+      if (spend <= ceiling && inPalette(pieces)) out.push({ pieces, spend, score: readLook(pieces, brief).score * 40 + merit(pieces) * 1.6 });
+    };
+    for (const top of tops) for (const bottom of bottoms) {
+      const a = cost(top) + cost(bottom);
+      if (a > ceiling || !wearable(top, bottom)) continue;
+      for (const shoe of shoes) {
+        const b = a + cost(shoe);
+        if (b > ceiling || !wearable(top, shoe) || !wearable(bottom, shoe)) continue;
+        const core = [top, bottom, shoe];
+        for (const plan of plans) {
+          if (!plan.length) { judge(core, b); continue; }
+          for (const first of options(plan[0])) {
+            const c = b + cost(first);
+            if (c > ceiling || !core.every(p => wearable(p, first))) continue;
+            if (plan.length === 1) { judge([...core, first], c); continue; }
+            for (const second of options(plan[1])) if (c + cost(second) <= ceiling && [...core, first].every(p => wearable(p, second))) judge([...core, first, second], c + cost(second));
+          }
+        }
+      }
     }
-    const paths = [...next.values()];
-    const best = [...paths].sort((a,b)=>b.score-a.score || a.cents-b.cents).slice(0,180);
-    const cheap = paths.sort((a,b)=>a.cents-b.cents || b.score-a.score).slice(0,100);
-    beam = [...new Map([...best,...cheap].map(p=>[p.pieces.map(keyOf).sort().join("|"),p])).values()];
+    return out;
   }
-  return beam.filter(x=>locked.every(k=>x.pieces.some(p=>keyOf(p)===k))).map(x=>{
-    const looks = looksFor(x.pieces);
-    return {pieces:x.pieces,looks,total:x.cents/100,score:x.score};
-  }).filter(e=>e.looks.length >= (brief.capsule ? 2 : 1) && (brief.palette==="open" || e.pieces.some(p=>p.tones.includes(brief.palette))))
-    .sort((a,b)=>b.score-a.score || a.total-b.total || a.pieces.map(keyOf).join("|").localeCompare(b.pieces.map(keyOf).join("|"))).slice(0,6);
+
+  /** A small wardrobe: one or two shoes and layers, several tops and trousers, judged by the looks it makes. */
+  function capsules(): Scored[] {
+    const plan: Role[] = ["top", "bottom", "shoe", "top", "bottom", "layer", "accessory", "top"].slice(0, Math.max(count, kept.length)) as Role[];
+    const need = (role: Role) => kept.filter(p => p.role === role).length;
+    for (const role of ROLE_ORDER) while (plan.filter(r => r === role).length < need(role)) {
+      const spare = plan.findLastIndex(r => r !== role && plan.filter(x => x === r).length > Math.max(need(r), r === "top" || r === "bottom" || r === "shoe" ? 1 : 0));
+      if (spare < 0) return [];
+      plan[spare] = role;
+    }
+    const choices = Object.fromEntries(ROLE_ORDER.map(role => {
+      const all = pool.filter(p => p.role === role);
+      const best = [...all].sort((a, b) => rank(b) - rank(a) || a.price - b.price || keyOf(a).localeCompare(keyOf(b))).slice(0, 20);
+      const cheap = [...all].sort((a, b) => cost(a) - cost(b) || keyOf(a).localeCompare(keyOf(b))).slice(0, 10);
+      return [role, [...new Set([...kept.filter(p => p.role === role), ...best, ...cheap])]];
+    })) as Record<Role, Candidate[]>;
+    let beam: Scored[] = [{ pieces: [], score: 0, spend: 0 }];
+    for (const role of plan) {
+      const next = new Map<string, Scored>();
+      for (const path of beam) for (const item of choices[role]) {
+        if (path.pieces.some(p => keyOf(p) === keyOf(item))) continue;
+        const spend = path.spend + cost(item);
+        if (spend > ceiling) continue;
+        const pieces = [...path.pieces, item];
+        // The same garment twice is allowed in a second color, but another garment earns more wear.
+        const repeat = path.pieces.some(p => p.id === item.id) ? 4 : 0;
+        const score = path.score + rank(item) - repeat + 60 * Number(lockSet.has(keyOf(item))) + 6 * path.pieces.reduce((n, p) => n + colorPair(p, item) - 0.8, 0);
+        const key = signature(pieces), old = next.get(key);
+        if (!old || old.score < score) next.set(key, { pieces, score, spend });
+      }
+      const paths = [...next.values()];
+      const best = [...paths].sort(byMerit).slice(0, 140);
+      const cheap = paths.sort((a, b) => a.spend - b.spend || b.score - a.score).slice(0, 70);
+      beam = [...new Set([...best, ...cheap])];
+    }
+    return beam.flatMap(x => {
+      if (!kept.every(k => x.pieces.some(p => keyOf(p) === keyOf(k))) || !inPalette(x.pieces)) return [];
+      const looks = looksFrom(x.pieces, brief);
+      const uses = x.pieces.map(p => looks.filter(l => l.some(q => keyOf(q) === keyOf(p))).length);
+      if (looks.length < 2 || uses.some(n => n === 0)) return [];
+      const top = looks.slice(0, 5).map(l => readLook(l, brief).score);
+      const quality = top.reduce((n, s) => n + s, 0) / top.length;
+      const versatility = uses.filter(n => n >= 2).length / uses.length;
+      const repeats = x.pieces.length - new Set(x.pieces.map(p => p.id)).size;
+      return [{ ...x, score: quality * 40 + merit(x.pieces) * 1.6 + versatility * 5 + Math.min(looks.length, 12) * 0.25 - repeats * 1.5 }];
+    });
+  }
+}
+
+/** Pieces that could take one piece's place, best first, all within what is left of the ceiling. */
+export function alternativesFor(catalogue: Candidate[], pieces: Candidate[], target: Candidate, brief: Brief, taste?: TasteProfile, options: CurateOptions = {}): Candidate[] {
+  const others = pieces.filter(p => keyOf(p) !== keyOf(target));
+  const spent = Math.round(spendFor(others, options.owned) * 100);
+  const cost = costIn(new Set(options.owned ?? []));
+  return catalogue
+    .filter(p => p.role === target.role && !pieces.some(q => keyOf(q) === keyOf(p)) && !options.exclude?.includes(keyOf(p)) &&
+      spent + cost(p) <= Math.floor(brief.budget * 100 + 1e-6) && (brief.capsule ? others.some(q => wearable(p, q)) : others.every(q => wearable(p, q))))
+    .map(p => ({ p, score: readLook([...others.filter(q => q.role !== p.role), p], brief).score * 40 + affinity(p, brief) * 0.6 + (taste ? tasteAffinity(taste, p, brief) : 0) }))
+    .sort((a, b) => b.score - a.score || a.p.price - b.p.price)
+    .map(x => x.p);
+}
+
+/** Rebuild an edit from chosen pieces, for a swap, a shared link or a saved look. */
+export function editOf(pieces: Candidate[], brief: Brief, owned: readonly string[] = []): Edit {
+  const ordered = inOrder(pieces);
+  return { pieces: ordered, looks: brief.capsule ? looksFrom(ordered, brief).map(inOrder) : [ordered], total: spendFor(ordered, owned), score: readLook(ordered, brief).score };
+}
+export const isComplete = (pieces: Candidate[]) => (["top", "bottom", "shoe"] as Role[]).every(role => pieces.some(p => p.role === role));
+
+/**
+ * A ceiling at which this brief can be met, found by search and rounded up to the next $5.
+ * Shown beside the budget so a ceiling is never a guess.
+ */
+export function workableCeiling(catalogue: Candidate[], brief: Brief, locked: string[] = [], options: CurateOptions = {}): number | null {
+  const works = (budget: number) => curate(catalogue, { ...brief, budget }, locked, undefined, options).length > 0;
+  let low = 0, high = 1600;
+  if (!works(high * 5)) return null;
+  while (high - low > 1) { const mid = (low + high) >> 1; if (works(mid * 5)) high = mid; else low = mid; }
+  return high * 5;
 }

@@ -21,7 +21,7 @@ export function TailorsTape({ variant = "card" }: { variant?: "card" | "band" })
           <Image src={t.src} alt={t.alt} fill sizes="(min-width: 1024px) 42vw, 120vw" className="object-cover" />
         </div>
         <div className="p-4">
-          <p className="text-[11px] tracking-[0.2em] text-[#a3262b] uppercase">{t.line}</p>
+          <p className="text-[11px] tracking-[0.2em] text-[#B03236] uppercase">{t.line}</p>
           <p className="mt-1 font-serif text-xl">{t.name}</p>
           <p className="mt-2 text-sm leading-relaxed text-black/65">{t.body}</p>
           <OxbloodLink />
@@ -36,11 +36,11 @@ export function TailorsTape({ variant = "card" }: { variant?: "card" | "band" })
           <Image src={t.src} alt={t.alt} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
         </div>
         <div>
-          <p className="text-[11px] tracking-[0.2em] text-[#a3262b] uppercase">{t.line}</p>
+          <p className="text-[11px] tracking-[0.2em] text-[#B03236] uppercase">{t.line}</p>
           <h2 id="tailors-tape-heading" className="mt-3 font-serif text-3xl leading-tight md:text-4xl">
             {t.name}
           </h2>
-          <span className="mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
+          <span className="mt-4 block h-px w-12 bg-[#B03236]" aria-hidden />
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#1c1a17]/70">{t.body}</p>
           <OxbloodLink />
         </div>

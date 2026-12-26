@@ -32,3 +32,14 @@ Shared links carry the brief and pieces, never the ceiling, taste or measurement
 ## Not included
 
 Purchases do not feed the taste profile automatically, because the shop has no client accounts. A client marks a piece "I already own this" instead.
+
+## See it worn
+
+`/look/edit` can show the composed look on one of six house models in one of three places, in a Precise, Easy or Full fit (or the client's own, if they set one). The picture is made with AI from the house's own product photographs.
+
+- **Turning it on.** Needs `OPENAI_API_KEY` and `DATABASE_URL` on the deployment. Until both are set the button is hidden on the live site; previews show the room with its button closed.
+- **Limits.** Three new pictures a day per client and `WORN_DAILY_LIMIT_USD` a day for everyone (default 10, `0` closes the room). Repeating a look opens the saved picture and costs nothing. Failed pictures don't count.
+- **What is sent.** The model sheet, the place, the product photographs and the shoulder, ease and hem words. Never measurements, uploads or anything a client typed.
+- **Honesty.** Every picture is labelled as made with AI, on screen and in the file. Fidelity depends on the image service: look at a few before announcing it.
+- **People.** `public/worn/cast` is cropped from the house's own fictional cast sheet. Don't add a real person without a signed likeness agreement.
+- **Where.** `src/lib/worn/` (choices, words, limits, storage), `src/app/api/worn/`, `src/components/look/edit/worn.tsx`. Pictures sit in the `ms_worn` table. A new product folder must be listed in `src/lib/worn/files.ts`; a test says so.

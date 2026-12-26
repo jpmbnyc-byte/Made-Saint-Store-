@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import sharp from "sharp";
 import { IMAGE_MODEL, type Usage } from "./spec";
 
@@ -7,6 +6,11 @@ export type GenerationRequest = {
   prompt: string;
   size: "1024x1536" | "1536x1024";
   referenceFiles: string[];
+  /** The Visual Atelier sends four at most. A dressed look needs the person, the place and up to five pieces. */
+  maxReferences?: number;
+  /** Smaller references, for a request a client is waiting on. */
+  compact?: boolean;
+  attempts?: number;
 };
 
 export type GenerationResult = {
@@ -15,8 +19,7 @@ export type GenerationResult = {
   model: typeof IMAGE_MODEL;
 };
 
-const ENDPOINT_EDIT = "https://api.openai.com/v1/images/edits";
-const ENDPOINT_GENERATE = "https://api.openai.com/v1/images/generations";
+const base = () => (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
 
 export function providerConfigured() {
   return Boolean(process.env.OPENAI_API_KEY);
@@ -35,20 +38,20 @@ export async function buildRequest(input: GenerationRequest) {
     moderation: "auto" as const,
   };
   if (input.referenceFiles.length === 0) {
-    return { url: ENDPOINT_GENERATE, body: shared, kind: "generations" as const };
+    return { url: `${base()}/images/generations`, body: shared, kind: "generations" as const };
   }
   const images = [];
-  for (const file of input.referenceFiles.slice(0, 4)) {
+  for (const file of input.referenceFiles.slice(0, input.maxReferences ?? 4)) {
     const raw = await readFile(file);
+    if (input.compact) {
+      const jpeg = await sharp(raw).rotate().resize({ width: 1024, height: 1024, fit: "inside", withoutEnlargement: true }).flatten({ background: "#ffffff" }).jpeg({ quality: 90 }).toBuffer();
+      images.push({ image_url: `data:image/jpeg;base64,${jpeg.toString("base64")}` });
+      continue;
+    }
     const png = await sharp(raw).rotate().resize({ width: 1536, height: 1536, fit: "inside", withoutEnlargement: true }).png().toBuffer();
     images.push({ image_url: `data:image/png;base64,${png.toString("base64")}` });
   }
-  return { url: ENDPOINT_EDIT, body: { ...shared, images }, kind: "edits" as const };
-}
-
-export function publicToFile(src: string) {
-  const clean = src.replace(/^\//, "");
-  return path.join(process.cwd(), "public", clean);
+  return { url: `${base()}/images/edits`, body: { ...shared, images }, kind: "edits" as const };
 }
 
 export async function generateImage(input: GenerationRequest): Promise<GenerationResult> {
@@ -58,7 +61,7 @@ export async function generateImage(input: GenerationRequest): Promise<Generatio
   }
   const request = await buildRequest(input);
   let lastError = "Image request failed.";
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < (input.attempts ?? 3); attempt++) {
     const response = await fetch(request.url, {
       method: "POST",
       headers: {

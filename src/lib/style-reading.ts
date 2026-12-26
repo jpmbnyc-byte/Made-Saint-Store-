@@ -90,7 +90,8 @@ function clothScore(look: Candidate[]) {
 const DRESS: Record<Occasion, number> = { everyday: 2, travel: 2.4, arrival: 2.8, dinner: 3.9, work: 3.9 };
 /** The house's shoes are all sneakers, so a shoe is read one step dressier than its cloth. */
 const dressOf = (p: Candidate, t: Traits) => t.formality + (p.role === "shoe" ? 1 : p.role === "accessory" ? 0.5 : 0);
-function occasionScore(look: Candidate[], ctx: Context) {
+/** How well a look is dressed for one occasion, 0 to 1. */
+export function occasionScore(look: Candidate[], ctx: Pick<Brief, "occasion">) {
   const target = DRESS[ctx.occasion];
   const worn = look.map(p => dressOf(p, traitsOf(p)));
   const miss = worn.reduce((n, f) => n + Math.abs(f - target), 0) / worn.length;
@@ -106,7 +107,7 @@ export function readLook(look: Candidate[], ctx: Context): Reading {
 const verdict = (n: number, good = 0.84, fair = 0.66): Verdict => (n >= good ? "resolved" : n >= fair ? "close" : "reconsider");
 const NOUN: Record<string, string> = {
   "tonal-leisure-jacket": "jacket", "tonal-leisure-trouser": "pleated trouser", "fine-gauge-roll-neck": "roll neck", "essential-shirt": "jersey",
-  "open-weave-polo": "striped polo", "gabriel-denim": "denim jacket", "column-trouser": "column trouser", "relaxed-trouser": "relaxed trouser",
+  "open-weave-polo": "striped polo", "saint-art-rugby": "rugby", "cable-turtleneck": "cable knit", "smooth-turtleneck": "turtleneck", "gabriel-denim": "denim jacket", "column-trouser": "column trouser", "relaxed-trouser": "relaxed trouser",
   "saint-fold-trouser": "track pant", "saint-fold-jacket": "Saint Fold jacket", "forerunner-jacket": "Forerunner jacket", "forerunner-trouser": "Forerunner trouser",
   "sculpted-runner-black-bone": "1212", "saint-fold-sneaker": "Saint Fold sneaker", "0101-genesis-leather": "Genesis", "0101-genesis-textile": "Genesis", "1101-runner": "1101",
   "butter-crescent-sling": "sling", "brooklyn-heritage-cap": "cap",

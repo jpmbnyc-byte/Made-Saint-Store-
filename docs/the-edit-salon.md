@@ -6,6 +6,10 @@
 | `/look/studies` | Six styling exercises, read by the same judgement the stylist uses. No scores, streaks or purchase. |
 | `/look/fit` | Shoulder, leg, hem, and an optional tape measure. |
 
+## Sizes
+
+A look is 3 to 5 pieces, a capsule 5 to 8, a full wardrobe 10 to 16. The ceiling tops out at $15,000 (`MAX_CEILING`). A wardrobe holds at least two layer styles and two shoe models, is judged across all five occasions, and offers only looks above a quality floor. Each occasion opens on its own look (`weekFrom`), chosen together so the layers and shoes are used. Clients change the occasion, layer or shoe and the look recomposes from their own pieces.
+
 ## Where the judgement lives
 
 - `src/lib/style-traits.ts`: color, cloth, weight, volume, formality and voice for each approved colorway. **A new product needs a row here** and an approved image in `style-edit-catalogue.ts`; a test fails if either is missing or the image is too small.

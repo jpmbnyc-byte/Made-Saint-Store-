@@ -70,7 +70,7 @@ function groupLook(group: OutfitGroup, pieces: PieceSelection[]) {
     return { image: wardrobe?.image, alt: wardrobe?.alt, edit: `/look?${encodeState(state)}` };
   }
   if (group.lookId.startsWith("style-edit-")) {
-    const q = new URLSearchParams({ pieces: pieces.map((p) => `${p.productRef}~${p.color}`).join(","), ...(pieces.length > 5 ? { capsule: "1" } : {}) });
+    const q = new URLSearchParams({ pieces: pieces.map((p) => `${p.productRef}~${p.color}`).join(","), ...(pieces.length > 5 ? { capsule: "1", minimum: String(Math.min(16, pieces.length)) } : {}) });
     const occasion = /^The Edit: (?:capsule for )?(\w+)$/.exec(group.name)?.[1];
     if (occasion) q.set("occasion", occasion);
     return { image: undefined, alt: undefined, edit: `/look/edit?${q}` };

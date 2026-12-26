@@ -4,6 +4,7 @@ import type { Candidate, Palette, Role, Direction, Fit, Occasion } from "@/lib/s
 type Profile = [Role, Direction[], Fit, Occasion[]];
 const all: Occasion[] = ["everyday","travel","arrival","dinner","work"];
 const profiles: Record<string, Profile> = {
+  "saint-art-rugby":["top",["sport","expressive"],"relaxed",["everyday","travel","arrival"]],
   "essential-shirt":["top",["minimal","sport"],"relaxed",["everyday","travel","arrival"]],
   "fine-gauge-roll-neck":["top",["minimal","tailored"],"balanced",all],
   "smooth-turtleneck":["top",["minimal","tailored"],"balanced",all],
@@ -34,6 +35,15 @@ const profiles: Record<string, Profile> = {
 };
 /** Where the photographed colour and its name part company, the photograph decides. */
 const photographedTones: Record<string, Palette[]> = {
+  "saint-art-rugby~Cobalt": ["blue","accent"],
+  "saint-art-rugby~Black": ["dark","accent"],
+  "saint-art-rugby~Forest / Navy": ["earth","dark","blue"],
+  "saint-art-rugby~Cobalt / Ivory": ["blue","light","accent"],
+  "saint-art-rugby~Charcoal / Black": ["dark","accent"],
+  "smooth-turtleneck~Light Grey": ["light"],
+  "smooth-turtleneck~Petrol Teal": ["blue","dark"],
+  "cable-turtleneck~Black": ["dark"],
+  "cable-turtleneck~Muted Mauve": ["accent","earth"],
   "sculpted-runner-black-bone~Cognac": ["accent","earth"],
   "sculpted-runner-black-bone~Petrol": ["blue","dark"],
   "open-weave-polo~Navy": ["dark","blue","accent"],
@@ -61,6 +71,15 @@ const editorialRack: Record<string, readonly [string, "styled" | "product" | "fo
   "tonal-leisure-jacket~Olive": ["/editorial/tonal/launch/olive-umber-jacket.webp", "styled"],
   "tonal-leisure-trouser~Carbon": ["/editorial/tonal/launch/carbon-umber-trouser.webp", "styled"],
   "tonal-leisure-trouser~Olive": ["/editorial/tonal/launch/olive-umber-trouser.webp", "styled"],
+  "saint-art-rugby~Cobalt": ["/house-products/archive-knitwear/rugby-cobalt.webp", "product"],
+  "saint-art-rugby~Black": ["/house-products/archive-knitwear/rugby-black.webp", "product"],
+  "saint-art-rugby~Forest / Navy": ["/house-products/archive-knitwear/rugby-forest-navy.webp", "product"],
+  "saint-art-rugby~Cobalt / Ivory": ["/house-products/archive-knitwear/rugby-cobalt-ivory.webp", "product"],
+  "saint-art-rugby~Charcoal / Black": ["/house-products/archive-knitwear/rugby-charcoal-black.webp", "product"],
+  "cable-turtleneck~Black": ["/house-products/archive-knitwear/cable-black.webp", "product"],
+  "cable-turtleneck~Muted Mauve": ["/house-products/archive-knitwear/cable-mauve.webp", "product"],
+  "smooth-turtleneck~Light Grey": ["/house-products/archive-knitwear/smooth-grey.webp", "product"],
+  "smooth-turtleneck~Petrol Teal": ["/house-products/archive-knitwear/smooth-petrol.webp", "product"],
   "fine-gauge-roll-neck~Graphite": ["/editorial/tonal/launch/graphite-roll-neck-crushed-nylon.webp", "styled"],
   "fine-gauge-roll-neck~Butter": ["/house-products/source-views/roll-neck-butter-front.webp", "product"],
   // Crushed Nylon waits for a complete single-garment image; its current sheet and clipped worn view are not approved.
@@ -122,3 +141,4 @@ export function stylingCatalogue(): Candidate[] {
     });
   });
 }
+

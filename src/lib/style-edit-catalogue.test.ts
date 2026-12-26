@@ -38,7 +38,7 @@ test("real catalogue feedback changes the next edit without exceeding the brief"
 
 test("editorial rack uses only reviewed images and shows trousers in their exact colour",()=>{
   const catalogue=stylingCatalogue();
-  assert.equal(catalogue.length,49);
+  assert.equal(catalogue.length,58);
   assert.ok(catalogue.every(c=>c.presentation && !/\/(?:garments|cutouts)\//.test(c.image)));
   assert.equal(catalogue.find(c=>c.id==="column-trouser"&&c.color==="Forest")?.image,"/looks/set12/ivory-forest.webp");
   assert.equal(catalogue.find(c=>c.id==="column-trouser"&&c.color==="Forest")?.presentation,"styled");
@@ -58,4 +58,25 @@ test("every styling image is large enough for the tile it fills",async()=>{
 test("every rack piece has been read by the stylist",async()=>{
   const {hasTraits}=await import("@/lib/style-traits");
   for(const c of stylingCatalogue())assert.ok(hasTraits(c.id,c.color),keyOf(c));
+});
+
+
+
+test("archive knitwear adds nine price-confirmed enquiry variants with individual images",()=>{
+  const rows=stylingCatalogue().filter(c=>["saint-art-rugby","cable-turtleneck","smooth-turtleneck"].includes(c.id));
+  assert.equal(rows.length,9);
+  assert.equal(new Set(rows.map(c=>c.image)).size,9);
+  const prices:Record<string,number>={"saint-art-rugby":188,"smooth-turtleneck":248,"cable-turtleneck":298};
+  for(const c of rows){
+    assert.equal(c.role,"top");
+    assert.equal(c.status,"enquiry");
+    assert.equal(c.price,prices[c.id]);
+    assert.ok(c.image.startsWith("/house-products/archive-knitwear/"));
+  }
+  const brief:Brief={budget:1600,occasion:"arrival",direction:"expressive",fit:"balanced",palette:"open",minimum:3,single:true,capsule:false};
+  for(const c of rows){
+    const edits=curate(stylingCatalogue(),brief,[keyOf(c)]);
+    assert.ok(edits.length,keyOf(c));
+    assert.ok(edits.every(e=>e.total<=brief.budget&&e.pieces.some(p=>keyOf(p)===keyOf(c))));
+  }
 });

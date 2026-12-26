@@ -61,11 +61,11 @@ test("every colour of every multi-colour product has its own image", () => {
   }
 });
 
-test("collection prices follow the Revision E list and opening assortment", () => {
+test("collection prices follow the Revision E list, opening assortment and archive knitwear benchmark", () => {
   const list: Record<string, number> = {
     "1101-runner": 550, "saint-fold-sneaker": 450, "0101-genesis-leather": 550, "0101-genesis-textile": 420,
     "made-saint-jeans": 320, "carrot-trouser": 350, "column-trouser": 390, "relaxed-trouser": 320,
-    "smooth-turtleneck": 350, "cable-turtleneck": 620, "open-weave-polo": 650, "gabriel-denim": 637.50, "textured-blouson": 850, "oversized-jacket": 890,
+    "smooth-turtleneck": 248, "cable-turtleneck": 298, "saint-art-rugby": 188, "open-weave-polo": 650, "gabriel-denim": 637.50, "textured-blouson": 850, "oversized-jacket": 890,
     "saint-fold-jacket": 790, "saint-fold-trouser": 350, "forerunner-jacket": 1450, "forerunner-trouser": 1095, "saint-art-suit": 1250,
     "tonal-leisure-jacket": 562.50, "tonal-leisure-trouser": 397.50, "fine-gauge-roll-neck": 292.50,
     "black-crushed-nylon-trouser": 367.50, "sculpted-runner-black-bone": 550, "butter-crescent-sling": 337.50,
@@ -227,3 +227,4 @@ test("Essential Shirt is a three-colour made-to-order listing at the existing li
   assert.equal(catalogueHref(shirt.id), "/collection/essential-shirt");
   assert.match(enquiryHref(shirt, "Washed Black", "M"), /house=essential-shirt&color=Washed\+Black&size=M/);
 });
+

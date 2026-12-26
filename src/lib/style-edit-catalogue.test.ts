@@ -80,3 +80,47 @@ test("archive knitwear adds nine price-confirmed enquiry variants with individua
     assert.ok(edits.every(e=>e.total<=brief.budget&&e.pieces.some(p=>keyOf(p)===keyOf(c))));
   }
 });
+
+test("Saint Art Rugby variants share the same square frame and collar-to-hem scale", async () => {
+  const { default: sharp } = await import("sharp");
+  const rows = stylingCatalogue().filter(c => c.id === "saint-art-rugby");
+  assert.equal(rows.length, 5);
+  for (const c of rows) {
+    const { data, info } = await sharp("public" + c.image).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    assert.equal(info.width, 1440, c.color);
+    assert.equal(info.height, 1440, c.color);
+    let top = info.height, bottom = -1, left = info.width, right = -1;
+    for (let y = 0; y < info.height; y++) {
+      for (let x = 0; x < info.width; x++) {
+        if (data[(y * info.width + x) * info.channels + info.channels - 1] > 10) {
+          top = Math.min(top, y);
+          bottom = Math.max(bottom, y);
+          left = Math.min(left, x);
+          right = Math.max(right, x);
+        }
+      }
+    }
+    assert.ok(Math.abs(top - 144) <= 3, c.color + ": collar alignment");
+    assert.ok(Math.abs(bottom - 1295) <= 3, c.color + ": hem alignment");
+    assert.ok(Math.abs(left + right - 1439) <= 3, c.color + ": horizontal centering");
+    assert.ok(left >= 85 && right <= 1354, c.color + ": side margin");
+  }
+});
+
+test("Saint Art Rugby names follow the founder's edition mapping, without changing stable colour keys", () => {
+  const expected: Record<string, string> = {
+    "Cobalt": "St Anne Rugby",
+    "Black": "St Sebastian Rugby",
+    "Forest / Navy": "St Catherine of Alexandria Rugby",
+    "Cobalt / Ivory": "St John the Baptist Rugby",
+    "Charcoal / Black": "St George Rugby",
+  };
+  const rows = stylingCatalogue().filter(c => c.id === "saint-art-rugby");
+  assert.equal(rows.length, 5);
+  for (const c of rows) {
+    assert.equal(c.name, expected[c.color]);
+    assert.equal(c.price, 188);
+    assert.equal(keyOf(c), "saint-art-rugby~" + c.color);
+  }
+  assert.equal(rows.find(c => c.color === "Cobalt / Ivory")?.colorLabel, "Blue / White");
+});

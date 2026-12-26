@@ -1,4 +1,4 @@
-import { HOUSE_PRODUCTS, catalogueHref } from "@/lib/house-catalogue";
+import { HOUSE_PRODUCTS, catalogueHref, variantTitle, variantColorLabel } from "@/lib/house-catalogue";
 import type { Candidate, Palette, Role, Direction, Fit, Occasion } from "@/lib/style-edit";
 
 type Profile = [Role, Direction[], Fit, Occasion[]];
@@ -71,11 +71,11 @@ const editorialRack: Record<string, readonly [string, "styled" | "product" | "fo
   "tonal-leisure-jacket~Olive": ["/editorial/tonal/launch/olive-umber-jacket.webp", "styled"],
   "tonal-leisure-trouser~Carbon": ["/editorial/tonal/launch/carbon-umber-trouser.webp", "styled"],
   "tonal-leisure-trouser~Olive": ["/editorial/tonal/launch/olive-umber-trouser.webp", "styled"],
-  "saint-art-rugby~Cobalt": ["/house-products/archive-knitwear/rugby-cobalt.webp", "product"],
-  "saint-art-rugby~Black": ["/house-products/archive-knitwear/rugby-black.webp", "product"],
-  "saint-art-rugby~Forest / Navy": ["/house-products/archive-knitwear/rugby-forest-navy.webp", "product"],
-  "saint-art-rugby~Cobalt / Ivory": ["/house-products/archive-knitwear/rugby-cobalt-ivory.webp", "product"],
-  "saint-art-rugby~Charcoal / Black": ["/house-products/archive-knitwear/rugby-charcoal-black.webp", "product"],
+  "saint-art-rugby~Cobalt": ["/house-products/archive-knitwear/rugby-cobalt-framed.webp", "product"],
+  "saint-art-rugby~Black": ["/house-products/archive-knitwear/rugby-black-framed.webp", "product"],
+  "saint-art-rugby~Forest / Navy": ["/house-products/archive-knitwear/rugby-forest-navy-framed.webp", "product"],
+  "saint-art-rugby~Cobalt / Ivory": ["/house-products/archive-knitwear/rugby-cobalt-ivory-framed.webp", "product"],
+  "saint-art-rugby~Charcoal / Black": ["/house-products/archive-knitwear/rugby-charcoal-black-framed.webp", "product"],
   "cable-turtleneck~Black": ["/house-products/archive-knitwear/cable-black.webp", "product"],
   "cable-turtleneck~Muted Mauve": ["/house-products/archive-knitwear/cable-mauve.webp", "product"],
   "smooth-turtleneck~Light Grey": ["/house-products/archive-knitwear/smooth-grey.webp", "product"],
@@ -137,8 +137,9 @@ export function stylingCatalogue(): Candidate[] {
       const frame=editorialRack[p.id+"~"+color];
       if (!frame) return [];
       const [image,presentation]=frame;
-      return [{id:p.id,name:p.name,color,price:p.priceUsd!,role,image,presentation,href:catalogueHref(p.id),status:p.status as Candidate["status"],styles,fit,occasions,tones:photographedTones[p.id+"~"+color]??tonesFor(color)}];
+      return [{id:p.id,name:variantTitle(p,color),color,...(p.variants?.[color] ? {editionName:p.variants[color].name} : {}),...(p.variants?.[color]?.colorLabel ? {colorLabel:variantColorLabel(p,color)} : {}),price:p.priceUsd!,role,image,presentation,href:catalogueHref(p.id),status:p.status as Candidate["status"],styles,fit,occasions,tones:photographedTones[p.id+"~"+color]??tonesFor(color)}];
     });
   });
 }
+
 

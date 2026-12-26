@@ -1,7 +1,7 @@
 import { LAUNCH_ASSORTMENT } from "./launch-assortment";
 import { TERRACE_PRODUCTS } from "@/lib/terrace-assortment";
 import { GARMENT_VIEWS, garmentView } from "@/lib/garment-views";
-export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string; /** CSS aspect ratio, e.g. "3 / 4"; defaults to 4 / 5. */ aspect?:string; detail?: { src: string; x: number; y: number }}[]; /** Editorial frames, one per colour, shown as "Worn" on the product page. */ looks?:readonly {color:string; src:string; alt:string; styling:string}[]; status:"enquiry"|"development"|"order"; /** Orderable pieces that live on their own pages (e.g. the 1101 runner). */ href?:string; priceUsd?:number; /** The matching piece that completes the set. */ pairWith?:string; /** Product-specific fit guide. */ fitHref?:string; /** Design specification from the founder's product deck (in development; may change). */ details?:readonly string[]; /** Named tones within each colourway. */ colorNotes?:Readonly<Record<string,string>>};
+export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string; /** CSS aspect ratio, e.g. "3 / 4"; defaults to 4 / 5. */ aspect?:string; detail?: { src: string; x: number; y: number }}[]; /** Editorial frames, one per colour, shown as "Worn" on the product page. */ looks?:readonly {color:string; src:string; alt:string; styling:string}[]; status:"enquiry"|"development"|"order"; /** Orderable pieces that live on their own pages (e.g. the 1101 runner). */ href?:string; priceUsd?:number; /** The matching piece that completes the set. */ pairWith?:string; /** Product-specific fit guide. */ fitHref?:string; /** Design specification from the founder's product deck (in development; may change). */ details?:readonly string[]; /** Named tones within each colourway. */ colorNotes?:Readonly<Record<string,string>>; /** Named editions keyed by the stable catalogue colour. */ variants?:Readonly<Record<string,{name:string; title:string; colorLabel?:string}>>};
 const SUEDE_CROSSBODY_COLORS = [
   { slug: "butter-yellow", name: "Butter Yellow" },
   { slug: "deep-purple", name: "Burgundy" },
@@ -41,16 +41,23 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
     name: "Saint Art Rugby",
     category: "Essentials",
     colors: ["Cobalt", "Black", "Forest / Navy", "Cobalt / Ivory", "Charcoal / Black"],
+    variants: {
+      "Cobalt": { name: "St Anne", title: "St Anne Rugby" },
+      "Black": { name: "St Sebastian", title: "St Sebastian Rugby" },
+      "Forest / Navy": { name: "St Catherine of Alexandria", title: "St Catherine of Alexandria Rugby" },
+      "Cobalt / Ivory": { name: "St John the Baptist", title: "St John the Baptist Rugby", colorLabel: "Blue / White" },
+      "Charcoal / Black": { name: "St George", title: "St George Rugby" },
+    },
     status: "enquiry",
     priceUsd: 188,
     description: "A long-sleeved rugby shirt, with a contrasting white collar and saint artwork across the front. Five expressions drawn from the house archive.",
-    image: "/house-products/archive-knitwear/rugby-cobalt.webp",
+    image: "/house-products/archive-knitwear/rugby-cobalt-framed.webp",
     gallery: [
-      {src:"/house-products/archive-knitwear/rugby-cobalt.webp",label:"Archive design visualization",color:"Cobalt",aspect:"1 / 1"},
-      {src:"/house-products/archive-knitwear/rugby-black.webp",label:"Archive design visualization",color:"Black",aspect:"1 / 1"},
-      {src:"/house-products/archive-knitwear/rugby-forest-navy.webp",label:"Archive design visualization",color:"Forest / Navy",aspect:"1 / 1"},
-      {src:"/house-products/archive-knitwear/rugby-cobalt-ivory.webp",label:"Archive design visualization",color:"Cobalt / Ivory",aspect:"1 / 1"},
-      {src:"/house-products/archive-knitwear/rugby-charcoal-black.webp",label:"Archive design visualization",color:"Charcoal / Black",aspect:"1 / 1"},
+      {src:"/house-products/archive-knitwear/rugby-cobalt-framed.webp",label:"Archive design visualization",color:"Cobalt",aspect:"1 / 1"},
+      {src:"/house-products/archive-knitwear/rugby-black-framed.webp",label:"Archive design visualization",color:"Black",aspect:"1 / 1"},
+      {src:"/house-products/archive-knitwear/rugby-forest-navy-framed.webp",label:"Archive design visualization",color:"Forest / Navy",aspect:"1 / 1"},
+      {src:"/house-products/archive-knitwear/rugby-cobalt-ivory-framed.webp",label:"Archive design visualization",color:"Cobalt / Ivory",aspect:"1 / 1"},
+      {src:"/house-products/archive-knitwear/rugby-charcoal-black-framed.webp",label:"Archive design visualization",color:"Charcoal / Black",aspect:"1 / 1"},
     ],
     details: ["Contrasting white collar and long sleeves", "Artwork and colour taken from the house design archive", "Design visualization; final fabric, print placement, fit and availability confirmed by Client Services before payment"],
   },
@@ -221,6 +228,9 @@ export const COLLECTION_SECTIONS = ["Denim", "Printed Jerseys", ...HOUSE_CATEGOR
   .map((label) => ({ id: label.toLowerCase().replace(/[^a-z]+/g, "-"), label }));
 export const MADE_TO_ORDER="Each accepted order is made for you. Size, colour, total price, estimated delivery and applicable cancellation and return terms are confirmed before payment.";
 export const houseProductById=(id:string)=>HOUSE_PRODUCTS.find(p=>p.id===id);
+export const variantTitle = (p:HouseProduct,color:string) => p.variants?.[color]?.title ?? p.name;
+export const variantColorLabel = (p:HouseProduct,color:string) => p.variants?.[color]?.colorLabel ?? color;
+export const variantChoiceLabel = (p:HouseProduct,color:string) => p.variants?.[color] ? p.variants[color].name + " · " + variantColorLabel(p,color) : color;
 export const catalogueHref=(id:string)=>houseProductById(id)?.href??"/collection/"+encodeURIComponent(id);
 /** Every frame for a product: its gallery (or main image), then a garment cut-out for each colour the gallery does not picture. */
 export const productImages=(p:HouseProduct):NonNullable<HouseProduct["gallery"]>=>{
@@ -301,4 +311,5 @@ export const SILHOUETTES: readonly Silhouette[] = [
 ];
 
 export const categoryAnchor = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-");
+
 

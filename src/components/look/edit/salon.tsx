@@ -115,7 +115,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
     const next = editOf(edit.pieces.map(p => (keyOf(p) === keyOf(from) ? to : p)), brief, owned);
     setResults([next, ...results.filter((_, i) => i !== at)]); setAt(0); setLookAt(0); setShared(false);
     setKept(k => k.filter(x => x !== keyOf(from)));
-    setFocusKey(null); setMessage(`${to.name} in ${to.color}.`);
+    setFocusKey(null); setMessage(`${to.name} in ${to.colorLabel ?? to.color}.`);
   }
   function keep(p: Candidate) {
     const key = keyOf(p), was = kept.includes(key);
@@ -130,7 +130,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
     setPassed(away); setKept(k => k.filter(x => x !== keyOf(p))); memory.update(learned); setVoted(true); setFocusKey(null);
     if (best) {
       setResults([editOf(edit.pieces.map(x => (keyOf(x) === keyOf(p) ? best : x)), brief, owned)]); setAt(0); setLookAt(0); setShared(false);
-      setMessage(`Noted. ${best.name} in ${best.color} instead.`);
+      setMessage(`Noted. ${best.name} in ${best.colorLabel ?? best.color} instead.`);
     } else {
       const found = curate(catalogue, brief, kept.filter(k => k !== keyOf(p)), learned, { owned, exclude: away });
       setResults(found); setAt(0); setLookAt(0); setMessage(found.length ? "Noted. The look has been recomposed without it." : "");
@@ -218,7 +218,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
                   <li key={key} className="border-b border-[#1c1a17]/15">
                     <button type="button" onClick={() => setFocusKey(key)} aria-haspopup="dialog" className={`flex min-h-[68px] w-full items-center gap-4 py-2 text-left transition-colors hover:text-[#B03236] ${focus}`}>
                       {brief.capsule && <span className="relative size-14 shrink-0 overflow-hidden bg-[#e9e1d5]"><PieceImage piece={p} sizes="80px" alt="" /></span>}
-                      <span className="min-w-0 flex-1"><span className="block font-serif text-[19px] leading-tight">{p.name}</span><span className="mt-0.5 block text-[13px] text-[#1c1a17]/70">{p.color}{kept.includes(key) ? " · Kept" : ""}{adjust[key]?.length ? ` · ${adjust[key].join(", ")}` : ""}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block font-serif text-[19px] leading-tight">{p.name}</span><span className="mt-0.5 block text-[13px] text-[#1c1a17]/70">{p.colorLabel ?? p.color}{kept.includes(key) ? " · Kept" : ""}{adjust[key]?.length ? ` · ${adjust[key].join(", ")}` : ""}</span></span>
                       <span className="text-[14px] tabular-nums">{has ? "Yours" : money(p.price)}</span>
                     </button>
                   </li>
@@ -428,14 +428,14 @@ function PieceSheet({ piece, edit, brief, catalogue, kept, owned, passed, adjust
   return (
     <Sheet open title={piece.name} onClose={onClose} footer={<div className="grid grid-cols-2 gap-2"><button type="button" className={secondary} onClick={() => onPass(piece)}>Not for me</button><button type="button" className={primary} onClick={() => onKeep(piece)}>{kept.includes(key) ? "Release" : "Keep this"}</button></div>}>
       <div className={`relative overflow-hidden bg-[#e9e1d5] ${piece.role === "shoe" ? "aspect-[5/3]" : piece.role === "accessory" ? "mx-auto aspect-[4/3] max-w-[340px]" : "mx-auto aspect-[4/5] max-h-[40vh] w-full object-top"}`}><PieceImage piece={piece} sizes="(min-width: 1024px) 480px, 100vw" /></div>
-      <div className="mt-3 flex items-baseline justify-between gap-3 text-[15px]"><span>{piece.color}</span><span className="tabular-nums">{has ? "Already yours" : money(piece.price)}</span></div>
+      <div className="mt-3 flex items-baseline justify-between gap-3 text-[15px]"><span>{piece.colorLabel ?? piece.color}</span><span className="tabular-nums">{has ? "Already yours" : money(piece.price)}</span></div>
       <div className="flex flex-wrap gap-x-6"><Link href={href} className={quiet}>{piece.status === "order" ? "See and order this pair" : "See the piece"}</Link><button type="button" className={quiet} onClick={() => onOwn(piece)}>{has ? "I don’t own this" : "I already own this"}</button></div>
       {options.length > 0 && <section className="mt-4" aria-label="In its place">
         <h3 className="font-serif text-[20px]">In its place</h3>
         <ul className={`${styles.rail} -mx-5 mt-2 flex gap-[2px] overflow-x-auto px-5 lg:-mx-8 lg:px-8`}>
           {options.map(o => <li key={keyOf(o)} className={`shrink-0 ${o.role === "shoe" ? "w-[168px]" : "w-[124px]"}`}><button type="button" onClick={() => onSwap(piece, o)} className={`block w-full text-left ${focus}`}>
             <span className={`relative block overflow-hidden bg-[#e9e1d5] ${o.role === "shoe" ? "aspect-[5/4]" : "aspect-[4/5]"}`}><PieceImage piece={o} sizes="200px" /></span>
-            <span className="mt-1.5 block truncate text-[13px]">{o.color}</span><span className="block text-[12.5px] text-[#1c1a17]/70 tabular-nums">{owned.includes(keyOf(o)) ? "Yours" : money(o.price)}</span></button></li>)}
+            <span className="mt-1.5 block text-[13px] leading-tight">{o.editionName ?? o.colorLabel ?? o.color}</span>{o.editionName && <span className="block text-[11px] text-[#1c1a17]/70">{o.colorLabel ?? o.color}</span>}<span className="block text-[12.5px] text-[#1c1a17]/70 tabular-nums">{owned.includes(keyOf(o)) ? "Yours" : money(o.price)}</span></button></li>)}
         </ul>
         <p className="mt-2 text-[13px] text-[#1c1a17]/70">Other {ROLE_WORD[piece.role]} that hold the look and stay under your ceiling, best match first.</p>
       </section>}
@@ -455,7 +455,7 @@ function Memory({ memory, owned, hasFit: fitted }: { memory: ReturnType<typeof u
   return (
     <div className="space-y-5 pb-4 text-[15px] leading-relaxed">
       <p className="font-serif text-[23px] leading-snug">{drawn.length ? `You return to ${list(drawn)}.` : "Not much yet. Keep a piece or pass on one, and the next look will lean your way."}{away.length ? ` You tend to leave ${list(away)}.` : ""}</p>
-      {owned.length > 0 && <p>Already in your wardrobe: {list(owned.map(p => `${p.name} in ${p.color}`))}.</p>}
+      {owned.length > 0 && <p>Already in your wardrobe: {list(owned.map(p => `${p.name} in ${p.colorLabel ?? p.color}`))}.</p>}
       <p className="text-[#1c1a17]/80">{memory.consent === "yes" ? "This is kept on this device only. Your brief always comes before it, and it never records what you spend." : "This lasts for today’s visit and is not written down."}</p>
       <div className="flex flex-wrap gap-2">
         {memory.consent === "yes" ? <button type="button" className={secondary} onClick={() => memory.answer(false)}>Stop remembering</button> : <button type="button" className={secondary} onClick={() => memory.answer(true)}>Remember on this device</button>}
@@ -465,3 +465,4 @@ function Memory({ memory, owned, hasFit: fitted }: { memory: ReturnType<typeof u
     </div>
   );
 }
+

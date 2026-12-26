@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCloset } from "@/components/line/store";
 import { saveMixedLook } from "@/lib/closet";
-import { alternativesFor, curate, editOf, keyOf, spendFor, workableCeiling, type Brief, type Candidate, type Edit } from "@/lib/style-edit";
+import { alternativesFor, curate, dressedFor, editOf, isWardrobe, keyOf, lookFor, MAX_CEILING, MAX_PIECES, WARDROBE_FROM, weekFrom, spendFor, workableCeiling, type Brief, type Candidate, type Edit } from "@/lib/style-edit";
 import { notesFor } from "@/lib/style-reading";
 import { describeTaste, ownedKeys, recordTaste, rememberEdit, setOwned, tasteVote, undoTaste } from "@/lib/style-taste";
 import { ADJUSTMENTS, briefFrom, DEFAULT_BRIEF, EDIT_HANDOFF, handoffFor, linkFor, OCCASIONS, piecesFrom } from "@/lib/style-link";
@@ -32,6 +32,9 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   const [results, setResults] = useState<Edit[]>([]);
   const [at, setAt] = useState(0);
   const [lookAt, setLookAt] = useState(0);
+  const [wearing, setWearing] = useState<Brief["occasion"] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [ceilingSet, setCeilingSet] = useState(false);
   const [kept, setKept] = useState<string[]>([]);
   const [passed, setPassed] = useState<string[]>([]);
   const [adjust, setAdjust] = useState<Record<string, string[]>>({});
@@ -50,12 +53,14 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   const looks = edit?.looks ?? NONE;
   const look = looks[lookAt] ?? looks[0] ?? edit?.pieces ?? NO_PIECES;
   const considered = edit?.pieces.find(p => keyOf(p) === focusKey) ?? null;
-  const notes = useMemo(() => (look.length ? notesFor(look, brief) : []), [look, brief]);
+  const wardrobe = isWardrobe(brief);
+  const wornFor = wardrobe ? wearing ?? (look.length ? dressedFor(look) : brief.occasion) : brief.occasion;
+  const notes = useMemo(() => (look.length ? notesFor(look, { ...brief, occasion: wornFor }) : []), [look, brief, wornFor]);
 
   /** Compose from a brief. Kept pieces stay; passed pieces stay away. */
   function compose(next: Brief, keep = kept, away = passed) {
     const found = curate(catalogue, next, keep, taste, { owned, exclude: away });
-    setBrief(next); setResults(found); setAt(0); setLookAt(0); setMessage(""); setShared(false);
+    setBrief(next); setResults(found); setAt(0); setLookAt(0); setWearing(null); setMessage(""); setShared(false);
   }
   function begin(occasion: Brief["occasion"]) {
     compose({ ...brief, occasion }, [], []);
@@ -64,10 +69,14 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   }
   function refine(change: Partial<Brief>) {
     const next = { ...brief, ...change };
+    if (change.budget) setCeilingSet(true);
     next.single = !next.capsule;
     next.minimum = next.capsule ? Math.max(5, next.minimum) : Math.min(5, next.minimum);
-    compose(next);
     setPanel(null);
+    if (!isWardrobe(next)) { compose(next); return; }
+    // A wardrobe takes a moment on a phone. Say so first, then compose.
+    setBusy(true);
+    window.setTimeout(() => { compose(next); setBusy(false); }, 60);
   }
 
   useEffect(() => {
@@ -75,8 +84,8 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
     const from = briefFrom(q);
     const { pieces, missing } = piecesFrom(q, catalogue);
     if (pieces.length) {
-      const minimum = Math.max(from.capsule ? 5 : 3, Math.min(from.capsule ? 8 : 5, pieces.length));
-      const next = { ...from, minimum, budget: Math.max(from.budget, Math.ceil(pieces.reduce((n, p) => n + p.price, 0))) };
+      const minimum = Math.max(from.capsule ? 5 : 3, Math.min(from.capsule ? MAX_PIECES : 5, pieces.length));
+      const next = { ...from, minimum, budget: Math.max(from.capsule && pieces.length >= WARDROBE_FROM ? MAX_CEILING : from.budget, Math.ceil(pieces.reduce((n, p) => n + p.price, 0))) };
       setBrief(next); setResults([editOf(pieces, next)]); setStarted(true); setShared(true);
       if (missing) setMessage("One piece in this look is no longer offered, so it has been left out.");
     } else if (q.get("brief") === "1" || (OCCASIONS as readonly string[]).includes(q.get("occasion") ?? "")) {
@@ -89,7 +98,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   function another(step: 1 | -1 = 1) {
     if (!edit) return;
     setMessage("");
-    if (brief.capsule && looks.length > 1 && step) { setLookAt(i => (i + step + looks.length) % looks.length); return; }
+    if (brief.capsule && looks.length > 1 && step) { setLookAt(i => (i + step + looks.length) % looks.length); setWearing(null); return; }
     turn(step);
   }
   function turn(step: 1 | -1) {
@@ -136,7 +145,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   }
   function save() {
     const slug = "style-edit-" + edit.pieces.map(keyOf).sort().join("|");
-    closet.commit(saveMixedLook(closet.data, { slug, title: `The Edit: ${brief.capsule ? "capsule for " : ""}${brief.occasion}`, pieces: edit.pieces.map(p => ({ ref: p.id, kind: "house" as const, color: p.color })) }, new Date().toISOString()));
+    closet.commit(saveMixedLook(closet.data, { slug, title: wardrobe ? "The Edit: full wardrobe" : `The Edit: ${brief.capsule ? "capsule for " : ""}${brief.occasion}`, pieces: edit.pieces.map(p => ({ ref: p.id, kind: "house" as const, color: p.color })) }, new Date().toISOString()));
     memory.update(rememberEdit(taste, edit.pieces, brief)); setVoted(true);
     setMessage("Saved to My Closet.");
   }
@@ -167,15 +176,18 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
       <div className="px-5 pt-5 pb-4 lg:px-0 lg:pt-9 lg:pb-7">
         <h1 className="sr-only">The Edit</h1>
         <p className="max-w-[24ch] font-serif text-[25px] leading-[1.42] sm:max-w-none lg:text-[40px]">
-          {word("format", brief.capsule ? `A capsule of ${COUNT_WORD[brief.minimum]}` : `A look of ${COUNT_WORD[brief.minimum]}`)} for {word("occasion", saidOf(OCCASION_CHOICES, brief.occasion))}, in {word("palette", saidOf(PALETTE_CHOICES, brief.palette))}, {word("direction", saidOf(DIRECTION_CHOICES, brief.direction))}, cut {word("fit", saidOf(FIT_CHOICES, brief.fit))}, under {word("budget", money(brief.budget))}.
+          {word("format", wardrobe ? `A full wardrobe of ${COUNT_WORD[brief.minimum]}` : brief.capsule ? `A capsule of ${COUNT_WORD[brief.minimum]}` : `A look of ${COUNT_WORD[brief.minimum]}`)}{wardrobe ? "" : <> for {word("occasion", saidOf(OCCASION_CHOICES, brief.occasion))}</>}, in {word("palette", saidOf(PALETTE_CHOICES, brief.palette))}, {word("direction", saidOf(DIRECTION_CHOICES, brief.direction))}, cut {word("fit", saidOf(FIT_CHOICES, brief.fit))}, under {word("budget", money(brief.budget))}.
         </p>
       </div>
 
+      {busy && <p role="status" className="fixed inset-x-0 top-1/2 z-40 text-center font-serif text-[28px] text-[#1c1a17]">Composing your wardrobe</p>}
       {edit ? (
-        <div ref={stage} className="lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)] lg:gap-12">
+        <div ref={stage} aria-busy={busy} className={`transition-opacity duration-300 ${busy ? "pointer-events-none opacity-40" : ""} lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)] lg:gap-12`}>
           <div>
             <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
-            {brief.capsule && looks.length > 1 && (
+            {wardrobe && looks.length > 1 && <Combine edit={edit} look={look} direction={brief.direction} occasion={wornFor} at={lookAt}
+              onLook={(i, occasion) => { setLookAt(i); setWearing(occasion ?? null); }} onStep={another} />}
+            {brief.capsule && !wardrobe && looks.length > 1 && (
               <div className={`${styles.rail} flex gap-1 overflow-x-auto px-4 pt-2 lg:px-0`} role="group" aria-label="Looks in this capsule">
                 {looks.slice(0, 12).map((_, i) => <button key={i} type="button" aria-pressed={i === lookAt} aria-label={`Look ${i + 1}`} onClick={() => setLookAt(i)} className={`min-h-11 min-w-11 shrink-0 border-b-2 text-[14px] tabular-nums ${i === lookAt ? "border-[#B03236] text-[#B03236]" : "border-transparent text-[#1c1a17]/70"} ${focus}`}>{i + 1}</button>)}
                 <span className="self-center pl-2 text-[13px] whitespace-nowrap text-[#1c1a17]/70">{looks.length} looks from {edit.pieces.length} pieces</span>
@@ -199,7 +211,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
                 <div className="mt-3 flex gap-2"><button type="button" className={`${secondary} !min-h-11`} onClick={() => memory.answer(true)}>Remember</button><button type="button" className={`${quiet} px-3`} onClick={() => memory.answer(false)}>Only for today</button></div>
               </section>
             )}
-            <ul className="mt-7 border-t border-[#1c1a17]/15" aria-label={brief.capsule ? "Every piece in the capsule" : "Pieces in this look"}>
+            <ul className="mt-7 border-t border-[#1c1a17]/15" aria-label={brief.capsule ? wardrobe ? "Every piece in the wardrobe" : "Every piece in the capsule" : "Pieces in this look"}>
               {edit.pieces.map(p => {
                 const key = keyOf(p), has = owned.includes(key);
                 return (
@@ -227,7 +239,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
         </div>
       ) : <Nothing catalogue={catalogue} brief={brief} kept={kept} owned={owned} exclude={passed} onRefine={refine} onRelease={() => { setKept([]); setPassed([]); compose(brief, [], []); }} />}
 
-      <ChoiceSheet panel={panel} brief={brief} catalogue={catalogue} kept={kept} owned={owned} onClose={() => setPanel(null)} onRefine={refine} />
+      <ChoiceSheet ceilingSet={ceilingSet} panel={panel} brief={brief} catalogue={catalogue} kept={kept} owned={owned} onClose={() => setPanel(null)} onRefine={refine} />
       <Sheet open={panel === "memory"} title="What the house knows" onClose={() => setPanel(null)}>
         <Memory memory={memory} hasFit={hasFit(fit)} owned={owned.map(k => catalogue.find(p => keyOf(p) === k)).filter((p): p is Candidate => Boolean(p))} />
       </Sheet>
@@ -305,12 +317,15 @@ function Photos<T extends string>({ options, value, onPick, tall }: { options: {
   );
 }
 
-function ChoiceSheet({ panel, brief, catalogue, kept, owned, onClose, onRefine }: { panel: Panel; brief: Brief; catalogue: Candidate[]; kept: string[]; owned: string[]; onClose: () => void; onRefine: (b: Partial<Brief>) => void }) {
+function ChoiceSheet({ panel, brief, catalogue, kept, owned, ceilingSet, onClose, onRefine }: { ceilingSet: boolean; panel: Panel; brief: Brief; catalogue: Candidate[]; kept: string[]; owned: string[]; onClose: () => void; onRefine: (b: Partial<Brief>) => void }) {
   const [budget, setBudget] = useState(brief.budget);
   const [format, setFormat] = useState({ capsule: brief.capsule, minimum: brief.minimum });
+  const full = isWardrobe(format);
+  // Until a client names a ceiling, the house suggests one that suits the size of the request. It is always shown before composing.
+  const suggest = (wide: boolean) => (ceilingSet ? brief.budget : wide ? MAX_CEILING : DEFAULT_BRIEF.budget);
   useEffect(() => { setBudget(brief.budget); setFormat({ capsule: brief.capsule, minimum: brief.minimum }); }, [panel, brief]);
   const near = useMemo(() => (panel === "budget" ? workableCeiling(catalogue, brief, kept, { owned }) : null), [panel, catalogue, brief, kept, owned]);
-  const counts = format.capsule ? [5, 6, 7, 8] : [3, 4, 5];
+  const counts = full ? [10, 12, 14, 16] : format.capsule ? [5, 6, 7, 8] : [3, 4, 5];
   return <>
     <Sheet open={panel === "occasion"} title="Where are you going?" onClose={onClose}><Photos options={OCCASION_CHOICES} value={brief.occasion} onPick={occasion => onRefine({ occasion })} /></Sheet>
     <Sheet open={panel === "direction"} title="How do you want to feel?" onClose={onClose}><Photos options={DIRECTION_CHOICES} value={brief.direction} onPick={direction => onRefine({ direction })} /></Sheet>
@@ -327,27 +342,72 @@ function ChoiceSheet({ panel, brief, catalogue, kept, owned, onClose, onRefine }
         ))}
       </ul>
     </Sheet>
-    <Sheet open={panel === "budget"} title="Your ceiling" onClose={onClose} footer={<button type="button" disabled={!(budget > 0 && budget <= 100000)} className={`${primary} w-full`} onClick={() => onRefine({ budget })}>Compose within {money(budget || 0)}</button>}>
+    <Sheet open={panel === "budget"} title="Your ceiling" onClose={onClose} footer={<button type="button" disabled={!(budget > 0 && budget <= MAX_CEILING)} className={`${primary} w-full`} onClick={() => onRefine({ budget })}>Compose within {money(budget || 0)}</button>}>
       <p className="text-[15px] text-[#1c1a17]/80">A limit, never a target. The house does not try to reach it.</p>
       <div className="mt-6 flex items-baseline justify-center font-serif text-[64px] leading-none"><span className="text-[36px]">$</span>
-        <input type="text" inputMode="numeric" aria-label="Ceiling in US dollars" value={budget ? budget.toLocaleString("en-US") : ""} onChange={e => setBudget(Math.min(100000, Number(e.target.value.replace(/\D/g, ""))))} style={{ width: `${Math.max(3, budget.toLocaleString("en-US").length) * 0.52}em` }} className={`bg-transparent text-center tabular-nums ${focus}`} /></div>
-      <input type="range" min={600} max={8000} step={50} value={Math.min(8000, Math.max(600, budget))} onChange={e => setBudget(Number(e.target.value))} aria-label="Ceiling" aria-valuetext={money(budget)} className={`${styles.range} mt-6 ${focus}`} />
+        <input type="text" inputMode="numeric" aria-label="Ceiling in US dollars" value={budget ? budget.toLocaleString("en-US") : ""} onChange={e => setBudget(Math.min(MAX_CEILING, Number(e.target.value.replace(/\D/g, ""))))} style={{ width: `${Math.max(3, budget.toLocaleString("en-US").length) * 0.52}em` }} className={`bg-transparent text-center tabular-nums ${focus}`} /></div>
+      <input type="range" min={600} max={MAX_CEILING} step={50} value={Math.min(MAX_CEILING, Math.max(600, budget))} onChange={e => setBudget(Number(e.target.value))} aria-label="Ceiling" aria-valuetext={money(budget)} className={`${styles.range} mt-6 ${focus}`} />
       {near && <p className="mt-3 text-center text-[14px] text-[#1c1a17]/80">This brief begins at {money(near)}.</p>}
     </Sheet>
-    <Sheet open={panel === "format"} title="How much to compose" onClose={onClose} footer={<button type="button" className={`${primary} w-full`} onClick={() => onRefine(format)}>Compose {format.capsule ? "a capsule" : "a look"} of {COUNT_WORD[format.minimum]}</button>}>
-      <div className="grid grid-cols-2 gap-[2px]">
-        {([[false, "A look", "One outfit, complete.", "/editorial/tonal/launch/olive-umber-look.webp"], [true, "A capsule", "A small season that works together.", "/wardrobe/hero-private.webp"]] as const).map(([capsule, label, line, image]) => (
-          <button key={label} type="button" aria-pressed={format.capsule === capsule} onClick={() => setFormat({ capsule, minimum: capsule ? Math.max(5, format.minimum) : Math.min(5, format.minimum) })} className={`flex flex-col items-stretch justify-start text-left ${focus}`}>
-            <span className={`relative block aspect-[4/5] overflow-hidden ${format.capsule === capsule ? "" : "opacity-55"} transition-opacity`}><Image src={image} alt="" fill sizes="240px" className="object-cover object-top" /></span>
-            <span className={`mt-2 block border-t-2 pt-2 font-serif text-[21px] leading-none ${format.capsule === capsule ? "border-[#B03236]" : "border-transparent"}`}>{label}</span><span className="mt-1 block text-[13.5px] leading-snug text-[#1c1a17]/75">{line}</span>
-          </button>
-        ))}
+    <Sheet open={panel === "format"} title="How much to compose" onClose={onClose} footer={<button type="button" disabled={full && !(budget > 0)} className={`${primary} w-full`} onClick={() => onRefine({ ...format, ...(budget !== brief.budget ? { budget } : {}) })}>{full ? `Compose within ${money(budget)}` : `Compose ${format.capsule ? "a capsule" : "a look"} of ${COUNT_WORD[format.minimum]}`}</button>}>
+      <div className="grid grid-cols-3 gap-[2px]">
+        {([["look", "A look", "One outfit, complete.", "/editorial/tonal/launch/olive-umber-look.webp"], ["capsule", "A capsule", "A small season.", "/looks/set12/ivory-forest.webp"], ["wardrobe", "Full wardrobe", "Layers and shoes for every occasion.", "/wardrobe/hero-private.webp"]] as const).map(([kind, label, line, image]) => {
+          const on = kind === (full ? "wardrobe" : format.capsule ? "capsule" : "look");
+          return <button key={kind} type="button" aria-pressed={on} onClick={() => { setFormat({ capsule: kind !== "look", minimum: on ? format.minimum : kind === "wardrobe" ? 14 : kind === "capsule" ? 6 : 3 }); setBudget(suggest(kind === "wardrobe")); }} className={`flex flex-col items-stretch justify-start text-left ${focus}`}>
+            <span className={`relative block aspect-[3/4] overflow-hidden ${on ? "" : "opacity-55"} transition-opacity`}><Image src={image} alt="" fill sizes="240px" className="object-cover object-top" /></span>
+            <span className={`mt-2 block border-t-2 pt-2 pr-1 font-serif text-[19px] leading-none ${on ? "border-[#B03236]" : "border-transparent"}`}>{label}</span><span className="mt-1 block pr-2 text-[13px] leading-snug text-[#1c1a17]/75">{line}</span>
+          </button>; })}
       </div>
-      <fieldset className="mt-6"><legend className="text-[14px] text-[#1c1a17]/80">At least how many pieces?</legend>
+      <fieldset className="mt-5"><legend className="text-[14px] text-[#1c1a17]/80">At least how many pieces?</legend>
         <div className="mt-2 flex gap-2">{counts.map(n => <button key={n} type="button" aria-pressed={format.minimum === n} onClick={() => setFormat({ ...format, minimum: n })} className={`h-14 flex-1 border font-serif text-[24px] ${format.minimum === n ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-[#1c1a17]/30"} ${focus}`}>{n}</button>)}</div>
       </fieldset>
+      {full && <div className="mt-5">
+        <label htmlFor="wardrobe-ceiling" className="flex items-baseline justify-between text-[14px] text-[#1c1a17]/80">Your ceiling<span className="font-serif text-[26px] leading-none text-[#1c1a17] tabular-nums">{money(budget)}</span></label>
+        <input id="wardrobe-ceiling" type="range" min={600} max={MAX_CEILING} step={100} value={Math.max(600, budget)} onChange={e => setBudget(Number(e.target.value))} aria-valuetext={money(budget)} className={`${styles.range} ${focus}`} />
+        <p className="text-[13px] text-[#1c1a17]/75">A limit, never a target. Most wardrobes come in well under it.</p>
+      </div>}
     </Sheet>
   </>;
+}
+
+/** Change the day, the layer or the shoe, and the rest of the look recomposes around it. */
+function Combine({ edit, look, direction, occasion, at, onLook, onStep }: { edit: Edit; look: Candidate[]; direction: Brief["direction"]; occasion: Brief["occasion"]; at: number; onLook: (i: number, occasion?: Brief["occasion"]) => void; onStep: (s: 1 | -1) => void }) {
+  const { looks, pieces } = edit;
+  const layer = look.find(p => p.role === "layer"), shoe = look.find(p => p.role === "shoe");
+  const layerKey = layer ? keyOf(layer) : null, shoeKey = shoe && keyOf(shoe);
+  // Hold the other choice where the combination works; otherwise find the best look for the piece just touched.
+  const wear = (want: { layer?: string | null; shoe?: string }) => {
+    const both = lookFor(looks, { occasion, layer: layerKey, shoe: shoeKey, ...want }, direction);
+    const i = both >= 0 ? both : lookFor(looks, { occasion, ...want }, direction);
+    if (i >= 0) onLook(i, occasion);
+  };
+  const week = useMemo(() => weekFrom(looks, direction), [looks, direction]);
+  const layers = pieces.filter(p => p.role === "layer"), shoes = pieces.filter(p => p.role === "shoe");
+  const bare = looks.some(l => !l.some(p => p.role === "layer"));
+  const mark = (on: boolean) => `border-b-2 ${on ? "border-[#B03236]" : "border-transparent"}`;
+  const rail = `${styles.rail} flex gap-[2px] overflow-x-auto`;
+  return (
+    <section aria-label="Combine the wardrobe" className="px-5 pt-3 lg:px-0">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[14px] text-[#1c1a17]/80 tabular-nums">Look {at + 1} of {looks.length}, from {pieces.length} pieces</p>
+        <div className="flex"><button type="button" aria-label="Previous look" onClick={() => onStep(-1)} className={`grid size-11 place-items-center text-[20px] ${focus}`}>←</button><button type="button" aria-label="Next look" onClick={() => onStep(1)} className={`grid size-11 place-items-center text-[20px] ${focus}`}>→</button></div>
+      </div>
+      <div role="group" aria-label="Dress for" className={`${styles.rail} -mx-5 flex gap-5 overflow-x-auto px-5 lg:mx-0 lg:px-0`}>
+        {OCCASION_CHOICES.map(o => <button key={o.value} type="button" aria-pressed={occasion === o.value} onClick={() => onLook(week[o.value], o.value)} className={`min-h-11 shrink-0 font-serif text-[20px] whitespace-nowrap ${mark(occasion === o.value)} ${occasion === o.value ? "text-[#B03236]" : ""} ${focus}`}>{o.label}</button>)}
+      </div>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        <div className="min-w-0"><h3 className="mb-1.5 text-[13px] text-[#1c1a17]/75">Layer</h3>
+          <div role="group" aria-label="Layer" className={rail}>
+            {bare && <button type="button" aria-pressed={!layer} onClick={() => wear({ layer: null })} className={`grid h-[76px] w-[58px] shrink-0 place-items-center bg-[#e9e1d5] text-[13px] ${mark(!layer)} ${focus}`}>None</button>}
+            {layers.map(p => <button key={keyOf(p)} type="button" aria-pressed={p === layer} aria-label={`${p.name} in ${p.color}`} onClick={() => wear({ layer: keyOf(p) })} className={`relative h-[76px] w-[58px] shrink-0 overflow-hidden bg-[#e9e1d5] ${mark(p === layer)} ${focus}`}><PieceImage piece={p} sizes="90px" alt="" /></button>)}
+          </div></div>
+        <div className="min-w-0"><h3 className="mb-1.5 text-[13px] text-[#1c1a17]/75">Shoe</h3>
+          <div role="group" aria-label="Shoe" className={rail}>
+            {shoes.map(p => <button key={keyOf(p)} type="button" aria-pressed={p === shoe} aria-label={`${p.name} in ${p.color}`} onClick={() => wear({ shoe: keyOf(p) })} className={`relative h-[76px] w-[84px] shrink-0 overflow-hidden bg-[#e9e1d5] ${mark(p === shoe)} ${focus}`}><PieceImage piece={p} sizes="120px" alt="" /></button>)}
+          </div></div>
+      </div>
+    </section>
+  );
 }
 
 function PieceSheet({ piece, edit, brief, catalogue, kept, owned, passed, adjust, onClose, onKeep, onPass, onOwn, onSwap, onAdjust }: {

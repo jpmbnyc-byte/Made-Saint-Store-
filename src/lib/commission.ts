@@ -88,7 +88,7 @@ export function parseCommission(raw: unknown): { ok: true; value: CommissionDraf
   const lineImage = typeof body.lineImage === "string" ? body.lineImage.trim().slice(0, 160) : "";
   const pieceIds = Array.isArray(body.pieceIds) ? body.pieceIds.filter((id): id is string => typeof id === "string").slice(0, 12) : [];
   const matchingPieces = Array.isArray(body.matchingPieces)
-    ? body.matchingPieces.filter((item): item is string => typeof item === "string").map((item) => item.trim().slice(0, 120)).filter(Boolean).slice(0, 8)
+    ? body.matchingPieces.filter((item): item is string => typeof item === "string").map((item) => item.trim().slice(0, 120)).filter(Boolean).slice(0, 16)
     : [];
 
   if (!name) return { ok: false, error: "Enter your name." };

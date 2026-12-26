@@ -29,7 +29,7 @@ export const FIT_CHOICES: Choice<Fit>[] = [
   { value: "relaxed", label: "Relaxed", said: "relaxed", image: "/looks/set12/polo-mauve.webp", position: "50% 90%" },
 ];
 export const saidOf = <T extends string>(all: Choice<T>[], value: T) => all.find(c => c.value === value)!.said;
-export const COUNT_WORD = ["", "", "", "three", "four", "five", "six", "seven", "eight"];
+export const COUNT_WORD = ["", "", "", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen"];
 
 /** How each approved photograph sits in a tile. Tiles never enlarge a frame past what it can hold. */
 const FRAMES: Record<string, { mode?: "contain" | "cover"; position?: string; zoom?: number; whiten?: boolean }> = {

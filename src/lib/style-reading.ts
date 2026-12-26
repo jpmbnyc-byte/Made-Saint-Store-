@@ -90,7 +90,8 @@ function clothScore(look: Candidate[]) {
 const DRESS: Record<Occasion, number> = { everyday: 2, travel: 2.4, arrival: 2.8, dinner: 3.9, work: 3.9 };
 /** The house's shoes are all sneakers, so a shoe is read one step dressier than its cloth. */
 const dressOf = (p: Candidate, t: Traits) => t.formality + (p.role === "shoe" ? 1 : p.role === "accessory" ? 0.5 : 0);
-function occasionScore(look: Candidate[], ctx: Context) {
+/** How well a look is dressed for one occasion, 0 to 1. */
+export function occasionScore(look: Candidate[], ctx: Pick<Brief, "occasion">) {
   const target = DRESS[ctx.occasion];
   const worn = look.map(p => dressOf(p, traitsOf(p)));
   const miss = worn.reduce((n, f) => n + Math.abs(f - target), 0) / worn.length;

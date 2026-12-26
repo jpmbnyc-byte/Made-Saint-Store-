@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { WORN_FILES } from "./src/lib/worn/files";
 
 const staticExport = process.env.STATIC_EXPORT === "1";
 
@@ -17,7 +16,6 @@ const nextConfig: NextConfig = {
     ? {}
     : {
         poweredByHeader: false,
-        outputFileTracingIncludes: { "/api/worn": WORN_FILES },
         async headers() {
           return [{ source: "/:path*", headers: SECURITY_HEADERS }];
         },

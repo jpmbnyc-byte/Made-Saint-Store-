@@ -14,7 +14,7 @@ import { formatCollectionPrice as money } from "@/lib/launch-assortment";
 import { COUNT_WORD, DIRECTION_CHOICES, FIT_CHOICES, OCCASION_CHOICES, PALETTE_CHOICES, saidOf } from "./choices";
 import { Board, focus, PieceImage, primary, quiet, secondary, Sheet } from "./parts";
 import { shareLink, useFit, useTaste } from "./memory";
-import { useWorn, WornRoom } from "./worn";
+import { LockerRoom } from "./locker";
 import styles from "./edit.module.css";
 
 type Panel = "occasion" | "palette" | "direction" | "fit" | "budget" | "format" | "memory" | null;
@@ -28,8 +28,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   const memory = useTaste();
   const { fit } = useFit();
   const { taste } = memory;
-  const worn = useWorn();
-  const [wornOpen, setWornOpen] = useState(false);
+  const [lockerOpen, setLockerOpen] = useState(false);
   const [brief, setBrief] = useState<Brief>(DEFAULT_BRIEF);
   const [started, setStarted] = useState(false);
   const [results, setResults] = useState<Edit[]>([]);
@@ -188,7 +187,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
         <div ref={stage} aria-busy={busy} className={`transition-opacity duration-300 ${busy ? "pointer-events-none opacity-40" : ""} lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)] lg:gap-12`}>
           <div>
             <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
-            {worn.show && <div className="px-5 pt-3 lg:px-0"><button type="button" onClick={() => setWornOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>See it worn</button></div>}
+            <div className="px-5 pt-3 lg:px-0"><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the locker</button></div>
             {wardrobe && looks.length > 1 && <Combine edit={edit} look={look} direction={brief.direction} occasion={wornFor} at={lookAt}
               onLook={(i, occasion) => { setLookAt(i); setWearing(occasion ?? null); }} onStep={another} />}
             {brief.capsule && !wardrobe && looks.length > 1 && (
@@ -247,7 +246,9 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
       <Sheet open={panel === "memory"} title="What the house knows" onClose={() => setPanel(null)}>
         <Memory memory={memory} hasFit={hasFit(fit)} owned={owned.map(k => catalogue.find(p => keyOf(p) === k)).filter((p): p is Candidate => Boolean(p))} />
       </Sheet>
-      {worn.show && edit && <WornRoom open={wornOpen} look={look} fit={fit} state={worn} onRefresh={worn.refresh} onClose={() => setWornOpen(false)} />}
+      {edit && <LockerRoom open={lockerOpen} look={look} owned={owned} plate={OCCASION_CHOICES.find(o => o.value === wornFor)?.label ?? "The Edit"} onPiece={setFocusKey}
+        position={wardrobe && looks.length > 1 ? `Look ${lookAt + 1} of ${looks.length}` : results.length > 1 ? `Look ${at + 1} of ${results.length}` : "Your look"}
+        onAnother={wardrobe ? (looks.length > 1 ? () => setLookAt((lookAt + 1) % looks.length) : undefined) : results.length > 1 ? () => turn(1) : undefined} onClose={() => setLockerOpen(false)} />}
       {edit && <PieceSheet piece={considered} edit={edit} brief={brief} catalogue={catalogue} kept={kept} owned={owned} passed={passed} liked={considered ? tasteVote(taste, considered, brief) : undefined} adjust={adjust}
         onClose={() => setFocusKey(null)} onKeep={keep} onPass={pass} onOwn={own} onSwap={swap} onAdjust={(k, list) => setAdjust({ ...adjust, [k]: list })} />}
     </div>

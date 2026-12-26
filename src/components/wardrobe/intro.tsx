@@ -40,13 +40,13 @@ export function WardrobeIntro() {
         <div className="mx-auto max-w-[1440px] px-5 py-10 md:pointer-events-none md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:px-12 md:py-0">
           <div className="md:pointer-events-auto md:max-w-[30rem]">
             <p className="text-[11px] tracking-[0.34em] uppercase">Private Wardrobe</p>
-            <span className="mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
+            <span className="mt-4 block h-px w-12 bg-[#B03236]" aria-hidden />
             <h1 id="wardrobe-intro-heading" className="mt-6 font-serif text-[clamp(2.8rem,1.8rem+4.4vw,5.75rem)] leading-[0.98] tracking-[-0.035em]">
               A wardrobe
               <br />
               around your life.
             </h1>
-            <a href="#introduction" className="mt-8 inline-flex h-12 items-center gap-3 bg-[#a3262b] px-7 text-[12px] tracking-[0.22em] text-[#f5f0e8] uppercase transition-opacity hover:opacity-90">
+            <a href="#introduction" className="mt-8 inline-flex h-12 items-center gap-3 bg-[#B03236] px-7 text-[12px] tracking-[0.22em] text-[#f5f0e8] uppercase transition-opacity hover:opacity-90">
               Begin a conversation <span aria-hidden>→</span>
             </a>
             <Link href="/closet#saved-looks" className="mt-3 flex min-h-11 w-fit items-center text-sm underline underline-offset-4">
@@ -62,7 +62,7 @@ export function WardrobeIntro() {
         <ol className="mt-10 grid md:grid-cols-3 md:divide-x md:divide-[#1c1a17]/20">
           {STEPS.map((s) => (
             <li key={s.n} className="border-t border-[#1c1a17]/15 py-6 md:border-t-0 md:px-10 md:py-2 md:first:pl-0">
-              <p className="font-serif text-[2.6rem] leading-none text-[#a3262b] tabular-nums">{s.n}</p>
+              <p className="font-serif text-[2.6rem] leading-none text-[#B03236] tabular-nums">{s.n}</p>
               <h3 className="mt-3 font-serif text-[2rem] leading-tight">{s.title}</h3>
               <p className="mt-2 text-[15px] text-[#1c1a17]/75">{s.body}</p>
             </li>
@@ -82,7 +82,7 @@ export function WardrobeIntro() {
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1c1a17]/70 to-transparent px-6 pt-16 pb-6 md:px-10 md:pb-9">
             <h2 id="whole-heading" className="font-serif text-[clamp(2rem,1.5rem+2.4vw,3.75rem)] leading-none tracking-normal text-[#f5f0e8] normal-case">A considered whole.</h2>
-            <span className="mt-4 block h-px w-12 bg-[#a3262b]" aria-hidden />
+            <span className="mt-4 block h-px w-12 bg-[#B03236]" aria-hidden />
           </figcaption>
         </figure>
       </section>
@@ -96,7 +96,7 @@ export function WardrobeIntro() {
             The way it feels.
           </h2>
           <p className="mt-6 max-w-xs text-[16px] leading-relaxed text-[#1c1a17]/75">Thoughtful proportions and substantial, natural fabrics that move easily and wear beautifully together.</p>
-          <span className="mt-6 block h-px w-12 bg-[#a3262b]" aria-hidden />
+          <span className="mt-6 block h-px w-12 bg-[#B03236]" aria-hidden />
         </div>
         <div className="relative aspect-[4/5] overflow-hidden">
           <Image src="/home/tile-knit.webp" alt="Open-knit texture in navy with red and teal stripes" fill sizes="(min-width: 768px) 55vw, 180vw" className="object-cover" />
@@ -112,7 +112,7 @@ export function WardrobeIntro() {
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {STARTS.map((s) => (
             <li key={s.label}>
-              <a href={startHref(s)} className="group flex h-16 items-center justify-between border border-[#1c1a17]/60 px-6 font-serif text-[1.3rem] transition-colors hover:border-[#a3262b] hover:bg-[#a3262b] hover:text-[#f5f0e8]">
+              <a href={startHref(s)} className="group flex h-16 items-center justify-between border border-[#1c1a17]/60 px-6 font-serif text-[1.3rem] transition-colors hover:border-[#B03236] hover:bg-[#B03236] hover:text-[#f5f0e8]">
                 {s.label}
                 <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
               </a>
@@ -120,11 +120,11 @@ export function WardrobeIntro() {
           ))}
         </ul>
         <div className="mt-10 text-center">
-          <a href="#introduction" className="inline-flex h-12 items-center gap-3 bg-[#a3262b] px-7 text-[12px] tracking-[0.22em] text-[#f5f0e8] uppercase transition-opacity hover:opacity-90">
+          <a href="#introduction" className="inline-flex h-12 items-center gap-3 bg-[#B03236] px-7 text-[12px] tracking-[0.22em] text-[#f5f0e8] uppercase transition-opacity hover:opacity-90">
             Enquire about Private Wardrobe <span aria-hidden>→</span>
           </a>
-          <p className="mt-10 font-serif text-[clamp(1.8rem,1.2rem+2.4vw,3.25rem)] italic text-[#a3262b]">Fewer decisions. More ways to wear it.</p>
-          <span className="mx-auto mt-4 block h-px w-14 bg-[#a3262b]" aria-hidden />
+          <p className="mt-10 font-serif text-[clamp(1.8rem,1.2rem+2.4vw,3.25rem)] italic text-[#B03236]">Fewer decisions. More ways to wear it.</p>
+          <span className="mx-auto mt-4 block h-px w-14 bg-[#B03236]" aria-hidden />
         </div>
       </section>
     </div>

@@ -18,6 +18,7 @@ import { IMAGE_STATUS_LABEL, IMAGE_STATUS_MARK, statusFromNote } from "@/lib/ima
 import { capsuleBySlug, capsuleOutfit, type CapsuleSide } from "@/lib/capsules";
 import { copy } from "@/lib/copy";
 import { framesForColor, houseProductById } from "@/lib/house-catalogue";
+import { EDIT_HANDOFF, readHandoff, type EditHandoff } from "@/lib/style-link";
 
 const CATALOG = PIECES.filter((piece) => {
   if (!piece.image || offerFor(piece.id).kind === "archive") return false;
@@ -221,6 +222,7 @@ export function PrivateHouse() {
   const [sent, setSent] = useState<string | null>(null);
   const [foldBrief, setFoldBrief] = useState<ReturnType<typeof readFoldBrief>>(null);
   const [remoteFitting, setRemoteFitting] = useState(false);
+  const [editBrief, setEditBrief] = useState<EditHandoff | null>(null);
 
   const ease = EASES.find((item) => item.id === easeId) ?? EASES[0];
   const shoulder = SHOULDERS.find((item) => item.id === shoulderId) ?? SHOULDERS[0];
@@ -230,7 +232,7 @@ export function PrivateHouse() {
   const castLook = collectionLook ? lookBySlug(collectionLook) : undefined;
   const capsule = capsuleSlug ? capsuleBySlug(capsuleSlug) : undefined;
   const activeLook = focusLookId ? lookById(focusLookId) : roster.length ? lookForLifestyle(lifestyleId) : undefined;
-  const requestTitle = foldBrief ? "The Saint Fold · " + foldBrief.name : capsule
+  const requestTitle = editBrief ? "Your Edit" : foldBrief ? "The Saint Fold · " + foldBrief.name : capsule
     ? `${capsule.title} · ${capsuleSide === "women" ? "Women" : "Men"}`
     : castLook?.title
       ?? (clothes.length === 0 && heldLine ? customerName(heldLine) : activeLook?.name)
@@ -247,6 +249,21 @@ export function PrivateHouse() {
         setScope(brief.completeSet ? "look" : "piece");
         setEaseId(brief.easeId);
         setMatchingPieces(brief.completeSet ? ["Saint Fold jacket", "Saint Fold track pant"] : ["Saint Fold " + brief.name]);
+        return;
+      }
+    }
+    if (params.get("fitting") === "edit") {
+      let brief: EditHandoff | null = null;
+      try { brief = readHandoff(sessionStorage.getItem(EDIT_HANDOFF)); } catch { /* Storage may be unavailable. */ }
+      if (brief) {
+        setEditBrief(brief);
+        setNote(brief.note);
+        setScope(brief.scope);
+        setMatchingPieces(brief.pieces);
+        if (brief.fit.ease) setEaseId(brief.fit.ease === "close" ? "tailored" : brief.fit.ease === "generous" ? "relaxed" : "easy");
+        if (brief.fit.shoulderStyle) setShoulderId(brief.fit.shoulderStyle === "relaxed" ? "relaxed" : "structured");
+        // The form is far down a page that is still settling; bring the client to it.
+        window.setTimeout(() => document.getElementById("introduction")?.scrollIntoView({ block: "start" }), 350);
         return;
       }
     }
@@ -390,7 +407,7 @@ export function PrivateHouse() {
           lineSize,
           lineImage,
           matchingPieces,
-          fit: foldBrief ? { ...foldBrief.fit, ease: ease.fit } : {
+          fit: foldBrief ? { ...foldBrief.fit, ease: ease.fit } : editBrief ? { ...editBrief.fit, shoulderStyle: shoulder.id, ease: ease.fit } : {
             shoulderStyle: shoulder.id,
             ease: ease.fit,
             height: "",
@@ -412,6 +429,7 @@ export function PrivateHouse() {
       }
       if (!res.ok || !json.id) throw new Error(json.error ?? "The commission could not be sent.");
       setSent(json.id);
+      if (editBrief) { try { sessionStorage.removeItem(EDIT_HANDOFF); } catch { /* Storage may be unavailable. */ } }
       if (foldBrief) { try { sessionStorage.removeItem(FOLD_HANDOFF); } catch { /* Storage may be unavailable. */ } }
     } catch (err) {
       setError(err instanceof Error ? err.message : "The commission could not be sent.");
@@ -866,7 +884,7 @@ export function PrivateHouse() {
                     <span className="text-[#1c1a17]/50"> · {IMAGE_STATUS_MARK[statusFromNote(piece.note, Boolean(piece.image))]}</span>
                   </li>
                 ))}
-                {clothes.length === 0 && !heldLine && !capsule && (
+                {clothes.length === 0 && !heldLine && !capsule && matchingPieces.length === 0 && (
                   <li className="text-[#1c1a17]/60">No piece selected yet — color and fit can still go in the note.</li>
                 )}
               </ul>

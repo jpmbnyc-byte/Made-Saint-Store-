@@ -138,7 +138,7 @@ export function ZoomGallery({
                     viewControls.current?.querySelectorAll("button")[detail]?.focus({ preventScroll: true });
                   }
                 }}
-                className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a3262b]"
+                className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B03236]"
               >
                 <span aria-hidden="true" className="grid size-6 place-items-center rounded-full bg-[#f5f0e8] text-[#1c1a17] ring-1 ring-black/25">+</span>
               </button>
@@ -166,7 +166,7 @@ export function ZoomGallery({
               type="button"
               aria-pressed={selected === index}
               onClick={() => chooseView(index)}
-              className={`min-h-11 shrink-0 border transition-colors ${showThumbnails ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#a3262b] text-[#a3262b]" : "border-black/20 hover:border-black/60"}`}
+              className={`min-h-11 shrink-0 border transition-colors ${showThumbnails ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#B03236] text-[#B03236]" : "border-black/20 hover:border-black/60"}`}
               style={showThumbnails ? { background } : undefined}
             >
               {(showThumbnails) && <Image src={image.src} alt="" fill unoptimized={preserveOriginal} sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}
@@ -297,7 +297,7 @@ export function ZoomViewer({
         ))}
       </div>
       {footwearMobile && images.length > 1 && <div className="absolute left-4 top-1/2 z-10 hidden max-h-[70dvh] -translate-y-1/2 flex-col gap-2 overflow-y-auto p-1 md:flex" role="group" aria-label="All image views">
-        {images.map((image,index) => <button key={image.src + index} type="button" aria-label={image.label ?? image.alt} aria-pressed={current === index} onClick={() => moveTo(index)} className={`relative size-14 shrink-0 overflow-hidden border ${current === index ? "border-[#a3262b]" : "border-black/20"}`}><Image src={image.src} alt="" fill sizes="56px" className="object-contain" /></button>)}
+        {images.map((image,index) => <button key={image.src + index} type="button" aria-label={image.label ?? image.alt} aria-pressed={current === index} onClick={() => moveTo(index)} className={`relative size-14 shrink-0 overflow-hidden border ${current === index ? "border-[#B03236]" : "border-black/20"}`}><Image src={image.src} alt="" fill sizes="56px" className="object-contain" /></button>)}
       </div>}
       {footwearMobile && <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-2 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:hidden">
         <button type="button" onClick={() => move(-1)} disabled={current === 0} aria-label="Previous image" className="min-h-11 min-w-11 border border-black/20 disabled:opacity-30">←</button>

@@ -32,6 +32,19 @@ const profiles: Record<string, Profile> = {
   "brooklyn-heritage-cap":["accessory",["sport","expressive"],"balanced",["everyday","travel","arrival"]],
   "mantle-cap":["accessory",["sport","minimal"],"balanced",["everyday","travel","arrival"]],
 };
+/** Where the photographed colour and its name part company, the photograph decides. */
+const photographedTones: Record<string, Palette[]> = {
+  "sculpted-runner-black-bone~Cognac": ["accent","earth"],
+  "sculpted-runner-black-bone~Petrol": ["blue","dark"],
+  "open-weave-polo~Navy": ["dark","blue","accent"],
+  "relaxed-trouser~Mauve": ["earth","accent"],
+  "saint-fold-jacket~Ivory Oxblood": ["light","accent"],
+  "saint-fold-trouser~Ivory Oxblood": ["light","accent"],
+  "saint-fold-jacket~Ink Slate": ["blue","dark"],
+  "saint-fold-trouser~Ink Slate": ["blue","dark"],
+  "essential-shirt~Washed Indigo": ["blue","dark"],
+  "column-trouser~Forest": ["earth","dark"],
+};
 function tonesFor(color: string): Palette[] {
   const tones: Palette[] = [];
   if (/black|onyx|carbon|charcoal|graphite|ink|midnight/i.test(color)) tones.push("dark");
@@ -81,9 +94,9 @@ const editorialRack: Record<string, readonly [string, "styled" | "product" | "fo
   "column-trouser~Forest": ["/looks/set12/ivory-forest.webp", "styled"],
   "relaxed-trouser~Dusty Rose": ["/house-products/relaxed-trouser-dusty-rose.webp", "product"],
   "relaxed-trouser~Mauve": ["/looks/set12/polo-mauve.webp", "styled"],
-  "saint-fold-trouser~Ivory Oxblood": ["/house-products/saint-fold/ivory-fort-greene.webp", "styled"],
-  "saint-fold-trouser~Ink Slate": ["/house-products/saint-fold/ink-fort-greene.webp", "styled"],
-  "saint-fold-trouser~Olive Cacao": ["/house-products/saint-fold/olive-fort-greene.webp", "styled"],
+  "saint-fold-trouser~Ivory Oxblood": ["/house-products/saint-fold/ivory-pants-front.webp", "product"],
+  "saint-fold-trouser~Ink Slate": ["/house-products/saint-fold/ink-pants-front.webp", "product"],
+  "saint-fold-trouser~Olive Cacao": ["/house-products/saint-fold/olive-pants-front.webp", "product"],
   "saint-fold-jacket~Ivory Oxblood": ["/house-products/saint-fold/ivory-jacket-front.webp", "product"],
   "saint-fold-jacket~Ink Slate": ["/house-products/saint-fold/ink-jacket-front.webp", "product"],
   "saint-fold-jacket~Olive Cacao": ["/house-products/saint-fold/olive-jacket-front.webp", "product"],
@@ -105,7 +118,7 @@ export function stylingCatalogue(): Candidate[] {
       const frame=editorialRack[p.id+"~"+color];
       if (!frame) return [];
       const [image,presentation]=frame;
-      return [{id:p.id,name:p.name,color,price:p.priceUsd!,role,image,presentation,href:catalogueHref(p.id),status:p.status as Candidate["status"],styles,fit,occasions,tones:tonesFor(color)}];
+      return [{id:p.id,name:p.name,color,price:p.priceUsd!,role,image,presentation,href:catalogueHref(p.id),status:p.status as Candidate["status"],styles,fit,occasions,tones:photographedTones[p.id+"~"+color]??tonesFor(color)}];
     });
   });
 }

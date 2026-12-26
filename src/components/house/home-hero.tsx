@@ -55,7 +55,7 @@ export function HomeHero() {
             <div className="pointer-events-auto mt-10 hidden xl:block">
               <Link
                 href={primaryHref}
-                className="inline-flex h-12 items-center bg-[#a3262b] px-7 text-[12px] tracking-[0.2em] text-[#f5f0e8] uppercase transition-opacity [text-shadow:none] hover:opacity-90"
+                className="inline-flex h-12 items-center bg-[#B03236] px-7 text-[12px] tracking-[0.2em] text-[#f5f0e8] uppercase transition-opacity [text-shadow:none] hover:opacity-90"
               >
                 {primaryAction}
               </Link>
@@ -98,7 +98,7 @@ export function HomeHero() {
       <div className="px-5 pt-7 pb-10 md:px-10 xl:hidden">
         <Link
           href={primaryHref}
-          className="inline-flex h-12 items-center bg-[#a3262b] px-7 text-[12px] tracking-[0.2em] text-[#f5f0e8] uppercase transition-opacity hover:opacity-90"
+          className="inline-flex h-12 items-center bg-[#B03236] px-7 text-[12px] tracking-[0.2em] text-[#f5f0e8] uppercase transition-opacity hover:opacity-90"
         >
           {primaryAction}
         </Link>

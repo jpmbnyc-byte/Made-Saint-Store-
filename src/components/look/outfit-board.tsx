@@ -85,7 +85,7 @@ export function OutfitBoard({
                 className="motion-safe:animate-[msfade_600ms_ease] object-contain mix-blend-multiply"
               />
               {hero ? (
-                <span className={`absolute -top-1 -left-1 text-[10px] tabular-nums tracking-[0.2em] transition-colors ${active === piece.slot ? "text-[#a3262b]" : "text-[#1c1a17]/55"}`}>{n}</span>
+                <span className={`absolute -top-1 -left-1 text-[10px] tabular-nums tracking-[0.2em] transition-colors ${active === piece.slot ? "text-[#B03236]" : "text-[#1c1a17]/55"}`}>{n}</span>
               ) : null}
             </>
           );
@@ -95,7 +95,7 @@ export function OutfitBoard({
               type="button"
               onClick={() => onPick(piece.slot)}
               aria-label={`${n} ${piece.product.name}, ${piece.color}. Change`}
-              className="group absolute transition-transform duration-500 hover:scale-[1.02] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#a3262b]"
+              className="group absolute transition-transform duration-500 hover:scale-[1.02] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#B03236]"
               style={style}
             >
               {body}

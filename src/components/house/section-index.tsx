@@ -106,7 +106,7 @@ export function SectionIndex({ sections, label, browseLabel }: {
                 <a
                   href={`#${id}`}
                   aria-current={id === activeSection.id ? "location" : undefined}
-                  className="flex min-h-12 items-center justify-between gap-1 border-b border-[#1c1a17]/16 px-1.5 py-2 text-[13px] leading-snug hover:text-[#9b2930] focus-visible:outline-2 focus-visible:outline-[#9b2930] aria-[current=location]:bg-[#eee5d7] aria-[current=location]:font-semibold aria-[current=location]:text-[#9b2930] sm:px-2 sm:text-sm"
+                  className="flex min-h-12 items-center justify-between gap-1 border-b border-[#1c1a17]/16 px-1.5 py-2 text-[13px] leading-snug hover:text-[#B03236] focus-visible:outline-2 focus-visible:outline-[#B03236] aria-[current=location]:bg-[#eee5d7] aria-[current=location]:font-semibold aria-[current=location]:text-[#B03236] sm:px-2 sm:text-sm"
                   onClick={() => setOpen(false)}
                 >
                   {label}
@@ -119,11 +119,11 @@ export function SectionIndex({ sections, label, browseLabel }: {
         <a
           href={`#${activeSection.id}`}
           aria-label={`Jump to the start of ${activeSection.label}`}
-          className="flex min-h-12 min-w-0 items-center justify-between gap-2 px-2.5 text-[12px] font-medium leading-snug hover:bg-[#eee5d7] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#9b2930] sm:px-4 sm:text-[13px]"
+          className="flex min-h-12 min-w-0 items-center justify-between gap-2 px-2.5 text-[12px] font-medium leading-snug hover:bg-[#eee5d7] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#B03236] sm:px-4 sm:text-[13px]"
           onClick={() => setOpen(false)}
         >
           <span className="text-left">{activeSection.label}</span>
-          <ArrowUp className="size-4 shrink-0 text-[#9b2930]" aria-hidden="true" />
+          <ArrowUp className="size-4 shrink-0 text-[#B03236]" aria-hidden="true" />
         </a>
       </div>
     </nav>

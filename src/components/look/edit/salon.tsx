@@ -246,9 +246,10 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
       <Sheet open={panel === "memory"} title="What the house knows" onClose={() => setPanel(null)}>
         <Memory memory={memory} hasFit={hasFit(fit)} owned={owned.map(k => catalogue.find(p => keyOf(p) === k)).filter((p): p is Candidate => Boolean(p))} />
       </Sheet>
-      {edit && <LockerRoom open={lockerOpen} look={look} owned={owned} plate={OCCASION_CHOICES.find(o => o.value === wornFor)?.label ?? "The Edit"} onPiece={setFocusKey}
+      {edit && <LockerRoom open={lockerOpen} look={look} owned={owned} plate={OCCASION_CHOICES.find(o => o.value === wornFor)?.label ?? "The Edit"} said={message} onPiece={setFocusKey}
         position={wardrobe && looks.length > 1 ? `Look ${lookAt + 1} of ${looks.length}` : results.length > 1 ? `Look ${at + 1} of ${results.length}` : "Your look"}
-        onAnother={wardrobe ? (looks.length > 1 ? () => setLookAt((lookAt + 1) % looks.length) : undefined) : results.length > 1 ? () => turn(1) : undefined} onClose={() => setLockerOpen(false)} />}
+        next={wardrobe ? looks[(lookAt + 1) % looks.length] : results[(at + 1) % results.length]?.pieces} onRequest={request}
+        onTurn={wardrobe ? (looks.length > 1 ? step => setLookAt((lookAt + step + looks.length) % looks.length) : undefined) : turn} onClose={() => setLockerOpen(false)} />}
       {edit && <PieceSheet piece={considered} edit={edit} brief={brief} catalogue={catalogue} kept={kept} owned={owned} passed={passed} liked={considered ? tasteVote(taste, considered, brief) : undefined} adjust={adjust}
         onClose={() => setFocusKey(null)} onKeep={keep} onPass={pass} onOwn={own} onSwap={swap} onAdjust={(k, list) => setAdjust({ ...adjust, [k]: list })} />}
     </div>

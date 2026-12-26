@@ -39,6 +39,7 @@ Purchases do not feed the taste profile automatically, because the shop has no c
 
 - **Scale.** Everything is drawn at 7 pixels to a centimetre, from the garment lengths in `centimetres()` (`src/lib/locker/locker.ts`). Those are house standards for a medium; correct them there if a spec sheet says otherwise.
 - **Alignment.** Straight front views only. Rails, shelf, ledge and each piece's centre line never move between looks.
+- **On a phone.** The whole locker fits above the bar; swipe for another look, tap a piece to change it, Request sends the look on. It is drawn at 1.5 times its layout size (`FINE`) to stay sharp.
 - Drawn in the browser from the house's own product photographs with their ground removed (`public/locker`). No image service, key, database or cost, and nothing leaves the client's device.
 - `src/lib/locker/pieces.ts` ties each cut-out to the rack photograph it came from. A test fails if a rack piece has no cut-out. Without one, the piece still appears in the list, marked as not pictured.
 - New product: `python3 scripts/locker/cut.py photo.webp name` (`--tall` for trousers), check the result, then add its line to `pieces.ts`. Shoes in `footwear/lineup` and caps in `brooklyn` are matched by file name.

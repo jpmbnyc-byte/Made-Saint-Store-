@@ -324,7 +324,14 @@ function ChoiceSheet({ panel, brief, catalogue, kept, owned, ceilingSet, onClose
   // Until a client names a ceiling, the house suggests one that suits the size of the request. It is always shown before composing.
   const suggest = (wide: boolean) => (ceilingSet ? brief.budget : wide ? MAX_CEILING : DEFAULT_BRIEF.budget);
   useEffect(() => { setBudget(brief.budget); setFormat({ capsule: brief.capsule, minimum: brief.minimum }); }, [panel, brief]);
-  const near = useMemo(() => (panel === "budget" ? workableCeiling(catalogue, brief, kept, { owned }) : null), [panel, catalogue, brief, kept, owned]);
+  const [near, setNear] = useState<number | null>(null);
+  useEffect(() => {
+    setNear(null);
+    if (panel !== "budget") return;
+    // Worked out after the sheet has risen, so it never waits on the answer.
+    const timer = window.setTimeout(() => setNear(workableCeiling(catalogue, brief, kept, { owned })), 420);
+    return () => window.clearTimeout(timer);
+  }, [panel, catalogue, brief, kept, owned]);
   const counts = full ? [10, 12, 14, 16] : format.capsule ? [5, 6, 7, 8] : [3, 4, 5];
   return <>
     <Sheet open={panel === "occasion"} title="Where are you going?" onClose={onClose}><Photos options={OCCASION_CHOICES} value={brief.occasion} onPick={occasion => onRefine({ occasion })} /></Sheet>
@@ -347,7 +354,7 @@ function ChoiceSheet({ panel, brief, catalogue, kept, owned, ceilingSet, onClose
       <div className="mt-6 flex items-baseline justify-center font-serif text-[64px] leading-none"><span className="text-[36px]">$</span>
         <input type="text" inputMode="numeric" aria-label="Ceiling in US dollars" value={budget ? budget.toLocaleString("en-US") : ""} onChange={e => setBudget(Math.min(MAX_CEILING, Number(e.target.value.replace(/\D/g, ""))))} style={{ width: `${Math.max(3, budget.toLocaleString("en-US").length) * 0.52}em` }} className={`bg-transparent text-center tabular-nums ${focus}`} /></div>
       <input type="range" min={600} max={MAX_CEILING} step={50} value={Math.min(MAX_CEILING, Math.max(600, budget))} onChange={e => setBudget(Number(e.target.value))} aria-label="Ceiling" aria-valuetext={money(budget)} className={`${styles.range} mt-6 ${focus}`} />
-      {near && <p className="mt-3 text-center text-[14px] text-[#1c1a17]/80">This brief begins at {money(near)}.</p>}
+      <p aria-live="polite" className="mt-3 min-h-6 text-center text-[14px] text-[#1c1a17]/80">{near ? `This brief begins at ${money(near)}.` : ""}</p>
     </Sheet>
     <Sheet open={panel === "format"} title="How much to compose" onClose={onClose} footer={<button type="button" disabled={full && !(budget > 0)} className={`${primary} w-full`} onClick={() => onRefine({ ...format, ...(budget !== brief.budget ? { budget } : {}) })}>{full ? `Compose within ${money(budget)}` : `Compose ${format.capsule ? "a capsule" : "a look"} of ${COUNT_WORD[format.minimum]}`}</button>}>
       <div className="grid grid-cols-3 gap-[2px]">

@@ -45,6 +45,8 @@ const FRAMES: Record<string, { mode?: "contain" | "cover"; position?: string; zo
 };
 export function frameOf(src: string): { mode: "contain" | "cover"; position: string; zoom: number; whiten?: boolean } {
   if (src.startsWith("/footwear/")) return { mode: "contain", position: "50% 50%", zoom: 1.22 };
+  // Rugbys are cut out on white with the sleeves out wide; show the whole shirt.
+  if (src.startsWith("/house-products/archive-knitwear/rugby")) return { mode: "contain", position: "50% 50%", zoom: 0.96 };
   if (src.startsWith("/house-products/saint-fold/")) return { mode: "contain", position: "50% 50%", zoom: 0.92 };
   return { mode: "cover", position: "50% 50%", zoom: 1, ...FRAMES[src] };
 }

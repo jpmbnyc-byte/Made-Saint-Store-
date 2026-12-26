@@ -177,6 +177,7 @@ export function curate(catalogue: Candidate[], brief: Brief, locked: string[] = 
   const count = Math.max(brief.minimum, brief.capsule ? 5 : 3);
   if (!brief.capsule && count > 5) return [];
   const ceiling = Math.floor(brief.budget * 100 + 1e-6);
+  const probe = options.probe;
   const cost = costIn(new Set(options.owned ?? []));
   const lockSet = new Set(locked), excluded = new Set((options.exclude ?? []).filter(k => !lockSet.has(k)));
   const pool = catalogue.filter(p => Number.isFinite(p.price) && p.price > 0 && cost(p) <= ceiling && p.image && !excluded.has(keyOf(p)) &&
@@ -204,28 +205,40 @@ export function curate(catalogue: Candidate[], brief: Brief, locked: string[] = 
     const plans: Role[][] = count === 5 || extras.length === 2 ? [["layer", "accessory"]]
       : extras.length === 1 ? [extras] : count === 4 ? [["layer"], ["accessory"]] : [[]];
     const out: Scored[] = [];
+    const worth = (pieces: Candidate[]) => readLook(pieces, brief).score * 40 + merit(pieces) * 1.6;
+    const judge = (pieces: Candidate[], spend: number) => { if (spend <= ceiling && inPalette(pieces)) out.push({ pieces, spend, score: worth(pieces) }); };
+    const enough = () => probe && out.length > 0;
+    const extrasOf = Object.fromEntries((["layer", "accessory"] as Role[]).map(r => [r, options(r)])) as Record<Role, Candidate[]>;
+    const least = Math.min(...plans.map(plan => plan.reduce((n, r) => n + Math.min(Infinity, ...extrasOf[r].map(cost)), 0)));
+    // First every top, trouser and shoe that can be worn together and leaves room for the rest.
+    const cores: Scored[] = [];
     const tops = options("top"), bottoms = options("bottom"), shoes = options("shoe");
-    const judge = (pieces: Candidate[], spend: number) => {
-      if (spend <= ceiling && inPalette(pieces)) out.push({ pieces, spend, score: readLook(pieces, brief).score * 40 + merit(pieces) * 1.6 });
-    };
     for (const top of tops) for (const bottom of bottoms) {
       const a = cost(top) + cost(bottom);
-      if (a > ceiling || !wearable(top, bottom)) continue;
+      if (a + least > ceiling || !wearable(top, bottom)) continue;
       for (const shoe of shoes) {
-        const b = a + cost(shoe);
-        if (b > ceiling || !wearable(top, shoe) || !wearable(bottom, shoe)) continue;
-        const core = [top, bottom, shoe];
-        for (const plan of plans) {
-          if (!plan.length) { judge(core, b); continue; }
-          for (const first of options(plan[0])) {
-            const c = b + cost(first);
-            if (c > ceiling || !core.every(p => wearable(p, first))) continue;
-            if (plan.length === 1) { judge([...core, first], c); continue; }
-            for (const second of options(plan[1])) if (c + cost(second) <= ceiling && [...core, first].every(p => wearable(p, second))) judge([...core, first, second], c + cost(second));
-          }
-        }
+        const spend = a + cost(shoe);
+        if (spend + least > ceiling || !wearable(top, shoe) || !wearable(bottom, shoe)) continue;
+        const pieces = [top, bottom, shoe];
+        cores.push({ pieces, spend, score: probe ? 0 : worth(pieces) });
       }
     }
+    const finish = (from: Scored[]) => {
+      for (const { pieces: core, spend: b } of from) for (const plan of plans) {
+        if (enough()) return;
+        if (!plan.length) { judge(core, b); continue; }
+        for (const first of extrasOf[plan[0]]) {
+          const c = b + cost(first);
+          if (c > ceiling || !core.every(p => wearable(p, first))) continue;
+          if (plan.length === 1) { judge([...core, first], c); continue; }
+          for (const second of extrasOf[plan[1]]) if (c + cost(second) <= ceiling && [...core, first].every(p => wearable(p, second))) judge([...core, first, second], c + cost(second));
+        }
+      }
+    };
+    // Then finish the strongest of them. All are tried only when none of those can be completed.
+    const strongest = probe || plans[0].length === 0 ? cores : [...cores].sort((a, b) => b.score - a.score).slice(0, 260);
+    finish(strongest);
+    if (!out.length && strongest.length < cores.length) finish(cores);
     return out;
   }
 
@@ -255,23 +268,28 @@ export function curate(catalogue: Candidate[], brief: Brief, locked: string[] = 
         const pieces = [...path.pieces, item];
         // The same garment twice is allowed in a second color, but another garment earns more wear.
         const repeat = path.pieces.filter(p => p.id === item.id).length * (wardrobe && (role === "shoe" || role === "layer") ? 9 : 4);
-        const score = path.score + rank(item) - repeat + 60 * Number(lockSet.has(keyOf(item))) + 6 * path.pieces.reduce((n, p) => n + colorPair(p, item) - 0.8, 0);
+        // Quiet tops are what let the jackets work. One statement top in a wardrobe, two in a large one.
+        const loud = wardrobe && role === "top" && traitsOf(item).voice === 2 && path.pieces.filter(p => p.role === "top" && traitsOf(p).voice === 2).length >= (size >= 14 ? 2 : 1) ? 25 : 0;
+        const score = path.score + rank(item) - repeat - loud + 60 * Number(lockSet.has(keyOf(item))) + 6 * path.pieces.reduce((n, p) => n + colorPair(p, item) - 0.8, 0);
         const key = signature(pieces), old = next.get(key);
         if (!old || old.score < score) next.set(key, { pieces, score, spend });
       }
       const paths = [...next.values()];
-      const best = [...paths].sort(byMerit).slice(0, wardrobe ? 60 : 140);
-      const cheap = paths.sort((a, b) => a.spend - b.spend || b.score - a.score).slice(0, wardrobe ? 30 : 70);
+      const best = [...paths].sort(byMerit).slice(0, probe ? 20 : wardrobe ? 60 : 140);
+      const cheap = paths.sort((a, b) => a.spend - b.spend || b.score - a.score).slice(0, probe ? 70 : wardrobe ? 30 : 70);
       // Keep some paths that can still be dressed for dinner and work, whatever the brief leans toward.
       const reach = (x: Scored) => (["top", "bottom", "layer"] as Role[]).filter(r => x.pieces.some(p => p.role === r && traitsOf(p).formality >= 4)).length;
       const dressy = wardrobe ? [...paths].sort((a, b) => reach(b) - reach(a) || byMerit(a, b)).slice(0, 25) : [];
       beam = [...new Set([...best, ...cheap, ...dressy])];
     }
     let judged = 0;
-    const dressed = (x: Scored) => wardrobe ? (["top", "bottom", "layer"] as Role[]).filter(r => x.pieces.some(p => p.role === r && traitsOf(p).formality >= 4)).length * 6 : 0;
+    /** Layers with too few tops and trousers to go over: two statements cannot be worn at once. */
+    const stranded = (x: Scored) => x.pieces.filter(l => l.role === "layer" &&
+      x.pieces.filter(t => t.role === "top" && wearable(t, l) && traitsOf(t).voice + traitsOf(l).voice < 4).length * x.pieces.filter(b => b.role === "bottom" && wearable(b, l)).length < 3).length;
+    const dressed = (x: Scored) => wardrobe ? -20 * stranded(x) + (["top", "bottom", "layer"] as Role[]).filter(r => x.pieces.some(p => p.role === r && traitsOf(p).formality >= 4)).length * 6 : 0;
     return beam.sort((a, b) => b.score + dressed(b) - a.score - dressed(a) || byMerit(a, b)).flatMap(x => {
       // Hundreds of looks hang on each wardrobe, so the strongest few are read in full.
-      if (wardrobe && judged >= (options.probe ? 1 : 14)) return [];
+      if (wardrobe && judged >= (probe ? 1 : 14)) return [];
       if (!kept.every(k => x.pieces.some(p => keyOf(p) === keyOf(k))) || !inPalette(x.pieces)) return [];
       const looks = looksFrom(x.pieces, brief);
       const uses = x.pieces.map(p => looks.filter(l => l.some(q => keyOf(q) === keyOf(p))).length);

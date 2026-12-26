@@ -37,6 +37,24 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
   ...TERRACE_PRODUCTS,
   ...SUEDE_CROSSBODY_BAGS,
   {
+    id: "saint-art-rugby",
+    name: "Saint Art Rugby",
+    category: "Essentials",
+    colors: ["Cobalt", "Black", "Forest / Navy", "Cobalt / Ivory", "Charcoal / Black"],
+    status: "enquiry",
+    priceUsd: 188,
+    description: "A long-sleeved rugby shirt, with a contrasting white collar and saint artwork across the front. Five expressions drawn from the house archive.",
+    image: "/house-products/archive-knitwear/rugby-cobalt.webp",
+    gallery: [
+      {src:"/house-products/archive-knitwear/rugby-cobalt.webp",label:"Archive design visualization",color:"Cobalt",aspect:"1 / 1"},
+      {src:"/house-products/archive-knitwear/rugby-black.webp",label:"Archive design visualization",color:"Black",aspect:"1 / 1"},
+      {src:"/house-products/archive-knitwear/rugby-forest-navy.webp",label:"Archive design visualization",color:"Forest / Navy",aspect:"1 / 1"},
+      {src:"/house-products/archive-knitwear/rugby-cobalt-ivory.webp",label:"Archive design visualization",color:"Cobalt / Ivory",aspect:"1 / 1"},
+      {src:"/house-products/archive-knitwear/rugby-charcoal-black.webp",label:"Archive design visualization",color:"Charcoal / Black",aspect:"1 / 1"},
+    ],
+    details: ["Contrasting white collar and long sleeves", "Artwork and colour taken from the house design archive", "Design visualization; final fabric, print placement, fit and availability confirmed by Client Services before payment"],
+  },
+  {
     id: "essential-shirt",
     name: "Essential Shirt",
     category: "Essentials",
@@ -94,18 +112,24 @@ export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
 {"id": "forerunner-jacket", "name": "Saint John the Forerunner Jacket", "category": "Leisure & Tailoring", "colors": ["Camel"], "description": "Brushed from a cashmere and wool blend in warm camel, the Forerunner is an easy zip blouson with a point collar and a concealed placket. The back carries Saint John the Forerunner, after a Renaissance portrait, beneath his name in ivory script; the front keeps only the house signature at the chest.", "image": "/house-products/forerunner/rock-back.webp", "gallery": [{"src": "/house-products/forerunner/rock-back.webp", "label": "The back: Saint John the Forerunner", "color": "Camel", "aspect": "2 / 3"}, {"src": "/house-products/forerunner/chest.webp", "label": "MADE SAiNT at the chest", "color": "Camel", "aspect": "3 / 4"}, {"src": "/house-products/forerunner/stoop-front.webp", "label": "Front, worn", "color": "Camel", "aspect": "4 / 5"}, {"src": "/house-products/forerunner/interior-back.webp", "label": "Back, at home", "color": "Camel", "aspect": "4 / 5"}, {"src": "/house-products/forerunner/city-walk.webp", "label": "In the city", "color": "Camel", "aspect": "4 / 5"}], "status": "enquiry", "priceUsd": 1450, "pairWith": "forerunner-trouser", "details": ["Point collar", "Concealed zip placket", "Welt pockets at the hip", "Saint John the Forerunner artwork across the back, named in ivory script", "MADE SAiNT script embroidered at the left chest", "Cashmere and wool blend; the exact blend is confirmed in your proposal", "A relaxed, slightly cropped blouson fit"]},
 {"id": "forerunner-trouser", "name": "Saint John the Forerunner Trouser", "category": "Trousers", "colors": ["Camel"], "description": "Cut from the same cashmere and wool blend, the Forerunner trouser has double front pleats, a pressed crease and a full, straight leg that falls cleanly over a sneaker. Wear it with the jacket as a set, or with tailoring.", "image": "/house-products/forerunner/hotel.webp", "gallery": [{"src": "/house-products/forerunner/stoop-front.webp", "label": "Worn as a set", "color": "Camel", "aspect": "4 / 5"}, {"src": "/house-products/forerunner/hotel.webp", "label": "With a black blazer", "color": "Camel", "aspect": "4 / 5"}, {"src": "/house-products/forerunner/rock-back.webp", "label": "From behind", "color": "Camel", "aspect": "2 / 3"}, {"src": "/house-products/forerunner/coast-portrait.webp", "label": "On the coast", "color": "Camel", "aspect": "3 / 4"}], "status": "enquiry", "priceUsd": 1095, "pairWith": "forerunner-jacket", "details": ["Double front pleats", "Pressed centre crease", "Slant side pockets; two jetted back pockets", "Full, straight leg", "Cashmere and wool blend; the exact blend is confirmed in your proposal"]},
 {id:"made-saint-jeans",name:"MADE SAiNT Jeans",category:"Denim",colors:["Oxblood","Olive","Rinse Indigo","Light Blue","Plum","Washed Black"],description:"A five-pocket jean with a straight leg, in six washes. Contrast stitching, a house button and a woven label at the back.",image:JEANS_VIEWS["Oxblood"].src,gallery:[{src:JEANS_VIEWS["Rinse Indigo"].src,label:"Front",color:"Rinse Indigo",aspect:"3 / 4"},{src:"/house-products/jeans/rinse-indigo-back.webp",label:"Back",color:"Rinse Indigo",aspect:"3 / 4"},{src:"/house-products/jeans/rinse-indigo-side.webp",label:"Side profile",color:"Rinse Indigo",aspect:"3 / 4"},{src:JEANS_VIEWS["Light Blue"].src,label:"Front",color:"Light Blue",aspect:"3 / 4"},{src:"/house-products/jeans/light-blue-back.webp",label:"Back",color:"Light Blue",aspect:"3 / 4"},{src:"/house-products/jeans/light-blue-side.webp",label:"Side profile",color:"Light Blue",aspect:"3 / 4"},{src:JEANS_VIEWS["Plum"].src,label:"Front",color:"Plum",aspect:"3 / 4"},{src:"/house-products/jeans/plum-back.webp",label:"Back",color:"Plum",aspect:"3 / 4"},{src:"/house-products/jeans/plum-folded.webp",label:"Folded waistband detail",color:"Plum",aspect:"3 / 4"},{src:"/house-products/jeans/rinse-indigo-worn.webp",label:"Worn",color:"Rinse Indigo",aspect:"512 / 1170"},{src:"/runners/1213/1101-taupe-worn-denim.webp",label:"Worn with the 1101 in Taupe",color:"Rinse Indigo",aspect:"1128 / 1394"},{src:"/house-products/jeans/light-blue-worn.webp",label:"Worn",color:"Light Blue",aspect:"512 / 1170"},{src:JEANS_VIEWS["Olive"].src,label:"Front",color:"Olive",aspect:"3 / 4"},{src:"/house-products/jeans/olive-flat.webp",label:"Flat, full length",color:"Olive",aspect:"1 / 1"},{src:"/house-products/jeans/olive-back-pocket.webp",label:"Back pocket and label",color:"Olive",aspect:"1 / 1"},{src:"/house-products/jeans/olive-waistband.webp",label:"Waistband and button",color:"Olive",aspect:"1 / 1"},{src:"/house-products/jeans/olive-fabric.webp",label:"Twill",color:"Olive",aspect:"1 / 1"},{src:"/house-products/jeans/olive-worn.webp",label:"Worn",color:"Olive",aspect:"512 / 1245"},{src:JEANS_VIEWS["Oxblood"].src,label:"Front",color:"Oxblood",aspect:"3 / 4"},{src:"/house-products/jeans/oxblood-flat.webp",label:"Flat, full length",color:"Oxblood",aspect:"1 / 1"},{src:"/house-products/jeans/oxblood-back-pocket.webp",label:"Back pocket and label",color:"Oxblood",aspect:"1 / 1"},{src:"/house-products/jeans/oxblood-waistband.webp",label:"Waistband and button",color:"Oxblood",aspect:"1 / 1"},{src:"/house-products/jeans/oxblood-fabric.webp",label:"Twill",color:"Oxblood",aspect:"1 / 1"},{src:"/house-products/jeans/oxblood-worn.webp",label:"Worn",color:"Oxblood",aspect:"512 / 1245"},{src:JEANS_VIEWS["Washed Black"].src,label:"Front",color:"Washed Black",aspect:"3 / 4"},{src:"/house-products/jeans/washed-black-back.webp",label:"Back",color:"Washed Black",aspect:"3 / 4"},{src:"/house-products/jeans/washed-black-worn.webp",label:"Worn",color:"Washed Black",aspect:"543 / 1270"}],looks:[{color:"Oxblood",src:"/house-products/jeans/oxblood-worn.webp",alt:"MADE SAiNT Jeans in Oxblood, worn with an oxblood angel-print jersey over an ivory shirt",styling:"With an oxblood angel-print jersey over an ivory shirt."},{color:"Olive",src:"/house-products/jeans/olive-worn.webp",alt:"MADE SAiNT Jeans in Olive, worn with a sage angel-print jersey over a pink shirt and burgundy tie",styling:"With a sage angel-print jersey over a pink shirt and burgundy tie."},{color:"Rinse Indigo",src:"/house-products/jeans/rinse-indigo-worn.webp",alt:"MADE SAiNT Jeans in Rinse Indigo, worn with a camel angel-print jersey over a light blue shirt and brown tie",styling:"With a camel angel-print jersey over a light blue shirt and brown tie."},{color:"Light Blue",src:"/house-products/jeans/light-blue-worn.webp",alt:"MADE SAiNT Jeans in Light Blue, worn with a blue angel-print jersey over a white shirt and navy tie",styling:"With a blue angel-print jersey over a white shirt and navy tie."},{color:"Washed Black",src:"/house-products/jeans/washed-black-worn.webp",alt:"MADE SAiNT Jeans in Washed Black, worn with a black and red angel-print jersey over a pink shirt",styling:"With a black and red angel-print jersey over a pink shirt."}],status:"development",priceUsd:320},
-{id:"cable-turtleneck",name:"Cable Turtleneck",category:"Knitwear",colors:["Black","Muted Mauve"],description:"All-over cable and diamond texture.",image:"/wardrobe/cable-knit-black.webp",
+{id:"cable-turtleneck",name:"Cable Turtleneck",category:"Knitwear",colors:["Black","Muted Mauve"],description:"All-over cable and diamond texture, with a ribbed roll collar, cuffs and hem.",image:"/house-products/archive-knitwear/cable-black.webp",
   gallery: [
-    { src: "/wardrobe/cable-knit-black.webp", label: "Cable and diamond knit", color: "Black", aspect: "4 / 3" },
-    { src: "/house-products/source-views/cable-muted-mauve.webp", label: "Front, back and knit detail", color: "Muted Mauve", aspect: "3 / 2" }
+    { src: "/house-products/archive-knitwear/cable-black.webp", label: "Studio design visualization", color: "Black", aspect: "4 / 5" },
+    { src: "/house-products/archive-knitwear/cable-mauve.webp", label: "Studio design visualization", color: "Muted Mauve", aspect: "4 / 5" },
+    { src: "/wardrobe/cable-knit-black.webp", label: "Cable and diamond knit reference", color: "Black", aspect: "4 / 3" },
+    { src: "/house-products/source-views/cable-muted-mauve.webp", label: "Front, back and knit detail reference", color: "Muted Mauve", aspect: "3 / 2" }
   ],
-  status:"development",priceUsd:620},
-{id:"smooth-turtleneck",name:"Smooth Turtleneck",category:"Knitwear",colors:["Light Grey","Petrol Teal"],description:"A smooth layering knit in Light Grey or Petrol Teal.",image:"/wardrobe/turtleneck-grey.webp",
+  details:["All-over cable and diamond knit design","Ribbed collar, cuffs and hem","Studio design visualization; final yarn, fit, swatch and availability confirmed by Client Services before payment"],
+  status:"enquiry",priceUsd:298},
+{id:"smooth-turtleneck",name:"Smooth Turtleneck",category:"Knitwear",colors:["Light Grey","Petrol Teal"],description:"A smooth layering knit with a Saint red collar signature and ribbed trims, in Light Grey or Petrol Teal.",image:"/house-products/archive-knitwear/smooth-grey.webp",
   gallery: [
-    { src: "/wardrobe/turtleneck-teal-sheet.webp", label: "Front, back and collar detail", color: "Petrol Teal", aspect: "3 / 2" },
-    { src: "/wardrobe/turtleneck-grey.webp", label: "Front, back and collar detail", color: "Light Grey", aspect: "4 / 3" }
+    { src: "/house-products/archive-knitwear/smooth-grey.webp", label: "Studio design visualization", color: "Light Grey", aspect: "4 / 5" },
+    { src: "/house-products/archive-knitwear/smooth-petrol.webp", label: "Studio design visualization", color: "Petrol Teal", aspect: "4 / 5" },
+    { src: "/wardrobe/turtleneck-teal-sheet.webp", label: "Front, back and collar detail reference", color: "Petrol Teal", aspect: "3 / 2" },
+    { src: "/wardrobe/turtleneck-grey.webp", label: "Front, back and collar detail reference", color: "Light Grey", aspect: "4 / 3" }
   ],
-  status:"development",priceUsd:350},
+  details:["Smooth knit body with ribbed roll collar, cuffs and hem","Saint red collar signature","Studio design visualization; final yarn, fit, swatch and availability confirmed by Client Services before payment"],
+  status:"enquiry",priceUsd:248},
 {id:"open-weave-polo",name:"Open Weave Polo",category:"Knitwear",colors:["Navy"],description:"Open-weave cashmere and mohair, striped in red, teal and ash on navy.",image:"/house-products/open-weave-polo/front.webp",gallery:[{src:"/house-products/open-weave-polo/front.webp",label:"Three-quarter",color:"Navy"},{src:"/house-products/open-weave-polo/back.webp",label:"Back",color:"Navy"},{src:"/house-products/open-weave-polo/collar.webp",label:"Collar, label and placket",color:"Navy",aspect:"1 / 1"},{src:"/house-products/open-weave-polo/cuff.webp",label:"Rib cuff and hem",color:"Navy",aspect:"1 / 1"},{src:"/home/open-texture-arcade.webp",label:"Worn",color:"Navy",aspect:"1480 / 2108"},{src:"/home/open-texture-seated.webp",label:"Worn",color:"Navy",aspect:"1484 / 2108"},{src:"/house-products/open-weave-polo/board.webp",label:"Design board",color:"Navy",aspect:"1199 / 1312"}],status:"enquiry",details:["70% cashmere, 30% mohair","Fully fashioned open-weave knit","Relaxed, boxy fit with a dropped shoulder","Three-button placket and a ribbed knit collar","Rib cuff and hem"],priceUsd:650,colorNotes:{"Navy":"Navy · Red · Teal · Ash"}},
 {id:"textured-blouson",name:"Textured Blouson",category:"Leisure & Tailoring",colors:["Dusty Rose","Black"],description:"Relaxed volume and a point collar.",image:"/house-products/textured-blouson-dusty-rose.webp",
   gallery: [
@@ -237,6 +261,9 @@ export const COLOR_SWATCH: Record<string, readonly string[]> = {
   Oxblood: ["#5b2124"],
   "Midnight Navy": ["#1d2537"],
   "Onyx / Ivory": ["#161616", "#eee8db"],
+  "Forest / Navy": ["#263d2c", "#172d44"],
+  "Cobalt / Ivory": ["#184398", "#eee6d8"],
+  "Charcoal / Black": ["#44413f", "#1c1b1a"],
 };
 
 export type Silhouette = { id: string; name: string; role: string; line: string; body: string; editions: readonly string[] };
@@ -274,3 +301,4 @@ export const SILHOUETTES: readonly Silhouette[] = [
 ];
 
 export const categoryAnchor = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-");
+

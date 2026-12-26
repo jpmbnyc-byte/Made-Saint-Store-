@@ -30,6 +30,9 @@ type Base = Omit<Traits, "hex" | "voice"> & { voice?: Traits["voice"]; colors: R
 const TRAITS: Record<string, Base> = {
   "tonal-leisure-jacket": { cloth: "matte stretch cloth", surface: "dry", weight: 2, volume: 1, formality: 4, set: "leisure", colors: { Carbon: "#30312e", Olive: "#4b4a33" } },
   "tonal-leisure-trouser": { cloth: "matte stretch cloth", surface: "dry", weight: 2, volume: 2, formality: 4, set: "leisure", colors: { Carbon: "#30312e", Olive: "#4b4a33" } },
+  "saint-art-rugby": { cloth: "artwork-led rugby cloth", surface: "dry", weight: 2, volume: 2, formality: 2, voice: 2, colors: { Cobalt: "#184398", Black: "#242325", "Forest / Navy": "#293e2c", "Cobalt / Ivory": "#2350a0", "Charcoal / Black": "#353434" } },
+  "cable-turtleneck": { cloth: "dimensional cable knit", surface: "textured", weight: 3, volume: 2, formality: 3, voice: 1, colors: { Black: "#252424", "Muted Mauve": "#86636d" } },
+  "smooth-turtleneck": { cloth: "smooth knit", surface: "smooth", weight: 1, volume: 2, formality: 4, voice: 1, colors: { "Light Grey": "#a8a4a5", "Petrol Teal": "#0e4c58" } },
   "fine-gauge-roll-neck": { cloth: "fine-gauge knit", surface: "smooth", weight: 1, volume: 1, formality: 4, colors: { Graphite: "#414047", Butter: ["#f0e3a0", 1] } },
   "essential-shirt": { cloth: "washed jersey", surface: "dry", weight: 1, volume: 3, formality: 2, colors: { "Washed Black": "#2d2e33", "Washed Indigo": "#1e3f51", "Butter Yellow": ["#e9d49e", 1] } },
   "open-weave-polo": { cloth: "open-weave knit", surface: "textured", weight: 3, volume: 3, formality: 3, voice: 2, colors: { Navy: "#2b2d3a" } },
@@ -90,3 +93,4 @@ export const hueGap = (a: string, b: string) => {
   const d = Math.abs(tone(a).h - tone(b).h);
   return Math.min(d, 360 - d);
 };
+

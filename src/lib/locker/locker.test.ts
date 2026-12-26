@@ -4,7 +4,9 @@ import test from "node:test";
 import sharp from "sharp";
 import type { Candidate } from "@/lib/style-edit";
 import { stylingCatalogue } from "@/lib/style-edit-catalogue";
-import { JOINERY, layoutLocker, SCALE, sizeOf } from "./locker";
+import { curate } from "@/lib/style-edit";
+import { DEFAULT_BRIEF } from "@/lib/style-link";
+import { JOINERY, layoutLocker, layoutWardrobe, SCALE, sizeOf } from "./locker";
 import { cutoutFor, SIZES } from "./pieces";
 
 const rack = stylingCatalogue(), of = (r: string) => rack.filter(p => p.role === r);
@@ -43,4 +45,17 @@ test("sizes are believable in centimetres", () => {
 });
 test("a piece with no cut-out is reported, not dropped", () => {
   const p = { ...rack[0], image: "/nowhere.webp" }; const l = layoutLocker([p]); assert.deepEqual(l.missing, [p]); assert.equal(l.hung.length, 0);
+});
+test("the largest builds hang whole: every piece once, to the same scale, none over another", () => {
+  for (const [budget, minimum] of [[15000, 16], [15000, 13], [15000, 10], [8000, 8], [5000, 6], [3000, 4]] as const) {
+    const edits = curate(rack, { ...DEFAULT_BRIEF, capsule: true, budget, minimum }); assert.ok(edits.length, `${minimum} pieces at $${budget}`);
+    for (const e of edits) {
+      const l = layoutWardrobe(e.pieces); assert.deepEqual(l.hung.map(h => h.piece).sort((a, b) => a.name.localeCompare(b.name) || a.color.localeCompare(b.color)), [...e.pieces].sort((a, b) => a.name.localeCompare(b.name) || a.color.localeCompare(b.color)));
+      for (const p of l.hung) {
+        const s = sizeOf(p.id); assert.deepEqual([p.w, p.h], [s.w, s.h]); assert.ok(p.x >= JOINERY.x0 && p.x + p.w <= l.w - 50 && p.y > JOINERY.top && p.y + p.h <= JOINERY.base + 8, `${p.id} outside`);
+        for (const q of l.hung) if (q !== p) assert.ok(p.x + p.w <= q.x + 1 || q.x + q.w <= p.x + 1 || p.y + p.h <= q.y + 1 || q.y + q.h <= p.y + 1, `${p.id} covers ${q.id}`);
+      }
+      for (const look of e.looks ?? []) assert.equal(layoutLocker(look).hung.length, look.length);
+    }
+  }
 });

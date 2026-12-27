@@ -635,7 +635,7 @@ export function PrivateHouse() {
           </div>
 
           <div id="fit" className="scroll-mt-28 border border-[#1c1a17]/15 bg-[#1c1a17] p-4 text-[#f6f4ef] md:p-5">
-            <p className="text-[11px] tracking-[0.16em] text-[#f6f4ef]/55 uppercase">Step 02 · {copy.wardrobe.preferencesHeading}</p>
+            <p className="text-[11px] tracking-[0.16em] text-[#f6f4ef]/55 uppercase">Step 03 · {copy.wardrobe.preferencesHeading}</p>
             <h2 className="mt-2 font-serif text-4xl">Share the fit you prefer.</h2>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <figure className="bg-[#2a2824]">

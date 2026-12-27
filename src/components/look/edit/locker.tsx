@@ -91,7 +91,7 @@ export function LockerRoom({ open, look, all, combine, owned, plate, position, s
               </ul>
             </div>
             </div>
-            <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[4.2%] items-center justify-center text-[12px] text-[#1c1a17]/85 lg:hidden" style={finishId === "walnut" ? { color: "#f6f1e7" } : undefined}>{whole ? "Slide along. Tap a piece to change it." : all ? `${position}. Swipe for the next.` : onTurn ? "Tap a piece to change it. Swipe for another look." : "Tap a piece to change it."}</p>
+            <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[4.2%] items-center justify-center text-[12px] text-[#1c1a17]/85 lg:hidden" style={finishId === "walnut" || finishId === "black" ? { color: "#f6f1e7" } : undefined}>{whole ? "Slide along. Tap a piece to change it." : all ? `${position}. Swipe for the next.` : onTurn ? "Tap a piece to change it. Swipe for another look." : "Tap a piece to change it."}</p>
           </div>
           <div className="px-5 pt-6 pb-6 lg:overflow-y-auto lg:px-12 lg:pt-14">
             <h2 ref={title} className="pr-12 font-serif text-[34px] leading-none lg:text-[52px]">Fit Locker</h2>

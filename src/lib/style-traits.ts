@@ -37,6 +37,8 @@ const TRAITS: Record<string, Base> = {
   "essential-shirt": { cloth: "washed jersey", surface: "dry", weight: 1, volume: 3, formality: 2, colors: { "Washed Black": "#2d2e33", "Washed Indigo": "#1e3f51", "Butter Yellow": ["#e9d49e", 1] } },
   "open-weave-polo": { cloth: "open-weave knit", surface: "textured", weight: 3, volume: 3, formality: 3, voice: 2, colors: { Navy: "#2b2d3a" } },
   "gabriel-denim": { cloth: "washed denim", surface: "textured", weight: 3, volume: 3, formality: 2, voice: 2, colors: { "Washed Indigo": "#617087", "Washed Black": ["#3e3e3e", 1] } },
+  "carrot-trouser": { cloth: "pressed cloth", surface: "dry", weight: 2, volume: 2, formality: 4, colors: { Navy: "#1f1f28", Charcoal: "#303030", Chocolate: "#583320", Taupe: "#b8a18e", Ivory: "#eddeca", Camel: "#c4926a" } },
+  "black-crushed-nylon-trouser": { cloth: "dry, crushed nylon", surface: "technical", weight: 1, volume: 2, formality: 3, colors: { Black: "#212121" } },
   "column-trouser": { cloth: "pressed cloth", surface: "dry", weight: 2, volume: 2, formality: 4, colors: { Black: "#1c1a17", Forest: "#233a2d" } },
   "relaxed-trouser": { cloth: "soft, draped cloth", surface: "brushed", weight: 2, volume: 3, formality: 3, voice: 1, colors: { "Dusty Rose": "#c9a0a4", Mauve: "#8a5b4e" } },
   "saint-fold-trouser": { cloth: "nylon taffeta", surface: "technical", weight: 1, volume: 3, formality: 1, voice: 1, set: "saint-fold", colors: { "Ivory Oxblood": "#e2d5bd", "Ink Slate": "#262b3d", "Olive Cacao": "#3d2b22" } },

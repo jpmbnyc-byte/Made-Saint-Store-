@@ -48,7 +48,7 @@ export function weekFrom(looks: Candidate[][], direction: Direction): Record<Occ
       if (taken.has(i) && looks.length > taken.size) return;
       const again = look.reduce((n, p) => n + (worn.get(keyOf(p)) ?? 0) * (p.role === "accessory" ? 0.01 : p.role === "layer" || p.role === "shoe" ? 0.05 : 0.03), 0);
       const suits = occasionScore(look, { occasion });
-      const s = readLook(look, { occasion, direction }).score + suits * 0.4 - Math.max(0, 0.62 - suits) * 3 - again + look.reduce((n, p) => n + (worn.has(keyOf(p)) ? 0 : p.role === "layer" ? 0.18 : p.role === "shoe" ? 0.03 : 0), 0);
+      const s = readLook(look, { occasion, direction }).score + suits * 0.4 - Math.max(0, 0.62 - suits) * 3 - again + look.reduce((n, p) => n + (worn.has(keyOf(p)) ? 0 : p.role === "layer" ? 0.26 : p.role === "shoe" ? 0.03 : 0), 0);
       if (s > score) { score = s; best = i; }
     });
     week[occasion] = best; taken.add(best);

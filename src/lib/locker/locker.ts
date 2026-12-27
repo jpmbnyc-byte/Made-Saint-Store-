@@ -12,11 +12,12 @@ export const SCALE = 7;
 /** Drawn finer than it is laid out, so it stays crisp on a phone's dense screen and in the saved picture. */
 const FINEST = 1.5;
 let FINE = FINEST;
-export type Finish = { id: string; name: string; wall: string; side: string; edge: string; grain: number; light: string; rail: string; ink: string };
+export type Finish = { id: string; name: string; wall: string; side: string; edge: string; grain: number; light: string; rail: string; ink: string; /** Lacquered: no grain, dark plate, steel edges, and light behind the clothes so black cloth still reads. */ gloss?: boolean };
 export const FINISHES: readonly Finish[] = [
   { id: "limestone", name: "Limestone", wall: "#d3c9ba", side: "#b9ad9c", edge: "#e7dfd2", grain: 0.035, light: "rgba(255,247,232,.75)", rail: "#4a4138", ink: "#1c1a17" },
   { id: "oak", name: "Oak", wall: "#c2a57f", side: "#a3865f", edge: "#d6bd99", grain: 0.085, light: "rgba(255,238,206,.6)", rail: "#3c332a", ink: "#1c1a17" },
   { id: "walnut", name: "Walnut", wall: "#8b6b54", side: "#5f4636", edge: "#a28069", grain: 0.11, light: "rgba(255,226,192,.55)", rail: "#d8c7a8", ink: "#1c1a17" },
+  { id: "black", name: "Black", wall: "#313236", side: "#0e0f11", edge: "#1f2023", grain: 0, light: "rgba(226,231,240,.34)", rail: "#c6c9ce", ink: "#f4efe6", gloss: true },
 ];
 export type Hung = { piece: Candidate; id: string; x: number; y: number; w: number; h: number; how: "hanger" | "clip" | "stand" };
 /** One upright bay. `lower`: a second rail. `ledge`: shoes at knee height, drawers below. `cubby`: open for a second row of shoes instead of drawers. */
@@ -34,8 +35,9 @@ export function centimetres(id: string): number {
   if (id.startsWith("rugby")) return 75;
   if (id.startsWith("cable")) return 74;
   if (id.startsWith("roll")) return 71;
-  if (id.startsWith("leisure-trouser")) return 96;
-  if (/pant|trouser|forest|mauve|rose|column/.test(id)) return 106;
+  if (id.startsWith("leisure-trouser")) return 104;
+  if (id.startsWith("carrot")) return 101;
+  if (/pant|trouser|nylon|forest|mauve|rose|column/.test(id)) return 106;
   if (id.startsWith("tee")) return 72;
   if (id === "gabriel-indigo") return 70;
   if (id === "gabriel-black") return 62;
@@ -113,14 +115,22 @@ function joinery(g: CanvasRenderingContext2D, f: Finish, l: Layout, plate: strin
   /** A board seen from just above: its lit top edge, its front, and the shade beneath. */
   const plank = (x: number, w: number, y: number) => { shade(x, y + 16, w, 52, 0.42); g.fillStyle = f.edge; g.fillRect(x, y - 9, w, 9); g.fillStyle = "rgba(18,10,4,.14)"; g.fillRect(x, y - 9, w, 9); g.fillStyle = f.edge; g.fillRect(x, y, w, 16); g.fillStyle = "rgba(255,250,240,.35)"; g.fillRect(x, y, w, 1.5); };
   /** Drawer fronts, flush, with a slim pull. */
-  const drawers = (x: number, w: number, y: number, h: number, n: number) => { for (let i = 0; i < n; i++) { const dh = h / n, dy = y + i * dh; g.save(); g.shadowColor = "rgba(14,8,4,.45)"; g.shadowBlur = 5 * FINE; g.shadowOffsetY = 2 * FINE; g.fillStyle = f.wall; g.fillRect(x + 5, dy + 5, w - 10, dh - 9); g.restore(); g.fillStyle = linear(g, 0, dy, 0, dy + dh, [[0, "rgba(255,248,235,.28)"], [1, "rgba(18,10,4,.16)"]]); g.fillRect(x + 5, dy + 5, w - 10, dh - 9); g.save(); g.shadowColor = "rgba(14,8,4,.5)"; g.shadowBlur = 4 * FINE; g.shadowOffsetY = 3 * FINE; g.fillStyle = f.rail; g.fillRect(x + w / 2 - 46, dy + 30, 92, 6); g.restore(); } };
+  const drawers = (x: number, w: number, y: number, h: number, n: number) => { for (let i = 0; i < n; i++) { const dh = h / n, dy = y + i * dh; g.save(); g.shadowColor = "rgba(14,8,4,.45)"; g.shadowBlur = 5 * FINE; g.shadowOffsetY = 2 * FINE; g.fillStyle = f.gloss ? "#141518" : f.wall; g.fillRect(x + 5, dy + 5, w - 10, dh - 9); g.restore(); g.fillStyle = f.gloss ? linear(g, x, dy, x + w * 0.8, dy + dh, [[0, "rgba(255,255,255,.17)"], [0.38, "rgba(255,255,255,.05)"], [0.4, "rgba(255,255,255,.015)"], [1, "rgba(255,255,255,.05)"]]) : linear(g, 0, dy, 0, dy + dh, [[0, "rgba(255,248,235,.28)"], [1, "rgba(18,10,4,.16)"]]); g.fillRect(x + 5, dy + 5, w - 10, dh - 9); g.save(); g.shadowColor = "rgba(14,8,4,.5)"; g.shadowBlur = 4 * FINE; g.shadowOffsetY = 3 * FINE; g.fillStyle = f.rail; g.fillRect(x + w / 2 - 46, dy + 30, 92, 6); g.restore(); } };
   board(0, 0, x0, H, f.edge, f.side, true); board(x1, 0, W - x1, H, f.side, f.edge, true); board(0, 0, W, top, f.edge, f.side, false);
   shade(x0, top, x1 - x0, 44, 0.5);
-  g.fillStyle = "#fff6e2"; g.save(); g.shadowColor = "rgba(255,238,200,.95)"; g.shadowBlur = 24 * FINE; g.fillRect(x0 + 40, top - 1, x1 - x0 - 80, 3); g.restore();
+  g.fillStyle = "#fff6e2"; g.save(); g.shadowColor = f.gloss ? "rgba(236,242,255,1)" : "rgba(255,238,200,.95)"; g.shadowBlur = (f.gloss ? 34 : 24) * FINE; g.fillRect(x0 + 40, top - 1, x1 - x0 - 80, 3); g.restore();
   plank(x0, x1 - x0, shelf);
   for (const [i, b] of l.bays.entries()) {
     const a0 = i ? b.x0 - 7 : b.x0, a1 = i < l.bays.length - 1 ? b.x1 + 7 : b.x1;
     if (b.ledge) { plank(a0, a1 - a0, ledge); if (!b.cubby) drawers(a0, a1 - a0, ledge + 16, base - ledge - 16, 2); }
+  }
+  if (f.gloss) for (const b of l.bays) {
+    // Slim lights down both sides of each bay, washing the back wall.
+    const foot = b.ledge ? ledge - 9 : base;
+    for (const [x, to] of [[b.x0 + 3, 1], [b.x1 - 3, -1]] as const) {
+      g.fillStyle = linear(g, x, 0, x + to * 120, 0, [[0, "rgba(222,230,244,.36)"], [0.35, "rgba(222,230,244,.1)"], [1, "rgba(222,230,244,0)"]]); g.fillRect(Math.min(x, x + to * 120), shelf + 16, 120, foot - shelf - 16);
+      g.save(); g.shadowColor = "rgba(236,242,255,.9)"; g.shadowBlur = 10 * FINE; g.fillStyle = "#f3f6fb"; g.fillRect(x - 1, shelf + 30, 2, foot - shelf - 44); g.restore();
+    }
   }
   l.bays.slice(1).forEach((b, i) => {
     const mid = b.x0 - 7, before = l.bays[i];
@@ -130,7 +140,7 @@ function joinery(g: CanvasRenderingContext2D, f: Finish, l: Layout, plate: strin
   board(0, base, W, H - base, f.edge, f.side, false); g.fillStyle = "rgba(255,250,240,.35)"; g.fillRect(0, base, W, 1.5);
   // The name over the locker.
   g.font = `35px ${font}`; g.textAlign = "center"; g.textBaseline = "middle"; const pw = Math.max(200, g.measureText(plate).width + 76), py = 20, ph = 52;
-  g.save(); g.shadowColor = "rgba(14,8,4,.4)"; g.shadowBlur = 8 * FINE; g.shadowOffsetY = 3 * FINE; g.fillStyle = "#f6f1e7"; g.fillRect(c - pw / 2, py, pw, ph); g.restore();
+  g.save(); g.shadowColor = "rgba(14,8,4,.4)"; g.shadowBlur = 8 * FINE; g.shadowOffsetY = 3 * FINE; g.fillStyle = f.gloss ? "#08090a" : "#f6f1e7"; g.fillRect(c - pw / 2, py, pw, ph); g.restore();
   g.fillStyle = "#b03236"; g.fillRect(c - pw / 2, py + ph - 3, pw, 3); g.fillStyle = f.ink; g.fillText(plate, c, py + ph / 2 + 1);
 }
 function rail(g: CanvasRenderingContext2D, f: Finish, x0: number, x1: number, y: number) {
@@ -140,11 +150,11 @@ function rail(g: CanvasRenderingContext2D, f: Finish, x0: number, x1: number, y:
 function hanger(g: CanvasRenderingContext2D, f: Finish, p: Hung, railY: number) {
   const cx = p.x + p.w / 2; g.save(); g.strokeStyle = f.rail; g.lineCap = "round"; g.lineWidth = 3.2;
   g.beginPath(); g.moveTo(cx, p.y + (p.how === "clip" ? 0 : p.h * 0.075)); g.lineTo(cx, railY + 17); g.bezierCurveTo(cx, railY + 9, cx + 11, railY + 10, cx + 11, railY); g.arc(cx, railY, 11, 0, Math.PI, true); g.stroke();
-  if (p.how === "hanger") { g.lineWidth = 11; g.strokeStyle = "#6d4c33"; g.beginPath(); g.moveTo(cx - p.w * 0.12, p.y + p.h * 0.1); g.quadraticCurveTo(cx, p.y + p.h * 0.03, cx + p.w * 0.12, p.y + p.h * 0.1); g.stroke(); }
+  if (p.how === "hanger") { g.lineWidth = 11; g.strokeStyle = (f.gloss ? "#0b0b0c" : "#6d4c33"); g.beginPath(); g.moveTo(cx - p.w * 0.12, p.y + p.h * 0.1); g.quadraticCurveTo(cx, p.y + p.h * 0.03, cx + p.w * 0.12, p.y + p.h * 0.1); g.stroke(); }
   g.restore();
 }
 function clip(g: CanvasRenderingContext2D, f: Finish, p: Hung) {
-  const [x, w] = [p.x + p.w * 0.09, p.w * 0.82]; g.save(); g.shadowColor = "rgba(14,8,4,.45)"; g.shadowBlur = 5 * FINE; g.shadowOffsetY = 3 * FINE; g.fillStyle = "#6d4c33"; g.fillRect(x, p.y - 7, w, 17); g.restore();
+  const [x, w] = [p.x + p.w * 0.09, p.w * 0.82]; g.save(); g.shadowColor = "rgba(14,8,4,.45)"; g.shadowBlur = 5 * FINE; g.shadowOffsetY = 3 * FINE; g.fillStyle = (f.gloss ? "#0b0b0c" : "#6d4c33"); g.fillRect(x, p.y - 7, w, 17); g.restore();
   g.fillStyle = "rgba(255,240,215,.28)"; g.fillRect(x, p.y - 7, w, 2.5);
 }
 
@@ -156,11 +166,14 @@ export async function paintLocker(canvas: HTMLCanvasElement, l: Layout, finish: 
   FINE = Math.min(FINEST, Math.sqrt(12_000_000 / (l.w * LOCKER.h)));
   const [out, g] = sheet(Math.round(l.w * FINE), Math.round(LOCKER.h * FINE)); g.scale(FINE, FINE); g.imageSmoothingQuality = "high";
   joinery(g, finish, l, plate, font);
+  if (finish.gloss) for (const p of l.hung) if (p.how !== "stand") { // a glow on the wall behind each piece
+    g.save(); g.translate(p.x + p.w / 2, p.y + p.h / 2); g.scale(p.w * 0.74, p.h * 0.74); const s = g.createRadialGradient(0, 0, 0.2, 0, 0, 1); s.addColorStop(0, "rgba(214,220,232,.42)"); s.addColorStop(0.6, "rgba(214,220,232,.2)"); s.addColorStop(1, "rgba(214,220,232,0)"); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore();
+  }
   for (const b of l.bays) { rail(g, finish, b.x0, b.x1, JOINERY.rail); if (b.lower) rail(g, finish, b.x0, b.x1, JOINERY.lower); }
   l.hung.forEach((p, i) => {
     if (p.how !== "stand") hanger(g, finish, p, p.y - HOOK);
     if (p.how === "stand") { g.save(); g.translate(p.x + p.w / 2, p.y + p.h - 5); g.scale(p.w * 0.53, 15); const s = g.createRadialGradient(0, 0, 0, 0, 0, 1); s.addColorStop(0, "rgba(14,8,4,.72)"); s.addColorStop(0.6, "rgba(14,8,4,.36)"); s.addColorStop(1, "rgba(14,8,4,0)"); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore(); }
-    g.save(); g.shadowColor = `rgba(14,8,4,${p.how === "stand" ? 0.28 : 0.5})`; g.shadowBlur = (p.how === "stand" ? 10 : 30) * FINE; g.shadowOffsetY = (p.how === "stand" ? 3 : 17) * FINE; g.shadowOffsetX = (p.how === "stand" ? 0 : 7) * FINE; g.drawImage(pics[i], p.x, p.y, p.w, p.h); g.restore();
+    g.save(); g.shadowColor = `rgba(${finish.gloss ? "0,0,0" : "14,8,4"},${p.how === "stand" ? 0.28 : 0.5})`; g.shadowBlur = (p.how === "stand" ? 10 : 30) * FINE; g.shadowOffsetY = (p.how === "stand" ? 3 : 17) * FINE; g.shadowOffsetX = (p.how === "stand" ? 0 : 7) * FINE; g.drawImage(pics[i], p.x, p.y, p.w, p.h); g.restore();
     if (p.piece.role === "shoe") { // the other shoe of the pair, standing just behind
       const [c, x] = sheet(Math.ceil(p.w * FINE), Math.ceil(p.h * FINE)); x.scale(FINE, FINE); x.imageSmoothingQuality = "high"; x.drawImage(pics[i], 0, 0, p.w, p.h); x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(14,8,4,.3)"; x.fillRect(0, 0, p.w, p.h);
       g.drawImage(c, p.x + 30, p.y - 9, c.width / FINE, c.height / FINE); g.drawImage(pics[i], p.x, p.y, p.w, p.h);

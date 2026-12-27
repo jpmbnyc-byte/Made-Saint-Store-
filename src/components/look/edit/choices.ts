@@ -38,15 +38,13 @@ const FRAMES: Record<string, { mode?: "contain" | "cover"; position?: string; zo
   "/house-products/gabriel-denim/washed-black-front.webp": { mode: "contain" },
   "/editorial/tonal/launch/graphite-roll-neck-crushed-nylon.webp": { position: "50% 20%", zoom: 1.55 },
   "/house-products/forerunner/stoop-front.webp": { position: "42% 28%", zoom: 1.7 },
-  "/house-products/forerunner/hotel.webp": { position: "50% 78%", zoom: 1.75 },
-  "/looks/set12/ivory-forest.webp": { position: "50% 100%" },
-  "/looks/set12/polo-mauve.webp": { position: "50% 100%" },
   "/house-products/launch/butter-crescent-sling.webp": { position: "50% 62%" },
 };
 export function frameOf(src: string): { mode: "contain" | "cover"; position: string; zoom: number; whiten?: boolean } {
   if (src.startsWith("/footwear/")) return { mode: "contain", position: "50% 50%", zoom: 1.22 };
   // Rugbys are cut out on white with the sleeves out wide; show the whole shirt.
   if (src.startsWith("/house-products/archive-knitwear/rugby")) return { mode: "contain", position: "50% 50%", zoom: 0.96 };
+  if (src.startsWith("/house-products/trousers/")) return { mode: "contain", position: "50% 50%", zoom: 1.08 };
   if (src.startsWith("/house-products/saint-fold/")) return { mode: "contain", position: "50% 50%", zoom: 0.92 };
   return { mode: "cover", position: "50% 50%", zoom: 1, ...FRAMES[src] };
 }

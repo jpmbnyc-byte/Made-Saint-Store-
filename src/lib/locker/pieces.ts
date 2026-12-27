@@ -2,7 +2,7 @@ import sizes from "./sizes.json" with { type: "json" };
 
 /** The house's own product photographs with their ground removed (scripts/locker/cut.py), by the photograph each came from. */
 export const SIZES = sizes as unknown as Record<string, readonly [number, number]>;
-/** Which cut-out belongs to a rack photograph. Shoes and caps follow their file names. */
+/** Which cut-out belongs to a rack photograph. Shoes, caps, Carrot and most Column trousers follow their file names. */
 const NAMED: Readonly<Record<string, string>> = {
   "/house-products/archive-knitwear/smooth-grey.webp": "smooth-grey", "/house-products/archive-knitwear/smooth-petrol.webp": "smooth-petrol",
   "/house-products/archive-knitwear/cable-black.webp": "cable-black", "/house-products/archive-knitwear/cable-mauve.webp": "cable-mauve",
@@ -16,12 +16,18 @@ const NAMED: Readonly<Record<string, string>> = {
   "/editorial/tonal/launch/carbon-umber-jacket.webp": "leisure-jacket-carbon", "/editorial/tonal/launch/olive-umber-jacket.webp": "leisure-jacket-olive",
   "/house-products/source-views/gabriel-denim-front.webp": "gabriel-indigo", "/house-products/gabriel-denim/washed-black-front.webp": "gabriel-black", "/house-products/forerunner/stoop-front.webp": "john-jacket",
   "/house-products/saint-fold/ink-pants-front.webp": "fold-pant-ink", "/house-products/saint-fold/ivory-pants-front.webp": "fold-pant-ivory", "/house-products/saint-fold/olive-pants-front.webp": "fold-pant-olive",
-  "/editorial/tonal/launch/carbon-umber-trouser.webp": "leisure-trouser-carbon", "/editorial/tonal/launch/olive-umber-trouser.webp": "leisure-trouser-olive",
-  "/looks/set12/ivory-forest.webp": "forest", "/looks/set12/polo-mauve.webp": "mauve", "/house-products/column-trouser-black.webp": "column-black", "/house-products/relaxed-trouser-dusty-rose.webp": "rose", "/house-products/forerunner/hotel.webp": "john-trouser",
+  "/house-products/trousers/leisure-carbon.webp": "leisure-trouser-carbon",
+  "/house-products/trousers/leisure-olive.webp": "leisure-trouser-olive",
+  "/house-products/trousers/column-forest.webp": "forest",
+  "/house-products/trousers/relaxed-mauve.webp": "mauve",
+  "/house-products/trousers/column-black.webp": "column-black",
+  "/house-products/trousers/relaxed-rose.webp": "rose",
+  "/house-products/trousers/forerunner-camel.webp": "john-trouser",
+  "/house-products/trousers/nylon-black.webp": "nylon-black",
   "/house-products/launch/butter-crescent-sling.webp": "sling",
 };
 export function cutoutFor(image: string): string | null {
-  const shoe = /^\/footwear\/lineup\/(.+)\.webp$/.exec(image), cap = /^\/brooklyn\/(.+)-front-v2\.webp$/.exec(image);
-  const id = NAMED[image] ?? (shoe && `shoe-${shoe[1]}`) ?? (cap && `cap-${cap[1]}`);
+  const shoe = /^\/footwear\/lineup\/(.+)\.webp$/.exec(image), carrot = /^\/house-products\/trousers\/((?:carrot|column)-.+)\.webp$/.exec(image), cap = /^\/brooklyn\/(.+)-front-v2\.webp$/.exec(image);
+  const id = NAMED[image] ?? (shoe && `shoe-${shoe[1]}`) ?? (cap && `cap-${cap[1]}`) ?? carrot?.[1];
   return id && SIZES[id] ? id : null;
 }

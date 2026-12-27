@@ -17,6 +17,10 @@ const profiles: Record<string, Profile> = {
   "made-saint-jeans":["bottom",["minimal","sport"],"balanced",["everyday","travel","arrival"]],
   "carrot-trouser":["bottom",["tailored","minimal"],"relaxed",all],
   "column-trouser":["bottom",["tailored","minimal"],"structured",all],
+  "corduroy-column-trouser":["bottom",["expressive","tailored"],"balanced",all],
+  "knit-column-trouser":["bottom",["minimal","tailored"],"relaxed",all],
+  "leisure-column-trouser":["bottom",["sport","minimal"],"relaxed",["everyday","travel","arrival"]],
+  "straight-leg-trouser":["bottom",["tailored","minimal"],"balanced",all],
   "relaxed-trouser":["bottom",["minimal","expressive"],"relaxed",all],
   "saint-fold-trouser":["bottom",["sport","expressive"],"relaxed",["everyday","travel","arrival"]],
   "saint-fold-jacket":["layer",["sport","expressive"],"relaxed",["everyday","travel","arrival"]],
@@ -54,6 +58,10 @@ const photographedTones: Record<string, Palette[]> = {
   "saint-fold-trouser~Ink Slate": ["blue","dark"],
   "essential-shirt~Washed Indigo": ["blue","dark"],
   "column-trouser~Forest": ["earth","dark"],
+  "column-trouser~Lilac": ["accent"],
+  "column-trouser~Mustard": ["accent","earth"],
+  "corduroy-column-trouser~Rust": ["accent","earth"],
+  "straight-leg-trouser~Tobacco": ["earth"],
 };
 function tonesFor(color: string): Palette[] {
   const tones: Palette[] = [];
@@ -64,13 +72,15 @@ function tonesFor(color: string): Palette[] {
   if (/oxblood|burgundy|rose|mauve|plum|red|cobalt|blush|yellow|petrol|teal/i.test(color)) tones.push("accent");
   return tones.length ? tones : ["open"];
 }
+/** Still marked in development on their own pages, but opened to The Edit by the founder (26 December 2026): requests go to Client Services like any other. */
+const OPENED = new Set(["carrot-trouser"]);
 // Art-directed, colour-specific image rack. Unreviewed variants do not enter The Edit.
 // Product pages and the manual builder retain their own imagery.
 const editorialRack: Record<string, readonly [string, "styled" | "product" | "footwear"]> = {
   "tonal-leisure-jacket~Carbon": ["/editorial/tonal/launch/carbon-umber-jacket.webp", "styled"],
   "tonal-leisure-jacket~Olive": ["/editorial/tonal/launch/olive-umber-jacket.webp", "styled"],
-  "tonal-leisure-trouser~Carbon": ["/editorial/tonal/launch/carbon-umber-trouser.webp", "styled"],
-  "tonal-leisure-trouser~Olive": ["/editorial/tonal/launch/olive-umber-trouser.webp", "styled"],
+  "tonal-leisure-trouser~Carbon": ["/house-products/trousers/leisure-carbon.webp", "product"],
+  "tonal-leisure-trouser~Olive": ["/house-products/trousers/leisure-olive.webp", "product"],
   "saint-art-rugby~Cobalt": ["/house-products/archive-knitwear/rugby-cobalt-framed.webp", "product"],
   "saint-art-rugby~Black": ["/house-products/archive-knitwear/rugby-black-framed.webp", "product"],
   "saint-art-rugby~Forest / Navy": ["/house-products/archive-knitwear/rugby-forest-navy-framed.webp", "product"],
@@ -82,7 +92,13 @@ const editorialRack: Record<string, readonly [string, "styled" | "product" | "fo
   "smooth-turtleneck~Petrol Teal": ["/house-products/archive-knitwear/smooth-petrol.webp", "product"],
   "fine-gauge-roll-neck~Graphite": ["/editorial/tonal/launch/graphite-roll-neck-crushed-nylon.webp", "styled"],
   "fine-gauge-roll-neck~Butter": ["/house-products/source-views/roll-neck-butter-front.webp", "product"],
-  // Crushed Nylon waits for a complete single-garment image; its current sheet and clipped worn view are not approved.
+  "black-crushed-nylon-trouser~Black": ["/house-products/trousers/nylon-black.webp", "product"],
+  "carrot-trouser~Navy": ["/house-products/trousers/carrot-navy.webp", "product"],
+  "carrot-trouser~Charcoal": ["/house-products/trousers/carrot-charcoal.webp", "product"],
+  "carrot-trouser~Chocolate": ["/house-products/trousers/carrot-chocolate.webp", "product"],
+  "carrot-trouser~Taupe": ["/house-products/trousers/carrot-taupe.webp", "product"],
+  "carrot-trouser~Ivory": ["/house-products/trousers/carrot-ivory.webp", "product"],
+  "carrot-trouser~Camel": ["/house-products/trousers/carrot-camel.webp", "product"],
   "gabriel-denim~Washed Indigo": ["/house-products/source-views/gabriel-denim-front.webp", "product"],
   "gabriel-denim~Washed Black": ["/house-products/gabriel-denim/washed-black-front.webp", "product"],
   "sculpted-runner-black-bone~Cognac": ["/footwear/lineup/1212-cognac.webp", "footwear"],
@@ -109,10 +125,17 @@ const editorialRack: Record<string, readonly [string, "styled" | "product" | "fo
   "1101-runner~Navy": ["/footwear/lineup/1101-navy.webp", "footwear"],
   "1101-runner~Blush": ["/footwear/lineup/1101-blush.webp", "footwear"],
   "1101-runner~Onyx": ["/footwear/lineup/1101-onyx.webp", "footwear"],
-  "column-trouser~Black": ["/house-products/column-trouser-black.webp", "product"],
-  "column-trouser~Forest": ["/looks/set12/ivory-forest.webp", "styled"],
-  "relaxed-trouser~Dusty Rose": ["/house-products/relaxed-trouser-dusty-rose.webp", "product"],
-  "relaxed-trouser~Mauve": ["/looks/set12/polo-mauve.webp", "styled"],
+  "column-trouser~Black": ["/house-products/trousers/column-black.webp", "product"],
+  "column-trouser~Forest": ["/house-products/trousers/column-forest.webp", "product"],
+  "column-trouser~Cobalt": ["/house-products/trousers/column-cobalt.webp", "product"],
+  "column-trouser~Lilac": ["/house-products/trousers/column-lilac.webp", "product"],
+  "column-trouser~Mustard": ["/house-products/trousers/column-mustard.webp", "product"],
+  "corduroy-column-trouser~Rust": ["/house-products/trousers/column-rust.webp", "product"],
+  "knit-column-trouser~Warm Taupe": ["/house-products/trousers/column-taupe.webp", "product"],
+  "leisure-column-trouser~Bone": ["/house-products/trousers/column-bone.webp", "product"],
+  "straight-leg-trouser~Tobacco": ["/house-products/trousers/column-tobacco.webp", "product"],
+  "relaxed-trouser~Dusty Rose": ["/house-products/trousers/relaxed-rose.webp", "product"],
+  "relaxed-trouser~Mauve": ["/house-products/trousers/relaxed-mauve.webp", "product"],
   "saint-fold-trouser~Ivory Oxblood": ["/house-products/saint-fold/ivory-pants-front.webp", "product"],
   "saint-fold-trouser~Ink Slate": ["/house-products/saint-fold/ink-pants-front.webp", "product"],
   "saint-fold-trouser~Olive Cacao": ["/house-products/saint-fold/olive-pants-front.webp", "product"],
@@ -120,7 +143,7 @@ const editorialRack: Record<string, readonly [string, "styled" | "product" | "fo
   "saint-fold-jacket~Ink Slate": ["/house-products/saint-fold/ink-jacket-front.webp", "product"],
   "saint-fold-jacket~Olive Cacao": ["/house-products/saint-fold/olive-jacket-front.webp", "product"],
   "forerunner-jacket~Camel": ["/house-products/forerunner/stoop-front.webp", "styled"],
-  "forerunner-trouser~Camel": ["/house-products/forerunner/hotel.webp", "styled"],
+  "forerunner-trouser~Camel": ["/house-products/trousers/forerunner-camel.webp", "product"],
   "open-weave-polo~Navy": ["/house-products/open-weave-polo/front.webp", "product"],
   "brooklyn-heritage-cap~Midnight Navy": ["/brooklyn/navy-front-v2.webp", "product"],
   "brooklyn-heritage-cap~Black": ["/brooklyn/black-front-v2.webp", "product"],
@@ -131,13 +154,13 @@ const editorialRack: Record<string, readonly [string, "styled" | "product" | "fo
 export function stylingCatalogue(): Candidate[] {
   return HOUSE_PRODUCTS.flatMap(p=>{
     const profile=profiles[p.id];
-    if (!profile || p.status==="development" || !p.priceUsd || p.priceUsd<=0) return [];
+    if (!profile || (p.status==="development" && !OPENED.has(p.id)) || !p.priceUsd || p.priceUsd<=0) return [];
     const [role,styles,fit,occasions]=profile;
     return p.colors.flatMap(color=>{
       const frame=editorialRack[p.id+"~"+color];
       if (!frame) return [];
       const [image,presentation]=frame;
-      return [{id:p.id,name:variantTitle(p,color),color,...(p.variants?.[color] ? {editionName:p.variants[color].name} : {}),...(p.variants?.[color]?.colorLabel ? {colorLabel:variantColorLabel(p,color)} : {}),price:p.priceUsd!,role,image,presentation,href:catalogueHref(p.id),status:p.status as Candidate["status"],styles,fit,occasions,tones:photographedTones[p.id+"~"+color]??tonesFor(color)}];
+      return [{id:p.id,name:variantTitle(p,color),color,...(p.variants?.[color] ? {editionName:p.variants[color].name} : {}),...(p.variants?.[color]?.colorLabel ? {colorLabel:variantColorLabel(p,color)} : {}),price:p.priceUsd!,role,image,presentation,href:catalogueHref(p.id),status:(p.status==="order" ? "order" : "enquiry") as Candidate["status"],...(p.status==="development" ? {unconfirmed:true} : {}),styles,fit,occasions,tones:photographedTones[p.id+"~"+color]??tonesFor(color)}];
     });
   });
 }

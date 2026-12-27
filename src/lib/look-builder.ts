@@ -12,7 +12,7 @@ import { LEGACY_LOOK_JEANS_ID, LOOK_JEANS } from "@/lib/integrated-denim";
 export type SlotId = "trouser" | "knit" | "runner" | "layer";
 
 export const SLOTS: readonly { id: SlotId; number: string; label: string; plural: string; options: readonly string[]; optional?: boolean }[] = [
-  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["tonal-leisure-trouser", "burgundy-check-pleated-trouser", "cream-petrol-pleated-trouser", "black-crushed-nylon-trouser", "forerunner-trouser", "column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", LOOK_JEANS.id] },
+  { id: "trouser", number: "01", label: "Trouser", plural: "Trousers", options: ["tonal-leisure-trouser", "burgundy-check-pleated-trouser", "cream-petrol-pleated-trouser", "black-crushed-nylon-trouser", "forerunner-trouser", "column-trouser", "corduroy-column-trouser", "knit-column-trouser", "straight-leg-trouser", "leisure-column-trouser", "saint-fold-trouser", "relaxed-trouser", "carrot-trouser", LOOK_JEANS.id] },
   { id: "knit", number: "02", label: "Knit", plural: "Knitwear", options: ["fine-gauge-roll-neck", "smooth-turtleneck", "cable-turtleneck", "open-weave-polo"] },
   { id: "runner", number: "03", label: "Runner", plural: "Footwear", options: ["1101-runner", "saint-fold-sneaker", "0101-genesis-leather", "0101-genesis-textile", "sculpted-runner-black-bone"] },
   { id: "layer", number: "04", label: "Layer", plural: "Layers", options: ["tonal-leisure-jacket", "burgundy-check-zip-jacket", "cream-petrol-zip-jacket", "gabriel-denim", "forerunner-jacket", "saint-fold-jacket", "textured-blouson", "oversized-jacket"], optional: true },
@@ -183,5 +183,6 @@ export const SWATCH: Record<string, string> = {
   "Muted Mauve": "#9a8290", Lilac: "#b8a4ce", "Light Grey": "#b9b8b4", "Butter Yellow": "#e8d08c", "Petrol Teal": "#23494f",
   Taupe: "#8a7562", Camel: "#b08a5e", "Brown Mesh": "#5b4230", Teal: "#1f5458", Navy: "#1d2a44", Blush: "#d7a9a6", Onyx: "#1a1a1a",
   "Santorini Navy": "#26364f", Espresso: "#3d2b22", "Vintage Black": "#262422", Oxblood: "#5b2124", "Oxblood / Ivory": "#5b2124", "Midnight Navy": "#1d2537", Charcoal: "#3b3b3a", Chocolate: "#5a3724",
+  Cobalt: "#1b2478", Mustard: "#cc8b32", Rust: "#7a2a14", "Warm Taupe": "#795e49", Bone: "#dcc8b2", Tobacco: "#7b5836",
   Olive: "#6b7a3a", "Rinse Indigo": "#1f2b44", "Light Blue": "#a9bfd6", Plum: "#4a2a45", "Washed Black": "#2b2b2b", "Washed Indigo": "#4a6587",
 };

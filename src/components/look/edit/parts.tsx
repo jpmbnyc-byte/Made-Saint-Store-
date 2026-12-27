@@ -54,18 +54,28 @@ const planOf = (pieces: Candidate[]) => {
   return has("layer") && has("accessory") ? styles.p5 : has("layer") ? styles.p4l : has("accessory") ? styles.p4a : styles.p3;
 };
 /** The composition. Swipe it for another; touch a piece to consider it. */
-export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, label }: { pieces: Candidate[]; awaiting?: { role: Candidate["role"]; label: string }[]; kept?: string[]; onPiece?: (p: Candidate) => void; onSwipe?: (direction: 1 | -1) => void; label: string }) {
+export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, count, hint, label }: { pieces: Candidate[]; awaiting?: { role: Candidate["role"]; label: string }[]; kept?: string[]; onPiece?: (p: Candidate) => void; onSwipe?: (direction: 1 | -1) => void; /** Where this look sits, shown as on any gallery. */ count?: string; /** Lean once toward the next look, until the client has turned one. */ hint?: boolean; label: string }) {
   const start = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
-  const down = (e: PointerEvent) => { swiped.current = false; start.current = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY }; };
+  const tray = useRef<HTMLDivElement>(null);
+  const down = (e: PointerEvent) => { swiped.current = false; start.current = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY }; if (tray.current) tray.current.style.animation = "none"; };
+  // The outfit follows the finger, so a sideways drag is seen to do something at once.
+  const move = (e: PointerEvent) => {
+    const s = start.current, el = tray.current;
+    if (!s || !el || !onSwipe) return;
+    const dx = e.clientX - s.x;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - s.y)) { el.style.transition = "none"; el.style.transform = `translateX(${dx * 0.8}px)`; }
+  };
+  const rest = () => { start.current = null; if (tray.current) { tray.current.style.transition = ""; tray.current.style.transform = ""; } };
   const up = (e: PointerEvent) => {
-    const s = start.current; start.current = null;
+    const s = start.current; rest();
     if (!s || !onSwipe) return;
     const dx = e.clientX - s.x;
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(e.clientY - s.y) * 1.6) { swiped.current = true; onSwipe(dx < 0 ? 1 : -1); }
   };
   return (
-    <div role="group" aria-label={label} className={`${styles.board} ${planOf(pieces)}`} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }}>
+    <div className="relative overflow-x-clip">
+    <div ref={tray} role="group" aria-label={label} className={`${styles.board} ${styles.tray} ${hint ? styles.nudge : ""} ${planOf(pieces)}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={rest}>
       {pieces.map((p, i) => {
         const held = kept.includes(keyOf(p));
         const wide = p.role === "shoe";
@@ -80,6 +90,43 @@ export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, labe
       })}
       {awaiting.map(a => <div key={a.role} className={`${styles[a.role]} grid place-items-center`}><span className="font-serif text-[20px] text-[#1c1a17]/60">{a.label}</span></div>)}
     </div>
+    {count && <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 bg-[#1c1a17]/80 px-2.5 py-1 text-[13px] text-[#f8f4ec] tabular-nums lg:hidden">{count}</span>}
+    </div>
+  );
+}
+
+/** Every look in the capsule as a small picture of itself. The one on the table is marked, and the row runs off the edge to show there is more. */
+export function Looks({ looks, at, pieces, onLook, onStep }: { looks: Candidate[][]; at: number; pieces: number; onLook: (i: number) => void; onStep: (direction: 1 | -1) => void }) {
+  const rail = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = rail.current, tile = el?.children[at] as HTMLElement | undefined;
+    if (el && tile) el.scrollTo({ left: tile.offsetLeft - (el.clientWidth - tile.offsetWidth) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [at]);
+  const arrow = `grid size-11 place-items-center border border-[#1c1a17]/25 text-[18px] ${focus}`;
+  return (
+    <section aria-label="Looks in this capsule" className="pt-4">
+      <div className="flex items-center justify-between gap-3 px-5 lg:px-0">
+        <div>
+          <p aria-live="polite" className="font-serif text-[22px] leading-tight tabular-nums">Look {at + 1} of {looks.length}</p>
+          <p className="mt-0.5 text-[13px] text-[#1c1a17]/75"><span className="lg:hidden">Swipe the outfit, or tap a look.</span><span className="hidden lg:inline">{looks.length} looks from {pieces} pieces</span></p>
+        </div>
+        <div className="flex gap-2"><button type="button" aria-label="Previous look" onClick={() => onStep(-1)} className={arrow}>←</button><button type="button" aria-label="Next look" onClick={() => onStep(1)} className={arrow}>→</button></div>
+      </div>
+      <div ref={rail} role="group" aria-label="Choose a look" className={`${styles.rail} relative mt-3 flex gap-2 overflow-x-auto px-5 pb-1 lg:px-0`}>
+        {looks.map((look, i) => {
+          const of = (role: Candidate["role"]) => look.find(p => p.role === role), layer = of("layer"), top = of("top"), bottom = of("bottom"), shoe = of("shoe"), shown = (layer ? [layer, bottom, top, shoe] : [top, bottom, shoe]).filter((p): p is Candidate => Boolean(p));
+          return (
+            <button key={i} type="button" aria-pressed={i === at} aria-label={`Look ${i + 1}`} onClick={() => onLook(i)} className={`w-[92px] shrink-0 text-left ${focus}`}>
+              <span className="relative grid h-[116px] grid-cols-2 grid-rows-[70px_1fr] gap-px overflow-hidden bg-[#f3ede4]">
+                {shown.map(p => <span key={keyOf(p)} className={`relative overflow-hidden bg-[#e9e1d5] ${p === shoe && !layer ? "col-span-2" : ""}`}><PieceImage piece={p} sizes="100px" alt="" /></span>)}
+                {i === at && <span className="absolute inset-0 border-2 border-[#B03236]" />}
+              </span>
+              <span className={`mt-1.5 block text-[13px] tabular-nums ${i === at ? "text-[#B03236]" : "text-[#1c1a17]/75"}`}>Look {i + 1}</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 

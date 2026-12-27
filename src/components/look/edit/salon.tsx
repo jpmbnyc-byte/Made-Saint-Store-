@@ -12,7 +12,7 @@ import { ADJUSTMENTS, briefFrom, DEFAULT_BRIEF, EDIT_HANDOFF, handoffFor, linkFo
 import { hasFit } from "@/lib/fit-profile";
 import { formatCollectionPrice as money } from "@/lib/launch-assortment";
 import { COUNT_WORD, DIRECTION_CHOICES, FIT_CHOICES, OCCASION_CHOICES, PALETTE_CHOICES, saidOf } from "./choices";
-import { Board, focus, PieceImage, primary, quiet, secondary, Sheet } from "./parts";
+import { Board, focus, Looks, PieceImage, primary, quiet, secondary, Sheet } from "./parts";
 import { shareLink, useFit, useTaste } from "./memory";
 import { LockerRoom } from "./locker";
 import styles from "./edit.module.css";
@@ -45,6 +45,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   const [message, setMessage] = useState("");
   const [voted, setVoted] = useState(false);
   const [shared, setShared] = useState(false);
+  const [turned, setTurned] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
 
   const owned = useMemo(() => ownedKeys(taste), [taste]);
@@ -99,7 +100,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
 
   function another(step: 1 | -1 = 1) {
     if (!edit) return;
-    setMessage("");
+    setMessage(""); setTurned(true);
     if (brief.capsule && looks.length > 1 && step) { setLookAt(i => (i + step + looks.length) % looks.length); setWearing(null); return; }
     turn(step);
   }
@@ -186,16 +187,11 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
       {edit ? (
         <div ref={stage} aria-busy={busy} className={`transition-opacity duration-300 ${busy ? "pointer-events-none opacity-40" : ""} lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)] lg:gap-12`}>
           <div>
-            <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
-            <div className="px-5 pt-3 lg:px-0"><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the Fit Locker</button></div>
+            <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} count={brief.capsule && looks.length > 1 ? `${lookAt + 1} / ${looks.length}` : results.length > 1 ? `${at + 1} / ${results.length}` : undefined} hint={!turned && (brief.capsule ? looks : results).length > 1} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
+            {brief.capsule && !wardrobe && looks.length > 1 && <Looks looks={looks} at={lookAt} pieces={edit.pieces.length} onLook={i => { setLookAt(i); setMessage(""); setTurned(true); }} onStep={another} />}
+            <div className="px-5 pt-4 lg:px-0"><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the Fit Locker</button></div>
             {wardrobe && looks.length > 1 && <Combine edit={edit} look={look} direction={brief.direction} occasion={wornFor} at={lookAt}
               onLook={(i, occasion) => { setLookAt(i); setWearing(occasion ?? null); }} onStep={another} />}
-            {brief.capsule && !wardrobe && looks.length > 1 && (
-              <div className={`${styles.rail} flex gap-1 overflow-x-auto px-4 pt-2 lg:px-0`} role="group" aria-label="Looks in this capsule">
-                {looks.slice(0, 12).map((_, i) => <button key={i} type="button" aria-pressed={i === lookAt} aria-label={`Look ${i + 1}`} onClick={() => setLookAt(i)} className={`min-h-11 min-w-11 shrink-0 border-b-2 text-[14px] tabular-nums ${i === lookAt ? "border-[#B03236] text-[#B03236]" : "border-transparent text-[#1c1a17]/70"} ${focus}`}>{i + 1}</button>)}
-                <span className="self-center pl-2 text-[13px] whitespace-nowrap text-[#1c1a17]/70">{looks.length} looks from {edit.pieces.length} pieces</span>
-              </div>
-            )}
           </div>
 
           <div className="px-5 pt-6 lg:px-0 lg:pt-0">

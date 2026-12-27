@@ -147,7 +147,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const setHref = setHrefForPiece(p, color);
   const pairImage = pair ? productImages(pair).find((f) => f.color === pairColor)?.src ?? pair.image : undefined;
   const sale = p.status === "order" && !!p.priceUsd;
-  const action = sale ? "Order this pair" : p.status === "development" ? "Register interest" : "Request this piece";
+  const action = sale ? "Request this pair" : p.status === "development" ? "Register interest" : "Request this piece";
   const href = sale ? "#order-pair" : enquiryHref(p, color, size);
   const priceLabel = p.priceUsd
     ? `${formatCollectionPrice(p.priceUsd)} · ${p.status === "development" ? "by enquiry" : "made to order"}`
@@ -388,7 +388,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs text-black/55">In development. Specifications may change.</p>
+              <p className="mt-3 text-xs text-black/55">In development. Specifications may change; confirm the final details and availability with Client Services before payment.</p>
             </details>
           ) : null}
           <details className="py-5">
@@ -409,7 +409,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           </details>
         </div>
 
-        {p.id !== "tailors-tape" ? <TailorsTape /> : null}
+        {p.id !== "tailors-tape" ? <TailorsTape /> : <p className="mt-6 text-sm leading-relaxed text-black/65">The Oxblood retractable tape is a separate object, not the complimentary ivory fold-flat fitting tape included with orders.</p>}
       </section>
 
       {ligaLook ? (

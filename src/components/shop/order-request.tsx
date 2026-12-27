@@ -52,7 +52,7 @@ export function OrderRequestForm({
   const label = "block text-[11px] tracking-[0.16em] text-[#352a23] uppercase";
 
   return (
-    <form onSubmit={submit} className="space-y-5" aria-label={`Order the ${colourway}`}>
+    <form onSubmit={submit} className="space-y-5" aria-label={`Request the ${colourway}`}>
       <fieldset>
         <legend className={label}>Size (US men&apos;s)</legend>
         <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
@@ -98,7 +98,7 @@ export function OrderRequestForm({
         disabled={busy}
         className="inline-flex h-12 w-full items-center justify-center bg-[#352a23] px-6 text-[13px] tracking-[0.06em] text-[#f6f2eb] transition-opacity hover:opacity-90 disabled:opacity-50"
       >
-        {busy ? "Sending…" : `Order — Made to Order · $${priceUsd.toLocaleString("en-US")}`}
+        {busy ? "Sending…" : `Request this pair · ${priceUsd.toLocaleString("en-US")}`}
       </button>
       {error ? (
         <p role="alert" className="text-[14px] text-[#B03236]">
@@ -106,7 +106,7 @@ export function OrderRequestForm({
         </p>
       ) : null}
       <p className="text-[13px] leading-relaxed text-[#75695d]">
-        Nothing is charged now. Client Services confirms your size, total price and estimated delivery window, then
+        Nothing is charged now. Client Services confirms availability, your size, specifications, total price and estimated delivery window, then
         sends a secure payment link. Production begins once payment is confirmed.
       </p>
     </form>

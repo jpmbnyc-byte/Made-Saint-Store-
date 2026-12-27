@@ -1,0 +1,342 @@
+{
+  "version": 2,
+  "reviewOnly": true,
+  "entries": [
+    {
+      "id": "carrot-navy",
+      "source": "public/house-products/carrot/navy-worn.webp",
+      "front": "carrot-navy-front.webp",
+      "rear": null,
+      "detail": "carrot-navy-detail.webp",
+      "look": {
+        "path": "carrot-navy-look.webp",
+        "kind": "generated-styling-proof"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "carrot-charcoal",
+      "source": "public/house-products/carrot/charcoal-worn.webp",
+      "front": "carrot-charcoal-front.webp",
+      "rear": null,
+      "detail": "carrot-charcoal-detail.webp",
+      "look": {
+        "path": "carrot-charcoal-look.webp",
+        "kind": "generated-styling-proof"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "carrot-chocolate",
+      "source": "public/house-products/carrot/chocolate-worn.webp",
+      "front": "carrot-chocolate-front.webp",
+      "rear": null,
+      "detail": "carrot-chocolate-detail.webp",
+      "look": {
+        "path": "carrot-chocolate-look.webp",
+        "kind": "generated-styling-proof"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "carrot-taupe",
+      "source": "public/house-products/carrot/taupe-worn.webp",
+      "front": "carrot-taupe-front.webp",
+      "rear": null,
+      "detail": "carrot-taupe-detail.webp",
+      "look": {
+        "path": "carrot-taupe-look.webp",
+        "kind": "generated-styling-proof"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "carrot-ivory",
+      "source": "public/house-products/carrot/ivory-worn.webp",
+      "front": "carrot-ivory-front.webp",
+      "rear": null,
+      "detail": "carrot-ivory-detail.webp",
+      "look": {
+        "path": "carrot-ivory-look.webp",
+        "kind": "generated-styling-proof"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "carrot-camel",
+      "source": "public/house-products/carrot/camel-worn.webp",
+      "front": "carrot-camel-front.webp",
+      "rear": null,
+      "detail": "carrot-camel-detail.webp",
+      "look": {
+        "path": "carrot-camel-look.webp",
+        "kind": "generated-styling-proof"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "column-black",
+      "source": "public/house-products/garments/column-trouser--black.webp",
+      "front": "column-black-front.webp",
+      "rear": null,
+      "detail": "column-black-detail.webp",
+      "look": {
+        "path": "column-black-look.webp",
+        "kind": "generated-styling-proof"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "column-forest",
+      "source": "public/house-products/garments/column-trouser--forest.webp",
+      "front": "column-forest-front.webp",
+      "rear": null,
+      "detail": "column-forest-detail.webp",
+      "look": {
+        "path": "public/looks/set12/ivory-forest.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "relaxed-rose",
+      "source": "public/house-products/garments/relaxed-trouser--dusty-rose.webp",
+      "front": "relaxed-rose-front.webp",
+      "rear": null,
+      "detail": "relaxed-rose-detail.webp",
+      "look": {
+        "path": "relaxed-rose-look.webp",
+        "kind": "generated-styling-proof"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "relaxed-mauve",
+      "source": "public/house-products/garments/relaxed-trouser--mauve.webp",
+      "front": "relaxed-mauve-front.webp",
+      "rear": null,
+      "detail": "relaxed-mauve-detail.webp",
+      "look": {
+        "path": "public/looks/set12/polo-mauve.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "fold-ivory",
+      "source": "public/house-products/saint-fold/ivory-pants-front.webp",
+      "front": "fold-ivory-front.webp",
+      "rear": "fold-ivory-rear.webp",
+      "detail": "fold-ivory-detail.webp",
+      "look": {
+        "path": "public/house-products/saint-fold/ivory-fort-greene.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "fold-ink",
+      "source": "public/house-products/saint-fold/ink-pants-front.webp",
+      "front": "fold-ink-front.webp",
+      "rear": "fold-ink-rear.webp",
+      "detail": "fold-ink-detail.webp",
+      "look": {
+        "path": "public/house-products/saint-fold/ink-fort-greene.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "fold-olive",
+      "source": "public/house-products/saint-fold/olive-pants-front.webp",
+      "front": "fold-olive-front.webp",
+      "rear": "fold-olive-rear.webp",
+      "detail": "fold-olive-detail.webp",
+      "look": {
+        "path": "public/house-products/saint-fold/olive-fort-greene.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "forerunner-camel",
+      "source": "public/house-products/garments/forerunner-trouser--camel.webp",
+      "front": "forerunner-camel-front.webp",
+      "rear": "forerunner-camel-rear.webp",
+      "detail": "forerunner-camel-detail.webp",
+      "look": {
+        "path": "public/house-products/forerunner/stoop-front.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "leisure-carbon",
+      "source": "public/editorial/tonal/launch/carbon-umber-trouser.webp",
+      "front": "leisure-carbon-front.webp",
+      "rear": null,
+      "detail": "leisure-carbon-detail.webp",
+      "look": {
+        "path": "public/editorial/tonal/launch/carbon-umber-look.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "leisure-olive",
+      "source": "public/editorial/tonal/launch/olive-umber-trouser.webp",
+      "front": "leisure-olive-front.webp",
+      "rear": null,
+      "detail": "leisure-olive-detail.webp",
+      "look": {
+        "path": "public/editorial/tonal/launch/olive-umber-look.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "nylon-black",
+      "source": "public/house-products/launch/black-crushed-nylon.webp",
+      "front": "nylon-black-front.webp",
+      "rear": "nylon-black-rear.webp",
+      "detail": "nylon-black-detail.webp",
+      "look": {
+        "path": "public/editorial/tonal/launch/graphite-roll-neck-crushed-nylon.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "terrace-burgundy",
+      "source": "public/house-products/terrace/burgundy-check-trouser.webp",
+      "front": "terrace-burgundy-front.webp",
+      "rear": null,
+      "detail": "terrace-burgundy-detail.webp",
+      "look": {
+        "path": "public/house-products/terrace/burgundy-check-signature-look.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "terrace-cream",
+      "source": "public/house-products/terrace/cream-petrol-trouser.webp",
+      "front": "terrace-cream-front.webp",
+      "rear": null,
+      "detail": "terrace-cream-detail.webp",
+      "look": {
+        "path": "public/house-products/terrace/cream-petrol-signature-look.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "set12-column-trouser-cobalt",
+      "source": "public/looks/set12/studio/column-trouser-cobalt.webp",
+      "front": "set12-column-trouser-cobalt-front.webp",
+      "rear": null,
+      "detail": "set12-column-trouser-cobalt-detail.webp",
+      "look": {
+        "path": "public/looks/set12/ivory-cobalt.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "set12-column-trouser-forest",
+      "source": "public/looks/set12/studio/column-trouser-forest.webp",
+      "front": "set12-column-trouser-forest-front.webp",
+      "rear": null,
+      "detail": "set12-column-trouser-forest-detail.webp",
+      "look": {
+        "path": "public/looks/set12/ivory-forest.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "set12-column-trouser-lilac",
+      "source": "public/looks/set12/studio/column-trouser-lilac.webp",
+      "front": "set12-column-trouser-lilac-front.webp",
+      "rear": null,
+      "detail": "set12-column-trouser-lilac-detail.webp",
+      "look": {
+        "path": "public/looks/set12/charcoal-lilac.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "set12-column-trouser-mustard",
+      "source": "public/looks/set12/studio/column-trouser-mustard.webp",
+      "front": "set12-column-trouser-mustard-front.webp",
+      "rear": null,
+      "detail": "set12-column-trouser-mustard-detail.webp",
+      "look": {
+        "path": "public/looks/set12/forest-mustard.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "set12-column-trouser-rust",
+      "source": "public/looks/set12/studio/column-trouser-rust.webp",
+      "front": "set12-column-trouser-rust-front.webp",
+      "rear": null,
+      "detail": "set12-column-trouser-rust-detail.webp",
+      "look": {
+        "path": "public/looks/set12/ivory-rust.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "set12-drawstring-trouser-mauve",
+      "source": "public/looks/set12/studio/drawstring-trouser-mauve.webp",
+      "front": "set12-drawstring-trouser-mauve-front.webp",
+      "rear": null,
+      "detail": "set12-drawstring-trouser-mauve-detail.webp",
+      "look": {
+        "path": "public/looks/set12/polo-mauve.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "set12-knit-trouser-taupe",
+      "source": "public/looks/set12/studio/knit-trouser-taupe.webp",
+      "front": "set12-knit-trouser-taupe-front.webp",
+      "rear": null,
+      "detail": "set12-knit-trouser-taupe-detail.webp",
+      "look": {
+        "path": "public/looks/set12/taupe-zip.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "set12-leisure-trouser-bone",
+      "source": "public/looks/set12/studio/leisure-trouser-bone.webp",
+      "front": "set12-leisure-trouser-bone-front.webp",
+      "rear": null,
+      "detail": "set12-leisure-trouser-bone-detail.webp",
+      "look": {
+        "path": "public/looks/set12/bone-hoodie.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    },
+    {
+      "id": "city-tobacco",
+      "source": "public/looks/city-in-stride.webp",
+      "front": "city-tobacco-front.webp",
+      "rear": null,
+      "detail": "city-tobacco-detail.webp",
+      "look": {
+        "path": "public/looks/city-in-stride.webp",
+        "kind": "existing-repository"
+      },
+      "review": "concept-render; verify against approved construction before publication"
+    }
+  ]
+}

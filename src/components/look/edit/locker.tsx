@@ -98,7 +98,7 @@ export function LockerRoom({ open, look, all, combine, owned, plate, position, s
             {!whole && combine && <div className="-mx-5 mt-2 lg:mx-0">{combine}</div>}
             <ul className="mt-4 divide-y divide-[#1c1a17]/12 border-y border-[#1c1a17]/12">
               {shown.map(p => <li key={keyOf(p)}><button type="button" onClick={() => onPiece(keyOf(p))} className={`flex min-h-14 w-full items-center justify-between gap-4 py-2.5 text-left hover:text-[#B03236] ${focus}`}>
-                <span><span className="block font-serif text-[20px] leading-tight">{p.name}</span><span className="block text-[13.5px] text-[#1c1a17]/80">{p.color}{layout.missing.includes(p) ? ". Not pictured in the locker" : ""}</span></span>
+                <span><span className="block font-serif text-[20px] leading-tight">{p.name}</span><span className="block text-[13.5px] text-[#1c1a17]/80">{p.color}{p.unconfirmed && !owned.includes(keyOf(p)) ? " · by enquiry" : ""}{layout.missing.includes(p) ? ". Not pictured in the locker" : ""}</span></span>
                 <span className="shrink-0 text-[14px]">{owned.includes(keyOf(p)) ? "Yours" : money(p.price)}</span></button></li>)}
             </ul>
             {all && !whole && <p className="flex justify-between pt-3 text-[14.5px]"><span>This look</span><span className="tabular-nums">{money(sum(look))}</span></p>}

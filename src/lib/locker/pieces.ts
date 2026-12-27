@@ -2,7 +2,7 @@ import sizes from "./sizes.json" with { type: "json" };
 
 /** The house's own product photographs with their ground removed (scripts/locker/cut.py), by the photograph each came from. */
 export const SIZES = sizes as unknown as Record<string, readonly [number, number]>;
-/** Which cut-out belongs to a rack photograph. Shoes, caps and Carrot trousers follow their file names. */
+/** Which cut-out belongs to a rack photograph. Shoes, caps, Carrot and most Column trousers follow their file names. */
 const NAMED: Readonly<Record<string, string>> = {
   "/house-products/archive-knitwear/smooth-grey.webp": "smooth-grey", "/house-products/archive-knitwear/smooth-petrol.webp": "smooth-petrol",
   "/house-products/archive-knitwear/cable-black.webp": "cable-black", "/house-products/archive-knitwear/cable-mauve.webp": "cable-mauve",
@@ -27,7 +27,7 @@ const NAMED: Readonly<Record<string, string>> = {
   "/house-products/launch/butter-crescent-sling.webp": "sling",
 };
 export function cutoutFor(image: string): string | null {
-  const shoe = /^\/footwear\/lineup\/(.+)\.webp$/.exec(image), carrot = /^\/house-products\/trousers\/(carrot-.+)\.webp$/.exec(image), cap = /^\/brooklyn\/(.+)-front-v2\.webp$/.exec(image);
+  const shoe = /^\/footwear\/lineup\/(.+)\.webp$/.exec(image), carrot = /^\/house-products\/trousers\/((?:carrot|column)-.+)\.webp$/.exec(image), cap = /^\/brooklyn\/(.+)-front-v2\.webp$/.exec(image);
   const id = NAMED[image] ?? (shoe && `shoe-${shoe[1]}`) ?? (cap && `cap-${cap[1]}`) ?? carrot?.[1];
   return id && SIZES[id] ? id : null;
 }

@@ -11,6 +11,7 @@ test("the edit only includes real priced catalogue variants",()=>{
     assert.ok(p);
     assert.ok(p.colors.includes(c.color));
     assert.equal(p.priceUsd,c.price);
+    assert.equal(Boolean(c.unconfirmed),p.status==="development");
     if(c.id!=="carrot-trouser") assert.notEqual(p.status,"development"); // Carrot was opened to The Edit by the founder.
   }
   const brief: Brief={budget:5000,occasion:"arrival",direction:"minimal",fit:"balanced",palette:"open",minimum:5,single:true,capsule:true};
@@ -38,11 +39,11 @@ test("real catalogue feedback changes the next edit without exceeding the brief"
 
 test("editorial rack uses only reviewed images and shows trousers in their exact colour",()=>{
   const catalogue=stylingCatalogue();
-  assert.equal(catalogue.length,65);
+  assert.equal(catalogue.length,72);
   assert.ok(catalogue.every(c=>c.presentation && !/\/(?:garments|cutouts)\//.test(c.image)));
   assert.equal(catalogue.find(c=>c.id==="column-trouser"&&c.color==="Forest")?.image,"/house-products/trousers/column-forest.webp");
   assert.equal(catalogue.find(c=>c.id==="column-trouser"&&c.color==="Forest")?.presentation,"product");
-  const trousers=catalogue.filter(c=>c.role==="bottom"); assert.equal(trousers.length,17); assert.equal(new Set(trousers.map(c=>c.image)).size,17);
+  const trousers=catalogue.filter(c=>c.role==="bottom"); assert.equal(trousers.length,24); assert.equal(new Set(trousers.map(c=>c.image)).size,24);
   assert.ok(trousers.every(c=>c.presentation==="product"),"no trouser is shown on someone, or beside another garment");
   assert.deepEqual(trousers.filter(c=>c.id==="carrot-trouser").map(c=>[c.color,c.price]),["Navy","Charcoal","Chocolate","Taupe","Ivory","Camel"].map(c=>[c,350]));
   assert.ok(catalogue.filter(c=>c.role==="bottom").every(c=>c.presentation!=="footwear"));

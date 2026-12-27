@@ -119,7 +119,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/ivory-forest.webp",
     alt: "Forest double-pleated trousers with side adjusters",
     line: "Double pleat. Side adjusters. Creased leg.",
-    studio: set12Product("column-trouser-forest", 420, "Wool twill · 98% wool, 2% elastane"),
+    studio: set12Product("column-trouser-forest", 390, "Wool twill · 98% wool, 2% elastane"),
     runnerId: "ms-runner-0106-forest-stone",
   },
   {
@@ -141,7 +141,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/bone-hoodie.webp",
     alt: "Bone leisure trousers with a center crease",
     line: "Straight leisure cut. Soft structure.",
-    studio: set12Product("leisure-trouser-bone", 285, "Heavyweight brushed fleece · 80% cotton, 20% polyester"),
+    studio: set12Product("leisure-trouser-bone", 320, "Heavyweight brushed fleece · 80% cotton, 20% polyester"),
     runnerId: "ms-runner-0106-butter-sulphur",
   },
   {
@@ -185,7 +185,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/ivory-cobalt.webp",
     alt: "Cobalt double-pleated trousers with an ivory crew",
     line: "Double pleat. Volume through the thigh.",
-    studio: set12Product("column-trouser-cobalt", 420, "Wool twill · 98% wool, 2% elastane"),
+    studio: set12Product("column-trouser-cobalt", 390, "Wool twill · 98% wool, 2% elastane"),
     runnerId: "ms-runner-0106-cobalt-ivory",
   },
   {
@@ -207,7 +207,7 @@ export const WARDROBE_PIECES: WardrobePiece[] = [
     image: "/looks/set12/polo-mauve.webp",
     alt: "Mauve drawstring trousers with an ivory knit polo",
     line: "Elastic waist. Wide soft column.",
-    studio: set12Product("drawstring-trouser-mauve", 350, "Soft twill · 62% lyocell, 38% cotton"),
+    studio: set12Product("drawstring-trouser-mauve", 320, "Soft twill · 62% lyocell, 38% cotton"),
     runnerId: "ms-runner-0106-rose-taupe",
   },
   {

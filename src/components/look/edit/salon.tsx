@@ -221,7 +221,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
                   <li key={key} className="border-b border-[#1c1a17]/15">
                     <button type="button" onClick={() => setFocusKey(key)} aria-haspopup="dialog" className={`flex min-h-[68px] w-full items-center gap-4 py-2 text-left transition-colors hover:text-[#B03236] ${focus}`}>
                       {brief.capsule && <span className="relative size-14 shrink-0 overflow-hidden bg-[#e9e1d5]"><PieceImage piece={p} sizes="80px" alt="" /></span>}
-                      <span className="min-w-0 flex-1"><span className="block font-serif text-[19px] leading-tight">{p.name}</span><span className="mt-0.5 block text-[13px] text-[#1c1a17]/70">{p.colorLabel ?? p.color}{kept.includes(key) ? " · Kept" : ""}{adjust[key]?.length ? ` · ${adjust[key].join(", ")}` : ""}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block font-serif text-[19px] leading-tight">{p.name}</span><span className="mt-0.5 block text-[13px] text-[#1c1a17]/70">{p.colorLabel ?? p.color}{p.unconfirmed && !owned.includes(key) ? " · by enquiry" : ""}{kept.includes(key) ? " · Kept" : ""}{adjust[key]?.length ? ` · ${adjust[key].join(", ")}` : ""}</span></span>
                       <span className="text-[14px] tabular-nums">{has ? "Yours" : money(p.price)}</span>
                     </button>
                   </li>
@@ -436,7 +436,8 @@ function PieceSheet({ piece, edit, brief, catalogue, kept, owned, passed, adjust
   return (
     <Sheet open title={piece.name} onClose={onClose} footer={<div className="grid grid-cols-2 gap-2"><button type="button" className={secondary} onClick={() => onPass(piece)}>Not for me</button><button type="button" className={primary} onClick={() => onKeep(piece)}>{kept.includes(key) ? "Release" : "Keep this"}</button></div>}>
       <div className={`relative overflow-hidden bg-[#e9e1d5] ${piece.role === "shoe" ? "aspect-[5/3]" : piece.role === "accessory" ? "mx-auto aspect-[4/3] max-w-[340px]" : "mx-auto aspect-[4/5] max-h-[40vh] w-full object-top"}`}><PieceImage piece={piece} sizes="(min-width: 1024px) 480px, 100vw" /></div>
-      <div className="mt-3 flex items-baseline justify-between gap-3 text-[15px]"><span>{piece.colorLabel ?? piece.color}</span><span className="tabular-nums">{has ? "Already yours" : money(piece.price)}</span></div>
+      <div className="mt-3 flex items-baseline justify-between gap-3 text-[15px]"><span>{piece.colorLabel ?? piece.color}</span><span className="tabular-nums">{has ? "Already yours" : `${money(piece.price)}${piece.unconfirmed ? " · by enquiry" : ""}`}</span></div>
+      {piece.unconfirmed && !has && <p className="mt-1 text-[13px] text-[#1c1a17]/70">This design is not yet confirmed for production.</p>}
       <div className="flex flex-wrap gap-x-6"><Link href={href} className={quiet}>{piece.status === "order" ? "See and order this pair" : "See the piece"}</Link><button type="button" className={quiet} onClick={() => onOwn(piece)}>{has ? "I don’t own this" : "I already own this"}</button></div>
       {options.length > 0 && <section className="mt-4" aria-label="In its place">
         <h3 className="font-serif text-[20px]">In its place</h3>

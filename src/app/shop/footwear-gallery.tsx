@@ -73,19 +73,20 @@ export function FootwearGallery({ models, initialModel, initialColor, sizes }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [models]);
 
-  function centerMobile(model: Model) {
+  function centerMobile(model: Model, instant = false) {
     const row = lineup.current;
     const item = row?.querySelector<HTMLElement>(`#model-${model.id}`);
     if (!row || !item || !matchMedia("(max-width: 767px)").matches) return;
     ignoreScroll.current = Date.now() + 650;
-    row.scrollTo({ left: item.offsetLeft - row.offsetLeft - (row.clientWidth - item.clientWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    row.scrollTo({ left: item.offsetLeft - row.offsetLeft - (row.clientWidth - item.clientWidth) / 2, behavior: instant || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const actual = readSelection(models, params.get("model"), params.get("color")) ?? (matchMedia("(max-width: 767px)").matches ? readSelection(models, models[0]?.id) : null);
     if (actual?.model !== choice?.model || actual?.color !== choice?.color) setChoice(actual);
     const selected = models.find(model => model.id === actual?.model);
-    if (selected) centerMobile(selected);
+    // Jump, do not glide: the first-visit reveal re-renders the row and cancels a smooth scroll.
+    if (selected) centerMobile(selected, true);
     // Restore the exact lineup and page position when coming back from a detail link.
     try {
       const key = "ms-footwear-return:" + location.pathname + location.search;

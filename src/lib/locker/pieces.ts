@@ -1,0 +1,27 @@
+import sizes from "./sizes.json" with { type: "json" };
+
+/** The house's own product photographs with their ground removed (scripts/locker/cut.py), by the photograph each came from. */
+export const SIZES = sizes as unknown as Record<string, readonly [number, number]>;
+/** Which cut-out belongs to a rack photograph. Shoes and caps follow their file names. */
+const NAMED: Readonly<Record<string, string>> = {
+  "/house-products/archive-knitwear/smooth-grey.webp": "smooth-grey", "/house-products/archive-knitwear/smooth-petrol.webp": "smooth-petrol",
+  "/house-products/archive-knitwear/cable-black.webp": "cable-black", "/house-products/archive-knitwear/cable-mauve.webp": "cable-mauve",
+  "/house-products/source-views/roll-neck-butter-front.webp": "roll-butter", "/editorial/tonal/launch/graphite-roll-neck-crushed-nylon.webp": "roll-graphite",
+  "/house-products/archive-knitwear/rugby-cobalt-framed.webp": "rugby-cobalt", "/house-products/archive-knitwear/rugby-black-framed.webp": "rugby-black",
+  "/house-products/archive-knitwear/rugby-forest-navy-framed.webp": "rugby-forest-navy", "/house-products/archive-knitwear/rugby-cobalt-ivory-framed.webp": "rugby-cobalt-ivory",
+  "/house-products/archive-knitwear/rugby-charcoal-black-framed.webp": "rugby-charcoal-black",
+  "/house-products/essential-shirt/washed-black-front.webp": "tee-washed-black", "/house-products/essential-shirt/washed-indigo-front.webp": "tee-washed-indigo", "/house-products/essential-shirt/butter-yellow-front.webp": "tee-butter-yellow",
+  "/house-products/open-weave-polo/front.webp": "polo-navy",
+  "/house-products/saint-fold/ink-jacket-front.webp": "fold-jacket-ink", "/house-products/saint-fold/ivory-jacket-front.webp": "fold-jacket-ivory", "/house-products/saint-fold/olive-jacket-front.webp": "fold-jacket-olive",
+  "/editorial/tonal/launch/carbon-umber-jacket.webp": "leisure-jacket-carbon", "/editorial/tonal/launch/olive-umber-jacket.webp": "leisure-jacket-olive",
+  "/house-products/source-views/gabriel-denim-front.webp": "gabriel-indigo", "/house-products/gabriel-denim/washed-black-front.webp": "gabriel-black", "/house-products/forerunner/stoop-front.webp": "john-jacket",
+  "/house-products/saint-fold/ink-pants-front.webp": "fold-pant-ink", "/house-products/saint-fold/ivory-pants-front.webp": "fold-pant-ivory", "/house-products/saint-fold/olive-pants-front.webp": "fold-pant-olive",
+  "/editorial/tonal/launch/carbon-umber-trouser.webp": "leisure-trouser-carbon", "/editorial/tonal/launch/olive-umber-trouser.webp": "leisure-trouser-olive",
+  "/looks/set12/ivory-forest.webp": "forest", "/looks/set12/polo-mauve.webp": "mauve", "/house-products/column-trouser-black.webp": "column-black", "/house-products/relaxed-trouser-dusty-rose.webp": "rose", "/house-products/forerunner/hotel.webp": "john-trouser",
+  "/house-products/launch/butter-crescent-sling.webp": "sling",
+};
+export function cutoutFor(image: string): string | null {
+  const shoe = /^\/footwear\/lineup\/(.+)\.webp$/.exec(image), cap = /^\/brooklyn\/(.+)-front-v2\.webp$/.exec(image);
+  const id = NAMED[image] ?? (shoe && `shoe-${shoe[1]}`) ?? (cap && `cap-${cap[1]}`);
+  return id && SIZES[id] ? id : null;
+}

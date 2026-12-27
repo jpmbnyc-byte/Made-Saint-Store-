@@ -1,4 +1,4 @@
-import { keyOf, type Brief, type Candidate } from "@/lib/style-edit";
+import { isWardrobe, keyOf, MAX_CEILING, MAX_PIECES, type Brief, type Candidate } from "@/lib/style-edit";
 import type { FitProfile } from "@/lib/fit-profile";
 import { fitSummary } from "@/lib/fit-profile";
 
@@ -13,9 +13,9 @@ const pick = <T extends string>(all: readonly T[], value: string | null, fallbac
 export function briefFrom(q: URLSearchParams, base: Brief = DEFAULT_BRIEF): Brief {
   const budget = Number(q.get("budget")), minimum = Number(q.get("minimum"));
   const capsule = q.has("capsule") ? q.get("capsule") === "1" : base.capsule;
-  const wanted = Number.isInteger(minimum) && minimum >= 3 && minimum <= 8 ? minimum : base.minimum;
+  const wanted = Number.isInteger(minimum) && minimum >= 3 && minimum <= MAX_PIECES ? minimum : base.minimum;
   return {
-    budget: Number.isFinite(budget) && budget > 0 && budget <= 100000 ? budget : base.budget,
+    budget: Number.isFinite(budget) && budget > 0 && budget <= MAX_CEILING ? budget : base.budget,
     occasion: pick(OCCASIONS, q.get("occasion"), base.occasion),
     direction: pick(DIRECTIONS, q.get("direction"), base.direction),
     fit: pick(FITS, q.get("fit"), base.fit),
@@ -31,7 +31,7 @@ export function linkFor(brief: Brief, pieces: Candidate[] = [], extra: Record<st
   return q.toString();
 }
 export function piecesFrom(q: URLSearchParams, catalogue: Candidate[]): { pieces: Candidate[]; missing: number } {
-  const keys = [...new Set((q.get("pieces") ?? "").split(",").map(k => k.trim()).filter(Boolean))].slice(0, 8);
+  const keys = [...new Set((q.get("pieces") ?? "").split(",").map(k => k.trim()).filter(Boolean))].slice(0, MAX_PIECES);
   const pieces = keys.map(k => catalogue.find(p => keyOf(p) === k)).filter((p): p is Candidate => Boolean(p));
   return { pieces, missing: keys.length - pieces.length };
 }
@@ -50,7 +50,7 @@ export function handoffFor(input: { brief: Brief; pieces: Candidate[]; total: st
   const { brief, pieces, owned, adjustments, fit } = input;
   const summary = fit ? fitSummary(fit) : "";
   const note = [
-    `The Edit: ${brief.capsule ? "a capsule" : "a look"} for ${brief.occasion}. Subtotal ${input.total}, ceiling ${input.ceiling}.`,
+    `The Edit: ${isWardrobe(brief) ? `a full wardrobe of ${pieces.length}` : `${brief.capsule ? "a capsule" : "a look"} for ${brief.occasion}`}. Subtotal ${input.total}, ceiling ${input.ceiling}.`,
     ...pieces.flatMap(p => { const a = adjustments[keyOf(p)]; return a?.length ? [`${p.name}: ${a.join(", ").toLowerCase()}.`] : []; }),
     summary, "Please confirm fit, final price and delivery.",
   ].filter(Boolean).join("\n").slice(0, 600);
@@ -66,6 +66,6 @@ export function readHandoff(raw: string | null): EditHandoff | null {
     const d = JSON.parse(raw) as Partial<EditHandoff>;
     if (typeof d.note !== "string" || !Array.isArray(d.pieces) || !d.pieces.length) return null;
     const fit = Object.fromEntries(Object.entries(d.fit ?? {}).filter((e): e is [string, string] => typeof e[1] === "string").map(([k, v]) => [k, v.slice(0, 16)]));
-    return { note: d.note.slice(0, 600), pieces: d.pieces.filter(x => typeof x === "string").map(x => x.slice(0, 120)).slice(0, 8), fit, scope: d.scope === "season" ? "season" : "look" };
+    return { note: d.note.slice(0, 600), pieces: d.pieces.filter(x => typeof x === "string").map(x => x.slice(0, 120)).slice(0, MAX_PIECES), fit, scope: d.scope === "season" ? "season" : "look" };
   } catch { return null; }
 }

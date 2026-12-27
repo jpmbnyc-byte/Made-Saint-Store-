@@ -4,6 +4,8 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import { keyOf, type Candidate } from "@/lib/style-edit";
 import type { Ease, Hem, Shoulder } from "@/lib/fit-profile";
+import { SCALE, sizeOf } from "@/lib/locker/locker";
+import { cutoutFor } from "@/lib/locker/pieces";
 import { frameOf } from "./choices";
 import styles from "./edit.module.css";
 
@@ -95,36 +97,45 @@ export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, coun
   );
 }
 
-/** Every look in the capsule as a small picture of itself. The one on the table is marked, and the row runs off the edge to show there is more. */
-export function Looks({ looks, at, pieces, onLook, onStep }: { looks: Candidate[][]; at: number; pieces: number; onLook: (i: number) => void; onStep: (direction: 1 | -1) => void }) {
+/** Centimetres across and down the small flat-lay. Clothes lie on it at one scale, as in the Fit Locker. */
+const LAY = { w: 122, h: 126 };
+/** A look laid flat: what is worn above on the left, the trouser on the right. */
+function Lay({ look }: { look: Candidate[] }) {
+  const of = (role: Candidate["role"]) => look.find(p => p.role === role), layer = of("layer");
+  const put = (p: Candidate | undefined, cx: number, y: number) => {
+    const id = p && cutoutFor(p.image); if (!id) return null;
+    const { w, h } = sizeOf(id), cm = w / SCALE;
+    return <span key={id} className="absolute" style={{ left: `${((cx - cm / 2) / LAY.w) * 100}%`, top: `${(y / LAY.h) * 100}%`, width: `${(cm / LAY.w) * 100}%`, height: `${(h / SCALE / LAY.h) * 100}%` }}><Image src={`/locker/${id}.webp`} alt="" fill sizes="96px" /></span>;
+  };
+  return <>{put(of("bottom"), 92, 10)}{put(of("top"), layer ? 41 : 38, layer ? 45 : 27)}{put(layer, 35, 8)}</>;
+}
+
+/** The looks as small flat-lays. The one on the table is marked. A long capsule leads with its cut, and the rest are one touch away. */
+export function Looks({ looks, at, total, all, onLook, onStep, onAll }: { looks: Candidate[][]; at: number; total: number; all: boolean; onLook: (i: number) => void; onStep: (direction: 1 | -1) => void; onAll: () => void }) {
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = rail.current, tile = el?.children[at] as HTMLElement | undefined;
     if (el && tile) el.scrollTo({ left: tile.offsetLeft - (el.clientWidth - tile.offsetWidth) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [at]);
+  }, [at, all]);
   const arrow = `grid size-11 place-items-center border border-[#1c1a17]/25 text-[18px] ${focus}`;
+  const more = all || total > looks.length;
   return (
     <section aria-label="Looks in this capsule" className="pt-4">
       <div className="flex items-center justify-between gap-3 px-5 lg:px-0">
         <div>
           <p aria-live="polite" className="font-serif text-[22px] leading-tight tabular-nums">Look {at + 1} of {looks.length}</p>
-          <p className="mt-0.5 text-[13px] text-[#1c1a17]/75"><span className="lg:hidden">Swipe the outfit, or tap a look.</span><span className="hidden lg:inline">{looks.length} looks from {pieces} pieces</span></p>
+          <p className="mt-0.5 text-[13px] text-[#1c1a17]/75"><span className="lg:hidden">Swipe the outfit, or tap a look.</span><span className="hidden lg:inline">{all || !more ? "Every way to wear these pieces." : "The strongest ways to wear these pieces."}</span></p>
         </div>
         <div className="flex gap-2"><button type="button" aria-label="Previous look" onClick={() => onStep(-1)} className={arrow}>←</button><button type="button" aria-label="Next look" onClick={() => onStep(1)} className={arrow}>→</button></div>
       </div>
       <div ref={rail} role="group" aria-label="Choose a look" className={`${styles.rail} relative mt-3 flex gap-2 overflow-x-auto px-5 pb-1 lg:px-0`}>
-        {looks.map((look, i) => {
-          const of = (role: Candidate["role"]) => look.find(p => p.role === role), layer = of("layer"), top = of("top"), bottom = of("bottom"), shoe = of("shoe"), shown = (layer ? [layer, bottom, top, shoe] : [top, bottom, shoe]).filter((p): p is Candidate => Boolean(p));
-          return (
-            <button key={i} type="button" aria-pressed={i === at} aria-label={`Look ${i + 1}`} onClick={() => onLook(i)} className={`w-[92px] shrink-0 text-left ${focus}`}>
-              <span className="relative grid h-[116px] grid-cols-2 grid-rows-[70px_1fr] gap-px overflow-hidden bg-[#f3ede4]">
-                {shown.map(p => <span key={keyOf(p)} className={`relative overflow-hidden bg-[#e9e1d5] ${p === shoe && !layer ? "col-span-2" : ""}`}><PieceImage piece={p} sizes="100px" alt="" /></span>)}
-                {i === at && <span className="absolute inset-0 border-2 border-[#B03236]" />}
-              </span>
-              <span className={`mt-1.5 block text-[13px] tabular-nums ${i === at ? "text-[#B03236]" : "text-[#1c1a17]/75"}`}>Look {i + 1}</span>
-            </button>
-          );
-        })}
+        {looks.map((look, i) => (
+          <button key={look.map(keyOf).join("|")} type="button" aria-pressed={i === at} aria-label={`Look ${i + 1}: ${look.map(p => `${p.name} in ${p.colorLabel ?? p.color}`).join(", ")}`} onClick={() => onLook(i)}
+            className={`relative aspect-[122/126] w-[104px] shrink-0 overflow-hidden bg-[#e9e1d5] lg:w-[126px] ${focus}`}>
+            <Lay look={look} />{i === at && <span className="absolute inset-0 border-2 border-[#B03236]" />}
+          </button>
+        ))}
+        {more && <button type="button" onClick={onAll} className={`grid aspect-[122/126] w-[104px] shrink-0 place-items-center border border-[#1c1a17]/25 px-3 font-serif text-[18px] leading-tight lg:w-[126px] ${focus}`}>{all ? "Back to the edit" : `See all ${total}`}</button>}
       </div>
     </section>
   );

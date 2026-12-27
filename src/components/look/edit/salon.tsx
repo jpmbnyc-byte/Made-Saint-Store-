@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCloset } from "@/components/line/store";
 import { saveMixedLook } from "@/lib/closet";
 import { alternativesFor, curate, dressedFor, editOf, isWardrobe, keyOf, lookFor, MAX_CEILING, MAX_PIECES, WARDROBE_FROM, weekFrom, spendFor, workableCeiling, type Brief, type Candidate, type Edit } from "@/lib/style-edit";
+import { cutLooks } from "@/lib/style-cut";
 import { notesFor } from "@/lib/style-reading";
 import { describeTaste, ownedKeys, recordTaste, rememberEdit, setOwned, tasteVote, undoTaste } from "@/lib/style-taste";
 import { ADJUSTMENTS, briefFrom, DEFAULT_BRIEF, EDIT_HANDOFF, handoffFor, linkFor, OCCASIONS, piecesFrom } from "@/lib/style-link";
@@ -46,6 +47,7 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   const [voted, setVoted] = useState(false);
   const [shared, setShared] = useState(false);
   const [turned, setTurned] = useState(false);
+  const [everyLook, setEveryLook] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
 
   const owned = useMemo(() => ownedKeys(taste), [taste]);
@@ -53,17 +55,19 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   // Counted here, so a piece marked as owned is never charged, however the look was opened.
   const total = edit ? spendFor(edit.pieces, owned) : 0;
   const over = total > brief.budget;
-  const looks = edit?.looks ?? NONE;
+  const wardrobe = isWardrobe(brief);
+  // A capsule opens on its strongest looks. A wardrobe has its own way through, by occasion, layer and shoe.
+  const cut = useMemo(() => (edit && brief.capsule && !wardrobe ? cutLooks(edit.looks, brief) : null), [edit, brief, wardrobe]);
+  const looks = useMemo(() => (cut ? (everyLook ? cut.looks : cut.looks.slice(0, cut.lead)) : edit?.looks ?? NONE), [cut, everyLook, edit]);
   const look = looks[lookAt] ?? looks[0] ?? edit?.pieces ?? NO_PIECES;
   const considered = edit?.pieces.find(p => keyOf(p) === focusKey) ?? null;
-  const wardrobe = isWardrobe(brief);
   const wornFor = wardrobe ? wearing ?? (look.length ? dressedFor(look) : brief.occasion) : brief.occasion;
   const notes = useMemo(() => (look.length ? notesFor(look, { ...brief, occasion: wornFor }) : []), [look, brief, wornFor]);
 
   /** Compose from a brief. Kept pieces stay; passed pieces stay away. */
   function compose(next: Brief, keep = kept, away = passed) {
     const found = curate(catalogue, next, keep, taste, { owned, exclude: away });
-    setBrief(next); setResults(found); setAt(0); setLookAt(0); setWearing(null); setMessage(""); setShared(false);
+    setBrief(next); setResults(found); setAt(0); setLookAt(0); setEveryLook(false); setWearing(null); setMessage(""); setShared(false);
   }
   function begin(occasion: Brief["occasion"]) {
     compose({ ...brief, occasion }, [], []);
@@ -188,7 +192,8 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
         <div ref={stage} aria-busy={busy} className={`transition-opacity duration-300 ${busy ? "pointer-events-none opacity-40" : ""} lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)] lg:gap-12`}>
           <div>
             <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} count={brief.capsule && looks.length > 1 ? `${lookAt + 1} / ${looks.length}` : results.length > 1 ? `${at + 1} / ${results.length}` : undefined} hint={!turned && (brief.capsule ? looks : results).length > 1} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
-            {brief.capsule && !wardrobe && looks.length > 1 && <Looks looks={looks} at={lookAt} pieces={edit.pieces.length} onLook={i => { setLookAt(i); setMessage(""); setTurned(true); }} onStep={another} />}
+            {brief.capsule && !wardrobe && looks.length > 1 && <Looks looks={looks} at={lookAt} total={edit.looks.length} all={everyLook && edit.looks.length > (cut?.lead ?? 0)} onLook={i => { setLookAt(i); setMessage(""); setTurned(true); }} onStep={another}
+              onAll={() => { if (everyLook) setLookAt(i => (i < (cut?.lead ?? 1) ? i : 0)); else setLookAt(cut?.lead ?? 0); setEveryLook(!everyLook); setMessage(""); setTurned(true); }} />}
             <div className="px-5 pt-4 lg:px-0"><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the Fit Locker</button></div>
             {wardrobe && looks.length > 1 && <Combine edit={edit} look={look} direction={brief.direction} occasion={wornFor} at={lookAt}
               onLook={(i, occasion) => { setLookAt(i); setWearing(occasion ?? null); }} onStep={another} />}

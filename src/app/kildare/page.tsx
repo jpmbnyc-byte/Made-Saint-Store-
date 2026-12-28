@@ -106,7 +106,7 @@ export default function KildareStory() {
               ))}
             </div>
             <div className="px-5 pb-12 lg:px-0 lg:pb-0">
-              <h2 id="kildare-suit" className="ms-display"><KildareWord before="The " after=" Suit." /></h2>
+              <h2 id="kildare-suit" className="ms-display"><span className="sr-only">The Kildare Suit</span><KildareWord className="block h-auto w-[min(100%,21rem)]" /></h2>
               <p className="ms-lede mt-5 max-w-[44ch]">For him and for her. Choose the same cloth, or two that sit well together. Jacket, trouser and fleece vest{total ? `, ${formatCollectionPrice(total)}` : ""}.</p>
               <ul className="mt-6 divide-y divide-[#1c1a17]/15 border-y border-[#1c1a17]/15">
                 {KILDARE_CLOTHS.map(({ slug, name, line }) => (

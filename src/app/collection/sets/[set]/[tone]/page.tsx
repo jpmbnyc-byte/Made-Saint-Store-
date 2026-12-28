@@ -35,7 +35,7 @@ export default async function SetPage({ params }: Props) {
         <Link href="/collection#shop-sets" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">All sets</Link>
         <div className="mt-4 grid items-start gap-7 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12">
           <header className="lg:col-start-2 lg:row-start-1">
-            <h1 className="ms-display">{look.id === "kildare" ? <KildareWord before="The " after=" Suit" /> : look.name}</h1>
+            <h1 className="ms-display">{look.id === "kildare" ? <><span className="sr-only">The Kildare Suit</span><KildareWord className="block h-auto w-[min(100%,21rem)]" /></> : look.name}</h1>
             <p className="mt-4 max-w-xl leading-relaxed text-[#1c1a17]/75">{look.description}</p>
             {look.mainFabric && <p className="mt-3 text-sm">Main fabric · {look.mainFabric}</p>}
             <nav aria-label="Set colors" className="mt-4 flex flex-wrap gap-2">

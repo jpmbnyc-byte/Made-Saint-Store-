@@ -102,6 +102,13 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** On a phone, bring the outfit back under the header if it has been scrolled away, so the change is seen. */
+  function showOutfit() {
+    const el = stage.current, head = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+    if (!el || window.innerWidth >= 1024) return;
+    const off = el.getBoundingClientRect().top - Math.max(0, head);
+    if (off < -24) window.scrollBy({ top: off, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   function another(step: 1 | -1 = 1) {
     if (!edit) return;
     setMessage(""); setTurned(true);
@@ -191,15 +198,15 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
       {edit ? (
         <div ref={stage} aria-busy={busy} className={`transition-opacity duration-300 ${busy ? "pointer-events-none opacity-40" : ""} lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)] lg:gap-12`}>
           <div>
-            <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} count={brief.capsule && looks.length > 1 ? `${lookAt + 1} / ${looks.length}` : results.length > 1 ? `${at + 1} / ${results.length}` : undefined} hint={!turned && (brief.capsule ? looks : results).length > 1} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
-            {brief.capsule && !wardrobe && looks.length > 1 && <Looks looks={looks} at={lookAt} total={edit.looks.length} all={everyLook && edit.looks.length > (cut?.lead ?? 0)} onLook={i => { setLookAt(i); setMessage(""); setTurned(true); }} onStep={another}
+            <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} count={brief.capsule && looks.length > 1 ? `${lookAt + 1} / ${looks.length}` : results.length > 1 ? `${at + 1} / ${results.length}` : undefined} compact={brief.capsule && looks.length > 1} hint={!turned && (brief.capsule ? looks : results).length > 1} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
+            {brief.capsule && !wardrobe && looks.length > 1 && <Looks looks={looks} at={lookAt} total={edit.looks.length} all={everyLook && edit.looks.length > (cut?.lead ?? 0)} onLook={i => { setLookAt(i); setMessage(""); setTurned(true); showOutfit(); }} onStep={another} onLocker={() => setLockerOpen(true)}
               onAll={() => { if (everyLook) setLookAt(i => (i < (cut?.lead ?? 1) ? i : 0)); else setLookAt(cut?.lead ?? 0); setEveryLook(!everyLook); setMessage(""); setTurned(true); }} />}
-            <div className="px-5 pt-4 lg:px-0"><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the Fit Locker</button></div>
             {wardrobe && looks.length > 1 && <Combine edit={edit} look={look} direction={brief.direction} occasion={wornFor} at={lookAt}
-              onLook={(i, occasion) => { setLookAt(i); setWearing(occasion ?? null); }} onStep={another} />}
+              onLook={(i, occasion) => { setLookAt(i); setWearing(occasion ?? null); showOutfit(); }} onStep={s => { another(s); showOutfit(); }} />}
+            <div className={`px-5 pt-4 lg:block lg:px-0 ${cut && looks.length > 1 ? "hidden" : ""}`}><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the Fit Locker</button></div>
           </div>
 
-          <div className="px-5 pt-6 lg:px-0 lg:pt-0">
+          <div className={`px-5 lg:px-0 lg:pt-0 ${brief.capsule ? "pt-4" : "pt-6"}`}>
             <p role="status" aria-live="polite" className={message || closet.warning ? "mb-4 border-l-2 border-[#B03236] pl-3 text-[14px]" : "sr-only"}>{closet.warning || message}</p>
             {over && <p className="mb-4 text-[14px]">This look costs more than your ceiling. <button type="button" className={quiet} onClick={() => compose(brief)}>Recompose within {money(brief.budget)}</button></p>}
             {shared && <p className="mb-4 text-[14px] text-[#1c1a17]/75">A composition, opened from a link. Change anything and it becomes yours.</p>}

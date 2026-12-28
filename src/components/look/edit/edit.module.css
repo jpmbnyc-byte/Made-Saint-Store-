@@ -11,6 +11,13 @@
   .p5 { grid-template-rows: 5fr 3.2fr; grid-template-areas: "layer layer bottom bottom top top" "shoe shoe shoe shoe accessory accessory"; }
   .p4l { grid-template-areas: "layer layer top top bottom bottom" "shoe shoe shoe shoe shoe shoe"; }
 }
+/* With several looks to turn, a phone shows the outfit, the looks and the note at once. The height never changes, so nothing jumps. */
+@media (max-width: 1023px) {
+  .compact.p3, .compact.p4l, .compact.p4a, .compact.p5 { aspect-ratio: auto; height: clamp(236px, calc(100svh - 470px), 420px); grid-template-rows: 5fr 2.9fr; }
+  .compact.p4l { grid-template-areas: "layer layer top top bottom bottom" "shoe shoe shoe shoe shoe shoe"; }
+  .compact.p5 { grid-template-areas: "layer layer top top bottom bottom" "shoe shoe shoe shoe accessory accessory"; }
+  .compact.p4a { grid-template-areas: "top top top bottom bottom bottom" "shoe shoe shoe shoe accessory accessory"; }
+}
 .tray { transition: transform 260ms cubic-bezier(.2, .7, .2, 1); }
 @media (hover: none) { .nudge { animation: nudge 1100ms 1300ms cubic-bezier(.4, 0, .2, 1); } }
 @keyframes nudge { 0%, 100% { transform: none; } 40% { transform: translateX(-34px); } }

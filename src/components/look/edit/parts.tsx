@@ -56,7 +56,7 @@ const planOf = (pieces: Candidate[]) => {
   return has("layer") && has("accessory") ? styles.p5 : has("layer") ? styles.p4l : has("accessory") ? styles.p4a : styles.p3;
 };
 /** The composition. Swipe it for another; touch a piece to consider it. */
-export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, count, hint, label }: { pieces: Candidate[]; awaiting?: { role: Candidate["role"]; label: string }[]; kept?: string[]; onPiece?: (p: Candidate) => void; onSwipe?: (direction: 1 | -1) => void; /** Where this look sits, shown as on any gallery. */ count?: string; /** Lean once toward the next look, until the client has turned one. */ hint?: boolean; label: string }) {
+export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, count, hint, compact, label }: { pieces: Candidate[]; awaiting?: { role: Candidate["role"]; label: string }[]; kept?: string[]; onPiece?: (p: Candidate) => void; onSwipe?: (direction: 1 | -1) => void; /** Where this look sits, shown as on any gallery. */ count?: string; /** Lean once toward the next look, until the client has turned one. */ hint?: boolean; /** Leave room for the looks and the note on a phone. */ compact?: boolean; label: string }) {
   const start = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const tray = useRef<HTMLDivElement>(null);
@@ -77,7 +77,7 @@ export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, coun
   };
   return (
     <div className="relative overflow-x-clip">
-    <div ref={tray} role="group" aria-label={label} className={`${styles.board} ${styles.tray} ${hint ? styles.nudge : ""} ${planOf(pieces)}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={rest}>
+    <div ref={tray} role="group" aria-label={label} className={`${styles.board} ${styles.tray} ${compact ? styles.compact : ""} ${hint ? styles.nudge : ""} ${planOf(pieces)}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={rest}>
       {pieces.map((p, i) => {
         const held = kept.includes(keyOf(p));
         const wide = p.role === "shoe";
@@ -111,7 +111,7 @@ function Lay({ look }: { look: Candidate[] }) {
 }
 
 /** The looks as small flat-lays. The one on the table is marked. A long capsule leads with its cut, and the rest are one touch away. */
-export function Looks({ looks, at, total, all, onLook, onStep, onAll }: { looks: Candidate[][]; at: number; total: number; all: boolean; onLook: (i: number) => void; onStep: (direction: 1 | -1) => void; onAll: () => void }) {
+export function Looks({ looks, at, total, all, onLook, onStep, onAll, onLocker }: { looks: Candidate[][]; at: number; total: number; all: boolean; onLook: (i: number) => void; onStep: (direction: 1 | -1) => void; onAll: () => void; onLocker: () => void }) {
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = rail.current, tile = el?.children[at] as HTMLElement | undefined;
@@ -120,15 +120,16 @@ export function Looks({ looks, at, total, all, onLook, onStep, onAll }: { looks:
   const arrow = `grid size-11 place-items-center border border-[#1c1a17]/25 text-[18px] ${focus}`;
   const more = all || total > looks.length;
   return (
-    <section aria-label="Looks in this capsule" className="pt-4">
+    <section aria-label="Looks in this capsule" className="pt-2 lg:pt-4">
       <div className="flex items-center justify-between gap-3 px-5 lg:px-0">
         <div>
-          <p aria-live="polite" className="font-serif text-[22px] leading-tight tabular-nums">Look {at + 1} of {looks.length}</p>
-          <p className="mt-0.5 text-[13px] text-[#1c1a17]/75"><span className="lg:hidden">Swipe the outfit, or tap a look.</span><span className="hidden lg:inline">{all || !more ? "Every way to wear these pieces." : "The strongest ways to wear these pieces."}</span></p>
+          <p aria-live="polite" className="font-serif text-[20px] leading-tight tabular-nums lg:text-[22px]">Look {at + 1} of {looks.length}</p>
+          <p className="text-[13px] text-[#1c1a17]/75 lg:mt-0.5"><span className="lg:hidden">Swipe the outfit, or tap a look.</span><span className="hidden lg:inline">{all || !more ? "Every way to wear these pieces." : "The strongest ways to wear these pieces."}</span></p>
         </div>
-        <div className="flex gap-2"><button type="button" aria-label="Previous look" onClick={() => onStep(-1)} className={arrow}>←</button><button type="button" aria-label="Next look" onClick={() => onStep(1)} className={arrow}>→</button></div>
+        <button type="button" onClick={onLocker} aria-haspopup="dialog" className={`${quiet} shrink-0 lg:hidden`}>Fit Locker</button>
+        <div className="hidden gap-2 lg:flex"><button type="button" aria-label="Previous look" onClick={() => onStep(-1)} className={arrow}>←</button><button type="button" aria-label="Next look" onClick={() => onStep(1)} className={arrow}>→</button></div>
       </div>
-      <div ref={rail} role="group" aria-label="Choose a look" className={`${styles.rail} relative mt-3 flex gap-2 overflow-x-auto px-5 pb-1 lg:px-0`}>
+      <div ref={rail} role="group" aria-label="Choose a look" className={`${styles.rail} relative mt-2 flex gap-2 overflow-x-auto lg:mt-3 px-5 pb-1 lg:px-0`}>
         {looks.map((look, i) => (
           <button key={look.map(keyOf).join("|")} type="button" aria-pressed={i === at} aria-label={`Look ${i + 1}: ${look.map(p => `${p.name} in ${p.colorLabel ?? p.color}`).join(", ")}`} onClick={() => onLook(i)}
             className={`relative aspect-[122/126] w-[104px] shrink-0 overflow-hidden bg-[#e9e1d5] lg:w-[126px] ${focus}`}>

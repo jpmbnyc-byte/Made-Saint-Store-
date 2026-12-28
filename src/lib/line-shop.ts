@@ -318,7 +318,7 @@ export const COLLECTION_LOOKS: CollectionLook[] = [
     number: "21",
     title: "Butter tee",
     use: "Everyday",
-    image: "/collection/tee-butter.webp",
+    image: "/collection/tee-butter-flat.webp",
     alt: "Butter acid-wash oversized t-shirt with a red MADE SAiNT collar mark",
     frames: [],
     pieces: [],
@@ -599,7 +599,7 @@ export const FEATURED_CHAPTERS: FeaturedChapter[] = [
     blocks: [
       {
         kind: "still",
-        src: "/collection/tee-black.webp",
+        src: "/collection/tee-black-flat.webp",
         alt: "Black acid-wash oversized t-shirt with a red MADE SAiNT collar mark",
         href: "/wardrobe#introduction",
         name: "Acid-wash tee, black",
@@ -607,7 +607,7 @@ export const FEATURED_CHAPTERS: FeaturedChapter[] = [
       },
       {
         kind: "still",
-        src: "/collection/tee-butter.webp",
+        src: "/collection/tee-butter-flat.webp",
         alt: "Butter acid-wash oversized t-shirt with a red MADE SAiNT collar mark",
         href: "/wardrobe#introduction",
         name: "Acid-wash tee, butter",
@@ -615,7 +615,7 @@ export const FEATURED_CHAPTERS: FeaturedChapter[] = [
       },
       {
         kind: "still",
-        src: "/collection/tee-denim.webp",
+        src: "/collection/tee-denim-flat.webp",
         alt: "Blue denim acid-wash oversized t-shirt with a red MADE SAiNT collar mark",
         href: "/wardrobe#introduction",
         name: "Acid-wash tee, denim",
@@ -654,7 +654,7 @@ export const CAMPAIGN_BLOCKS: EditorialBlock[] = [
   { kind: "look", slug: "butter-tee" },
   { kind: "look", slug: "denim-tee" },
   { kind: "look", slug: "black-tee" },
-  { kind: "still", src: "/collection/tee-black.webp", alt: "Black acid-wash oversized t-shirt with a red MADE SAiNT collar mark", href: "/wardrobe#introduction", name: "Acid-wash tee, black", cta: "Enquire" },
+  { kind: "still", src: "/collection/tee-black-flat.webp", alt: "Black acid-wash oversized t-shirt with a red MADE SAiNT collar mark", href: "/wardrobe#introduction", name: "Acid-wash tee, black", cta: "Enquire" },
   { kind: "still", src: "/knit/turtleneck-iconic.webp", alt: "Fine cashmere turtleneck — iconic Cast frame", href: "/line/n014", name: "Cashmere turtleneck", price: "$995", cta: "Enquire" },
   { kind: "still", src: "/runners/navy-ivory-worn.webp", alt: "MADE SAiNT 0929 Runner — Navy / Ivory, worn on foot", wide: true, href: "/shop/ms-runner-chalk-navy#gallery", name: "0929 Runner — Navy / Ivory", price: runnerPriceLabel("ms-runner-chalk-navy") },
   { kind: "still", src: "/world/coastline.webp", alt: "Campaign 001 study — MADE SAiNT product branding on the north coast", wide: true, href: "/shop#1101", name: "Coastline, Campaign 001", cta: "Enquire about 1101" },

@@ -171,8 +171,9 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
 
   if (!started) return <Threshold onBegin={begin} />;
 
-  const word = (id: Exclude<Panel, null | "memory">, text: string) => (
-    <button type="button" onClick={() => setPanel(id)} aria-haspopup="dialog" className={`inline border-b border-[#B03236]/60 text-left leading-[1.25] transition-colors hover:text-[#B03236] ${focus}`}>{text}</button>
+  const word = (id: Exclude<Panel, null | "memory">, text: string, after = "") => (
+    // Safari may break a line between a button and its comma, so the two are held together.
+    <span className="whitespace-nowrap"><button type="button" onClick={() => setPanel(id)} aria-haspopup="dialog" className={`inline border-b border-[#B03236]/60 text-left leading-[1.25] transition-colors hover:text-[#B03236] ${focus}`}>{text}</button>{after}</span>
   );
   const actions = edit && (
     <div className="flex items-center gap-2 lg:mt-6">
@@ -189,8 +190,8 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
     <div className="mx-auto max-w-[1520px] pb-28 text-[#1c1a17] lg:px-10 lg:pb-16">
       <div className="px-5 pt-5 pb-4 lg:px-0 lg:pt-9 lg:pb-7">
         <h1 className="sr-only">The Edit</h1>
-        <p className="max-w-[24ch] font-serif text-[25px] leading-[1.42] sm:max-w-none lg:text-[40px]">
-          {word("format", wardrobe ? `A full wardrobe of ${COUNT_WORD[brief.minimum]}` : brief.capsule ? `A capsule of ${COUNT_WORD[brief.minimum]}` : `A look of ${COUNT_WORD[brief.minimum]}`)}{wardrobe ? "" : <> for {word("occasion", saidOf(OCCASION_CHOICES, brief.occasion))}</>}, in {word("palette", saidOf(PALETTE_CHOICES, brief.palette))}, {word("direction", saidOf(DIRECTION_CHOICES, brief.direction))}, cut {word("fit", saidOf(FIT_CHOICES, brief.fit))}, under {word("budget", money(brief.budget))}.
+        <p className="max-w-[28ch] font-serif text-[25px] leading-[1.42] sm:max-w-none lg:text-[40px]">
+          {word("format", wardrobe ? `A full wardrobe of ${COUNT_WORD[brief.minimum]}` : brief.capsule ? `A capsule of ${COUNT_WORD[brief.minimum]}` : `A look of ${COUNT_WORD[brief.minimum]}`, wardrobe ? "," : "")}{wardrobe ? "" : <> for {word("occasion", saidOf(OCCASION_CHOICES, brief.occasion), ",")}</>} in {word("palette", saidOf(PALETTE_CHOICES, brief.palette), ",")} {word("direction", saidOf(DIRECTION_CHOICES, brief.direction), ",")} cut {word("fit", saidOf(FIT_CHOICES, brief.fit), ",")} under {word("budget", money(brief.budget), ".")}
         </p>
       </div>
 

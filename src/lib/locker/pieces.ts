@@ -10,7 +10,7 @@ const NAMED: Readonly<Record<string, string>> = {
   "/house-products/archive-knitwear/rugby-cobalt-framed.webp": "rugby-cobalt", "/house-products/archive-knitwear/rugby-black-framed.webp": "rugby-black",
   "/house-products/archive-knitwear/rugby-forest-navy-framed.webp": "rugby-forest-navy", "/house-products/archive-knitwear/rugby-cobalt-ivory-framed.webp": "rugby-cobalt-ivory",
   "/house-products/archive-knitwear/rugby-charcoal-black-framed.webp": "rugby-charcoal-black",
-  "/house-products/essential-shirt/washed-black-front.webp": "tee-washed-black", "/house-products/essential-shirt/washed-indigo-front.webp": "tee-washed-indigo", "/house-products/essential-shirt/butter-yellow-front.webp": "tee-butter-yellow",
+  "/house-products/essential-shirt/washed-black-cutout-flat.webp": "tee-flat-washed-black", "/house-products/essential-shirt/washed-indigo-cutout-flat.webp": "tee-flat-washed-indigo", "/house-products/essential-shirt/butter-yellow-cutout-flat.webp": "tee-flat-butter-yellow",
   "/house-products/open-weave-polo/front.webp": "polo-navy",
   "/house-products/saint-fold/ink-jacket-front.webp": "fold-jacket-ink", "/house-products/saint-fold/ivory-jacket-front.webp": "fold-jacket-ivory", "/house-products/saint-fold/olive-jacket-front.webp": "fold-jacket-olive",
   "/editorial/tonal/launch/carbon-umber-jacket.webp": "leisure-jacket-carbon", "/editorial/tonal/launch/olive-umber-jacket.webp": "leisure-jacket-olive",

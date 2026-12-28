@@ -68,9 +68,9 @@ export const KILDARE_SET = {
   description: "Made to be worn, then worn in. One jacket, one trouser and a fleece vest, cut from the same cloth for him and for her. Named for Saint Brigid's church of the oak.",
 };
 
-/** A finished look for The Edit and the Fit Locker: the suit over a butter roll neck, with a runner. */
+/** A finished look for The Edit and the Fit Locker: the suit over a washed indigo shirt, with the Genesis in Midnight Navy. */
 export function kildareEditHref(color: string) {
-  const pieces = [`${KILDARE_JACKET_ID}~${color}`, `${KILDARE_TROUSER_ID}~${color}`, "fine-gauge-roll-neck~Butter", "1101-runner~Brown Mesh"];
+  const pieces = [`${KILDARE_JACKET_ID}~${color}`, `${KILDARE_TROUSER_ID}~${color}`, "essential-shirt~Washed Indigo", "0101-genesis-leather~Midnight Navy"];
   return `/look/edit?${new URLSearchParams({ occasion: "travel", fit: "relaxed", pieces: pieces.join(",") })}`;
 }
 

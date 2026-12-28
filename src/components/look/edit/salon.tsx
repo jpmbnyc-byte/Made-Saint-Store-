@@ -6,13 +6,14 @@ import { useRouter } from "next/navigation";
 import { useCloset } from "@/components/line/store";
 import { saveMixedLook } from "@/lib/closet";
 import { alternativesFor, curate, dressedFor, editOf, isWardrobe, keyOf, lookFor, MAX_CEILING, MAX_PIECES, WARDROBE_FROM, weekFrom, spendFor, workableCeiling, type Brief, type Candidate, type Edit } from "@/lib/style-edit";
+import { cutLooks } from "@/lib/style-cut";
 import { notesFor } from "@/lib/style-reading";
 import { describeTaste, ownedKeys, recordTaste, rememberEdit, setOwned, tasteVote, undoTaste } from "@/lib/style-taste";
 import { ADJUSTMENTS, briefFrom, DEFAULT_BRIEF, EDIT_HANDOFF, handoffFor, linkFor, OCCASIONS, piecesFrom } from "@/lib/style-link";
 import { hasFit } from "@/lib/fit-profile";
 import { formatCollectionPrice as money } from "@/lib/launch-assortment";
 import { COUNT_WORD, DIRECTION_CHOICES, FIT_CHOICES, OCCASION_CHOICES, PALETTE_CHOICES, saidOf } from "./choices";
-import { Board, focus, PieceImage, primary, quiet, secondary, Sheet } from "./parts";
+import { Board, focus, Looks, PieceImage, primary, quiet, secondary, Sheet } from "./parts";
 import { shareLink, useFit, useTaste } from "./memory";
 import { LockerRoom } from "./locker";
 import styles from "./edit.module.css";
@@ -45,6 +46,8 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   const [message, setMessage] = useState("");
   const [voted, setVoted] = useState(false);
   const [shared, setShared] = useState(false);
+  const [turned, setTurned] = useState(false);
+  const [everyLook, setEveryLook] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
 
   const owned = useMemo(() => ownedKeys(taste), [taste]);
@@ -52,17 +55,19 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
   // Counted here, so a piece marked as owned is never charged, however the look was opened.
   const total = edit ? spendFor(edit.pieces, owned) : 0;
   const over = total > brief.budget;
-  const looks = edit?.looks ?? NONE;
+  const wardrobe = isWardrobe(brief);
+  // A capsule opens on its strongest looks. A wardrobe has its own way through, by occasion, layer and shoe.
+  const cut = useMemo(() => (edit && brief.capsule && !wardrobe ? cutLooks(edit.looks, brief) : null), [edit, brief, wardrobe]);
+  const looks = useMemo(() => (cut ? (everyLook ? cut.looks : cut.looks.slice(0, cut.lead)) : edit?.looks ?? NONE), [cut, everyLook, edit]);
   const look = looks[lookAt] ?? looks[0] ?? edit?.pieces ?? NO_PIECES;
   const considered = edit?.pieces.find(p => keyOf(p) === focusKey) ?? null;
-  const wardrobe = isWardrobe(brief);
   const wornFor = wardrobe ? wearing ?? (look.length ? dressedFor(look) : brief.occasion) : brief.occasion;
   const notes = useMemo(() => (look.length ? notesFor(look, { ...brief, occasion: wornFor }) : []), [look, brief, wornFor]);
 
   /** Compose from a brief. Kept pieces stay; passed pieces stay away. */
   function compose(next: Brief, keep = kept, away = passed) {
     const found = curate(catalogue, next, keep, taste, { owned, exclude: away });
-    setBrief(next); setResults(found); setAt(0); setLookAt(0); setWearing(null); setMessage(""); setShared(false);
+    setBrief(next); setResults(found); setAt(0); setLookAt(0); setEveryLook(false); setWearing(null); setMessage(""); setShared(false);
   }
   function begin(occasion: Brief["occasion"]) {
     compose({ ...brief, occasion }, [], []);
@@ -97,9 +102,16 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** On a phone, bring the outfit back under the header if it has been scrolled away, so the change is seen. */
+  function showOutfit() {
+    const el = stage.current, head = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+    if (!el || window.innerWidth >= 1024) return;
+    const off = el.getBoundingClientRect().top - Math.max(0, head);
+    if (off < -24) window.scrollBy({ top: off, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   function another(step: 1 | -1 = 1) {
     if (!edit) return;
-    setMessage("");
+    setMessage(""); setTurned(true);
     if (brief.capsule && looks.length > 1 && step) { setLookAt(i => (i + step + looks.length) % looks.length); setWearing(null); return; }
     turn(step);
   }
@@ -186,19 +198,15 @@ export function Salon({ catalogue }: { catalogue: Candidate[] }) {
       {edit ? (
         <div ref={stage} aria-busy={busy} className={`transition-opacity duration-300 ${busy ? "pointer-events-none opacity-40" : ""} lg:grid lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)] lg:gap-12`}>
           <div>
-            <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
-            <div className="px-5 pt-3 lg:px-0"><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the Fit Locker</button></div>
+            <Board key={look.map(keyOf).join("|")} pieces={look} kept={kept} onPiece={p => setFocusKey(keyOf(p))} onSwipe={another} count={brief.capsule && looks.length > 1 ? `${lookAt + 1} / ${looks.length}` : results.length > 1 ? `${at + 1} / ${results.length}` : undefined} compact={brief.capsule && looks.length > 1} hint={!turned && (brief.capsule ? looks : results).length > 1} label={brief.capsule ? `Look ${lookAt + 1} of ${looks.length}` : "Your composition"} />
+            {brief.capsule && !wardrobe && looks.length > 1 && <Looks looks={looks} at={lookAt} total={edit.looks.length} all={everyLook && edit.looks.length > (cut?.lead ?? 0)} onLook={i => { setLookAt(i); setMessage(""); setTurned(true); showOutfit(); }} onStep={another} onLocker={() => setLockerOpen(true)}
+              onAll={() => { if (everyLook) setLookAt(i => (i < (cut?.lead ?? 1) ? i : 0)); else setLookAt(cut?.lead ?? 0); setEveryLook(!everyLook); setMessage(""); setTurned(true); }} />}
             {wardrobe && looks.length > 1 && <Combine edit={edit} look={look} direction={brief.direction} occasion={wornFor} at={lookAt}
-              onLook={(i, occasion) => { setLookAt(i); setWearing(occasion ?? null); }} onStep={another} />}
-            {brief.capsule && !wardrobe && looks.length > 1 && (
-              <div className={`${styles.rail} flex gap-1 overflow-x-auto px-4 pt-2 lg:px-0`} role="group" aria-label="Looks in this capsule">
-                {looks.slice(0, 12).map((_, i) => <button key={i} type="button" aria-pressed={i === lookAt} aria-label={`Look ${i + 1}`} onClick={() => setLookAt(i)} className={`min-h-11 min-w-11 shrink-0 border-b-2 text-[14px] tabular-nums ${i === lookAt ? "border-[#B03236] text-[#B03236]" : "border-transparent text-[#1c1a17]/70"} ${focus}`}>{i + 1}</button>)}
-                <span className="self-center pl-2 text-[13px] whitespace-nowrap text-[#1c1a17]/70">{looks.length} looks from {edit.pieces.length} pieces</span>
-              </div>
-            )}
+              onLook={(i, occasion) => { setLookAt(i); setWearing(occasion ?? null); showOutfit(); }} onStep={s => { another(s); showOutfit(); }} />}
+            <div className={`px-5 pt-4 lg:block lg:px-0 ${cut && looks.length > 1 ? "hidden" : ""}`}><button type="button" onClick={() => setLockerOpen(true)} aria-haspopup="dialog" className={`${secondary} w-full lg:w-auto`}>Open the Fit Locker</button></div>
           </div>
 
-          <div className="px-5 pt-6 lg:px-0 lg:pt-0">
+          <div className={`px-5 lg:px-0 lg:pt-0 ${brief.capsule ? "pt-4" : "pt-6"}`}>
             <p role="status" aria-live="polite" className={message || closet.warning ? "mb-4 border-l-2 border-[#B03236] pl-3 text-[14px]" : "sr-only"}>{closet.warning || message}</p>
             {over && <p className="mb-4 text-[14px]">This look costs more than your ceiling. <button type="button" className={quiet} onClick={() => compose(brief)}>Recompose within {money(brief.budget)}</button></p>}
             {shared && <p className="mb-4 text-[14px] text-[#1c1a17]/75">A composition, opened from a link. Change anything and it becomes yours.</p>}

@@ -4,6 +4,8 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import { keyOf, type Candidate } from "@/lib/style-edit";
 import type { Ease, Hem, Shoulder } from "@/lib/fit-profile";
+import { SCALE, sizeOf } from "@/lib/locker/locker";
+import { cutoutFor } from "@/lib/locker/pieces";
 import { frameOf } from "./choices";
 import styles from "./edit.module.css";
 
@@ -54,18 +56,28 @@ const planOf = (pieces: Candidate[]) => {
   return has("layer") && has("accessory") ? styles.p5 : has("layer") ? styles.p4l : has("accessory") ? styles.p4a : styles.p3;
 };
 /** The composition. Swipe it for another; touch a piece to consider it. */
-export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, label }: { pieces: Candidate[]; awaiting?: { role: Candidate["role"]; label: string }[]; kept?: string[]; onPiece?: (p: Candidate) => void; onSwipe?: (direction: 1 | -1) => void; label: string }) {
+export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, count, hint, compact, label }: { pieces: Candidate[]; awaiting?: { role: Candidate["role"]; label: string }[]; kept?: string[]; onPiece?: (p: Candidate) => void; onSwipe?: (direction: 1 | -1) => void; /** Where this look sits, shown as on any gallery. */ count?: string; /** Lean once toward the next look, until the client has turned one. */ hint?: boolean; /** Leave room for the looks and the note on a phone. */ compact?: boolean; label: string }) {
   const start = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
-  const down = (e: PointerEvent) => { swiped.current = false; start.current = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY }; };
+  const tray = useRef<HTMLDivElement>(null);
+  const down = (e: PointerEvent) => { swiped.current = false; start.current = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY }; if (tray.current) tray.current.style.animation = "none"; };
+  // The outfit follows the finger, so a sideways drag is seen to do something at once.
+  const move = (e: PointerEvent) => {
+    const s = start.current, el = tray.current;
+    if (!s || !el || !onSwipe) return;
+    const dx = e.clientX - s.x;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - s.y)) { el.style.transition = "none"; el.style.transform = `translateX(${dx * 0.8}px)`; }
+  };
+  const rest = () => { start.current = null; if (tray.current) { tray.current.style.transition = ""; tray.current.style.transform = ""; } };
   const up = (e: PointerEvent) => {
-    const s = start.current; start.current = null;
+    const s = start.current; rest();
     if (!s || !onSwipe) return;
     const dx = e.clientX - s.x;
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(e.clientY - s.y) * 1.6) { swiped.current = true; onSwipe(dx < 0 ? 1 : -1); }
   };
   return (
-    <div role="group" aria-label={label} className={`${styles.board} ${planOf(pieces)}`} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }}>
+    <div className="relative overflow-x-clip">
+    <div ref={tray} role="group" aria-label={label} className={`${styles.board} ${styles.tray} ${compact ? styles.compact : ""} ${hint ? styles.nudge : ""} ${planOf(pieces)}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={rest}>
       {pieces.map((p, i) => {
         const held = kept.includes(keyOf(p));
         const wide = p.role === "shoe";
@@ -80,6 +92,53 @@ export function Board({ pieces, awaiting = [], kept = [], onPiece, onSwipe, labe
       })}
       {awaiting.map(a => <div key={a.role} className={`${styles[a.role]} grid place-items-center`}><span className="font-serif text-[20px] text-[#1c1a17]/60">{a.label}</span></div>)}
     </div>
+    {count && <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 bg-[#1c1a17]/80 px-2.5 py-1 text-[13px] text-[#f8f4ec] tabular-nums lg:hidden">{count}</span>}
+    </div>
+  );
+}
+
+/** Centimetres across and down the small flat-lay. Clothes lie on it at one scale, as in the Fit Locker. */
+const LAY = { w: 122, h: 126 };
+/** A look laid flat: what is worn above on the left, the trouser on the right. */
+function Lay({ look }: { look: Candidate[] }) {
+  const of = (role: Candidate["role"]) => look.find(p => p.role === role), layer = of("layer");
+  const put = (p: Candidate | undefined, cx: number, y: number) => {
+    const id = p && cutoutFor(p.image); if (!id) return null;
+    const { w, h } = sizeOf(id), cm = w / SCALE;
+    return <span key={id} className="absolute" style={{ left: `${((cx - cm / 2) / LAY.w) * 100}%`, top: `${(y / LAY.h) * 100}%`, width: `${(cm / LAY.w) * 100}%`, height: `${(h / SCALE / LAY.h) * 100}%` }}><Image src={`/locker/${id}.webp`} alt="" fill sizes="96px" /></span>;
+  };
+  return <>{put(of("bottom"), 92, 10)}{put(of("top"), layer ? 41 : 38, layer ? 45 : 27)}{put(layer, 35, 8)}</>;
+}
+
+/** The looks as small flat-lays. The one on the table is marked. A long capsule leads with its cut, and the rest are one touch away. */
+export function Looks({ looks, at, total, all, onLook, onStep, onAll, onLocker }: { looks: Candidate[][]; at: number; total: number; all: boolean; onLook: (i: number) => void; onStep: (direction: 1 | -1) => void; onAll: () => void; onLocker: () => void }) {
+  const rail = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = rail.current, tile = el?.children[at] as HTMLElement | undefined;
+    if (el && tile) el.scrollTo({ left: tile.offsetLeft - (el.clientWidth - tile.offsetWidth) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [at, all]);
+  const arrow = `grid size-11 place-items-center border border-[#1c1a17]/25 text-[18px] ${focus}`;
+  const more = all || total > looks.length;
+  return (
+    <section aria-label="Looks in this capsule" className="pt-2 lg:pt-4">
+      <div className="flex items-center justify-between gap-3 px-5 lg:px-0">
+        <div>
+          <p aria-live="polite" className="font-serif text-[20px] leading-tight tabular-nums lg:text-[22px]">Look {at + 1} of {looks.length}</p>
+          <p className="text-[13px] text-[#1c1a17]/75 lg:mt-0.5"><span className="lg:hidden">Swipe the outfit, or tap a look.</span><span className="hidden lg:inline">{all || !more ? "Every way to wear these pieces." : "The strongest ways to wear these pieces."}</span></p>
+        </div>
+        <button type="button" onClick={onLocker} aria-haspopup="dialog" className={`${quiet} shrink-0 lg:hidden`}>Fit Locker</button>
+        <div className="hidden gap-2 lg:flex"><button type="button" aria-label="Previous look" onClick={() => onStep(-1)} className={arrow}>←</button><button type="button" aria-label="Next look" onClick={() => onStep(1)} className={arrow}>→</button></div>
+      </div>
+      <div ref={rail} role="group" aria-label="Choose a look" className={`${styles.rail} relative mt-2 flex gap-2 overflow-x-auto lg:mt-3 px-5 pb-1 lg:px-0`}>
+        {looks.map((look, i) => (
+          <button key={look.map(keyOf).join("|")} type="button" aria-pressed={i === at} aria-label={`Look ${i + 1}: ${look.map(p => `${p.name} in ${p.colorLabel ?? p.color}`).join(", ")}`} onClick={() => onLook(i)}
+            className={`relative aspect-[122/126] w-[104px] shrink-0 overflow-hidden bg-[#e9e1d5] lg:w-[126px] ${focus}`}>
+            <Lay look={look} />{i === at && <span className="absolute inset-0 border-2 border-[#B03236]" />}
+          </button>
+        ))}
+        {more && <button type="button" onClick={onAll} className={`grid aspect-[122/126] w-[104px] shrink-0 place-items-center border border-[#1c1a17]/25 px-3 font-serif text-[18px] leading-tight lg:w-[126px] ${focus}`}>{all ? "Back to the edit" : `See all ${total}`}</button>}
+      </div>
+    </section>
   );
 }
 

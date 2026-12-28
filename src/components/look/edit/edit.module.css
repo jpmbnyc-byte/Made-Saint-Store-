@@ -11,6 +11,16 @@
   .p5 { grid-template-rows: 5fr 3.2fr; grid-template-areas: "layer layer bottom bottom top top" "shoe shoe shoe shoe accessory accessory"; }
   .p4l { grid-template-areas: "layer layer top top bottom bottom" "shoe shoe shoe shoe shoe shoe"; }
 }
+/* With several looks to turn, a phone shows the outfit, the looks and the note at once. The height never changes, so nothing jumps. */
+@media (max-width: 1023px) {
+  .compact.p3, .compact.p4l, .compact.p4a, .compact.p5 { aspect-ratio: auto; height: clamp(236px, calc(100svh - 470px), 420px); grid-template-rows: 5fr 2.9fr; }
+  .compact.p4l { grid-template-areas: "layer layer top top bottom bottom" "shoe shoe shoe shoe shoe shoe"; }
+  .compact.p5 { grid-template-areas: "layer layer top top bottom bottom" "shoe shoe shoe shoe accessory accessory"; }
+  .compact.p4a { grid-template-areas: "top top top bottom bottom bottom" "shoe shoe shoe shoe accessory accessory"; }
+}
+.tray { transition: transform 260ms cubic-bezier(.2, .7, .2, 1); }
+@media (hover: none) { .nudge { animation: nudge 1100ms 1300ms cubic-bezier(.4, 0, .2, 1); } }
+@keyframes nudge { 0%, 100% { transform: none; } 40% { transform: translateX(-34px); } }
 .settle { animation: settle 620ms cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes settle { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .sheet { animation: rise 360ms cubic-bezier(.2, .7, .2, 1); }
@@ -23,4 +33,4 @@
 .range::-moz-range-track { height: 1px; background: #1c1a17; }
 .range::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: #B03236; border: 6px solid #f8f4ec; box-shadow: 0 0 0 1px #1c1a17; }
 .range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #B03236; border: 5px solid #f8f4ec; box-shadow: 0 0 0 1px #1c1a17; }
-@media (prefers-reduced-motion: reduce) { .settle, .sheet { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .settle, .sheet, .nudge { animation: none; } .tray { transition: none; } }

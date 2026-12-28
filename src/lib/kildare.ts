@@ -17,12 +17,19 @@ const DIR = "/house-products/kildare";
 const colors = KILDARE_CLOTHS.map(({ name }) => name);
 const notes = (ref: string) => Object.fromEntries(KILDARE_CLOTHS.map(({ name, code, cloth, line }) => [name, `${line} ${cloth}. ${ref}-${code}.`]));
 
-/** Cloths photographed on location so far. */
-const COAST = new Set<string>(["raw-indigo", "vintage-black", "ice-blue"]);
+/** Close pictures from the client book, each shown with the cloth it was made in. */
+const CLOSE: Record<string, [file: string, label: string, aspect: string][]> = {
+  "raw-indigo": [["detail-label", "Inside the collar", "1 / 1"], ["detail-pocket", "The red line", "1 / 1"]],
+  "vintage-black": [["vintage-black-close", "Closer", "2100 / 2970"]],
+  "ice-blue": [["ice-blue-sleeve", "The left sleeve", "2100 / 2970"], ["detail-oak", "The oak badge", "1 / 1"]],
+  "natural-oak": [["natural-oak-close", "Closer", "2100 / 2970"], ["detail-knee", "The knee", "1 / 1"]],
+  "mineral-blue": [["detail-knee", "The knee", "1 / 1"]],
+};
 
 const worn = ({ slug, name }: (typeof KILDARE_CLOTHS)[number]) => [
-  ...(COAST.has(slug) ? [{ src: `${DIR}/${slug}-coast.webp`, label: "Worn as a set, by the sea", color: name, aspect: "4 / 5" }] : []),
-  { src: `${DIR}/${slug}-him.webp`, label: "Worn as a set, full length", color: name, aspect: "2 / 3" },
+  { src: `${DIR}/${slug}-him.webp`, label: "Worn as a set", color: name, aspect: "2480 / 3508" },
+  { src: `${DIR}/${slug}-flat.webp`, label: "Jacket and trouser", color: name, aspect: "1 / 1" },
+  ...CLOSE[slug].map(([file, label, aspect]) => ({ src: `${DIR}/${file}.webp`, label, color: name, aspect })),
 ];
 
 export const KILDARE_PRODUCTS: HouseProduct[] = [

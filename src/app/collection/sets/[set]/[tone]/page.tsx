@@ -48,7 +48,7 @@ export default async function SetPage({ params }: Props) {
               <ZoomGallery key={look.color} images={look.views} productName={look.name} background="#eae2d7" compact />
               {look.id === "kildare" && (
                 <figcaption className="mt-3"><span className="block max-w-[60ch] font-sans text-[13px] leading-snug tracking-normal text-[#1c1a17]/75 normal-case">
-                  Design images. {["Raw Indigo", "Vintage Black", "Ice Blue"].includes(look.color) ? "Worn by the sea with the 0101 Genesis in Midnight Navy and ribbed blue socks. " : ""}Shoes and socks are not included. Jacket length and ease are set with you, so yours may be longer and roomier than pictured.
+                  Design images. Shoes are not included. Jacket length and ease are set with you, so yours may be longer and roomier than pictured.
                 </span></figcaption>
               )}
               {look.id === "signature-leisure-suit" && (

@@ -3,23 +3,24 @@ import Link from "next/link";
 import { collectionSetHref } from "@/lib/collection-sets";
 import { KILDARE_PATH } from "@/lib/kildare";
 
-/** The home page opens on The Kildare Suit, worn, in a real sort of place. */
+/** The home page opens the way the Kildare book does: the cover portrait, then the cloth. */
 export function KildareHero() {
+  const link = "inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
   return (
-    <div className="relative bg-[#1a2130] text-[#1c1a17]">
-      <Link href={collectionSetHref("kildare", "Raw Indigo")} aria-label="See The Kildare Suit" className="relative block aspect-[7/8] overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#1c1a17] sm:aspect-[3/2]">
-        <picture>
-          <source media="(min-width: 640px)" srcSet="/house-products/kildare/hero-wide.webp" />
-          <Image src="/house-products/kildare/hero-tall.webp" alt="A man in the Raw Indigo Kildare Suit sits on a wooden bench in an open doorway, the sea bright behind him" fill priority unoptimized sizes="100vw" className="object-cover" />
-        </picture>
-      </Link>
-      <div className="bg-[#f5f0e8] px-5 pt-6 pb-8 sm:pointer-events-none sm:absolute sm:bottom-0 sm:right-0 sm:w-[46%] sm:bg-transparent sm:bg-[radial-gradient(ellipse_at_bottom_right,rgba(14,12,12,.82),rgba(14,12,12,.5)_45%,transparent_72%)] sm:pt-[9%] sm:pl-[14%] sm:pr-[3%] sm:pb-[2.5%] sm:text-[#f5f0e8]">
-        <h2 className="font-serif text-[clamp(2.75rem,5vw,5.5rem)] leading-[.92] tracking-[-.03em]">The Kildare Suit.</h2>
-        <p className="mt-3 max-w-[30ch] font-sans text-[15px] leading-snug sm:text-[clamp(.8125rem,1.05vw,1.0625rem)]">Made to be worn, then worn in. Named for a saint who shared what she had.</p>
-        <div className="mt-3 flex flex-wrap gap-x-6 font-sans text-[14px] sm:pointer-events-auto">
-          <Link href={collectionSetHref("kildare", "Raw Indigo")} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#B03236] sm:hover:text-white">See the suit</Link>
-          <Link href={KILDARE_PATH} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#B03236] sm:hover:text-white">Read her story</Link>
+    <div className="grid bg-[#171717] sm:grid-cols-2">
+      <div className="relative aspect-[4/5] overflow-hidden">
+        <Image src="/house-products/kildare/portrait.webp" alt="Black and white portrait of a man in the Kildare Jacket, the oak badge on his left sleeve" fill priority sizes="(min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#14110e]/90 via-[#14110e]/60 to-transparent px-5 pt-28 pb-5 text-[#f5f0e8] sm:px-8 sm:pb-8">
+          <h2 className="font-serif text-[clamp(3.5rem,7vw,7rem)] leading-[.9] tracking-[-.03em]">Kildare</h2>
+          <p className="mt-2 font-sans text-[15px] leading-snug sm:text-base">The suit named for the church of the oak.</p>
+          <div className="mt-2 flex flex-wrap gap-x-6 font-sans text-[14px]">
+            <Link href={collectionSetHref("kildare", "Raw Indigo")} className={link}>See the suit</Link>
+            <Link href={KILDARE_PATH} className={link}>Read the story</Link>
+          </div>
         </div>
+      </div>
+      <div className="relative hidden aspect-[4/5] overflow-hidden sm:block">
+        <Image src="/house-products/kildare/selvedge.webp" alt="A roll of raw indigo selvedge denim, its red line along the edge" fill priority sizes="50vw" className="object-cover" />
       </div>
     </div>
   );

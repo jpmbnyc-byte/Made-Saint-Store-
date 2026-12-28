@@ -84,7 +84,7 @@ export default function KildareStory() {
           </section>
 
           <section className="grid items-center gap-8 px-5 py-14 lg:grid-cols-2 lg:gap-14 lg:px-0 lg:py-24">
-            <Image src="/house-products/kildare/detail-oak.webp" width={618} height={616} sizes="(min-width: 1024px) 560px, 100vw" alt="Three oak leaves and an acorn embroidered on a dark oval on the jacket sleeve" className="mx-auto h-auto w-full max-w-[560px]" />
+            <Image src="/house-products/kildare/detail-oak.webp" width={1400} height={1400} sizes="(min-width: 1024px) 560px, 100vw" alt="Three oak leaves and an acorn embroidered on a dark oval on the jacket sleeve" className="mx-auto h-auto w-full max-w-[560px]" />
             <div>
               <h2 className="ms-title">We put the oak on the sleeve.</h2>
               <div className={`mt-5 ${body}`}>
@@ -97,7 +97,7 @@ export default function KildareStory() {
 
         <section aria-labelledby="kildare-suit" className="bg-[#eae2d7]">
           <div className="mx-auto grid max-w-[1320px] items-center gap-8 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-14">
-            <Image src="/house-products/kildare/hero-tall.webp" width={1400} height={1600} sizes="(min-width: 1024px) 50vw, 100vw" alt="A man in the Raw Indigo Kildare Suit, sitting in a doorway by the sea" className="h-auto w-full" />
+            <Image src="/house-products/kildare/portrait-mineral.webp" width={1500} height={2121} sizes="(min-width: 1024px) 50vw, 100vw" alt="Portrait of a man in the Mineral Blue Kildare Jacket, the oak badge in colour on his sleeve" className="h-auto w-full" />
             <div className="px-5 pb-12 lg:px-0 lg:pb-0">
               <h2 id="kildare-suit" className="ms-display">The Kildare Suit.</h2>
               <p className="ms-lede mt-5 max-w-[44ch]">For him and for her. Choose the same cloth, or two that sit well together. Jacket, trouser and fleece vest{total ? `, ${formatCollectionPrice(total)}` : ""}.</p>

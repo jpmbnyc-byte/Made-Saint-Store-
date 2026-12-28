@@ -48,7 +48,7 @@ export function PieceImage({ piece, sizes, className = "", alt }: { piece: Candi
   const frame = frameOf(piece.image);
   const style: CSSProperties = { objectPosition: frame.position, transform: frame.zoom === 1 ? undefined : `scale(${frame.zoom})`, transformOrigin: frame.position, filter: frame.whiten ? "brightness(1.035)" : undefined };
   return <Image src={piece.image} alt={alt ?? `${piece.name} in ${piece.colorLabel ?? piece.color}${piece.presentation === "styled" ? ", shown styled" : ""}`} fill sizes={sizes} style={style}
-    className={`${frame.mode === "contain" ? `object-contain ${piece.image.startsWith("/house-products/trousers/") ? "" : "mix-blend-multiply"}` : "object-cover"} ${className}`} />;
+    className={`${frame.mode === "contain" ? `object-contain ${/^\/house-products\/(trousers|essential-shirt)\//.test(piece.image) ? "" : "mix-blend-multiply"}` : "object-cover"} ${className}`} />;
 }
 
 const planOf = (pieces: Candidate[]) => {

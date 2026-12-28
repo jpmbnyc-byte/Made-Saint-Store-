@@ -69,7 +69,7 @@ test("collection prices follow the Revision E list, opening assortment and archi
     "saint-fold-jacket": 790, "saint-fold-trouser": 350, "forerunner-jacket": 1450, "forerunner-trouser": 1095, "saint-art-suit": 1250,
     "tonal-leisure-jacket": 562.50, "tonal-leisure-trouser": 397.50, "fine-gauge-roll-neck": 292.50,
     "black-crushed-nylon-trouser": 367.50, "sculpted-runner-black-bone": 550, "butter-crescent-sling": 337.50,
-    "kildare-jacket": 890, "kildare-trouser": 390,
+    "kildare-jacket": 1150, "kildare-trouser": 450,
     "mantle-cap": 195, "brooklyn-heritage-cap": 195, "tailors-tape": 50, "essential-shirt": 145,
   };
   for (const p of HOUSE_PRODUCTS) assert.equal(p.priceUsd, list[p.id], p.id);
@@ -87,7 +87,7 @@ test("the opening buy and separate suit prices reconcile", () => {
 });
 
 test("matching set pages cover each paired product color with a complete look and the correct total", () => {
-  const totals: Partial<Record<string, number>> = { kildare: 1280, "signature-leisure-suit": 960, forerunner: 2545, "saint-fold": 1140 };
+  const totals: Partial<Record<string, number>> = { kildare: 1600, "signature-leisure-suit": 960, forerunner: 2545, "saint-fold": 1140 };
   const paths = new Set<string>();
   for (const { id } of COLLECTION_SETS) {
     const set = collectionSet(id);

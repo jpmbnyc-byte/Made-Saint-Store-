@@ -34,7 +34,7 @@ const worn = ({ slug, name }: (typeof KILDARE_CLOTHS)[number]) => [
 
 export const KILDARE_PRODUCTS: HouseProduct[] = [
   {
-    id: KILDARE_JACKET_ID, name: "Kildare Jacket", category: "Leisure & Tailoring", colors, status: "enquiry", priceUsd: 890,
+    id: KILDARE_JACKET_ID, name: "Kildare Jacket", category: "Leisure & Tailoring", colors, status: "enquiry", priceUsd: 1150,
     description: "A jacket for people who use their hands, and for the ones they come home to. Room to reach, a second layer at the elbow, and a fleece vest that buttons in when the evening turns cold. Three oak leaves sit on the left sleeve, for Saint Brigid.",
     image: `${DIR}/raw-indigo-jacket-front.webp`, pairWith: KILDARE_TROUSER_ID,
     gallery: KILDARE_CLOTHS.flatMap((cloth) => [
@@ -52,7 +52,7 @@ export const KILDARE_PRODUCTS: HouseProduct[] = [
     ],
   },
   {
-    id: KILDARE_TROUSER_ID, name: "Kildare Trouser", category: "Trousers", colors, status: "enquiry", priceUsd: 390,
+    id: KILDARE_TROUSER_ID, name: "Kildare Trouser", category: "Trousers", colors, status: "enquiry", priceUsd: 450,
     description: "The other half of the suit, and good on its own. A straight, easy leg with a second layer at the knee, because that is where trousers give out first.",
     image: `${DIR}/raw-indigo-trouser-front.webp`, pairWith: KILDARE_JACKET_ID,
     gallery: KILDARE_CLOTHS.flatMap((cloth) => [

@@ -3,10 +3,8 @@ import { COLLECTION_SETS, collectionSet, collectionSetHref } from "@/lib/collect
 import { PRODUCTION_ORIGIN } from "@/lib/site";
 import { PRODUCTS, isArchived } from "@/lib/business";
 import { CAPSULES } from "@/lib/capsules";
-import { COLLECTION_LOOKS } from "@/lib/line-shop";
 import { LIGA_RETRO_LOOKS, LIGA_RETRO_PATH } from "@/lib/liga-retro";
 import { KILDARE_PATH } from "@/lib/kildare";
-import { LINE } from "@/lib/line";
 import { WARDROBE_LOOKS } from "@/lib/pieces";
 import { HOUSE_PRODUCTS, catalogueHref } from "@/lib/house-catalogue";
 
@@ -23,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1),
     entry("/collection", 0.9),
+    entry("/virtual-tailor", 0.9),
+    entry("/client-care", 0.5),
     ...COLLECTION_SETS.flatMap(({ id }) =>
       (collectionSet(id)?.colors ?? []).map((color) => entry(collectionSetHref(id, color), 0.8))),
     ...HOUSE_PRODUCTS.filter((p) => !p.href).map((p) => entry(catalogueHref(p.id), 0.8)),
@@ -34,15 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/campaign", 0.7),
     entry(LIGA_RETRO_PATH, 0.7),
     ...LIGA_RETRO_LOOKS.map((look) => entry(look.href, 0.6)),
-    ...COLLECTION_LOOKS.map((l) => entry(`/line/looks/${l.slug}`, 0.4)),
-    ...LINE.map((item) => entry(`/line/${item.ref.toLowerCase()}`, 0.3)),
+    ...["r010", "r042", "r068"].map((ref) => entry(`/line/${ref}`, 0.5)),
     entry("/pieces", 0.7),
-    entry("/look", 0.7),
     entry("/look/edit", 0.9),
-    entry("/look/studies", 0.6),
     entry("/look/fit", 0.5),
     ...WARDROBE_LOOKS.map((l) => entry(`/pieces/looks/${l.slug}`, 0.5)),
-    entry("/shop", 0.3),
+    entry("/shop", 0.9),
     ...PRODUCTS.filter((p) => p.launch && !isArchived(p)).map((p) => entry(`/shop/${p.id}`, 0.6)),
   ];
 }

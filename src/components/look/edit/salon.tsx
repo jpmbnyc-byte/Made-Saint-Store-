@@ -287,7 +287,6 @@ function Threshold({ onBegin }: { onBegin: (o: Brief["occasion"]) => void }) {
         ))}
       </ul>
       <nav aria-label="Other ways to begin" className="flex flex-wrap gap-x-7 px-5 pt-5 lg:px-0 lg:pt-7">
-        <Link href="/look/studies" className={quiet}>Try a styling study</Link>
         <Link href="/look/fit" className={quiet}>Begin with my fit</Link>
         <Link href="/look" className={quiet}>Build it piece by piece</Link>
       </nav>

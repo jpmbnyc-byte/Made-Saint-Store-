@@ -6,7 +6,7 @@ import { CapsuleGrid } from "@/components/wardrobe/capsule-grid";
 import { copy } from "@/lib/copy";
 
 export const metadata: Metadata = {
-  title: "Capsules — Private Wardrobe",
+  title: "Twelve Capsule Wardrobes for Him and Her",
   description: copy.wardrobe.capsulesIntro,
 };
 

@@ -3,7 +3,7 @@ import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { CheckoutBag } from "@/components/shop/checkout-bag";
 
 export const metadata: Metadata = {
-  title: { absolute: "Your selection — MADE SAiNT" },
+  title: { absolute: "Your Selection | MADE SAiNT" },
   description: "Review your selection and request a proposal.",
 };
 

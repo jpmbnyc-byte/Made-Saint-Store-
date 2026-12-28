@@ -57,7 +57,6 @@ export function EditorialCategoryGrid() {
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-9">
           <div>
-            <p className="ms-kicker">The Made Saint wardrobe</p>
             <h2 id="editorial-categories-heading" className="mt-2 font-serif text-[clamp(2rem,3vw,3.5rem)] leading-none tracking-[-0.035em]">
               Shop by category
             </h2>

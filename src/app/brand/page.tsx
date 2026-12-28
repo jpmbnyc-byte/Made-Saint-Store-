@@ -1,181 +1,71 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
-import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { Pledge } from "@/components/house/pledge";
-import { PlaceChapter } from "@/components/house/place-chapter";
-import { Campaign002 } from "@/components/house/campaign-002";
-import { FOUNDER } from "@/lib/impact";
+import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
+import { collectionSetHref } from "@/lib/collection-sets";
 import { copy } from "@/lib/copy";
+import { FOUNDER } from "@/lib/impact";
+import { KILDARE_PATH } from "@/lib/kildare";
+import { LIGA_RETRO_PATH } from "@/lib/liga-retro";
 
 export const metadata: Metadata = {
-  title: copy.seo.house.title,
+  title: { absolute: copy.seo.house.title },
   description: copy.seo.house.description,
+  alternates: { canonical: "/brand" },
 };
 
-const PRINCIPLES = [
-  { n: "01", title: "The person", body: "Begin with how you live." },
-  { n: "02", title: "The silhouette", body: "Consider the whole look." },
-  { n: "03", title: "The details", body: "Give every piece a reason to belong." },
-];
+const link = "inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#B03236] focus-visible:outline-2 focus-visible:outline-offset-2";
+const body = "max-w-[60ch] space-y-4 text-[17px] leading-relaxed text-[#1c1a17]/85";
 
-const PEOPLE = [
-  { name: "Amara", src: "/house-page/portrait-amara.webp", alt: "Amara in the blue angel-print jersey over a white shirt and navy tie" },
-  { name: "Ren", src: "/house-page/portrait-ren.webp", alt: "Ren in a sage zip jacket over a butter turtleneck" },
-  { name: "Malik", src: "/house-page/portrait-malik.webp", alt: "Malik in a navy turtleneck and camel trousers" },
-];
+const NAMES = [
+  { name: "Brigid of Kildare", text: "She lived in Ireland in the fifth century. Tradition says she built beneath an oak, and that people came to work and pray beside her. The stories remember her for giving things away.", made: "The oak is on the left sleeve of the Kildare Jacket.", href: KILDARE_PATH, label: "Her story", src: "/stories/kildare/saint-bride-john-duncan-1913.webp", alt: "Two angels carry Saint Bride over the sea", credit: "John Duncan, Saint Bride, 1913. National Galleries of Scotland" },
+  { name: "John the Forerunner", text: "He went ahead to prepare the way, wore camel hair, and asked for no crowd of his own. “He must increase, but I must decrease.”", made: "He is across the back of the camel jacket. The front keeps quiet.", href: collectionSetHref("forerunner", "Camel"), label: "The Forerunner Set", src: "/house-products/forerunner/stoop-front.webp", alt: "The camel Forerunner set worn on a brownstone stoop", credit: "The Forerunner Set. The words are John 3:30, King James Version" },
+  { name: "Michael and Gabriel", text: "These two are angels, not people who lived among us. One guards and one brings the news. They keep company with the saints, so they keep company with the clothes.", made: "Michael is above the left cuff of the jersey. Gabriel is across the back of the denim.", href: LIGA_RETRO_PATH, label: "Liga Retro", src: "/editorial/saint-michael-back.webp", alt: "Saint Michael the Archangel across the back of an olive jacket", credit: "Saint Michael, artwork study" },
+] as const;
 
 export default function BrandPage() {
   return (
-    <div className="min-h-screen bg-[#f3ede4] text-[#1c1a17]">
+    <div className="min-h-screen bg-[#f5f0e8] text-[#1c1a17]">
       <SiteHeader active="house" />
-      <main>
-        {/* Hero: two figures over the THE HOUSE wordmark */}
-        <section className="relative isolate overflow-hidden bg-[#e7dfd2]" aria-labelledby="house-heading">
-          <div className="relative mx-auto h-[clamp(600px,165vw,700px)] max-w-[1440px] md:h-[min(86vh,820px)] md:min-h-[600px]">
-            <p aria-hidden className="pointer-events-none absolute inset-x-0 top-[52%] -z-10 text-center font-sans text-[17vw] leading-none font-black tracking-[-0.055em] whitespace-nowrap select-none md:top-[34%] xl:text-[250px]">
-              THE HOUSE
-            </p>
-            <div className="absolute bottom-0 left-[8%] h-[56%] md:left-[16%] md:h-[86%]">
-              <Image src="/house-page/hero-amara.webp" alt="Amara in a blue angel-print jersey and denim shorts" width={468} height={1500} priority sizes="(min-width: 768px) 22vw, 40vw" className="h-full w-auto" />
-            </div>
-            <div className="absolute right-[8%] bottom-0 h-[58%] md:right-[18%] md:h-[88%]">
-              <Image src="/house-page/hero-ren.webp" alt="Ren in a sage zip jacket and trouser over a butter turtleneck" width={511} height={1500} priority sizes="(min-width: 768px) 22vw, 40vw" className="h-full w-auto" />
-            </div>
-            <div className="absolute top-8 left-5 md:top-12 md:left-10">
-              <nav aria-label="Breadcrumb" className="text-[12px] text-[#1c1a17]/70">
-                The House <span className="mx-1 text-[#B03236]">/</span> About
-              </nav>
-              <h1 id="house-heading" className="mt-5 font-serif text-[clamp(2.2rem,1.5rem+2.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-[#B03236]">
-                Made for the
-                <br />
-                way you live.
-              </h1>
-              <span className="mt-4 block h-px w-12 bg-[#B03236]" aria-hidden />
-            </div>
-            <p className="absolute top-[11.5rem] left-5 text-[10px] tracking-[0.34em] uppercase md:top-14 md:right-10 md:left-auto md:text-[11px]">
-              About / SET12 — 08
-              <span className="mt-2 block h-px w-12 bg-[#B03236]" aria-hidden />
-            </p>
+      <main style={{ padding: 0 }}>
+        <header className="mx-auto max-w-[1200px] px-5 pt-12 pb-12 md:px-8 md:pt-24 md:pb-20">
+          <h1 className="ms-display max-w-[12ch]">The saints were people first.</h1>
+          <div className={`mt-7 ${body}`}>
+            <p>They kept cattle, carried water, mended things and got tired. What set them apart was where they put their love. They gave it to God, all of it, in the middle of ordinary days. The highest honour a life can reach was reached by people who were busy with something else.</p>
+            <p>That is the idea behind this house. Nobody is finished. Everyone is called. So we make clothes for the part in between, where the living is done.</p>
           </div>
-        </section>
+        </header>
 
-        {/* A wardrobe, considered */}
-        <section className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-16 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:px-10 md:py-24" aria-labelledby="considered-heading">
-          <div>
-            <h2 id="considered-heading" className="font-serif text-[clamp(2.4rem,1.7rem+3vw,4.25rem)] leading-[1] tracking-[-0.03em]">
-              A wardrobe,
-              <br />
-              considered.
-            </h2>
-            <span className="mt-6 block h-px w-12 bg-[#B03236]" aria-hidden />
-            <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-[#1c1a17]/80">
-              MADE SAiNT brings clothing, footwear and complete looks into one considered wardrobe. Shape, texture and proportion guide the edit.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <Image src="/home/tile-knit.webp" alt="Open-knit texture in navy, red and teal" fill sizes="(min-width: 768px) 48vw, 85vw" className="object-cover" />
-            </div>
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <Image src="/home/tile-trousers.webp" alt="Pleats of a forest wool column trouser" fill sizes="(min-width: 768px) 48vw, 85vw" className="object-cover" />
-            </div>
-          </div>
-        </section>
-
-        {/* Principles */}
-        <section className="mx-auto max-w-[1440px] px-5 md:px-10" aria-label="How the house works">
-          <ol className="grid border-y border-[#1c1a17]/15 py-10 md:grid-cols-3 md:divide-x md:divide-[#1c1a17]/15">
-            {PRINCIPLES.map((p) => (
-              <li key={p.n} className="py-4 md:px-10 md:first:pl-0">
-                <p className="font-serif text-[2.6rem] leading-none text-[#B03236] tabular-nums">{p.n}</p>
-                <h3 className="mt-3 font-serif text-[2rem] leading-tight">{p.title}</h3>
-                <p className="mt-2 text-[15px] text-[#1c1a17]/75">{p.body}</p>
+        <section aria-label="The names we carry" className="mx-auto max-w-[1200px] md:px-8">
+          <ul className="space-y-14 md:space-y-24">
+            {NAMES.map((n, i) => (
+              <li key={n.name} className="grid items-center gap-6 md:grid-cols-2 md:gap-14">
+                <figure className={i % 2 ? "md:order-2" : ""}>
+                  <div className="relative aspect-[5/4] overflow-hidden bg-[#e2d9cb]"><Image src={n.src} alt={n.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_6%]" /></div>
+                  <figcaption className="px-5 md:px-0"><span className="mt-2 block font-sans text-[13px] leading-snug tracking-normal text-[#1c1a17]/75 normal-case">{n.credit}</span></figcaption>
+                </figure>
+                <div className="px-5 md:px-0">
+                  <h2 className="ms-title">{n.name}</h2>
+                  <p className="mt-4 max-w-[48ch] text-[17px] leading-relaxed text-[#1c1a17]/85">{n.text}</p>
+                  <p className="mt-3 max-w-[48ch] font-serif text-xl leading-snug">{n.made}</p>
+                  <Link href={n.href} className={`${link} mt-2`}>{n.label}</Link>
+                </div>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
 
-        {/* Founder */}
-        <section className="mx-auto grid max-w-[1200px] items-start gap-12 px-5 py-20 md:grid-cols-[340px_minmax(0,1fr)] md:px-10" aria-labelledby="founder-heading">
-          <figure>
-            <Image src="/house/founder.webp" alt={`${FOUNDER.name}, ${FOUNDER.role.toLowerCase()} of MADE SAiNT`} width={765} height={1024} className="h-auto w-full" />
-            <figcaption className="mt-3 text-[11px] tracking-[0.3em] uppercase">{FOUNDER.name}</figcaption>
-          </figure>
+        <section aria-labelledby="founder" className="mx-auto mt-16 grid max-w-[1200px] items-start gap-10 px-5 md:mt-28 md:grid-cols-[300px_minmax(0,1fr)] md:gap-16 md:px-8">
+          <Image src="/house/founder.webp" alt={`${FOUNDER.name}, founder of MADE SAiNT`} width={765} height={1024} className="h-auto w-full max-w-[300px]" />
           <div>
-            <p className="text-[11px] tracking-[0.3em] uppercase">The founder</p>
-            <h2 id="founder-heading" className="mt-4 font-serif text-[clamp(2.2rem,1.6rem+2.4vw,3.6rem)] leading-[1.02] tracking-[-0.02em]">{copy.house.heading}</h2>
-            <p className="mt-5 font-serif text-[1.35rem] italic">{copy.house.subheading}</p>
-            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/80">{copy.house.founder}</p>
-            <p className="mt-8 font-serif text-[1.6rem]">{copy.house.conviction}</p>
-            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#1c1a17]/80">{copy.house.collection}</p>
-            <div className="mt-10">
-              <Pledge />
-            </div>
+            <h2 id="founder" className="ms-display">Once sinner. Made Saint.</h2>
+            <div className={`mt-6 ${body}`}><p>{copy.house.founder}</p><p>{copy.house.collection}</p></div>
+            <div className="mt-6 flex flex-wrap gap-x-7"><Link href="/virtual-tailor" className={link}>How we make to measure</Link><Link href="/collection" className={link}>The Collection</Link></div>
           </div>
         </section>
 
-        {/* The people */}
-        <section className="border-t border-[#1c1a17]/10" aria-labelledby="people-heading">
-          <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-20">
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h2 id="people-heading" className="font-serif text-[clamp(1.9rem,1.4rem+2vw,3rem)] tracking-[-0.02em]">The people give the clothes their presence.</h2>
-              <Link href="/pieces" className="border-b border-[#B03236] pb-0.5 font-serif text-[16px] text-[#B03236]">Explore the looks →</Link>
-            </div>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-3">
-              {PEOPLE.map((p) => (
-                <li key={p.name}>
-                  <div className="relative aspect-[15/16] overflow-hidden bg-[#e2d9cb]">
-                    <Image src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 31vw, 100vw" className="object-cover transition-transform duration-[1200ms] hover:scale-[1.03]" />
-                  </div>
-                  <p className="mt-4 text-center text-[12px] tracking-[0.4em] uppercase">{p.name}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-[13px] text-[#1c1a17]/55">{copy.house.peopleDisclosure}</p>
-          </div>
-        </section>
-
-        {/* Colour, with intention */}
-        <section className="relative overflow-hidden bg-[#e2d9cb]" aria-labelledby="colour-intent-heading">
-          <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 py-16 md:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] md:px-10 md:py-20">
-            <div>
-              <h2 id="colour-intent-heading" className="font-serif text-[clamp(2.2rem,1.6rem+2.6vw,3.75rem)] leading-[1.02] text-[#B03236]">
-                Colour, with
-                <br />
-                intention.
-              </h2>
-              <span className="mt-5 block h-px w-12 bg-[#B03236]" aria-hidden />
-              <p className="mt-5 max-w-xs text-[16px] leading-relaxed">Quiet foundations. Deliberate moments of colour.</p>
-            </div>
-            <div className="relative grid grid-cols-[1.3fr_1fr] items-end gap-4">
-              <div className="relative aspect-[3/2]">
-                <Image src="/home/card-1101.webp" alt="1101 Runner in Navy" fill sizes="(min-width: 768px) 40vw, 60vw" className="object-contain drop-shadow-[0_24px_30px_rgba(28,26,23,0.18)]" />
-              </div>
-              <div className="relative aspect-[4/5]">
-                <Image src="/house-products/cutouts/smooth-turtleneck.webp" alt="Smooth Turtleneck in Light Grey" fill sizes="(min-width: 768px) 28vw, 40vw" className="object-contain drop-shadow-[0_24px_30px_rgba(28,26,23,0.14)]" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <PlaceChapter />
-        <Campaign002 />
-
-        {/* Closing band */}
-        <section className="bg-[#1c1a17] text-[#f3ede4]" aria-labelledby="closing-heading">
-          <div className="mx-auto max-w-[1440px] px-5 py-16 text-center md:px-10 md:py-24">
-            <h2 id="closing-heading" className="font-sans text-[clamp(2.6rem,1.4rem+6vw,7rem)] leading-[0.92] font-black tracking-[-0.04em] uppercase">
-              Once sinner.
-              <br />
-              Made Saint.
-            </h2>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Link href="/collection" className="inline-flex h-12 items-center bg-[#B03236] px-7 text-[12px] tracking-[0.2em] uppercase hover:opacity-90">Explore the collection →</Link>
-              <Link href="/wardrobe#introduction" className="inline-flex h-12 items-center border border-[#f3ede4] px-7 text-[12px] tracking-[0.2em] uppercase hover:bg-[#f3ede4] hover:text-[#1c1a17]">Begin a conversation →</Link>
-            </div>
-          </div>
-        </section>
+        <section aria-label="Our pledge" className="mt-16 bg-[#eae2d7] md:mt-28"><div className="mx-auto max-w-[1200px] px-5 py-14 md:px-8 md:py-20"><Pledge tone="ink" /></div></section>
       </main>
       <SiteFooter />
     </div>

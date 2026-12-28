@@ -10,8 +10,9 @@ import { SiteHeader, SiteFooter } from "@/components/house/site-chrome";
 import { COLLECTION_SECTIONS, HOUSE_PRODUCTS, MADE_TO_ORDER, catalogueHref, type HouseProduct } from "@/lib/house-catalogue";
 
 export const metadata: Metadata = {
-  title: "The Collection",
-  description: "Considered footwear, printed jerseys, trousers and clothing. Made to order.",
+  title: "Made-to-Order Suits, Knitwear, Trousers and Shoes",
+  description: "The full MADE SAiNT collection, made to order: matching sets, pleated trousers, knitwear, denim, jerseys and sculptural sneakers.",
+  alternates: { canonical: "/collection" },
 };
 
 const sizes = "(min-width: 1200px) 280px, (min-width: 1024px) 25vw, (min-width: 640px) 44vw, 66vw";

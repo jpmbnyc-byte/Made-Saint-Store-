@@ -9,7 +9,7 @@ export function EditEntry() {
     <section aria-labelledby="edit-entry" className="bg-[#f3ede4] text-[#1c1a17]">
       <div className="flex flex-col gap-3 px-5 pt-6 pb-6 sm:px-9 lg:flex-row lg:items-end lg:justify-between lg:pt-10 lg:pb-9">
         <h2 id="edit-entry" className="font-serif text-[clamp(2.6rem,1.7rem+3.6vw,5rem)] leading-[.98] tracking-[-.02em]">Where are you going?</h2>
-        <p className="max-w-[36ch] font-sans text-[15px] leading-relaxed text-[#1c1a17]/80">The house composes a look for the day you name, within the ceiling you set. Or <Link href={kildareEditHref("Raw Indigo")} className="underline underline-offset-4 hover:text-[#B03236]">begin with The Kildare Suit</Link>.</p>
+        <p className="max-w-[36ch] font-sans text-[15px] leading-relaxed text-[#1c1a17]/80">Name the day and the most you want to spend. The Edit puts together a full look you can have made. Or <Link href={kildareEditHref("Raw Indigo")} className="underline underline-offset-4 hover:text-[#B03236]">begin with The Kildare Suit</Link>.</p>
       </div>
       <ul className="flex snap-x snap-mandatory gap-[2px] overflow-x-auto pl-5 [scrollbar-width:none] sm:pl-9 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pl-0">
         {OCCASION_CHOICES.map(o => (

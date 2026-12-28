@@ -26,6 +26,12 @@ const nextConfig: NextConfig = {
             { source: "/line", destination: "/collection", permanent: true },
             { source: "/line/lookbook", destination: "/pieces", permanent: true },
             { source: "/line/campaign", destination: "/campaign", permanent: true },
+            // The old line register and its lookbook. Three pieces are still sold from their own page.
+            { source: "/line/looks/:slug", destination: "/pieces", permanent: true },
+            { source: "/line/:ref((?!r010$|r042$|r068$|R010$|R042$|R068$)[^/]+)", destination: "/collection", permanent: true },
+            { source: "/look/studies", destination: "/look/edit", permanent: true },
+            { source: "/liga-retro/integrated-jersey", destination: "/liga-retro/look-03", permanent: true },
+            { source: "/collection/integrated-denim", destination: "/collection/made-saint-jeans", permanent: true },
             // Archive chapters and capsules were the same twelve looks; one page per look now.
             { source: "/wardrobe/archive", destination: "/wardrobe/capsules", permanent: true },
             // Page slugs only: the chapter photographs still live under /wardrobe/archive/*.webp.

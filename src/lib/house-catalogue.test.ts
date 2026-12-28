@@ -134,7 +134,7 @@ test("the terrace sets carry the approved main fabric and quote both pieces on e
     for (const piece of set.pieces) {
       const product = HOUSE_PRODUCTS.find((candidate) => candidate.id === piece.id);
       assert.ok(product, piece.id);
-      assert.ok(product.details?.includes(`Main fabric · ${set.mainFabric}`), piece.id);
+      assert.ok(product.details?.includes(`Composition: ${set.mainFabric}`), piece.id);
       assert.equal(product.status, "enquiry");
       assert.equal(product.priceUsd, undefined);
     }

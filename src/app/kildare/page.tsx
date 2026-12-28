@@ -8,7 +8,7 @@ import { formatCollectionPrice } from "@/lib/launch-assortment";
 import { KILDARE_CLOTHS, KILDARE_PATH, kildareEditHref, kildarePair, kildarePairHref } from "@/lib/kildare";
 
 export const metadata: Metadata = {
-  title: "Kildare, the church of the oak",
+  title: "Saint Brigid of Kildare and the Suit Named for Her",
   description: "The story of Saint Brigid of Kildare, told with paintings from public collections, and the suit that carries her oak.",
   alternates: { canonical: KILDARE_PATH },
   openGraph: { images: [{ url: "/stories/kildare/saint-bride-john-duncan-1913.webp", alt: "Saint Bride, painted by John Duncan in 1913" }] },

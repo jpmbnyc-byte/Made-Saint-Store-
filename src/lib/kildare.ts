@@ -17,10 +17,12 @@ const DIR = "/house-products/kildare";
 const colors = KILDARE_CLOTHS.map(({ name }) => name);
 const notes = (ref: string) => Object.fromEntries(KILDARE_CLOTHS.map(({ name, code, cloth, line }) => [name, `${line} ${cloth}. ${ref}-${code}.`]));
 
+/** Cloths photographed on location so far. */
+const COAST = new Set<string>(["raw-indigo", "vintage-black", "ice-blue"]);
+
 const worn = ({ slug, name }: (typeof KILDARE_CLOTHS)[number]) => [
-  { src: `${DIR}/${slug}-together.webp`, label: "Worn as a set, his and hers", color: name, aspect: "1200 / 1371" },
-  { src: `${DIR}/${slug}-him.webp`, label: "On him", color: name, aspect: "2 / 3" },
-  { src: `${DIR}/${slug}-her.webp`, label: "On her", color: name, aspect: "2 / 3" },
+  ...(COAST.has(slug) ? [{ src: `${DIR}/${slug}-coast.webp`, label: "Worn as a set, by the sea", color: name, aspect: "4 / 5" }] : []),
+  { src: `${DIR}/${slug}-him.webp`, label: "Worn as a set, full length", color: name, aspect: "2 / 3" },
 ];
 
 export const KILDARE_PRODUCTS: HouseProduct[] = [

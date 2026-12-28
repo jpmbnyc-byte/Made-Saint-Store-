@@ -52,7 +52,7 @@ function SetRail() {
   const setCard = ({ id, set, hero }: (typeof sets)[number]) => (
     <li key={id}>
       <Link href={collectionSetHref(id, set.color)} className={`group block ${focus}`}>
-        <div className={`relative aspect-[4/5] ${id === "kildare" ? "bg-[#d9c6ae]" : "bg-white"}`}>
+        <div className={`relative aspect-[4/5] ${id === "kildare" ? "bg-[#1a2130]" : "bg-white"}`}>
           <Image src={hero.src} alt={`${set.name} in ${set.color}`} fill sizes={sizes} className="object-contain" />
         </div>
         <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline md:text-2xl">{set.name}</h3>

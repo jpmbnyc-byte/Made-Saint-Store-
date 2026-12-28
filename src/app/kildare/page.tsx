@@ -97,7 +97,7 @@ export default function KildareStory() {
 
         <section aria-labelledby="kildare-suit" className="bg-[#eae2d7]">
           <div className="mx-auto grid max-w-[1320px] items-center gap-8 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-14">
-            <Image src="/house-products/kildare/hero-tall.webp" width={1400} height={1600} sizes="(min-width: 1024px) 50vw, 100vw" alt="A man in the Raw Indigo Kildare Suit and a woman in Natural Oak" className="h-auto w-full" />
+            <Image src="/house-products/kildare/hero-tall.webp" width={1400} height={1600} sizes="(min-width: 1024px) 50vw, 100vw" alt="A man in the Raw Indigo Kildare Suit, sitting in a doorway by the sea" className="h-auto w-full" />
             <div className="px-5 pb-12 lg:px-0 lg:pb-0">
               <h2 id="kildare-suit" className="ms-display">The Kildare Suit.</h2>
               <p className="ms-lede mt-5 max-w-[44ch]">For him and for her. Choose the same cloth, or two that sit well together. Jacket, trouser and fleece vest{total ? `, ${formatCollectionPrice(total)}` : ""}.</p>

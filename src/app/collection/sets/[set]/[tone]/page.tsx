@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { SetSelection } from "@/components/house/set-selection";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
+import { KildareWord } from "@/components/house/kildare-word";
 import { KILDARE_CLOTHS, KILDARE_PATH, kildareEditHref, kildarePair, kildarePairHref } from "@/lib/kildare";
 import { catalogueHref } from "@/lib/house-catalogue";
 import { COLLECTION_SETS, collectionSet, collectionSetHref, toneSlug } from "@/lib/collection-sets";
@@ -34,7 +35,7 @@ export default async function SetPage({ params }: Props) {
         <Link href="/collection#shop-sets" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">All sets</Link>
         <div className="mt-4 grid items-start gap-7 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12">
           <header className="lg:col-start-2 lg:row-start-1">
-            <h1 className="ms-display">{look.name}</h1>
+            <h1 className="ms-display">{look.id === "kildare" ? <KildareWord before="The " after=" Suit" /> : look.name}</h1>
             <p className="mt-4 max-w-xl leading-relaxed text-[#1c1a17]/75">{look.description}</p>
             {look.mainFabric && <p className="mt-3 text-sm">Main fabric · {look.mainFabric}</p>}
             <nav aria-label="Set colors" className="mt-4 flex flex-wrap gap-2">

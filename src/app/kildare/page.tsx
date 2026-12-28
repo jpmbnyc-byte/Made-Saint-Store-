@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
+import { KildareWord } from "@/components/house/kildare-word";
 import { collectionSet, collectionSetHref, toneSlug } from "@/lib/collection-sets";
 import { formatCollectionPrice } from "@/lib/launch-assortment";
 import { KILDARE_CLOTHS, KILDARE_PATH, kildareEditHref, kildarePair, kildarePairHref } from "@/lib/kildare";
@@ -105,7 +106,7 @@ export default function KildareStory() {
               ))}
             </div>
             <div className="px-5 pb-12 lg:px-0 lg:pb-0">
-              <h2 id="kildare-suit" className="ms-display">The Kildare Suit.</h2>
+              <h2 id="kildare-suit" className="ms-display"><KildareWord before="The " after=" Suit." /></h2>
               <p className="ms-lede mt-5 max-w-[44ch]">For him and for her. Choose the same cloth, or two that sit well together. Jacket, trouser and fleece vest{total ? `, ${formatCollectionPrice(total)}` : ""}.</p>
               <ul className="mt-6 divide-y divide-[#1c1a17]/15 border-y border-[#1c1a17]/15">
                 {KILDARE_CLOTHS.map(({ slug, name, line }) => (

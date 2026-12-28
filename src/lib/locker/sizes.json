@@ -70,5 +70,15 @@
   "shoe-genesis-oxblood": [560, 294],
   "shoe-genesis-vintage-black": [560, 296],
   "shoe-saint-fold-espresso": [560, 230],
-  "shoe-saint-fold-navy": [560, 222]
+  "shoe-saint-fold-navy": [560, 222],
+  "kildare-jacket-raw-indigo": [620, 758],
+  "kildare-trouser-raw-indigo": [406, 900],
+  "kildare-jacket-vintage-black": [620, 756],
+  "kildare-trouser-vintage-black": [405, 900],
+  "kildare-jacket-ice-blue": [620, 756],
+  "kildare-trouser-ice-blue": [404, 900],
+  "kildare-jacket-natural-oak": [620, 757],
+  "kildare-trouser-natural-oak": [404, 900],
+  "kildare-jacket-mineral-blue": [620, 756],
+  "kildare-trouser-mineral-blue": [406, 900]
 }

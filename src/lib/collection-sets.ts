@@ -1,3 +1,4 @@
+import { KILDARE_SET } from "@/lib/kildare";
 import { TERRACE_SETS } from "@/lib/terrace-assortment";
 import { garmentView } from "@/lib/garment-views";
 import { catalogueHref, framesForColor, houseProductById, type HouseProduct } from "@/lib/house-catalogue";
@@ -9,6 +10,7 @@ export const COLLECTION_SETS: readonly {
   description: string;
   mainFabric?: string;
 }[] = [
+  KILDARE_SET,
   { id: "signature-leisure-suit", name: "The Signature Leisure Suit", jacketId: "tonal-leisure-jacket", description: "Softly structured tailoring in Italian stretch fabric. A notch-lapel jacket with patch pockets and a matching pleated trouser." },
   ...TERRACE_SETS,
   { id: "forerunner", name: "The Forerunner", jacketId: "forerunner-jacket", description: "A camel zip blouson with Saint John artwork, paired with the double-pleated trouser." },
@@ -58,7 +60,7 @@ export function collectionSet(setId: string, tone?: string) {
     ...(entry.id === "forerunner"
       ? trouserFrames.filter((frame) => ["On the coast", "From behind"].includes(frame.label))
       : [
-          ...jacketFrames.filter((frame) => ["Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
+          ...jacketFrames.filter((frame) => ["On him", "On her", "Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
             .map((frame) => frame.label === "Front" ? { ...frame, label: "Jacket detail" } : frame),
           ...trouserFrames.filter((frame) => frame.label === "Front").map((frame) => ({ ...frame, label: "Trouser detail" })),
         ]),

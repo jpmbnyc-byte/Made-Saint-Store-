@@ -1,4 +1,5 @@
 import { LAUNCH_ASSORTMENT } from "./launch-assortment";
+import { KILDARE_PRODUCTS } from "@/lib/kildare";
 import { TERRACE_PRODUCTS } from "@/lib/terrace-assortment";
 import { GARMENT_VIEWS, garmentView } from "@/lib/garment-views";
 export type HouseProduct = {id:string; name:string; category:string; colors:readonly string[]; description:string; image?:string; film?:string; gallery?:readonly {src:string; label:string; color?:string; /** CSS aspect ratio, e.g. "3 / 4"; defaults to 4 / 5. */ aspect?:string; detail?: { src: string; x: number; y: number }}[]; /** Editorial frames, one per colour, shown as "Worn" on the product page. */ looks?:readonly {color:string; src:string; alt:string; styling:string}[]; status:"enquiry"|"development"|"order"; /** Orderable pieces that live on their own pages (e.g. the 1101 runner). */ href?:string; priceUsd?:number; /** The matching piece that completes the set. */ pairWith?:string; /** Product-specific fit guide. */ fitHref?:string; /** Design specification from the founder's product deck (in development; may change). */ details?:readonly string[]; /** Named tones within each colourway. */ colorNotes?:Readonly<Record<string,string>>; /** Named editions keyed by the stable catalogue colour. */ variants?:Readonly<Record<string,{name:string; title:string; colorLabel?:string}>>};
@@ -34,6 +35,7 @@ const JEANS_VIEWS = GARMENT_VIEWS["made-saint-jeans"];
 
 export const HOUSE_PRODUCTS: readonly HouseProduct[] = [
   ...LAUNCH_ASSORTMENT.map(({ product }) => product),
+  ...KILDARE_PRODUCTS,
   ...TERRACE_PRODUCTS,
   ...SUEDE_CROSSBODY_BAGS,
   {

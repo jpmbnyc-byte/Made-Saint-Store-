@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShopFooter } from "@/components/shop/chrome";
 import { Mast } from "@/components/house/mast";
+import { KildareHero } from "@/components/house/kildare-hero";
 import { HomeHero } from "@/components/house/home-hero";
 import { ArrivalSlideshow } from "@/components/house/arrival-slideshow";
 import { SignatureFootwear } from "@/components/house/signature-footwear";
@@ -72,8 +73,9 @@ export default function Home() {
       <main style={{ padding: 0 }}>
         <section aria-labelledby="editorial-hero-heading">
           <h1 id="editorial-hero-heading" className="sr-only">MADE SAiNT — Made for the individual</h1>
+          <KildareHero />
           <div className="grid w-full grid-cols-1 bg-[#171717] sm:grid-cols-2">
-            {HOME_EDITORIAL.map((chapter, index) => (
+            {HOME_EDITORIAL.map((chapter) => (
               <Link
                 key={chapter.href}
                 href={chapter.href}
@@ -84,7 +86,7 @@ export default function Home() {
                   alt={chapter.alt}
                   fill
                   sizes={chapter.label === "Footwear" ? "100vw" : "(min-width: 640px) 50vw, 100vw"}
-                  priority={index < 2}
+                  priority={false}
                   className={chapter.label === "Footwear" ? "object-contain object-center" : "object-cover object-center"}
                 />
                 <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-black/60 to-transparent ${chapter.label === "Footwear" ? "sm:hidden" : ""}`} />

@@ -49,10 +49,25 @@ function SetRail() {
     const set = collectionSet(id);
     return set?.hero ? [{ id, set, hero: set.hero }] : [];
   });
+  const setCard = ({ id, set, hero }: (typeof sets)[number]) => (
+    <li key={id}>
+      <Link href={collectionSetHref(id, set.color)} className={`group block ${focus}`}>
+        <div className={`relative aspect-[4/5] ${id === "kildare" ? "bg-[#d9c6ae]" : "bg-white"}`}>
+          <Image src={hero.src} alt={`${set.name} in ${set.color}`} fill sizes={sizes} className="object-contain" />
+        </div>
+        <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline md:text-2xl">{set.name}</h3>
+        <p className="mt-1 font-sans text-sm">{set.total === undefined ? "Price on enquiry" : formatCollectionPrice(set.total)}</p>
+      </Link>
+      <div className="flex flex-wrap gap-x-3 text-sm text-black/75">
+        {set.colors.map((color) => <Link key={color} href={collectionSetHref(id, color)} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>{color}</Link>)}
+      </div>
+    </li>
+  );
   return (
     <div id="tonal-launch">
       <span id="matched-sets-title" />
       <CollectionRail label="Matching sets" count={LAUNCH_SUIT_COLORS.length + sets.length}>
+        {sets.filter(({ id }) => id === "kildare").map(setCard)}
         {LAUNCH_SUIT_COLORS.map(({ name }) => (
           <li key={name}>
             <Link href={collectionSetHref("signature-leisure-suit", name)} className={`group block ${focus}`}>
@@ -65,20 +80,7 @@ function SetRail() {
             </Link>
           </li>
         ))}
-        {sets.map(({ id, set, hero }) => (
-          <li key={id}>
-            <Link href={collectionSetHref(id, set.color)} className={`group block ${focus}`}>
-              <div className="relative aspect-[4/5] bg-white">
-                <Image src={hero.src} alt={`${set.name} in ${set.color}`} fill sizes={sizes} className="object-contain" />
-              </div>
-              <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline md:text-2xl">{set.name}</h3>
-              <p className="mt-1 font-sans text-sm">{set.total === undefined ? "Price on enquiry" : formatCollectionPrice(set.total)}</p>
-            </Link>
-            <div className="flex flex-wrap gap-x-3 text-sm text-black/75">
-              {set.colors.map((color) => <Link key={color} href={collectionSetHref(id, color)} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>{color}</Link>)}
-            </div>
-          </li>
-        ))}
+        {sets.filter(({ id }) => id !== "kildare").map(setCard)}
       </CollectionRail>
     </div>
   );

@@ -27,7 +27,7 @@ const NAMED: Readonly<Record<string, string>> = {
   "/house-products/launch/butter-crescent-sling.webp": "sling",
 };
 export function cutoutFor(image: string): string | null {
-  const shoe = /^\/footwear\/lineup\/(.+)\.webp$/.exec(image), carrot = /^\/house-products\/trousers\/((?:carrot|column)-.+)\.webp$/.exec(image), cap = /^\/brooklyn\/(.+)-front-v2\.webp$/.exec(image);
-  const id = NAMED[image] ?? (shoe && `shoe-${shoe[1]}`) ?? (cap && `cap-${cap[1]}`) ?? carrot?.[1];
+  const shoe = /^\/footwear\/lineup\/(.+)\.webp$/.exec(image), carrot = /^\/house-products\/trousers\/((?:carrot|column)-.+)\.webp$/.exec(image), kildare = /^\/house-products\/kildare\/(.+)-(jacket|trouser)-(?:front|rack)\.webp$/.exec(image), cap = /^\/brooklyn\/(.+)-front-v2\.webp$/.exec(image);
+  const id = NAMED[image] ?? (kildare && `kildare-${kildare[2]}-${kildare[1]}`) ?? (shoe && `shoe-${shoe[1]}`) ?? (cap && `cap-${cap[1]}`) ?? carrot?.[1];
   return id && SIZES[id] ? id : null;
 }

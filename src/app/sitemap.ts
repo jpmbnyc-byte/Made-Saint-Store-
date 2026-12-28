@@ -5,6 +5,7 @@ import { PRODUCTS, isArchived } from "@/lib/business";
 import { CAPSULES } from "@/lib/capsules";
 import { COLLECTION_LOOKS } from "@/lib/line-shop";
 import { LIGA_RETRO_LOOKS, LIGA_RETRO_PATH } from "@/lib/liga-retro";
+import { KILDARE_PATH } from "@/lib/kildare";
 import { LINE } from "@/lib/line";
 import { WARDROBE_LOOKS } from "@/lib/pieces";
 import { HOUSE_PRODUCTS, catalogueHref } from "@/lib/house-catalogue";
@@ -25,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...COLLECTION_SETS.flatMap(({ id }) =>
       (collectionSet(id)?.colors ?? []).map((color) => entry(collectionSetHref(id, color), 0.8))),
     ...HOUSE_PRODUCTS.filter((p) => !p.href).map((p) => entry(catalogueHref(p.id), 0.8)),
+    entry(KILDARE_PATH, 0.9),
     entry("/wardrobe", 0.9),
     entry("/brand", 0.7),
     entry("/wardrobe/capsules", 0.6),

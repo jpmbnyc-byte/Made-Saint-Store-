@@ -46,6 +46,8 @@ const TRAITS: Record<string, Base> = {
   "straight-leg-trouser": { cloth: "pressed cloth", surface: "dry", weight: 2, volume: 2, formality: 4, colors: { "Tobacco": ["#7b5836", 0] } },
   "relaxed-trouser": { cloth: "soft, draped cloth", surface: "brushed", weight: 2, volume: 3, formality: 3, voice: 1, colors: { "Dusty Rose": "#c9a0a4", Mauve: "#8a5b4e" } },
   "saint-fold-trouser": { cloth: "nylon taffeta", surface: "technical", weight: 1, volume: 3, formality: 1, voice: 1, set: "saint-fold", colors: { "Ivory Oxblood": "#e2d5bd", "Ink Slate": "#262b3d", "Olive Cacao": "#3d2b22" } },
+  "kildare-jacket": { cloth: "sturdy woven cloth", surface: "textured", weight: 3, volume: 3, formality: 2, voice: 1, set: "kildare", colors: { "Raw Indigo": "#1d222f", "Vintage Black": "#232223", "Ice Blue": "#8da2b5", "Natural Oak": "#b9a07c", "Mineral Blue": "#56687c" } },
+  "kildare-trouser": { cloth: "sturdy woven cloth", surface: "textured", weight: 3, volume: 2, formality: 2, set: "kildare", colors: { "Raw Indigo": "#1d222f", "Vintage Black": "#232223", "Ice Blue": "#8da2b5", "Natural Oak": "#b9a07c", "Mineral Blue": "#56687c" } },
   "saint-fold-jacket": { cloth: "nylon taffeta", surface: "technical", weight: 2, volume: 3, formality: 1, voice: 2, set: "saint-fold", colors: { "Ivory Oxblood": "#e2d5bd", "Ink Slate": "#262b3d", "Olive Cacao": "#3d2b22" } },
   "forerunner-jacket": { cloth: "brushed cashmere and wool", surface: "brushed", weight: 3, volume: 2, formality: 3, voice: 1, set: "forerunner", colors: { Camel: "#a67c52" } },
   "forerunner-trouser": { cloth: "brushed cashmere and wool", surface: "brushed", weight: 2, volume: 3, formality: 4, set: "forerunner", colors: { Camel: "#a67c52" } },

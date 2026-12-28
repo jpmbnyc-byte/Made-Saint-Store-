@@ -13,6 +13,8 @@ const profiles: Record<string, Profile> = {
   "tonal-leisure-jacket":["layer",["minimal","tailored"],"structured",all],
   "tonal-leisure-trouser":["bottom",["minimal","tailored"],"structured",all],
   "black-crushed-nylon-trouser":["bottom",["tailored","sport"],"structured",all],
+  "kildare-jacket":["layer",["minimal","expressive"],"relaxed",all],
+  "kildare-trouser":["bottom",["minimal","expressive"],"relaxed",all],
   "gabriel-denim":["layer",["expressive","sport"],"relaxed",["everyday","travel","arrival"]],
   "made-saint-jeans":["bottom",["minimal","sport"],"balanced",["everyday","travel","arrival"]],
   "carrot-trouser":["bottom",["tailored","minimal"],"relaxed",all],
@@ -39,6 +41,16 @@ const profiles: Record<string, Profile> = {
 };
 /** Where the photographed colour and its name part company, the photograph decides. */
 const photographedTones: Record<string, Palette[]> = {
+  "kildare-jacket~Raw Indigo": ["dark","blue"],
+  "kildare-jacket~Vintage Black": ["dark"],
+  "kildare-jacket~Ice Blue": ["light","blue"],
+  "kildare-jacket~Natural Oak": ["earth","light"],
+  "kildare-jacket~Mineral Blue": ["blue"],
+  "kildare-trouser~Raw Indigo": ["dark","blue"],
+  "kildare-trouser~Vintage Black": ["dark"],
+  "kildare-trouser~Ice Blue": ["light","blue"],
+  "kildare-trouser~Natural Oak": ["earth","light"],
+  "kildare-trouser~Mineral Blue": ["blue"],
   "saint-art-rugby~Cobalt": ["blue","accent"],
   "saint-art-rugby~Black": ["dark","accent"],
   "saint-art-rugby~Forest / Navy": ["earth","dark","blue"],
@@ -77,6 +89,16 @@ const OPENED = new Set(["carrot-trouser"]);
 // Art-directed, colour-specific image rack. Unreviewed variants do not enter The Edit.
 // Product pages and the manual builder retain their own imagery.
 const editorialRack: Record<string, readonly [string, "styled" | "product" | "footwear"]> = {
+  "kildare-jacket~Raw Indigo": ["/house-products/kildare/raw-indigo-jacket-rack.webp", "product"],
+  "kildare-jacket~Vintage Black": ["/house-products/kildare/vintage-black-jacket-rack.webp", "product"],
+  "kildare-jacket~Ice Blue": ["/house-products/kildare/ice-blue-jacket-rack.webp", "product"],
+  "kildare-jacket~Natural Oak": ["/house-products/kildare/natural-oak-jacket-rack.webp", "product"],
+  "kildare-jacket~Mineral Blue": ["/house-products/kildare/mineral-blue-jacket-rack.webp", "product"],
+  "kildare-trouser~Raw Indigo": ["/house-products/kildare/raw-indigo-trouser-rack.webp", "product"],
+  "kildare-trouser~Vintage Black": ["/house-products/kildare/vintage-black-trouser-rack.webp", "product"],
+  "kildare-trouser~Ice Blue": ["/house-products/kildare/ice-blue-trouser-rack.webp", "product"],
+  "kildare-trouser~Natural Oak": ["/house-products/kildare/natural-oak-trouser-rack.webp", "product"],
+  "kildare-trouser~Mineral Blue": ["/house-products/kildare/mineral-blue-trouser-rack.webp", "product"],
   "tonal-leisure-jacket~Carbon": ["/editorial/tonal/launch/carbon-umber-jacket.webp", "styled"],
   "tonal-leisure-jacket~Olive": ["/editorial/tonal/launch/olive-umber-jacket.webp", "styled"],
   "tonal-leisure-trouser~Carbon": ["/house-products/trousers/leisure-carbon.webp", "product"],

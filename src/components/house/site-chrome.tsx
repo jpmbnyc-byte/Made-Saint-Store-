@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Wordmark } from "@/components/house/wordmark";
+import { KILDARE_PATH } from "@/lib/kildare";
 import { LIGA_RETRO_PATH } from "@/lib/liga-retro";
 import { COLLECTION_SECTIONS } from "@/lib/house-catalogue";
 
@@ -16,6 +17,7 @@ const sets = { href: "/collection#shop-sets", label: "Shop Sets" };
 const categories = COLLECTION_SECTIONS.map(({ id, label }) => ({ href: id === "footwear" ? "/shop" : `/collection#${id}`, label }));
 const arrival = { href: "/#arrival-looks", label: "Arrival Looks" };
 const ligaRetro = { href: LIGA_RETRO_PATH, label: "Liga Retro Denim Edit" };
+const kildare = { href: KILDARE_PATH, label: "The Kildare Story" };
 const looks = { href: "/pieces", label: "The Looks" };
 const campaigns = { href: "/campaign", label: "Campaigns" };
 const archive = { href: "/wardrobe/capsules", label: "Capsules" };
@@ -31,7 +33,7 @@ const bag = { href: "/bag", label: "Bag" };
 
 const menus = {
   shop: { label: "Shop", links: [collection, sets, ...categories] },
-  editorial: { label: "Editorial", links: [arrival, ligaRetro, campaigns, looks, archive, house] },
+  editorial: { label: "Editorial", links: [kildare, arrival, ligaRetro, campaigns, looks, archive, house] },
   services: { label: "Client Services", links: [edit, studies, myFit, builder, clientCare] },
 } satisfies Record<MenuSection, { label: string; links: readonly { href: string; label: string }[] }>;
 

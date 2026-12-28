@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { SetSelection } from "@/components/house/set-selection";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
+import { KILDARE_CLOTHS, KILDARE_PATH, kildareEditHref, kildarePairHref } from "@/lib/kildare";
 import { catalogueHref } from "@/lib/house-catalogue";
 import { COLLECTION_SETS, collectionSet, collectionSetHref, toneSlug } from "@/lib/collection-sets";
 
@@ -45,6 +46,11 @@ export default async function SetPage({ params }: Props) {
           {look.hero && (
             <figure className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
               <ZoomGallery key={look.color} images={look.views} productName={look.name} background="#eae2d7" compact />
+              {look.id === "kildare" && (
+                <figcaption className="mt-3"><span className="block max-w-[60ch] font-sans text-[13px] leading-snug tracking-normal text-[#1c1a17]/75 normal-case">
+                  Design images. Roll necks and shoes are not included. Jacket length and ease are set with you, so yours may be longer and roomier than pictured.
+                </span></figcaption>
+              )}
               {look.id === "signature-leisure-suit" && (
                 <figcaption className="mt-3 text-[#1c1a17]/70">
                   Studio design visualization. Styled with the <Link className="underline underline-offset-4" href={`${catalogueHref("1101-runner")}?color=Taupe`}>1101 Runner in Taupe</Link>.
@@ -53,7 +59,23 @@ export default async function SetPage({ params }: Props) {
             </figure>
           )}
           <div className="lg:col-start-2 lg:row-start-2">
+            {look.id === "kildare" && (
+              <div className="mb-8">
+                <p className="font-serif text-xl leading-snug">{KILDARE_CLOTHS.find(({ name }) => name === look.color)?.line}</p>
+                <Link href={KILDARE_PATH} className="mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4">Read the story of Saint Brigid and the oak</Link>
+              </div>
+            )}
             <SetSelection key={look.color} set={look} />
+            {look.id === "kildare" && (
+              <section aria-labelledby="his-and-hers" className="mt-10 border-t border-[#1c1a17]/15 pt-6">
+                <h2 id="his-and-hers" className="ms-title">His and hers.</h2>
+                <p className="mt-4 leading-relaxed text-[#1c1a17]/80">Dressing together? Wear the same cloth, or two that sit well side by side. We size each suit to the person who will wear it, and send you one reply for both.</p>
+                <div className="mt-2 flex flex-wrap gap-x-6 text-sm">
+                  <Link href={kildarePairHref(look.color)} className="inline-flex min-h-11 items-center underline underline-offset-4">Request two suits</Link>
+                  <Link href={kildareEditHref(look.color)} className="inline-flex min-h-11 items-center underline underline-offset-4">See a full look in The Edit</Link>
+                </div>
+              </section>
+            )}
           </div>
         </div>
       </main>

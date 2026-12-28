@@ -28,6 +28,7 @@ const CLOSE: Record<string, [file: string, label: string, aspect: string][]> = {
 
 const worn = ({ slug, name }: (typeof KILDARE_CLOTHS)[number]) => [
   { src: `${DIR}/${slug}-him.webp`, label: "Worn as a set", color: name, aspect: "2480 / 3508" },
+  { src: `${DIR}/${slug}-her.webp`, label: "On her", color: name, aspect: "2 / 3" },
   { src: `${DIR}/${slug}-flat.webp`, label: "Jacket and trouser", color: name, aspect: "1 / 1" },
   ...CLOSE[slug].map(([file, label, aspect]) => ({ src: `${DIR}/${file}.webp`, label, color: name, aspect })),
 ];
@@ -74,6 +75,13 @@ export const KILDARE_SET = {
   id: "kildare", name: "The Kildare Suit", jacketId: KILDARE_JACKET_ID,
   description: "Made to be worn, then worn in. One jacket, one trouser and a fleece vest, cut from the same cloth for him and for her. Named for Saint Brigid's church of the oak.",
 };
+
+/** Him and her in one cloth, framed alike: close for two cloths, full length for the rest. */
+export function kildarePair(color: string) {
+  const slug = KILDARE_CLOTHS.find(({ name }) => name === color)?.slug ?? "raw-indigo";
+  const him = slug === "vintage-black" || slug === "natural-oak" ? `${slug}-close` : `${slug}-him`;
+  return { him: `${DIR}/${him}.webp`, her: `${DIR}/${slug}-her.webp` };
+}
 
 /** A finished look for The Edit and the Fit Locker: the suit over a washed indigo shirt, with the Genesis in Midnight Navy. */
 export function kildareEditHref(color: string) {

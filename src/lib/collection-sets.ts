@@ -60,7 +60,7 @@ export function collectionSet(setId: string, tone?: string) {
     ...(entry.id === "forerunner"
       ? trouserFrames.filter((frame) => ["On the coast", "From behind"].includes(frame.label))
       : [
-          ...jacketFrames.filter((frame) => ["Jacket and trouser", "Closer", "Inside the collar", "The red line", "The left sleeve", "The oak badge", "The knee", "Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
+          ...jacketFrames.filter((frame) => ["On her", "Jacket and trouser", "Closer", "Inside the collar", "The red line", "The left sleeve", "The oak badge", "The knee", "Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
             .map((frame) => frame.label === "Front" ? { ...frame, label: "Jacket detail" } : frame),
           ...trouserFrames.filter((frame) => frame.label === "Front").map((frame) => ({ ...frame, label: "Trouser detail" })),
         ]),

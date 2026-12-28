@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { collectionSet, collectionSetHref, toneSlug } from "@/lib/collection-sets";
 import { formatCollectionPrice } from "@/lib/launch-assortment";
-import { KILDARE_CLOTHS, KILDARE_PATH, kildareEditHref, kildarePairHref } from "@/lib/kildare";
+import { KILDARE_CLOTHS, KILDARE_PATH, kildareEditHref, kildarePair, kildarePairHref } from "@/lib/kildare";
 
 export const metadata: Metadata = {
   title: "Kildare, the church of the oak",
@@ -97,7 +97,13 @@ export default function KildareStory() {
 
         <section aria-labelledby="kildare-suit" className="bg-[#eae2d7]">
           <div className="mx-auto grid max-w-[1320px] items-center gap-8 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-14">
-            <Image src="/house-products/kildare/portrait-mineral.webp" width={1500} height={2121} sizes="(min-width: 1024px) 50vw, 100vw" alt="Portrait of a man in the Mineral Blue Kildare Jacket, the oak badge in colour on his sleeve" className="h-auto w-full" />
+            <div className="grid grid-cols-2 gap-1">
+              {([["him", "A man"], ["her", "A woman"]] as const).map(([who, person]) => (
+                <div key={who} className="relative aspect-[2/3] overflow-hidden bg-[#d9d0ca]">
+                  <Image src={kildarePair("Raw Indigo")[who]} alt={`${person} in the Raw Indigo Kildare Suit`} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                </div>
+              ))}
+            </div>
             <div className="px-5 pb-12 lg:px-0 lg:pb-0">
               <h2 id="kildare-suit" className="ms-display">The Kildare Suit.</h2>
               <p className="ms-lede mt-5 max-w-[44ch]">For him and for her. Choose the same cloth, or two that sit well together. Jacket, trouser and fleece vest{total ? `, ${formatCollectionPrice(total)}` : ""}.</p>

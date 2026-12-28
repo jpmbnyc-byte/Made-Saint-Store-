@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { SetSelection } from "@/components/house/set-selection";
 import { ZoomGallery } from "@/components/shop/zoom-gallery";
-import { KILDARE_CLOTHS, KILDARE_PATH, kildareEditHref, kildarePairHref } from "@/lib/kildare";
+import { KILDARE_CLOTHS, KILDARE_PATH, kildareEditHref, kildarePair, kildarePairHref } from "@/lib/kildare";
 import { catalogueHref } from "@/lib/house-catalogue";
 import { COLLECTION_SETS, collectionSet, collectionSetHref, toneSlug } from "@/lib/collection-sets";
 
@@ -69,6 +70,13 @@ export default async function SetPage({ params }: Props) {
             {look.id === "kildare" && (
               <section aria-labelledby="his-and-hers" className="mt-10 border-t border-[#1c1a17]/15 pt-6">
                 <h2 id="his-and-hers" className="ms-title">His and hers.</h2>
+                <div className="mt-5"><div className="grid grid-cols-2 gap-1">
+                    {([["him", "A man"], ["her", "A woman"]] as const).map(([who, person]) => (
+                      <div key={who} className="relative aspect-[2/3] overflow-hidden bg-[#d9d0ca]">
+                        <Image src={kildarePair(look.color)[who]} alt={`${person} in the ${look.color} Kildare Suit`} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                      </div>
+                    ))}
+                  </div></div>
                 <p className="mt-4 leading-relaxed text-[#1c1a17]/80">Dressing together? Wear the same cloth, or two that sit well side by side. We size each suit to the person who will wear it, and send you one reply for both.</p>
                 <div className="mt-2 flex flex-wrap gap-x-6 text-sm">
                   <Link href={kildarePairHref(look.color)} className="inline-flex min-h-11 items-center underline underline-offset-4">Request two suits</Link>

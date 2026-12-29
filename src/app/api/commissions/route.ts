@@ -1,5 +1,6 @@
 import { withStore } from "@/lib/api-store";
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
+import { announce } from "@/lib/house-mail";
 import { isAdmin } from "@/lib/admin";
 import { parseCommission, reviewCommission } from "@/lib/commission";
 import { createCommission, listCommissions } from "@/lib/commissions";
@@ -54,6 +55,13 @@ async function handlePOST(req: NextRequest) {
     ],
     lineName: lineLabel,
   });
+  const chosen = [record.lookName, record.lineName, ...record.pieceNames].filter(Boolean).join("\n");
+  after(() => announce({
+    id: record.id, kind: "Private Wardrobe request", name: record.name, email: record.email,
+    rows: [["Pieces", chosen], ["Note", record.note], ["Delivery to", record.settings], ["Dates", record.desiredDates], ["Ordering for", record.role === "stylist" ? "Someone else" : ""], ["Fit help", record.remoteFitting ? "Asked for" : ""]],
+    // Free text a client typed is never mailed back out.
+    clientRows: [["Pieces", [record.lookName, record.lineName, ...pieces.map((piece) => piece.name)].filter(Boolean).join("\n")]],
+  }));
   return NextResponse.json({ ok: true, id: record.id });
 }
 

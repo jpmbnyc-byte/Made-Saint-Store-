@@ -667,6 +667,7 @@ export function PrivateHouse() {
                   </label>
 
                   {error && <p className="text-sm">{error}</p>}
+                  <p className="text-[13px] text-[#1c1a17]/75">We use your details to answer this request. See our <Link href="/privacy" className="underline underline-offset-4">privacy notice</Link>.</p>
                   <button type="submit" disabled={busy} className="inline-flex h-12 w-full items-center justify-center bg-[#1c1a17] px-6 text-[11px] tracking-[0.18em] text-[#f6f4ef] uppercase disabled:opacity-60 sm:w-auto">
                     {busy ? "Sending…" : "Send enquiry"}
                   </button>

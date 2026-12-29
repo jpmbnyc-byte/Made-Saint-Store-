@@ -11,6 +11,8 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // The sign-up form shows only once email is connected.
+  env: { NEXT_PUBLIC_LETTERS: process.env.RESEND_API_KEY ? "1" : "" },
   // Apex → www is handled in the Vercel domain settings. Do not bounce the other way.
   ...(staticExport
     ? {}

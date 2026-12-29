@@ -23,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/collection", 0.9),
     entry("/virtual-tailor", 0.9),
     entry("/client-care", 0.5),
+    entry("/privacy", 0.2),
+    entry("/terms", 0.2),
     ...COLLECTION_SETS.flatMap(({ id }) =>
       (collectionSet(id)?.colors ?? []).map((color) => entry(collectionSetHref(id, color), 0.8))),
     ...HOUSE_PRODUCTS.filter((p) => !p.href).map((p) => entry(catalogueHref(p.id), 0.8)),

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { LettersForm } from "@/components/house/letters-form";
 import { Wordmark } from "@/components/house/wordmark";
 import { KILDARE_PATH } from "@/lib/kildare";
 import { LIGA_RETRO_PATH } from "@/lib/liga-retro";
@@ -200,9 +201,12 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-[#1c1a17]/15 bg-[#eee7db] text-[#1c1a17]">
       <div className="mx-auto grid max-w-[1440px] gap-x-12 gap-y-6 px-5 pt-9 pb-8 md:px-8 md:pt-12 lg:grid-cols-[1fr_2.5fr]">
-        <Link href="/" aria-label="Made Saint home" className={`block w-fit self-start ${focusStyle}`}>
-          <Wordmark priority={false} className="h-auto w-36 md:w-48" />
-        </Link>
+        <div>
+          <Link href="/" aria-label="Made Saint home" className={`block w-fit self-start ${focusStyle}`}>
+            <Wordmark priority={false} className="h-auto w-36 md:w-48" />
+          </Link>
+          {process.env.NEXT_PUBLIC_LETTERS && <div className="mt-8 lg:mr-6"><LettersForm /></div>}
+        </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
           {footerGroups.map((group) => (
             <div key={group.label}>
@@ -219,6 +223,12 @@ export function SiteFooter() {
             </div>
           ))}
         </nav>
+      </div>
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-6 border-t border-[#1c1a17]/15 px-5 py-2 font-sans text-[13px] md:px-8">
+        <span className="mr-auto py-2">© {new Date().getFullYear()} MADE SAiNT</span>
+        {[["/privacy", "Privacy"], ["/terms", "Terms"], ["mailto:hello@madesaint.store", "hello@madesaint.store"]].map(([href, label]) => (
+          <Link key={href} href={href} className={`inline-flex min-h-11 items-center hover:text-[#B03236] hover:underline hover:underline-offset-4 ${focusStyle}`}>{label}</Link>
+        ))}
       </div>
     </footer>
   );

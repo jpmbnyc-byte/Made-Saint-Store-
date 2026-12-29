@@ -13,7 +13,7 @@ export function FootwearEntry() {
           <li key={model.id} className="min-w-0">
             <Link href={`/shop?model=${model.id}`} className="group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B03236]">
               <div className="relative aspect-[5/3] overflow-hidden">
-                <Image src={`/footwear/lineup/${model.asset}.webp`} alt={`${model.name}, ${model.color}, side profile`} fill sizes="(min-width: 1200px) 290px, (min-width: 640px) 25vw, 50vw" className="object-contain" />
+                <Image src={`/footwear/lineup/${model.asset}.webp`} alt={`MADE SAiNT ${model.name} made-to-order sneaker in ${model.color}, side view`} fill sizes="(min-width: 1200px) 290px, (min-width: 640px) 25vw, 50vw" className="object-contain" />
               </div>
               <div className="px-0.5 pt-2 sm:pt-3">
                 <h4 className="font-serif text-[clamp(0.95rem,2.3vw,1.65rem)] leading-tight group-hover:underline group-hover:underline-offset-4">{model.name}</h4>

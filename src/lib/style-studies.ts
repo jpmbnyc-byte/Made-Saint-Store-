@@ -23,7 +23,7 @@ export const STUDIES: readonly Study[] = [
     id: "one-color", title: "One color, many cloths", occasion: "arrival", direction: "minimal",
     brief: "Compose a look in one color family. Let the cloth do what color usually does.",
     lesson: "When color stops changing, texture becomes the subject.",
-    image: "/editorial/tonal/launch/olive-umber-look.webp", alt: "Olive jacket and pleated trouser worn as one tone",
+    image: "/editorial/tonal/launch/made-saint-single-breasted-leisure-jacket-patch-pockets-olive-worn-set.webp", alt: "Olive jacket and pleated trouser worn as one tone",
     check: look => {
       const hexes = look.map(p => traitsOf(p).hex);
       const spread = Math.max(...hexes.map(h => tone(h).L)) - Math.min(...hexes.map(h => tone(h).L));
@@ -48,7 +48,7 @@ export const STUDIES: readonly Study[] = [
     id: "break-the-suit", title: "Break the suit", occasion: "work", direction: "tailored",
     brief: "Wear one half of the Signature Leisure Suit, and find the other half somewhere else.",
     lesson: "Separates work when they are clearly different, not almost the same.",
-    image: "/editorial/tonal/launch/carbon-umber-jacket.webp", alt: "The Signature Leisure Jacket in Carbon",
+    image: "/editorial/tonal/launch/made-saint-single-breasted-leisure-jacket-patch-pockets-carbon-front.webp", alt: "The Signature Leisure Jacket in Carbon",
     check: look => {
       const n = look.filter(p => traitsOf(p).set === "leisure").length;
       return n === 0 ? "Begin with the leisure jacket or the pleated trouser." : n > 1 ? "That is still the suit. Give up one half of it." : null;
@@ -65,7 +65,7 @@ export const STUDIES: readonly Study[] = [
     id: "volume", title: "Where the room goes", occasion: "travel", direction: "sport",
     brief: "One full shape, one clean one. Never both, never neither.",
     lesson: "Volume only reads as volume beside something that has none.",
-    image: "/looks/set12/polo-mauve.webp", alt: "A relaxed trouser falling full to the shoe", position: "50% 70%",
+    image: "/looks/set12/made-saint-wide-leg-trouser-elasticated-waist-mauve-worn.webp", alt: "A relaxed trouser falling full to the shoe", position: "50% 70%",
     check: look => {
       const outer = look.find(p => p.role === "layer") ?? look.find(p => p.role === "top"), bottom = look.find(p => p.role === "bottom");
       if (!outer || !bottom) return "A top and a trouser first.";
@@ -77,7 +77,7 @@ export const STUDIES: readonly Study[] = [
     id: "restraint", title: "Enough", occasion: "everyday", direction: "minimal",
     brief: "Four pieces for less than $1,300. Make it look like nothing was given up.",
     lesson: "A limit is a point of view.",
-    image: "/house-products/essential-shirt/washed-indigo-studio.webp", alt: "The Essential Shirt in Washed Indigo with a dark trouser",
+    image: "/house-products/essential-shirt/made-saint-heavyweight-washed-t-shirt-indigo-worn-2.webp", alt: "The Essential Shirt in Washed Indigo with a dark trouser",
     check: look => look.length < 4 ? "Four pieces, please." : totalFor(look) >= 1300 ? "A little over. Which piece is not earning its place?" : null,
   },
 ];

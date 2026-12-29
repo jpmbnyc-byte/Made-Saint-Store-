@@ -169,8 +169,8 @@ export function ZoomGallery({
               className={`min-h-11 shrink-0 border transition-colors ${showThumbnails ? "relative size-15 overflow-hidden lg:size-auto lg:aspect-square" : "px-3 text-xs"} ${selected === index ? "border-[#B03236] text-[#B03236]" : "border-black/20 hover:border-black/60"}`}
               style={showThumbnails ? { background } : undefined}
             >
-              {(showThumbnails) && <Image src={image.src} alt="" fill unoptimized={preserveOriginal} sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}
-              {showThumbnails ? <span className="sr-only">{image.label ?? image.alt}</span> : image.label}
+              {(showThumbnails) && <Image src={image.src} alt={image.alt} fill unoptimized={preserveOriginal} sizes={editorialRail ? "(min-width: 1024px) 124px, 60px" : "72px"} className="object-contain" />}
+              {showThumbnails ? null : image.label}
             </button>
           ))}
         </div>

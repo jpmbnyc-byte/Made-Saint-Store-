@@ -7,7 +7,9 @@ export const LAUNCH_SUIT_COLORS = [
 
 export const TONAL_LAUNCH_ASSETS = "/editorial/tonal/launch/";
 export function tonalStudioPhoto(color: string, view: "wide" | "mobile" | "look" | "jacket" | "trouser" = "look") {
-  return `${TONAL_LAUNCH_ASSETS}${color.toLowerCase()}-umber-${view}.webp`;
+  const tone = color.toLowerCase();
+  const name = view === "trouser" ? `pleated-tapered-trouser-${tone}-front` : `single-breasted-leisure-jacket-patch-pockets-${tone}-${view === "jacket" ? "front" : "worn-set"}`;
+  return `${TONAL_LAUNCH_ASSETS}made-saint-${name}.webp`;
 }
 
 const suitColors = LAUNCH_SUIT_COLORS.map(({ name }) => name);
@@ -74,13 +76,13 @@ const assortment = [
     product: {
       id: "fine-gauge-roll-neck", name: "Fine-Gauge Roll Neck", category: "Knitwear",
       colors: ["Graphite", "Butter"], status: "enquiry",
-      image: "/house-products/source-views/roll-neck-butter-front.webp",
+      image: "/house-products/source-views/made-saint-fine-gauge-roll-neck-sweater-butter-front.webp",
       description: "A fine roll neck that layers under the leisure jacket, in Graphite or Butter.",
       gallery: [
-        { src: `${TONAL_LAUNCH_ASSETS}graphite-roll-neck-crushed-nylon.webp`, label: "Styling visualization", color: "Graphite", aspect: "4 / 5" },
-        { src: "/house-products/source-views/roll-neck-butter-front.webp", label: "Front", color: "Butter", aspect: "4 / 5" },
-        { src: "/house-products/source-views/roll-neck-butter-back.webp", label: "Back", color: "Butter", aspect: "4 / 5" },
-        { src: "/house-products/source-views/smooth-butter.webp", label: "Front, back and collar detail", color: "Butter", aspect: "4 / 5" },
+        { src: `${TONAL_LAUNCH_ASSETS}made-saint-fine-gauge-roll-neck-sweater-graphite-worn.webp`, label: "Styling visualization", color: "Graphite", aspect: "4 / 5" },
+        { src: "/house-products/source-views/made-saint-fine-gauge-roll-neck-sweater-butter-front.webp", label: "Front", color: "Butter", aspect: "4 / 5" },
+        { src: "/house-products/source-views/made-saint-fine-gauge-roll-neck-sweater-butter-back.webp", label: "Back", color: "Butter", aspect: "4 / 5" },
+        { src: "/house-products/source-views/made-saint-fine-gauge-roll-neck-sweater-butter-front-back-collar-detail.webp", label: "Front, back and collar detail", color: "Butter", aspect: "4 / 5" },
       ],
       details: [
         "Proposed fine-gauge extra-fine merino, cashmere and silk yarn",
@@ -93,11 +95,11 @@ const assortment = [
     baseRetailUsd: 245, unitShare: 10,
     product: {
       id: "black-crushed-nylon-trouser", name: "Crushed-Nylon Tailored Trouser", category: "Trousers",
-      colors: ["Black"], status: "enquiry", image: "/house-products/launch/black-crushed-nylon.webp",
+      colors: ["Black"], status: "enquiry", image: "/house-products/launch/made-saint-tapered-crushed-nylon-trouser-black-front-back-fabric-detail.webp",
       description: "A tapered black trouser with a dry, crushed surface and room through the thigh.",
       gallery: [
-        { src: "/house-products/launch/black-crushed-nylon.webp", label: "Front, back and fabric detail", color: "Black", aspect: "2 / 3" },
-        { src: `${TONAL_LAUNCH_ASSETS}graphite-roll-neck-crushed-nylon.webp`, label: "Styling visualization", color: "Black", aspect: "4 / 5" },
+        { src: "/house-products/launch/made-saint-tapered-crushed-nylon-trouser-black-front-back-fabric-detail.webp", label: "Front, back and fabric detail", color: "Black", aspect: "2 / 3" },
+        { src: `${TONAL_LAUNCH_ASSETS}made-saint-fine-gauge-roll-neck-sweater-graphite-worn.webp`, label: "Styling visualization", color: "Black", aspect: "4 / 5" },
       ],
       details: [
         "Proposed high-tenacity nylon with a mechanically crushed matte finish",
@@ -110,14 +112,14 @@ const assortment = [
     baseRetailUsd: 425, unitShare: 6,
     product: {
       id: "gabriel-denim", name: "St Gabriel Zip Denim Jacket", category: "Outerwear",
-      colors: ["Washed Indigo", "Washed Black"], status: "enquiry", image: "/house-products/source-views/gabriel-denim-front.webp",
+      colors: ["Washed Indigo", "Washed Black"], status: "enquiry", image: "/house-products/source-views/made-saint-gabriel-zip-denim-jacket-washed-indigo-front.webp",
       description: "A limited zip denim jacket in Washed Indigo or Washed Black with St Gabriel artwork across the back and tonal detail at the chest.",
       gallery: [
-        { src: "/house-products/source-views/gabriel-denim-front.webp", label: "Front", color: "Washed Indigo", aspect: "1 / 1" },
+        { src: "/house-products/source-views/made-saint-gabriel-zip-denim-jacket-washed-indigo-front.webp", label: "Front", color: "Washed Indigo", aspect: "1 / 1" },
         { src: `${TONAL_LAUNCH_ASSETS}st-gabriel-back-art-reference.webp`, label: "Back", color: "Washed Indigo", aspect: "645 / 605" },
-        { src: `${TONAL_LAUNCH_ASSETS}st-gabriel-denim-on-model.webp`, label: "Styling visualization", color: "Washed Indigo", aspect: "4 / 5" },
-        { src: "/house-products/gabriel-denim/washed-black-front.webp", label: "Front", color: "Washed Black" },
-        { src: "/house-products/gabriel-denim/washed-black-back.webp", label: "Back", color: "Washed Black" },
+        { src: `${TONAL_LAUNCH_ASSETS}made-saint-gabriel-zip-denim-jacket-washed-indigo-worn.webp`, label: "Styling visualization", color: "Washed Indigo", aspect: "4 / 5" },
+        { src: "/house-products/gabriel-denim/made-saint-gabriel-zip-denim-jacket-washed-black-front.webp", label: "Front", color: "Washed Black" },
+        { src: "/house-products/gabriel-denim/made-saint-gabriel-zip-denim-jacket-washed-black-back.webp", label: "Back", color: "Washed Black" },
       ],
       details: [
         "Proposed 13 oz long-staple cotton denim with a controlled wash",
@@ -150,10 +152,10 @@ const assortment = [
     baseRetailUsd: 225, unitShare: 4,
     product: {
       id: "butter-crescent-sling", name: "Crescent Sling", category: "Accessories",
-      colors: ["Butter"], status: "enquiry", image: "/house-products/launch/butter-crescent-sling.webp",
+      colors: ["Butter"], status: "enquiry", image: "/house-products/launch/made-saint-suede-crescent-sling-bag-butter-front.webp",
       description: "A butter suede crescent sling with an adjustable strap and a curved zip opening.",
       gallery: [
-        { src: "/house-products/launch/butter-crescent-sling.webp", label: "Product view", color: "Butter", aspect: "4 / 5" },
+        { src: "/house-products/launch/made-saint-suede-crescent-sling-bag-butter-front.webp", label: "Front", color: "Butter", aspect: "4 / 5" },
         { src: `${TONAL_LAUNCH_ASSETS}olive-butter-roll-neck-sling.webp`, label: "Styling visualization", color: "Butter", aspect: "4 / 5" },
       ],
       details: [

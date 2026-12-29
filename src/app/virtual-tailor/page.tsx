@@ -20,8 +20,8 @@ const STEPS = [
 
 const PRICES = [
   { name: "The Kildare Suit", note: "Jacket, trouser and fleece vest", price: "$1,600", href: collectionSetHref("kildare", "Raw Indigo"), src: "/house-products/kildare/raw-indigo-him.webp", alt: "The Kildare Suit in raw indigo, worn" },
-  { name: "The Signature Leisure Suit", note: "Stretch jacket and pleated trouser", price: "$960", href: collectionSetHref("signature-leisure-suit", "Carbon"), src: "/editorial/tonal/launch/carbon-umber-look.webp", alt: "The Signature Leisure Suit in Carbon" },
-  { name: "The Forerunner Set", note: "Cashmere and wool jacket and trouser", price: "$2,545", href: collectionSetHref("forerunner", "Camel"), src: "/house-products/forerunner/stoop-front.webp", alt: "The camel Forerunner Set worn on a brownstone stoop" },
+  { name: "The Signature Leisure Suit", note: "Stretch jacket and pleated trouser", price: "$960", href: collectionSetHref("signature-leisure-suit", "Carbon"), src: "/editorial/tonal/launch/made-saint-single-breasted-leisure-jacket-patch-pockets-carbon-worn-set.webp", alt: "The Signature Leisure Suit in Carbon" },
+  { name: "The Forerunner Set", note: "Cashmere and wool jacket and trouser", price: "$2,545", href: collectionSetHref("forerunner", "Camel"), src: "/house-products/forerunner/made-saint-john-forerunner-cashmere-wool-jacket-camel-front-worn.webp", alt: "The camel Forerunner Set worn on a brownstone stoop" },
 ] as const;
 
 const link = "inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#B03236] focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -41,7 +41,7 @@ export default function VirtualTailorPage() {
             </div>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden bg-[#171717] md:h-full md:min-h-[620px] md:aspect-auto">
-            <Image src="/home/editorial-hero/private-fitting-atelier.webp" alt="A fitter checks the sleeve of a checked jacket" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
+            <Image src="/home/editorial-hero/private-fitting-atelier.webp" alt="A tailor checks the sleeve of a made-to-measure checked jacket" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
           </div>
         </section>
 

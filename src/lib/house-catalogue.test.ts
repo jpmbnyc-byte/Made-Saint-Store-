@@ -1,3 +1,4 @@
+import { imageAlt } from "@/lib/image-words";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { existsSync } from "node:fs";
@@ -174,7 +175,7 @@ test("Downtown Denim products have a front and back in the linked colour", async
     ]);
   }
   const jacket = HOUSE_PRODUCTS.find((product) => product.id === "gabriel-denim");
-  assert.equal(jacket?.image, "/house-products/source-views/gabriel-denim-front.webp");
+  assert.equal(jacket?.image, "/house-products/source-views/made-saint-gabriel-zip-denim-jacket-washed-indigo-front.webp");
   assert.ok(!exists("/house-products/gabriel-denim-back.webp"));
 });
 
@@ -229,3 +230,13 @@ test("Essential Shirt is a three-colour made-to-order listing at the existing li
   assert.match(enquiryHref(shirt, "Washed Black", "M"), /house=essential-shirt&color=Washed\+Black&size=M/);
 });
 
+
+test("every catalogue picture has its own searchable description", () => {
+  for (const product of HOUSE_PRODUCTS) {
+    for (const picture of productImages(product)) {
+      const alt = imageAlt(product, picture.color, picture.label);
+      assert.ok(alt.length > 25 && alt.length <= 140, alt);
+      assert.doesNotMatch(alt, /visualization|reference|archive/i, alt);
+    }
+  }
+});

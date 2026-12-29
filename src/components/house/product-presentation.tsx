@@ -13,6 +13,7 @@ import { OrderRequestForm } from "@/components/shop/order-request";
 import { SIZES } from "@/lib/business";
 import { footwearVariantId } from "@/lib/footwear-orders";
 import { alignedFootwearImage } from "@/lib/footwear-assets";
+import { imageAlt } from "@/lib/image-words";
 import { AddToLook } from "@/components/house/add-to-look";
 import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
 import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
@@ -183,7 +184,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                     onClick={() => pickFromRail(c)}
                     className={shoeSwatch(c) ? `relative h-11 w-full min-w-0 overflow-hidden border ${c === color ? "border-[#B03236]" : "border-black/20"}` : `relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
                     style={shoeSwatch(c) ? undefined : toneStyle(c)}
-                  >{shoeSwatch(c) && <Image src={shoeSwatch(c)!} alt="" fill sizes="62px" className="object-contain scale-125" />}</button>
+                  >{shoeSwatch(c) && <Image src={shoeSwatch(c)!} alt={imageAlt(p, c, "Side")} fill sizes="62px" className="object-contain scale-125" />}</button>
                 ))}
               </div>
             </div>
@@ -197,7 +198,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             fit={p.id === "mineral-blue-suede-shorts" ? "cover" : "contain"}
             singlePreview={isMantle}
             thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook) || isFootwear}
-            images={frames.map((f) => ({ src: f.src, alt: `${f.color ? variantTitle(p,f.color) : displayTitle} — ${f.color ? `${variantColorLabel(p,f.color)}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
+            images={frames.map((f) => ({ src: f.src, alt: namedEdition ? `MADE SAiNT ${variantTitle(p, f.color ?? color)} in ${variantColorLabel(p, f.color ?? color)}, white collar and saint artwork, ${f.label.toLowerCase()}` : imageAlt(p, f.color, f.label), label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={displayTitle}
             background={isLookJeans || isFootwear ? "transparent" : "#e9e3d8"}
             viewerBackground={isLookJeans ? "#fff" : isFootwear ? "#f5f0e8" : undefined}
@@ -292,7 +293,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                   onClick={() => setColor(c)}
                   className={shoeSwatch(c) ? `flex min-w-[68px] flex-col items-center gap-1 border px-1 pb-1 text-xs ${c === color ? "border-[#B03236]" : "border-black/20"}` : `min-h-11 border px-4 text-sm transition-colors ${c === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20 hover:border-black/60"}`}
                 >
-                  {shoeSwatch(c) && <span className="relative block h-12 w-full"><Image src={shoeSwatch(c)!} alt="" fill sizes="90px" className="object-contain" /></span>}
+                  {shoeSwatch(c) && <span className="relative block h-12 w-full"><Image src={shoeSwatch(c)!} alt={imageAlt(p, c, "Side")} fill sizes="90px" className="object-contain" /></span>}
                   {p.variants?.[c] ? <span className="block py-2 leading-tight"><span className="block">{p.variants[c].name}</span><span className="mt-1 block text-[11px] opacity-75">{variantColorLabel(p,c)}</span></span> : c}
                 </button>
               ))}

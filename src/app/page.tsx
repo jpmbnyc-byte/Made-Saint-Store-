@@ -52,7 +52,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-[1440px] items-start gap-10 px-5 py-14 sm:px-9 lg:grid-cols-[minmax(0,.62fr)_minmax(0,1.38fr)] lg:gap-16 lg:py-24">
             <div>
               <div className="relative aspect-[4/5] overflow-hidden bg-[#171717]">
-                <Image src="/home/editorial-hero/private-fitting-atelier.webp" alt="A fitter checks the sleeve of a checked jacket during a private fitting" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
+                <Image src="/home/editorial-hero/private-fitting-atelier.webp" alt="A tailor checks the sleeve of a made-to-measure checked jacket at a private fitting" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
               </div>
             </div>
             <div>

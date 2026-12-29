@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/house/site-chrome";
+import { imageAlt } from "@/lib/image-words";
 import { JsonLd } from "@/components/house/answers";
 import { HOUSE_PRODUCTS, houseProductById, catalogueHref, productImages } from "@/lib/house-catalogue";
 import { PRODUCTION_ORIGIN } from "@/lib/site";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = houseProductById((await params).id);
   if (!product) return {};
   const title = product.seoTitle ?? product.name;
-  return { title, description: summary(product.description), alternates: { canonical: catalogueHref(product.id) }, openGraph: { title, description: summary(product.description), images: product.image ? [product.image] : undefined } };
+  return { title, description: summary(product.description), alternates: { canonical: catalogueHref(product.id) }, openGraph: { title, description: summary(product.description), images: product.image ? [{ url: product.image, alt: imageAlt(product) }] : undefined } };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -42,7 +43,7 @@ export default async function ProductPage({ params }: Props) {
     {
       "@context": "https://schema.org", "@type": "Product", name: product.name, description: product.description, sku: product.id, category: product.category, url,
       brand: { "@type": "Brand", name: "MADE SAiNT" }, color: product.colors.join(", "),
-      image: productImages(product).slice(0, 4).map(({ src }) => PRODUCTION_ORIGIN + src),
+      image: productImages(product).slice(0, 8).map(({ src, color, label }) => ({ "@type": "ImageObject", contentUrl: PRODUCTION_ORIGIN + src, url: PRODUCTION_ORIGIN + src, caption: imageAlt(product, color, label), creditText: "MADE SAiNT" })),
       additionalProperty: product.info?.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
       ...(product.priceUsd && product.status !== "development" ? { offers: { "@type": "Offer", price: product.priceUsd, priceCurrency: "USD", availability: "https://schema.org/MadeToOrder", itemCondition: "https://schema.org/NewCondition", url } } : {}),
     },
@@ -61,7 +62,7 @@ export default async function ProductPage({ params }: Props) {
         {jacket && worn && (
           <section aria-labelledby="oversized-jacket-heading" className="mt-16 grid items-center gap-7 border-t border-black/10 pt-10 sm:grid-cols-[minmax(0,280px)_1fr] sm:gap-10">
             <Link href={`${catalogueHref(jacket.id)}?color=Black`}>
-              <Image src={worn.src} alt="Black Oversized Jacket worn with a butter-yellow suede crossbody" width={1024} height={1536} sizes="(min-width: 640px) 280px, 100vw" className="aspect-[2/3] w-full object-cover" />
+              <Image src={worn.src} alt="A man in the black oversized virgin wool jacket with a butter yellow suede crossbody bag" width={1024} height={1536} sizes="(min-width: 640px) 280px, 100vw" className="aspect-[2/3] w-full object-cover" />
             </Link>
             <div>
               <h2 id="oversized-jacket-heading" className="font-serif text-4xl">{jacket.name}</h2>
@@ -88,7 +89,7 @@ export default async function ProductPage({ params }: Props) {
               {more.map((item) => (
                 <li key={item.id}>
                   <Link href={catalogueHref(item.id)} className="group block">
-                    <span className="relative block aspect-[4/5] overflow-hidden bg-[#e9e3d8]"><Image src={item.image!} alt={`${item.name} in ${item.colors[0]}`} fill sizes="(min-width: 768px) 24vw, 48vw" className={product.category === "Footwear" ? "object-contain p-2" : "object-cover object-top"} /></span>
+                    <span className="relative block aspect-[4/5] overflow-hidden bg-[#e9e3d8]"><Image src={item.image!} alt={imageAlt(item, productImages(item).find((f) => f.src === item.image)?.color)} fill sizes="(min-width: 768px) 24vw, 48vw" className={product.category === "Footwear" ? "object-contain p-2" : "object-cover object-top"} /></span>
                     <span className="mt-2 block font-serif text-xl leading-tight group-hover:underline underline-offset-4">{item.name}</span>
                   </Link>
                 </li>

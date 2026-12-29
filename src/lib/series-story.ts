@@ -32,7 +32,7 @@ export const SERIES_STORIES: Record<SeriesId, SeriesStory> = {
     quote:
       "0106 is a wardrobe runner meant to be seen with the pieces around it — colour, crease, and sole working as one.",
     detail: "/runners/0106/forest-stone.webp",
-    editorialHero: "/looks/set12/ivory-forest.webp",
+    editorialHero: "/looks/set12/made-saint-high-waisted-column-trouser-forest-worn.webp",
     leadProductId: "ms-runner-0106-forest-stone",
     parts: ["Forest suede", "Stone accents", "Cream midsole"],
     facts: [

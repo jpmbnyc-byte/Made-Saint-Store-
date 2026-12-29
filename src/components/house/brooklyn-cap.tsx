@@ -1,5 +1,6 @@
 "use client";
 
+import { imageAlt } from "@/lib/image-words";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -32,7 +33,7 @@ export function BrooklynCap({ product }: { product: HouseProduct }) {
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
       <div>
-        <Image src={"/brooklyn/" + photos[color] + (rear ? "-rear" : "-front") + "-v2.webp"} alt={product.name + " in " + color + (rear ? ", back" : ", front")} width={500} height={344} priority unoptimized className="h-auto w-full" />
+        <Image src={"/brooklyn/" + photos[color] + (rear ? "-rear" : "-front") + "-v2.webp"} alt={imageAlt(product, color, rear ? "Back" : "Front")} width={500} height={344} priority unoptimized className="h-auto w-full" />
         <div className="mt-3 flex gap-2" role="group" aria-label="Product views">
           <button className={button} aria-pressed={!rear} onClick={() => setRear(false)}>Front</button>
           <button className={button} aria-pressed={rear} onClick={() => setRear(true)}>Back</button>

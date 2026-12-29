@@ -1,5 +1,6 @@
 "use client";
 
+import { imageAlt } from "@/lib/image-words";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -24,7 +25,7 @@ export function SetSelection({ set }: { set: Set }) {
           return (
             <li key={piece.id} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 py-5 min-[420px]:grid-cols-[6rem_minmax(0,1fr)]">
               <Link href={pieceHref} aria-label={`View ${piece.name}`} className="relative block aspect-[4/5] bg-[#eae2d7]">
-                {piece.image && <Image src={piece.image} alt="" fill sizes="96px" className="object-contain" />}
+                {piece.image && <Image src={piece.image} alt={imageAlt(piece, set.color, "Front")} fill sizes="96px" className="object-contain" />}
               </Link>
               <div>
                 <h3 className="font-serif text-2xl leading-tight"><Link href={pieceHref} className="hover:underline">{piece.name}</Link></h3>

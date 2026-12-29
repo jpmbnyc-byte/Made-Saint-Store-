@@ -169,14 +169,14 @@ export const PIECES: WardrobePiece[] = [
     id: "p08", code: "MS-P08", name: "Luxury Knit Crew", category: "knitwear",
     palettes: ["after-dark"], chips: [{ name: "Carbon", hex: "#161618" }],
     material: "Cashmere-merino / silk-cashmere",
-    tier: "private", image: "/wardrobe/cable-knit-black.webp", klass: "B",
+    tier: "private", image: "/wardrobe/made-saint-cable-knit-roll-neck-sweater-black-diamond.webp", klass: "B",
     note: "Exact earlier product-development board.",
   },
   {
     id: "p09", code: "MS-P09", name: "Washed Denim Jacket", category: "denim",
     palettes: ["after-dark"], chips: [{ name: "Carbon", hex: "#161618" }],
     material: "Premium cotton denim",
-    tier: "private", image: "/house-products/source-views/oversized-black.webp", klass: "D",
+    tier: "private", image: "/house-products/source-views/made-saint-oversized-virgin-wool-jacket-black-collar-pocket-button-details.webp", klass: "D",
     note: "Black oversize jacket, front, back and construction details.",
   },
   {
@@ -190,14 +190,14 @@ export const PIECES: WardrobePiece[] = [
     id: "p13", code: "MS-RB-K01-PTL", name: "Petrol Teal Turtleneck", category: "knitwear",
     palettes: ["earth-sky"], chips: [{ name: "Petrol Teal", hex: "#0e4c56" }],
     material: "Fine knit proposed. Fibre and gauge unconfirmed.",
-    tier: "private", image: "/wardrobe/turtleneck-teal-sheet.webp", klass: "B",
+    tier: "private", image: "/wardrobe/made-saint-roll-neck-sweater-embroidered-collar-petrol-teal-front-back.webp", klass: "B",
     note: "Sample pack MS-RB-K01-PTL, 24 Oct 2026. Proposed, not approved. Red MADE Saint at the neck is a study. Production artwork is still required. The sheet is a reconstruction, not a physical sample. Production approval pending.",
   },
   {
     id: "p11", code: "MS-P11", name: "Soft Turtleneck", category: "knitwear",
     palettes: ["after-dark"], chips: [{ name: "Graphite", hex: "#5a5a5e" }],
     material: "Merino-cashmere",
-    tier: "private", image: "/wardrobe/turtleneck-grey.webp", klass: "B",
+    tier: "private", image: "/wardrobe/made-saint-roll-neck-sweater-embroidered-collar-light-grey-front-back.webp", klass: "B",
     note: "Existing technical fashion board.",
   },
   {
@@ -236,7 +236,7 @@ export const PIECES: WardrobePiece[] = [
     id: "s04", code: "MS-S04", name: "Black Minimal Zip Blouson", category: "outerwear",
     palettes: ["after-dark"], chips: [{ name: "Carbon", hex: "#161618" }],
     material: "Luxury wool / blended textile",
-    tier: "signature", image: "/house-products/source-views/blouson-black.webp", klass: "D",
+    tier: "signature", image: "/house-products/source-views/made-saint-textured-zip-blouson-ribbed-collar-black-front-back-details.webp", klass: "D",
     note: "Black textured blouson, front, back and zip details.",
   },
   {

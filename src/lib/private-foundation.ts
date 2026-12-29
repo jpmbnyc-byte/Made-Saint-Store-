@@ -81,8 +81,8 @@ export const PRIVATE_SLOTS: Slot[] = [
   { id: "k2", family: "polo", code: "MS-P03b", name: "Fine-Gauge Knit Polo", color: { name: "Powder Blue", hex: "#b5d0e6" }, klass: "A", valueUsd: 1100, pending: true },
   { id: "r1", family: "rugby", code: "MS-P04", name: "Luxury Rugby", color: { name: "Ivory", hex: "#e6ddd0" }, klass: "B", valueUsd: 1300, pending: true },
   { id: "r2", family: "rugby", code: "MS-P04b", name: "Luxury Rugby", color: { name: "Midnight", hex: "#1b2838" }, klass: "B", valueUsd: 1300, pending: true },
-  { id: "n1", family: "knit", code: "MS-P11", name: "Soft Turtleneck", color: { name: "Ivory", hex: "#e6ddd0" }, klass: "B", valueUsd: 1400, image: "/wardrobe/turtleneck-grey.webp", photoNote: "Grey technical board standing in. Blue Hour dyes this Ivory." },
-  { id: "n2", family: "knit", code: "MS-P08", name: "Luxury Knit Crew", color: { name: "Cobalt", hex: "#2456c6" }, klass: "B", valueUsd: 1400, image: "/wardrobe/cable-knit-black.webp", photoNote: "Black cable board standing in. Blue Hour dyes the statement crew Cobalt." },
+  { id: "n1", family: "knit", code: "MS-P11", name: "Soft Turtleneck", color: { name: "Ivory", hex: "#e6ddd0" }, klass: "B", valueUsd: 1400, image: "/wardrobe/made-saint-roll-neck-sweater-embroidered-collar-light-grey-front-back.webp", photoNote: "Grey technical board standing in. Blue Hour dyes this Ivory." },
+  { id: "n2", family: "knit", code: "MS-P08", name: "Luxury Knit Crew", color: { name: "Cobalt", hex: "#2456c6" }, klass: "B", valueUsd: 1400, image: "/wardrobe/made-saint-cable-knit-roll-neck-sweater-black-diamond.webp", photoNote: "Black cable board standing in. Blue Hour dyes the statement crew Cobalt." },
   { id: "o1", family: "overshirt", code: "MS-P05", name: "Double-Face Overshirt", color: { name: "Powder Blue", hex: "#b5d0e6" }, klass: "D", valueUsd: 2200, image: "/wardrobe/jacket-mauve-denim.webp", photoNote: "Mauve overshirt board. Same pattern family; Blue Hour runs it in Powder Blue." },
 ];
 

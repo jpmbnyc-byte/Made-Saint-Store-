@@ -43,6 +43,7 @@ export const metadata: Metadata = {
     description: "Once sinner. Made Saint. Clothing and footwear, made to order.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "MADE SAiNT" }],
   },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
   twitter: {
     card: "summary_large_image",
     images: ["/og.png"],

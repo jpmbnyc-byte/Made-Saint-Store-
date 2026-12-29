@@ -35,7 +35,7 @@ export function JerseyRail({ jerseys }: { jerseys: IntegratedJersey[] }) {
                 aria-label={`${item.name}, Gen ${item.gen}`}
                 onClick={() => { setSelected(index); setShowBack(false); }}
               >
-                <Image src={item.image} alt="" width={1088} height={1450} sizes="(min-width: 1200px) 140px, 100px" draggable={false} />
+                <Image src={item.image} alt={`${item.name}, football jersey with a built-in dress shirt`} width={1088} height={1450} sizes="(min-width: 1200px) 140px, 100px" draggable={false} />
                 <span>{item.short}</span>
               </button>
             </Fragment>

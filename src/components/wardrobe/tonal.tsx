@@ -25,12 +25,12 @@ const stylingStudies: readonly { title: string; src: string; alt: string; backAr
   },
   {
     title: "Graphite and crushed nylon",
-    src: `${launchPath}graphite-roll-neck-crushed-nylon.webp`,
+    src: `${launchPath}made-saint-fine-gauge-roll-neck-sweater-graphite-worn.webp`,
     alt: "Graphite roll neck styled with black crushed-nylon trousers",
   },
   {
     title: "St Gabriel in washed indigo",
-    src: `${launchPath}st-gabriel-denim-on-model.webp`,
+    src: `${launchPath}made-saint-gabriel-zip-denim-jacket-washed-indigo-worn.webp`,
     alt: "Front of the St Gabriel washed-indigo denim jacket styled with dark trousers",
     backArtwork: `${launchPath}st-gabriel-back-art-reference.webp`,
   },

@@ -112,7 +112,7 @@ export default function KildareStory() {
                 {KILDARE_CLOTHS.map(({ slug, name, line }) => (
                   <li key={slug}>
                     <Link href={collectionSetHref("kildare", name)} className="group grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2">
-                      <Image src={`/house-products/kildare/${toneSlug(name)}-jacket-front.webp`} alt="" width={56} height={70} className="h-auto w-14" />
+                      <Image src={`/house-products/kildare/${toneSlug(name)}-jacket-front.webp`} alt={`Kildare workwear denim jacket in ${name}, front`} width={56} height={70} className="h-auto w-14" />
                       <span><span className="block font-serif text-xl leading-tight group-hover:underline">{name}</span><span className="mt-0.5 block text-sm text-[#1c1a17]/75">{line}</span></span>
                     </Link>
                   </li>

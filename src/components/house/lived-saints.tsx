@@ -14,7 +14,7 @@ const LIVES = [
   {
     name: "Saint John went ahead.",
     line: "He lived in the desert, dressed in camel hair, and pointed past himself to someone greater. The Forerunner is camel, for him.",
-    src: "/house-products/forerunner/rock-back.webp", alt: "The back of the camel Forerunner jacket, with Saint John the Forerunner named in ivory script",
+    src: "/house-products/forerunner/made-saint-john-forerunner-cashmere-wool-jacket-camel-back.webp", alt: "The back of the camel Forerunner jacket, with Saint John the Forerunner named in ivory script",
     credit: "The Forerunner Jacket",
     story: { href: "/campaign", label: "Read his chapter" }, shop: { href: collectionSetHref("forerunner", "Camel"), label: "The Forerunner Set" },
   },

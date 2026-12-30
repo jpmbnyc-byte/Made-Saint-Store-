@@ -56,7 +56,7 @@ function SetRail() {
     <li key={id}>
       <Link href={collectionSetHref(id, set.color)} className={`group block ${focus}`}>
         <div className={`relative aspect-[4/5] ${id === "kildare" ? "bg-[#d9d0ca]" : "bg-white"}`}>
-          <Image src={hero.src} alt={`MADE SAiNT made-to-order ${set.name.replace(/^The /, "")} in ${set.color}, matching jacket and trouser`} fill sizes={sizes} className="object-contain" />
+          <Image src={(set.opening ?? hero).src} alt={`MADE SAiNT made-to-order ${set.name.replace(/^The /, "")} in ${set.color}, matching jacket and trouser`} fill sizes={sizes} className={id === "kildare" ? "object-cover object-top" : "object-contain"} />
         </div>
         <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline md:text-2xl">{set.name}</h3>
         <p className="mt-1 font-sans text-sm">{set.total === undefined ? "Price on enquiry" : formatCollectionPrice(set.total)}</p>

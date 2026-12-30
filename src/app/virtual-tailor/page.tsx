@@ -19,7 +19,7 @@ const STEPS = [
 ] as const;
 
 const PRICES = [
-  { name: "The Kildare Suit", note: "Jacket, trouser and fleece vest", price: "$1,600", href: collectionSetHref("kildare", "Raw Indigo"), src: "/house-products/kildare/raw-indigo-him.webp", alt: "The Kildare Suit in raw indigo, worn" },
+  { name: "The Kildare Suit", note: "Jacket, trouser and fleece vest", price: "$1,600", href: collectionSetHref("kildare", "Vintage Black"), src: "/house-products/kildare/vintage-black-her.webp", alt: "The Kildare Suit in Vintage Black, worn" },
   { name: "The Signature Leisure Suit", note: "Stretch jacket and pleated trouser", price: "$960", href: collectionSetHref("signature-leisure-suit", "Carbon"), src: "/editorial/tonal/launch/made-saint-single-breasted-leisure-jacket-patch-pockets-carbon-worn-set.webp", alt: "The Signature Leisure Suit in Carbon" },
   { name: "The Forerunner Set", note: "Cashmere and wool jacket and trouser", price: "$2,545", href: collectionSetHref("forerunner", "Camel"), src: "/house-products/forerunner/made-saint-john-forerunner-cashmere-wool-jacket-camel-front-worn.webp", alt: "The camel Forerunner Set worn on a brownstone stoop" },
 ] as const;

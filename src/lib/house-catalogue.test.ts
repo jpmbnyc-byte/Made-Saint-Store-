@@ -97,7 +97,8 @@ test("matching set pages cover each paired product color with a complete look an
       const variant = collectionSet(id, toneSlug(color));
       assert.ok(variant?.hero);
       assert.equal(variant.total, totals[id]);
-      assert.equal(variant.views[0].label, "Complete look");
+      assert.equal(variant.views[variant.openWith ? 1 : 0].label, "Complete look");
+      if (variant.openWith) assert.equal(variant.views[0].label, variant.openWith);
       for (const frame of variant.views) assert.ok(exists(frame.src), frame.src);
       for (const piece of variant.pieces) assert.ok(piece.image && exists(piece.image), piece.id);
       paths.add(collectionSetHref(id, color));

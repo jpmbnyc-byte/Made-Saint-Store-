@@ -25,7 +25,7 @@ type Close = readonly [file: string, label: string, aspect: string];
 /** The picture that opens each cloth: near enough to read the stitching and the oak. */
 export const KILDARE_LEAD = "Worn, up close";
 const LEAD: Record<string, Close> = {
-  "vintage-black": ["vintage-black-her", KILDARE_LEAD, "2 / 3"],
+  "vintage-black": ["made-saint-kildare-suit-vintage-black-him-and-her-window-light", KILDARE_LEAD, "4 / 5"],
   "raw-indigo": ["made-saint-kildare-selvedge-denim-suit-raw-indigo-worn-close", KILDARE_LEAD, "4 / 5"],
   "natural-oak": ["natural-oak-her", KILDARE_LEAD, "2 / 3"],
   "mineral-blue": ["made-saint-kildare-cotton-linen-suit-mineral-blue-worn-close", KILDARE_LEAD, "4 / 5"],
@@ -34,7 +34,7 @@ const LEAD: Record<string, Close> = {
 
 /** Then the whole suit, the other wearer, and the parts, each shown with the cloth it was made in. */
 const CLOSE: Record<string, readonly Close[]> = {
-  "vintage-black": [["vintage-black-close", "On him", "2100 / 2970"]],
+  "vintage-black": [["vintage-black-her", "On her", "2 / 3"], ["vintage-black-close", "On him", "2100 / 2970"]],
   "raw-indigo": [["raw-indigo-her", "On her", "2 / 3"], ["detail-pocket", "The red line", "1 / 1"], ["detail-label", "Inside the collar", "1 / 1"]],
   "natural-oak": [["natural-oak-close", "On him", "2100 / 2970"], ["detail-knee", "The knee", "1 / 1"]],
   "mineral-blue": [["mineral-blue-her", "On her", "2 / 3"], ["detail-knee", "The knee", "1 / 1"]],
@@ -45,6 +45,7 @@ const worn = ({ slug, name }: (typeof KILDARE_CLOTHS)[number]) => [
   LEAD[slug],
   [`${slug}-him`, "Worn as a set", "2480 / 3508"] as const,
   ...CLOSE[slug],
+  [`made-saint-kildare-fleece-vest-${slug}-drawing`, "The fleece vest, drawn", "1 / 1"] as const,
   [`${slug}-flat`, "Jacket and trouser", "1 / 1"] as const,
 ].map(([file, label, aspect]) => ({ src: `${DIR}/${file}.webp`, label, color: name, aspect }));
 

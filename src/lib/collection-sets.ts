@@ -58,13 +58,14 @@ export function collectionSet(setId: string, tone?: string) {
   const trouserFrames = framesForColor(trouser, color);
   const hero = [...jacketFrames, ...trouserFrames].find((frame) => /worn as a set|full look/i.test(frame.label));
   const opening = entry.openWith ? jacketFrames.find((frame) => frame.label === entry.openWith) : undefined;
+  const naturalOak = entry.id === "kildare" && color === "Natural Oak";
   const views = hero ? [
     ...(opening ? [opening] : []),
     hero,
-    ...(entry.id === "forerunner"
+    ...(naturalOak ? jacketFrames.filter((frame) => ["The knee", "The fleece vest, drawn", "Jacket and trouser"].includes(frame.label)) : entry.id === "forerunner"
       ? trouserFrames.filter((frame) => ["On the coast", "From behind"].includes(frame.label))
       : [
-          ...jacketFrames.filter((frame) => ["On her", "On him", "Jacket and trouser", "Inside the collar", "The red line", "The left sleeve", "The oak badge", "The knee", "The fleece vest, drawn", "Fleece at the neck (render)", "Button-in fleece detail (render)", "Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
+          ...jacketFrames.filter((frame) => ["On her", "On him", "Jacket and trouser", "Inside the collar", "The red line", "The left sleeve", "The oak badge", "The knee", "The fleece vest, drawn", "Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
             .map((frame) => frame.label === "Front" ? { ...frame, label: "Jacket detail" } : frame),
           ...trouserFrames.filter((frame) => frame.label === "Front").map((frame) => ({ ...frame, label: "Trouser detail" })),
         ]),

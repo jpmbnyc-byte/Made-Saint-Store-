@@ -56,10 +56,6 @@ export const KILDARE_PRODUCTS: HouseProduct[] = [
     image: `${DIR}/vintage-black-jacket-front.webp`, pairWith: KILDARE_TROUSER_ID,
     gallery: KILDARE_CLOTHS.flatMap((cloth) => [
       { src: `${DIR}/${cloth.slug}-jacket-front.webp`, label: "Front", color: cloth.name },
-      ...(cloth.slug === "natural-oak" ? [
-        { src: `${DIR}/natural-oak-fleece-interior-v2.webp`, label: "Fleece at the neck (render)", color: cloth.name, aspect: "1 / 1" },
-        { src: `${DIR}/natural-oak-fleece-fastening-v2.webp`, label: "Button-in fleece detail (render)", color: cloth.name, aspect: "1 / 1" },
-      ] : []),
       ...worn(cloth),
     ]),
     colorNotes: notes("R069"),

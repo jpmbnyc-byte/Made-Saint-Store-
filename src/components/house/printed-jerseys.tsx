@@ -6,8 +6,8 @@ import { INTEGRATED_JERSEYS } from "@/lib/integrated-jerseys";
 import { LIGA_RETRO_PATH } from "@/lib/liga-retro";
 
 const WORN = [
-  { src: "/collection/sand-jersey.webp", alt: "Sand jersey over a pale blue shirt and brown tie, with charcoal pleated trousers", caption: "Sand, with charcoal trousers", href: "/line/looks/sand-jersey" },
-  { src: "/jerseys/worn-blue.webp", alt: "Blue jersey over a white shirt and navy tie, with light wash jeans", caption: "Blue, with light wash jeans", href: "/line/looks/blue-jersey-denim" },
+  { src: "/collection/sand-jersey.webp", alt: "Sand jersey over a pale blue shirt and brown tie, with charcoal pleated trousers", caption: "Sand, with charcoal trousers", href: "/line/r010?color=Sand" },
+  { src: "/jerseys/worn-blue.webp", alt: "Blue jersey over a white shirt and navy tie, with light wash jeans", caption: "Blue, with light wash jeans", href: "/line/r010?color=Blue" },
 ];
 
 /** Both generations of the integrated jersey, tied together by the Saint Michael above the left cuff. */

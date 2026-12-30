@@ -1,5 +1,6 @@
 import { withStore } from "@/lib/api-store";
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
+import { announce } from "@/lib/house-mail";
 import { CAMPAIGN, SIZES } from "@/lib/business";
 import { footwearOrderById } from "@/lib/footwear-orders";
 import { createReservation, findReservation, listReservations, tally, updateReservation } from "@/lib/preorders";
@@ -34,9 +35,16 @@ async function handlePOST(req: NextRequest) {
   if (!product) return NextResponse.json({ error: "That colorway does not exist." }, { status: 400 });
   if (!EMAIL.test(email)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
 
+  const tell = (r: { id: string }, kind: string, interest = false) => after(() => announce({
+    id: r.id, kind, name, email, interest,
+    rows: [["Piece", product.name], ["Size", input.size ? `US ${input.size}` : ""], ["Price", interest ? "" : `$${product.usd}`], ["Note", note]],
+    clientRows: [["Piece", product.name], ["Size", SIZES.includes(input.size as (typeof SIZES)[number]) ? `US ${input.size}` : ""], ["Price", interest ? "" : `$${product.usd}, before tax and delivery`]],
+  }));
+
   // Interest only. Stored as kind "waitlist" so existing records keep their meaning. No payment, no hold.
   if (input.kind === "waitlist" || input.kind === "interest" || !product.available) {
     const r = await createReservation({ kind: "waitlist", productId: product.id, email, name, note, amountUsd: 0, status: "reserved" });
+    tell(r, "Footwear interest", true);
     return NextResponse.json({ ok: true, mode: "interest", id: r.id });
   }
 
@@ -46,12 +54,14 @@ async function handlePOST(req: NextRequest) {
   // secure payment link. No card is charged on the site unless LEGACY_CHECKOUT_ENABLED is set.
   if (process.env.LEGACY_CHECKOUT_ENABLED !== "1") {
     const r = await createReservation({ kind: "request", productId: product.id, size: input.size, email, name, note, amountUsd: product.usd, status: "reserved" });
+    tell(r, "Footwear order request");
     return NextResponse.json({ ok: true, mode: "request", id: r.id, redirect: `/shop/confirmed?r=${r.id}` });
   }
   const amountUsd = product.usd * CAMPAIGN.depositShare;
 
   if (!stripeEnabled()) {
     const r = await createReservation({ kind: "preorder", productId: product.id, size: input.size, email, name, note, amountUsd, status: "reserved" });
+    tell(r, "Footwear order request");
     return NextResponse.json({ ok: true, mode: "unpaid", id: r.id, redirect: `/shop/confirmed?r=${r.id}` });
   }
 

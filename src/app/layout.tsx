@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { PRODUCTION_ORIGIN } from "@/lib/site";
+import { JsonLd } from "@/components/house/answers";
 import "./globals.css";
+
+/** Who the house is, said the same way everywhere. */
+const HOUSE = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${PRODUCTION_ORIGIN}/#house`, name: "MADE SAiNT", url: PRODUCTION_ORIGIN, logo: `${PRODUCTION_ORIGIN}/og.png`, slogan: "Once sinner. Made Saint.", founder: { "@type": "Person", name: "Jean Bobo" }, description: "MADE SAiNT is a made-to-order clothing and footwear house with a virtual tailor and wardrobe stylist.", knowsAbout: ["made-to-measure clothing", "virtual tailoring", "wardrobe styling", "made-to-order footwear"] },
+    { "@type": "WebSite", "@id": `${PRODUCTION_ORIGIN}/#site`, name: "MADE SAiNT", url: PRODUCTION_ORIGIN, publisher: { "@id": `${PRODUCTION_ORIGIN}/#house` } },
+  ],
+};
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,12 +37,13 @@ export const metadata: Metadata = {
     template: "%s · MADE SAiNT",
   },
   description:
-    "Explore MADE SAiNT footwear, clothing and accessories. Explore the collection and Private Wardrobe.",
+    "MADE SAiNT is a made-to-order clothing and footwear house with a virtual tailor and wardrobe stylist.",
   openGraph: {
     title: "MADE SAiNT",
-    description: "Once sinner. Made Saint. Considered pieces, made to order.",
+    description: "Once sinner. Made Saint. Clothing and footwear, made to order.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "MADE SAiNT" }],
   },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
   twitter: {
     card: "summary_large_image",
     images: ["/og.png"],
@@ -49,6 +60,7 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}>
       <body className="antialiased">
         {children}
+        <JsonLd data={HOUSE} />
       </body>
     </html>
   );

@@ -33,7 +33,7 @@ export const GALLERY_LOOK_DRAFTS = {
     shoeId: footwearVariantId("sculpted-runner-black-bone", color), looks: [],
   }])),
   "1101": {
-    "Taupe": draft("ms-runner-1101-taupe", [["forerunner-jacket","Camel"],["forerunner-trouser","Camel"]], { src: "/house-products/forerunner/coast-portrait.webp", alt: "Forerunner in Camel with 1101 in Taupe — Look 06" }),
+    "Taupe": draft("ms-runner-1101-taupe", [["forerunner-jacket","Camel"],["forerunner-trouser","Camel"]], { src: "/house-products/forerunner/made-saint-pleated-cashmere-wool-trouser-camel-coast.webp", alt: "Forerunner in Camel with 1101 in Taupe — Look 06" }),
     "Brown Mesh": draft("ms-runner-1101-butter", [["tonal-leisure-jacket","Olive"],["tonal-leisure-trouser","Olive"],["fine-gauge-roll-neck","Butter"]]),
     "Teal": draft("ms-runner-1101-teal", [["fine-gauge-roll-neck","Graphite"],["tonal-leisure-trouser","Carbon"]]),
     "Navy": draft("ms-runner-1101-navy", [["open-weave-polo","Navy"],["saint-fold-trouser","Ink Slate"]]),
@@ -51,7 +51,7 @@ export const GALLERY_LOOK_DRAFTS = {
     "Santorini Navy": draft(footwearVariantId("saint-fold-sneaker", "Santorini Navy"), [["saint-fold-jacket","Ink Slate"],["saint-fold-trouser","Ink Slate"]]),
     Espresso: { shoeId: footwearVariantId("saint-fold-sneaker", "Espresso"), looks: [
       { pieces: [["saint-fold-jacket","Olive Cacao"],["saint-fold-trouser","Olive Cacao"]] },
-      { pieces: [["forerunner-jacket","Camel"],["forerunner-trouser","Camel"]], editorial: { src: "/house-products/forerunner/stoop-front.webp", alt: "Forerunner in Camel with Saint Fold in Espresso — Look 04" } },
+      { pieces: [["forerunner-jacket","Camel"],["forerunner-trouser","Camel"]], editorial: { src: "/house-products/forerunner/made-saint-john-forerunner-cashmere-wool-jacket-camel-front-worn.webp", alt: "Forerunner in Camel with Saint Fold in Espresso — Look 04" } },
     ] },
   },
 } satisfies Record<Model, Record<string, ColorwayDraft>>;

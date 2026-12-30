@@ -1,3 +1,4 @@
+import { imageAlt } from "@/lib/image-words";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { existsSync } from "node:fs";
@@ -69,6 +70,7 @@ test("collection prices follow the Revision E list, opening assortment and archi
     "saint-fold-jacket": 790, "saint-fold-trouser": 350, "forerunner-jacket": 1450, "forerunner-trouser": 1095, "saint-art-suit": 1250,
     "tonal-leisure-jacket": 562.50, "tonal-leisure-trouser": 397.50, "fine-gauge-roll-neck": 292.50,
     "black-crushed-nylon-trouser": 367.50, "sculpted-runner-black-bone": 550, "butter-crescent-sling": 337.50,
+    "kildare-jacket": 1150, "kildare-trouser": 450,
     "mantle-cap": 195, "brooklyn-heritage-cap": 195, "tailors-tape": 50, "essential-shirt": 145,
   };
   for (const p of HOUSE_PRODUCTS) assert.equal(p.priceUsd, list[p.id], p.id);
@@ -86,7 +88,7 @@ test("the opening buy and separate suit prices reconcile", () => {
 });
 
 test("matching set pages cover each paired product color with a complete look and the correct total", () => {
-  const totals: Partial<Record<string, number>> = { "signature-leisure-suit": 960, forerunner: 2545, "saint-fold": 1140 };
+  const totals: Partial<Record<string, number>> = { kildare: 1600, "signature-leisure-suit": 960, forerunner: 2545, "saint-fold": 1140 };
   const paths = new Set<string>();
   for (const { id } of COLLECTION_SETS) {
     const set = collectionSet(id);
@@ -101,7 +103,7 @@ test("matching set pages cover each paired product color with a complete look an
       paths.add(collectionSetHref(id, color));
     }
   }
-  assert.equal(paths.size, 8);
+  assert.equal(paths.size, 13);
   for (const product of HOUSE_PRODUCTS.filter(({ pairWith }) => pairWith)) {
     for (const color of product.colors) assert.ok(paths.has(setHrefForPiece(product, color) ?? ""), product.id);
   }
@@ -133,7 +135,7 @@ test("the terrace sets carry the approved main fabric and quote both pieces on e
     for (const piece of set.pieces) {
       const product = HOUSE_PRODUCTS.find((candidate) => candidate.id === piece.id);
       assert.ok(product, piece.id);
-      assert.ok(product.details?.includes(`Main fabric · ${set.mainFabric}`), piece.id);
+      assert.ok(product.details?.includes(`Composition: ${set.mainFabric}`), piece.id);
       assert.equal(product.status, "enquiry");
       assert.equal(product.priceUsd, undefined);
     }
@@ -173,7 +175,7 @@ test("Downtown Denim products have a front and back in the linked colour", async
     ]);
   }
   const jacket = HOUSE_PRODUCTS.find((product) => product.id === "gabriel-denim");
-  assert.equal(jacket?.image, "/house-products/source-views/gabriel-denim-front.webp");
+  assert.equal(jacket?.image, "/house-products/source-views/made-saint-gabriel-zip-denim-jacket-washed-indigo-front.webp");
   assert.ok(!exists("/house-products/gabriel-denim-back.webp"));
 });
 
@@ -228,3 +230,13 @@ test("Essential Shirt is a three-colour made-to-order listing at the existing li
   assert.match(enquiryHref(shirt, "Washed Black", "M"), /house=essential-shirt&color=Washed\+Black&size=M/);
 });
 
+
+test("every catalogue picture has its own searchable description", () => {
+  for (const product of HOUSE_PRODUCTS) {
+    for (const picture of productImages(product)) {
+      const alt = imageAlt(product, picture.color, picture.label);
+      assert.ok(alt.length > 25 && alt.length <= 140, alt);
+      assert.doesNotMatch(alt, /visualization|reference|archive/i, alt);
+    }
+  }
+});

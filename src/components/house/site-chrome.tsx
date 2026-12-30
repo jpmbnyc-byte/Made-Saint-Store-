@@ -4,7 +4,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { LettersForm } from "@/components/house/letters-form";
 import { Wordmark } from "@/components/house/wordmark";
+import { KILDARE_PATH } from "@/lib/kildare";
 import { LIGA_RETRO_PATH } from "@/lib/liga-retro";
 import { COLLECTION_SECTIONS } from "@/lib/house-catalogue";
 
@@ -14,25 +16,25 @@ type MenuSection = "shop" | "editorial" | "services";
 const collection = { href: "/collection", label: "The Collection" };
 const sets = { href: "/collection#shop-sets", label: "Shop Sets" };
 const categories = COLLECTION_SECTIONS.map(({ id, label }) => ({ href: id === "footwear" ? "/shop" : `/collection#${id}`, label }));
-const arrival = { href: "/#arrival-looks", label: "Arrival Looks" };
-const ligaRetro = { href: LIGA_RETRO_PATH, label: "Liga Retro Denim Edit" };
+const ligaRetro = { href: LIGA_RETRO_PATH, label: "Liga Retro" };
+const kildare = { href: KILDARE_PATH, label: "Saint Brigid of Kildare" };
 const looks = { href: "/pieces", label: "The Looks" };
-const campaigns = { href: "/campaign", label: "Campaigns" };
+const campaigns = { href: "/campaign", label: "Saint John the Forerunner" };
 const archive = { href: "/wardrobe/capsules", label: "Capsules" };
-const house = { href: "/brand", label: "The House" };
+const house = { href: "/brand", label: "The Lived Saints" };
 const wardrobe = { href: "/wardrobe", label: "Private Wardrobe" };
-const builder = { href: "/look", label: "Build a Look" };
+const tailor = { href: "/virtual-tailor", label: "The Virtual Tailor" };
 const edit = { href: "/look/edit", label: "The Edit" };
-const studies = { href: "/look/studies", label: "Styling Studies" };
 const myFit = { href: "/look/fit", label: "My Fit" };
 const closet = { href: "/closet", label: "My Closet" };
-const clientCare = { href: "/wardrobe#introduction", label: "Client Care" };
+const clientCare = { href: "/client-care", label: "Client Care" };
+const enquire = { href: "/wardrobe#introduction", label: "Write to Us" };
 const bag = { href: "/bag", label: "Bag" };
 
 const menus = {
   shop: { label: "Shop", links: [collection, sets, ...categories] },
-  editorial: { label: "Editorial", links: [arrival, ligaRetro, campaigns, looks, archive, house] },
-  services: { label: "Client Services", links: [edit, studies, myFit, builder, clientCare] },
+  editorial: { label: "The House", links: [house, kildare, campaigns, ligaRetro, looks, archive] },
+  services: { label: "Made to Measure", links: [tailor, edit, myFit, enquire, clientCare] },
 } satisfies Record<MenuSection, { label: string; links: readonly { href: string; label: string }[] }>;
 
 const menuSections: MenuSection[] = ["shop", "editorial", "services"];
@@ -57,8 +59,8 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
   const [section, setSection] = useState<MenuSection | null>(null);
   const isShopping = active === "collection" || active === "shop" || active === "jerseys" ||
     pathname.startsWith("/collection") || pathname.startsWith("/shop") || pathname.startsWith("/line/");
-  const isEditorial = active === "house" || pathname.startsWith("/pieces") || pathname === "/campaign" || pathname.startsWith(LIGA_RETRO_PATH) || pathname.startsWith("/wardrobe/capsules");
-  const isServices = active === "wardrobe" || active === "closet" || active === "enquire" || pathname.startsWith("/look");
+  const isEditorial = active === "house" || pathname === KILDARE_PATH || pathname.startsWith("/pieces") || pathname === "/campaign" || pathname.startsWith(LIGA_RETRO_PATH) || pathname.startsWith("/wardrobe/capsules");
+  const isServices = active === "wardrobe" || active === "closet" || active === "enquire" || pathname.startsWith("/look") || pathname === "/virtual-tailor" || pathname === "/client-care";
 
   useEffect(() => {
     if (!open) return;
@@ -101,12 +103,12 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
           <button type="button" aria-haspopup="dialog" aria-controls={dialogId} aria-expanded={open && section === "editorial"}
             className={`${barLink} ${isEditorial ? "text-[#B03236] underline underline-offset-8" : ""}`}
             onClick={(event) => openMenu("editorial", event.currentTarget)}>
-            Editorial <ChevronDown size={14} aria-hidden="true" />
+            The House <ChevronDown size={14} aria-hidden="true" />
           </button>
           <button type="button" aria-haspopup="dialog" aria-controls={dialogId} aria-expanded={open && section === "services"}
             className={`${barLink} ${isServices ? "text-[#B03236] underline underline-offset-8" : ""}`}
             onClick={(event) => openMenu("services", event.currentTarget)}>
-            Client Services <ChevronDown size={14} aria-hidden="true" />
+            Made to Measure <ChevronDown size={14} aria-hidden="true" />
           </button>
         </nav>
 
@@ -191,17 +193,20 @@ export function SiteHeader({ active, bannerMessage }: { active?: NavKey; bannerM
 
 const footerGroups = [
   { label: "Shop", links: [{ ...collection, label: "The Collection" }, sets, ...categories.filter(({ href }) => ["/shop", "/collection#denim", "/collection#printed-jerseys"].includes(href)), bag] },
-  { label: "Editorial", links: menus.editorial.links },
-  { label: "Client Services", links: [wardrobe, edit, builder, closet, clientCare] },
+  { label: "The House", links: menus.editorial.links },
+  { label: "Made to Measure", links: [tailor, wardrobe, edit, myFit, closet, clientCare] },
 ];
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-[#1c1a17]/15 bg-[#eee7db] text-[#1c1a17]">
       <div className="mx-auto grid max-w-[1440px] gap-x-12 gap-y-6 px-5 pt-9 pb-8 md:px-8 md:pt-12 lg:grid-cols-[1fr_2.5fr]">
-        <Link href="/" aria-label="Made Saint home" className={`block w-fit self-start ${focusStyle}`}>
-          <Wordmark priority={false} className="h-auto w-36 md:w-48" />
-        </Link>
+        <div>
+          <Link href="/" aria-label="Made Saint home" className={`block w-fit self-start ${focusStyle}`}>
+            <Wordmark priority={false} className="h-auto w-36 md:w-48" />
+          </Link>
+          {process.env.NEXT_PUBLIC_LETTERS && <div className="mt-8 lg:mr-6"><LettersForm /></div>}
+        </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
           {footerGroups.map((group) => (
             <div key={group.label}>
@@ -218,6 +223,12 @@ export function SiteFooter() {
             </div>
           ))}
         </nav>
+      </div>
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-6 border-t border-[#1c1a17]/15 px-5 py-2 font-sans text-[13px] md:px-8">
+        <span className="mr-auto py-2">© {new Date().getFullYear()} MADE SAiNT</span>
+        {[["/privacy", "Privacy"], ["/terms", "Terms"], ["mailto:hello@madesaint.store", "hello@madesaint.store"]].map(([href, label]) => (
+          <Link key={href} href={href} className={`inline-flex min-h-11 items-center hover:text-[#B03236] hover:underline hover:underline-offset-4 ${focusStyle}`}>{label}</Link>
+        ))}
       </div>
     </footer>
   );

@@ -1,5 +1,7 @@
 import { withStore } from "@/lib/api-store";
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
+import { alertMail, alertRecipients, sendMail } from "@/lib/house-mail";
+import { footwearOrderById } from "@/lib/footwear-orders";
 import { markPaid, updateReservation } from "@/lib/preorders";
 import { verifyWebhook } from "@/lib/stripe";
 
@@ -18,7 +20,10 @@ async function handlePOST(req: NextRequest) {
   const obj = event.data.object;
   const id = obj.metadata?.reservation;
   if (id) {
-    if (event.type === "checkout.session.completed" && obj.payment_status === "paid") await markPaid(id, obj.id);
+    if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {
+      const paid = await markPaid(id, obj.id);
+      if (paid) after(() => sendMail(alertMail({ id: paid.id, kind: "Payment received", name: paid.name, email: paid.email, rows: [["Piece", footwearOrderById(paid.productId)?.name], ["Size", paid.size ? `US ${paid.size}` : ""], ["Paid", `$${paid.amountUsd}`]] }, alertRecipients())));
+    }
     if (event.type === "checkout.session.expired") await updateReservation(id, { status: "cancelled" });
   }
   return NextResponse.json({ received: true });

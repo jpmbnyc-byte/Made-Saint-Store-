@@ -287,7 +287,6 @@ function Threshold({ onBegin }: { onBegin: (o: Brief["occasion"]) => void }) {
         ))}
       </ul>
       <nav aria-label="Other ways to begin" className="flex flex-wrap gap-x-7 px-5 pt-5 lg:px-0 lg:pt-7">
-        <Link href="/look/studies" className={quiet}>Try a styling study</Link>
         <Link href="/look/fit" className={quiet}>Begin with my fit</Link>
         <Link href="/look" className={quiet}>Build it piece by piece</Link>
       </nav>
@@ -375,7 +374,7 @@ function ChoiceSheet({ panel, brief, catalogue, kept, owned, ceilingSet, onClose
     </Sheet>
     <Sheet open={panel === "format"} title="How much to compose" onClose={onClose} footer={<button type="button" disabled={full && !(budget > 0)} className={`${primary} w-full`} onClick={() => onRefine({ ...format, ...(budget !== brief.budget ? { budget } : {}) })}>{full ? `Compose within ${money(budget)}` : `Compose ${format.capsule ? "a capsule" : "a look"} of ${COUNT_WORD[format.minimum]}`}</button>}>
       <div className="grid grid-cols-3 gap-[2px]">
-        {([["look", "A look", "One outfit, complete.", "/editorial/tonal/launch/olive-umber-look.webp"], ["capsule", "A capsule", "A small season.", "/looks/set12/ivory-forest.webp"], ["wardrobe", "Full wardrobe", "Layers and shoes for every occasion.", "/wardrobe/hero-private.webp"]] as const).map(([kind, label, line, image]) => {
+        {([["look", "A look", "One outfit, complete.", "/editorial/tonal/launch/made-saint-single-breasted-leisure-jacket-patch-pockets-olive-worn-set.webp"], ["capsule", "A capsule", "A small season.", "/looks/set12/made-saint-high-waisted-column-trouser-forest-worn.webp"], ["wardrobe", "Full wardrobe", "Layers and shoes for every occasion.", "/wardrobe/hero-private.webp"]] as const).map(([kind, label, line, image]) => {
           const on = kind === (full ? "wardrobe" : format.capsule ? "capsule" : "look");
           return <button key={kind} type="button" aria-pressed={on} onClick={() => { setFormat({ capsule: kind !== "look", minimum: on ? format.minimum : kind === "wardrobe" ? 14 : kind === "capsule" ? 6 : 3 }); setBudget(suggest(kind === "wardrobe")); }} className={`flex flex-col items-stretch justify-start text-left ${focus}`}>
             <span className={`relative block aspect-[3/4] overflow-hidden ${on ? "" : "opacity-55"} transition-opacity`}><Image src={image} alt="" fill sizes="240px" className="object-cover object-top" /></span>

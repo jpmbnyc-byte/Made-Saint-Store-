@@ -19,7 +19,6 @@ import { archiveChapterBySlug } from "@/lib/archive-chapters";
 import { removePiece, renameGroup, restorePiece, setPieceSize, type OutfitGroup, type PieceSelection } from "@/lib/closet";
 import { useCloset } from "@/components/line/store";
 import { formatCollectionPrice } from "@/lib/launch-assortment";
-import { AddToLook } from "@/components/house/add-to-look";
 
 const keyOf = (p: PieceSelection) => `${p.productRef}|${p.color}|${p.size}|${p.lookId}`;
 
@@ -321,30 +320,6 @@ export function ClosetWorkspace() {
           </aside>
         ) : null}
       </div>
-
-      {/* A piece to bring it together */}
-      <section className="border-t border-[#1c1a17]/10 bg-[#ebe3d6]" aria-labelledby="together-heading">
-        <div className="mx-auto max-w-[1440px] px-5 py-14 md:px-10 md:py-20">
-          <h2 id="together-heading" className="font-serif text-[clamp(2.2rem,1.6rem+2.6vw,4rem)] tracking-[-0.03em]">A piece to bring it together.</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-[1.4fr_1fr_1fr] md:items-center">
-            <div className="relative aspect-[16/10] bg-[#e2d8c9]">
-              <Image src="/home/card-1101.webp" alt="1101 Runner in Navy" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-contain p-[6%]" />
-            </div>
-            <div className="relative aspect-[4/5] bg-[#e2d8c9]">
-              <Image src="/house-products/cutouts/cable-turtleneck.webp" alt="Cable Turtleneck in Black" fill sizes="(min-width: 768px) 25vw, 100vw" className="object-contain p-[10%]" />
-            </div>
-            <div>
-              <p className="font-serif text-[2rem] leading-tight">Navy runner,
-                <br />refined layers.</p>
-              <p className="mt-3 text-[15px] text-[#1c1a17]/70">A considered colour moment that adds depth to your wardrobe.</p>
-              <div className="mt-6 flex flex-col items-start gap-2">
-                <AddToLook productId="1101-runner" color="Navy" />
-                <AddToLook productId="cable-turtleneck" color="Black" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Private Wardrobe band */}
       <section className="bg-[#1c1a17] text-[#f3ede4]" aria-labelledby="wardrobe-band">

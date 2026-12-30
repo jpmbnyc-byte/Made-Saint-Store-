@@ -86,6 +86,12 @@
       "heading": "Guidance, whenever you need it.",
       "body": "For individual fit requirements or further assistance, Client Services is available to guide your selection.",
       "action": "Contact Client Services"
+    },
+    "promise": {
+      "heading": "Made to measure, for the life in front of you.",
+      "body": "MADE SAiNT is a made-to-order clothing and footwear house with a virtual tailor and wardrobe stylist. Tell us where you are going and how you like your clothes to fall. We compose the look, agree your measurements and price with you, and make it.",
+      "primary": "Meet your virtual tailor",
+      "secondary": "Shop the collection"
     }
   },
   "footwearCollection": {
@@ -216,7 +222,7 @@
       }
     ],
     "capsulesHeading": "Twelve capsules",
-    "capsulesIntro": "Each capsule is one look for him and for her: the campaign photographs, a paired plate, one palette and one texture.",
+    "capsulesIntro": "Twelve small wardrobes, each shown on him and on her. Take one whole, or borrow a piece.",
     "capsulesAllAction": "View all twelve capsules",
     "capsulesBackAction": "All capsules",
     "capsuleMenLabel": "Men",
@@ -241,9 +247,9 @@
   "house": {
     "heading": "Once sinner. Made Saint.",
     "subheading": "A name about grace. A life still becoming.",
-    "founder": "Founded by Jean Bobo, MADE SAiNT brings sacred imagery into contemporary dress.",
+    "founder": "Jean Bobo founded MADE SAiNT to put sacred art back among ordinary things: a sleeve, a collar, the back of a jacket.",
     "conviction": "Conviction, worn daily.",
-    "collection": "A printed jersey over a shirt and tie. A sculptural runner beneath a tailored trouser. Familiar pieces, brought into a personal wardrobe.",
+    "collection": "The name is a before and an after. Most of us live somewhere between the two, and we dress for that place: a suit you can work in, a shoe you can walk in, a saint kept where only you may notice.",
     "campaignHeading": "In Atlantic light.",
     "campaignBody": "Campaign 002 imagines the collection in São Roque, São Miguel, in the Azores.",
     "peopleHeading": "Campaign credits",
@@ -300,20 +306,20 @@
   },
   "seo": {
     "home": {
-      "title": "MADE SAiNT | Footwear and Private Wardrobe",
-      "description": "MADE SAiNT is a house of considered pieces, made to order: Saint Fold and 0101 Genesis footwear, leisure tailoring and the Private Wardrobe service."
+      "title": "MADE SAiNT | Virtual Tailor and Made-to-Measure Wardrobe",
+      "description": "A virtual tailor and wardrobe stylist for made-to-order suits, knitwear and shoes, for him and for her. Named for the saints who lived ordinary days with great love."
     },
     "shop": {
-      "title": "Footwear | MADE SAiNT",
-      "description": "Order the MADE SAiNT 1101 runner, made to order. Earlier runner series are kept as archive studies."
+      "title": "Made-to-Order Sneakers and Runners | MADE SAiNT",
+      "description": "Sculptural runners and low leather sneakers, made to order: the 1101, the 1212, Genesis and Saint Fold. Size, price and delivery are agreed before you pay."
     },
     "wardrobe": {
-      "title": "Private Wardrobe | MADE SAiNT",
-      "description": "Begin with a look from the MADE SAiNT capsules. Discuss fit, materials and the occasions you are dressing for."
+      "title": "Private Wardrobe: Made-to-Measure Stylist | MADE SAiNT",
+      "description": "Send a look, a piece or an occasion to a made-to-measure wardrobe stylist. We reply with cloth, fit, price and delivery. A request costs nothing."
     },
     "house": {
-      "title": "The House | MADE SAiNT",
-      "description": "Meet the label founded by Jean Bobo. Explore the ideas, collection and campaign behind MADE SAiNT."
+      "title": "The Lived Saints | MADE SAiNT",
+      "description": "The saints were people first. How Brigid of Kildare, John the Forerunner and an ordinary day shape the clothes at MADE SAiNT, founded by Jean Bobo."
     },
     "fitting": {
       "title": "Fit Enquiries | MADE SAiNT",

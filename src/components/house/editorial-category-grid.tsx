@@ -10,43 +10,43 @@ const EDITORIAL_CATEGORIES = [
   {
     title: "Tailoring",
     href: "/collection#leisure-tailoring",
-    src: "/editorial/tonal/launch/carbon-umber-look.webp",
-    alt: "Carbon signature leisure suit, worn in a warm studio",
+    src: "/editorial/tonal/launch/made-saint-single-breasted-leisure-jacket-patch-pockets-carbon-worn-set.webp",
+    alt: "A man in a made-to-order carbon suit with patch pockets and a pleated trouser",
     position: "center 24%",
   },
   {
     title: "Knitwear",
     href: "/collection#knitwear",
-    src: "/home/open-texture-seated.webp",
-    alt: "Open-weave navy knitwear, worn in an editorial portrait",
+    src: "/home/made-saint-striped-open-weave-knitted-polo-navy-worn-2.webp",
+    alt: "A man in a striped navy cashmere and mohair knitted polo",
     position: "center 19%",
   },
   {
     title: "Trousers",
     href: "/collection#trousers",
-    src: "/house-products/carrot/navy-worn.webp",
-    alt: "Navy carrot trouser shown on model",
+    src: "/house-products/carrot/made-saint-carrot-fit-pleated-trouser-turn-ups-navy-front-worn.webp",
+    alt: "Navy carrot-fit pleated trouser with turn-ups, worn with loafers",
     position: "center 20%",
   },
   {
     title: "Outerwear",
     href: "/collection#outerwear",
-    src: "/editorial/tonal/launch/st-gabriel-denim-on-model.webp",
-    alt: "St Gabriel denim jacket, worn on model",
+    src: "/editorial/tonal/launch/made-saint-gabriel-zip-denim-jacket-washed-indigo-worn.webp",
+    alt: "A man in the washed indigo Saint Gabriel zip denim jacket",
     position: "center 20%",
   },
   {
     title: "Footwear",
     href: "/shop",
     src: "/home/tile-1101.webp",
-    alt: "Made Saint 1101 runner in navy and ivory",
+    alt: "Navy and ivory 1101 runner sneaker, close view of the laces and wave panels",
     position: "center",
   },
   {
     title: "Accessories",
     href: "/collection#accessories",
-    src: "/house-products/launch/butter-crescent-sling.webp",
-    alt: "Butter suede crescent sling",
+    src: "/house-products/launch/made-saint-suede-crescent-sling-bag-butter-front.webp",
+    alt: "Butter yellow suede crescent sling bag",
     position: "center",
   },
 ] as const;
@@ -57,7 +57,6 @@ export function EditorialCategoryGrid() {
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-9">
           <div>
-            <p className="ms-kicker">The Made Saint wardrobe</p>
             <h2 id="editorial-categories-heading" className="mt-2 font-serif text-[clamp(2rem,3vw,3.5rem)] leading-none tracking-[-0.035em]">
               Shop by category
             </h2>

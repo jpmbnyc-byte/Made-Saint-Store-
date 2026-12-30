@@ -5,7 +5,9 @@ import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
 import { LookBuilder } from "@/components/look/look-builder";
 
 export const metadata: Metadata = {
-  title: "Make it your look",
+  title: "Build a Look",
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/look/edit" },
   description: "Build a complete MADE SAiNT look: a trouser, a knit, a runner and a layer, in the colours you choose. Save it to your Closet or bring it into a conversation.",
 };
 

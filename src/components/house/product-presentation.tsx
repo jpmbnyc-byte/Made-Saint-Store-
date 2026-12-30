@@ -13,6 +13,7 @@ import { OrderRequestForm } from "@/components/shop/order-request";
 import { SIZES } from "@/lib/business";
 import { footwearVariantId } from "@/lib/footwear-orders";
 import { alignedFootwearImage } from "@/lib/footwear-assets";
+import { imageAlt } from "@/lib/image-words";
 import { AddToLook } from "@/components/house/add-to-look";
 import { JerseyCompleteLook } from "@/components/line/jersey-complete-look";
 import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
@@ -151,7 +152,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
   const href = sale ? "#order-pair" : enquiryHref(p, color, size);
   const priceLabel = p.priceUsd
     ? `${formatCollectionPrice(p.priceUsd)} · ${p.status === "development" ? "by enquiry" : "made to order"}`
-    : "Price and availability confirmed by Client Services.";
+    : "Price on request";
   const fitHref = p.fitHref ? saintFoldFitHref(p.id, color, size) : undefined;
   const showFit = !sale && p.id !== "tailors-tape" && p.category !== "Accessories";
 
@@ -183,7 +184,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                     onClick={() => pickFromRail(c)}
                     className={shoeSwatch(c) ? `relative h-11 w-full min-w-0 overflow-hidden border ${c === color ? "border-[#B03236]" : "border-black/20"}` : `relative h-11 w-11 shrink-0 rounded-full border border-black/15 transition-shadow ${c === color ? "ring-2 ring-[#1c1a17] ring-offset-2 ring-offset-[#f5f0e8]" : ""}`}
                     style={shoeSwatch(c) ? undefined : toneStyle(c)}
-                  >{shoeSwatch(c) && <Image src={shoeSwatch(c)!} alt="" fill sizes="62px" className="object-contain scale-125" />}</button>
+                  >{shoeSwatch(c) && <Image src={shoeSwatch(c)!} alt={imageAlt(p, c, "Side")} fill sizes="62px" className="object-contain scale-125" />}</button>
                 ))}
               </div>
             </div>
@@ -197,7 +198,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             fit={p.id === "mineral-blue-suede-shorts" ? "cover" : "contain"}
             singlePreview={isMantle}
             thumbnailRail={featuredJeans ? "editorial" : Boolean(ligaLook) || isFootwear}
-            images={frames.map((f) => ({ src: f.src, alt: `${f.color ? variantTitle(p,f.color) : displayTitle} — ${f.color ? `${variantColorLabel(p,f.color)}, ` : ""}${f.label.toLowerCase()}`, label: f.label, aspect: f.aspect, detail: f.detail }))}
+            images={frames.map((f) => ({ src: f.src, alt: namedEdition ? `MADE SAiNT ${variantTitle(p, f.color ?? color)} in ${variantColorLabel(p, f.color ?? color)}, white collar and saint artwork, ${f.label.toLowerCase()}` : imageAlt(p, f.color, f.label), label: f.label, aspect: f.aspect, detail: f.detail }))}
             productName={displayTitle}
             background={isLookJeans || isFootwear ? "transparent" : "#e9e3d8"}
             viewerBackground={isLookJeans ? "#fff" : isFootwear ? "#f5f0e8" : undefined}
@@ -210,7 +211,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
           <p className="mt-3 text-xs text-black/65">
             {frame.label === "Styling visualization" ? "Styling visualization. Fit, branding and garment details are illustrative." : rendered
               ? `${color} is rendered digitally from the house photograph; the finished colour is confirmed with a fabric swatch before you order.`
-              : <>{sale || p.id === "essential-shirt" ? "Design reference, not a photograph of a finished production sample. " : ""}{frame.color ? `Shown: ${variantChoiceLabel(p,frame.color)}. ` : ""}</>}
+              : <>{frame.color ? `Shown: ${variantChoiceLabel(p,frame.color)}. ` : ""}</>}
             {!pictured && p.colors.length > 1 ? "Selected colour is not pictured." : ""}
           </p>
         ) : null}
@@ -252,8 +253,8 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
       </section>
 
       <section id="product-selection" className="scroll-mt-32 lg:sticky lg:top-24 lg:self-start">
-        <p className="text-xs tracking-[.18em] text-black/60 uppercase">{sale ? "Made to order" : "Made to order · Enquiry"}</p>
-        <h1 className="mt-4 hidden font-serif text-5xl lg:block">{displayTitle}</h1>
+        <p className="text-xs tracking-[.18em] text-black/60 uppercase">{p.status === "development" ? "Coming soon" : "Made to order"}</p>
+        <div role="heading" aria-level={1} className="mt-4 hidden font-serif text-5xl lg:block">{displayTitle}</div>
         <p className="mt-5 leading-relaxed">{featuredJeans ? LOOK_JEANS.description : p.description}</p>
         <p className="mt-4 hidden text-sm lg:block">{priceLabel}</p>
 
@@ -292,7 +293,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
                   onClick={() => setColor(c)}
                   className={shoeSwatch(c) ? `flex min-w-[68px] flex-col items-center gap-1 border px-1 pb-1 text-xs ${c === color ? "border-[#B03236]" : "border-black/20"}` : `min-h-11 border px-4 text-sm transition-colors ${c === color ? "border-[#1c1a17] bg-[#1c1a17] text-white" : "border-black/20 hover:border-black/60"}`}
                 >
-                  {shoeSwatch(c) && <span className="relative block h-12 w-full"><Image src={shoeSwatch(c)!} alt="" fill sizes="90px" className="object-contain" /></span>}
+                  {shoeSwatch(c) && <span className="relative block h-12 w-full"><Image src={shoeSwatch(c)!} alt={imageAlt(p, c, "Side")} fill sizes="90px" className="object-contain" /></span>}
                   {p.variants?.[c] ? <span className="block py-2 leading-tight"><span className="block">{p.variants[c].name}</span><span className="mt-1 block text-[11px] opacity-75">{variantColorLabel(p,c)}</span></span> : c}
                 </button>
               ))}
@@ -319,7 +320,7 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
             p.category === "Footwear" ? "e.g. US men’s 12" :
             p.category === "Accessories" ? "e.g. a looser fit" :
             p.category === "Essentials" ? "e.g. M, relaxed fit" :
-            "e.g. waist 34, longer inseam"
+            p.category === "Trousers" || p.category === "Denim" ? "e.g. waist 34, longer inseam" : "e.g. chest 42, longer sleeve"
           }
           className="mt-3 block h-12 w-full border border-black/20 bg-transparent px-3 text-base"
         />
@@ -379,28 +380,32 @@ export function ProductPresentation({ product: p }: { product: HouseProduct }) {
         <div className="mt-8 border-y border-black/15">
           {p.details?.length ? (
             <details className="border-b border-black/15 py-5" open>
-              <summary className="cursor-pointer text-sm">Design details</summary>
-              <ul className="mt-3 space-y-1.5 text-sm leading-relaxed">
-                {p.details.map((d) => (
-                  <li key={d} className="flex gap-2">
-                    <span aria-hidden className="text-[#B03236]">·</span>
-                    {d}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs text-black/55">In development. Specifications may change.</p>
+              <summary className="cursor-pointer text-sm">Product details</summary>
+              {p.info ? (
+                <dl className="mt-3 divide-y divide-black/10 text-sm leading-relaxed">
+                  {p.info.map(([label, value]) => (
+                    <div key={label} className="grid grid-cols-[7.5rem_1fr] gap-3 py-2"><dt className="text-black/65">{label}</dt><dd>{value}</dd></div>
+                  ))}
+                </dl>
+              ) : (
+                <ul className="mt-3 space-y-1.5 text-sm leading-relaxed">
+                  {p.details.map((d) => (
+                    <li key={d} className="flex gap-2"><span aria-hidden className="text-[#B03236]">·</span>{d}</li>
+                  ))}
+                </ul>
+              )}
             </details>
           ) : null}
           <details className="py-5">
             <summary className="cursor-pointer text-sm">Made to order</summary>
             <p className="mt-3 text-sm leading-relaxed">
-              {MADE_TO_ORDER} {p.status === "development" ? "This design is not yet confirmed for production." : ""}
+              {MADE_TO_ORDER} The pictures show the design your piece is made from.{p.status === "development" ? " This one is not open for orders yet. Register your interest and we will write when it is." : ""}
             </p>
           </details>
           <details className="border-t border-black/15 py-5">
             <summary className="cursor-pointer text-sm">Fit and client care</summary>
             <p className="mt-3 text-sm leading-relaxed">
-              Share your usual size and preferences. The house will discuss fit options and confirm the specification before you accept an order.
+              Tell us your usual size and how you like it to fall. We agree the garment measurements with you before you accept.
             </p>
           </details>
           <details className="border-t border-black/15 py-5">

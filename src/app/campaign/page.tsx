@@ -3,14 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { collectionSetHref } from "@/lib/collection-sets";
 import { SiteFooter, SiteHeader } from "@/components/house/site-chrome";
-import { Campaign002 } from "@/components/house/campaign-002";
-import { encodeState, startLook } from "@/lib/look-builder";
 import { catalogueHref } from "@/lib/house-catalogue";
 
 export const metadata: Metadata = {
-  title: "Campaign",
+  title: "Saint John the Forerunner",
   description:
-    "Saint John the Forerunner: a camel cashmere and wool jacket and trouser carrying the saint across the back, photographed on the coast, in the city and at home.",
+    "A camel jacket and pleated trouser in cashmere and wool, made to order and named for Saint John, who wore camel hair and went ahead of someone greater.",
+  alternates: { canonical: "/campaign" },
 };
 
 const F = "/house-products/forerunner/";
@@ -35,8 +34,7 @@ export default function CampaignPage() {
             />
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" aria-hidden />
             <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-10 text-[#f5f0e8] md:px-10 md:pb-14">
-              <p className="text-[11px] tracking-[0.34em] uppercase">Campaign · Chapter 01</p>
-              <h1 id="forerunner-heading" className="mt-3 max-w-3xl font-serif text-[clamp(2.6rem,1.6rem+4.5vw,6rem)] leading-[0.98] tracking-[-0.03em]">
+                            <h1 id="forerunner-heading" className="max-w-3xl font-serif text-[clamp(2.6rem,1.6rem+4.5vw,6rem)] leading-[0.98] tracking-[-0.03em]">
                 Saint John the Forerunner
               </h1>
               <span className="mt-5 block h-px w-14 bg-[#f5f0e8]" aria-hidden />
@@ -46,15 +44,13 @@ export default function CampaignPage() {
 
         <section className="mx-auto max-w-[1200px] px-5 py-14 md:px-8 md:py-20">
           <div className="grid gap-8 md:grid-cols-[1fr_1.2fr] md:gap-16">
-            <p className="ms-kicker">The chapter</p>
+            <h2 className="ms-title">He asked for no crowd of his own.</h2>
             <div>
               <p className="font-serif text-[clamp(1.4rem,1.1rem+1vw,2rem)] leading-[1.35]">
-                The one who goes ahead. A camel blouson and trouser in a brushed cashmere and wool blend, with Saint John
-                the Forerunner carried across the back, after a Renaissance portrait, beneath his name in ivory script.
+                John lived in the desert, dressed in camel hair. He had followers, and he told them to look past him. So he is on the back of this jacket, where he can walk ahead of nobody.
               </p>
               <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#1c1a17]/70">
-                Worn as a set on the coast and on the stoop, or broken up: the jacket over charcoal in the city, the
-                trouser under black tailoring. Made to order. Price and delivery are confirmed in your proposal.
+                A zip blouson and a double-pleated trouser in a brushed cashmere and wool blend. Wear them together, or break them up: the jacket over charcoal, the trouser under black tailoring. Made to order.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href={collectionSetHref("forerunner", "Camel")} className="ms-cta bg-[#B03236] text-[#f5f0e8] transition-opacity hover:opacity-90">
@@ -84,23 +80,7 @@ export default function CampaignPage() {
           <Frame src="hotel" ratio="aspect-[4/5]" alt="Camel Forerunner trousers with a black blazer and a chocolate knit outside a hotel" caption="Camel and black" />
         </section>
 
-        <section className="mx-auto max-w-[1200px] px-5 py-16 text-center md:px-8 md:py-24">
-          <p className="ms-kicker">Wear it</p>
-          <h2 className="ms-title mt-3">Four ways, as complete looks.</h2>
-          <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-[#1c1a17]/70">
-            Each photograph is a look you can request as shown, or bring into the look builder and make your own.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            <Link href="/pieces#forerunner-set" className="ms-cta bg-[#1c1a17] text-[#f5f0e8] transition-opacity hover:opacity-85">
-              See the looks
-            </Link>
-            <Link href={`/look?${encodeState(startLook("forerunner-set"))}`} className="border-b border-[#1c1a17]/40 pb-1 text-[14px]">
-              Make it your look →
-            </Link>
-          </div>
-        </section>
-
-        <Campaign002 />
+        <div className="pb-16 md:pb-24" />
 
       </main>
       <SiteFooter />

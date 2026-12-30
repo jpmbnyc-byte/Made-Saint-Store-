@@ -1,3 +1,4 @@
+import { imageAlt } from "@/lib/image-words";
 import type { Metadata } from "next";
 import { LAUNCH_ASSORTMENT, LAUNCH_SUIT_COLORS, LAUNCH_SUIT_PRICE, formatCollectionPrice, tonalStudioPhoto } from "@/lib/launch-assortment";
 import { COLLECTION_SETS, collectionSet, collectionSetHref } from "@/lib/collection-sets";
@@ -7,11 +8,12 @@ import { CollectionBrowse, CollectionRail } from "@/components/house/collection-
 import { FootwearEntry } from "@/components/house/footwear-entry";
 import { PrintedJerseys } from "@/components/house/printed-jerseys";
 import { SiteHeader, SiteFooter } from "@/components/house/site-chrome";
-import { COLLECTION_SECTIONS, HOUSE_PRODUCTS, MADE_TO_ORDER, catalogueHref, type HouseProduct } from "@/lib/house-catalogue";
+import { productImages, COLLECTION_SECTIONS, HOUSE_PRODUCTS, MADE_TO_ORDER, catalogueHref, type HouseProduct } from "@/lib/house-catalogue";
 
 export const metadata: Metadata = {
-  title: "The Collection",
-  description: "Considered footwear, printed jerseys, trousers and clothing. Made to order.",
+  title: "Made-to-Order Suits, Knitwear, Trousers and Shoes",
+  description: "The full MADE SAiNT collection, made to order: matching sets, pleated trousers, knitwear, denim, jerseys and sculptural sneakers.",
+  alternates: { canonical: "/collection" },
 };
 
 const sizes = "(min-width: 1200px) 280px, (min-width: 1024px) 25vw, (min-width: 640px) 44vw, 66vw";
@@ -19,6 +21,7 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 
 function CatalogueCard({ product, anchor = true }: { product: HouseProduct; anchor?: boolean }) {
   const href = catalogueHref(product.id);
+  const shown = productImages(product).find(({ src }) => src === product.image);
   const preview = product.status === "development";
   const price = product.priceUsd ? formatCollectionPrice(product.priceUsd) : preview ? null : "Enquiry";
   return (
@@ -26,7 +29,7 @@ function CatalogueCard({ product, anchor = true }: { product: HouseProduct; anch
       <Link href={href} className={`group block ${focus}`} aria-label={`Explore ${product.name}${price ? `, ${price}` : ""}${product.colors.length ? `, ${product.colors.length} colorways` : ""}`}>
         <div className="relative aspect-[4/5] overflow-hidden bg-white">
           {product.image ? <Image src={product.image}
-            alt={product.id === "brooklyn-heritage-cap" ? "Brooklyn Heritage Cap in Saint Red" : product.name}
+            alt={imageAlt(product, product.id === "brooklyn-heritage-cap" ? "Saint Red" : shown?.color)}
             fill sizes={sizes}
             className={product.id === "mineral-blue-suede-shorts" ? "object-cover object-[center_55%]" : "object-contain"} />
             : <div className="flex h-full items-center justify-center p-4 text-center text-sm">{preview ? "In development" : product.name}</div>}
@@ -49,15 +52,30 @@ function SetRail() {
     const set = collectionSet(id);
     return set?.hero ? [{ id, set, hero: set.hero }] : [];
   });
+  const setCard = ({ id, set, hero }: (typeof sets)[number]) => (
+    <li key={id}>
+      <Link href={collectionSetHref(id, set.color)} className={`group block ${focus}`}>
+        <div className={`relative aspect-[4/5] ${id === "kildare" ? "bg-[#d9d0ca]" : "bg-white"}`}>
+          <Image src={hero.src} alt={`MADE SAiNT made-to-order ${set.name.replace(/^The /, "")} in ${set.color}, matching jacket and trouser`} fill sizes={sizes} className="object-contain" />
+        </div>
+        <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline md:text-2xl">{set.name}</h3>
+        <p className="mt-1 font-sans text-sm">{set.total === undefined ? "Price on enquiry" : formatCollectionPrice(set.total)}</p>
+      </Link>
+      <div className="flex flex-wrap gap-x-3 text-sm text-black/75">
+        {set.colors.map((color) => <Link key={color} href={collectionSetHref(id, color)} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>{color}</Link>)}
+      </div>
+    </li>
+  );
   return (
     <div id="tonal-launch">
       <span id="matched-sets-title" />
       <CollectionRail label="Matching sets" count={LAUNCH_SUIT_COLORS.length + sets.length}>
+        {sets.filter(({ id }) => id === "kildare").map(setCard)}
         {LAUNCH_SUIT_COLORS.map(({ name }) => (
           <li key={name}>
             <Link href={collectionSetHref("signature-leisure-suit", name)} className={`group block ${focus}`}>
               <div className="relative aspect-[4/5] overflow-hidden bg-white">
-                <Image src={tonalStudioPhoto(name)} alt={`The Signature Leisure Suit in ${name}`} fill sizes={sizes} className="object-cover" />
+                <Image src={tonalStudioPhoto(name)} alt={`MADE SAiNT made-to-order Signature Leisure Suit in ${name}, notch lapel jacket and pleated trouser`} fill sizes={sizes} className="object-cover" />
               </div>
               <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline md:text-2xl">Signature Leisure Suit</h3>
               <p className="mt-1 font-sans text-sm">{formatCollectionPrice(LAUNCH_SUIT_PRICE)}</p>
@@ -65,20 +83,7 @@ function SetRail() {
             </Link>
           </li>
         ))}
-        {sets.map(({ id, set, hero }) => (
-          <li key={id}>
-            <Link href={collectionSetHref(id, set.color)} className={`group block ${focus}`}>
-              <div className="relative aspect-[4/5] bg-white">
-                <Image src={hero.src} alt={`${set.name} in ${set.color}`} fill sizes={sizes} className="object-contain" />
-              </div>
-              <h3 className="mt-3 font-serif text-xl leading-tight group-hover:underline md:text-2xl">{set.name}</h3>
-              <p className="mt-1 font-sans text-sm">{set.total === undefined ? "Price on enquiry" : formatCollectionPrice(set.total)}</p>
-            </Link>
-            <div className="flex flex-wrap gap-x-3 text-sm text-black/75">
-              {set.colors.map((color) => <Link key={color} href={collectionSetHref(id, color)} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>{color}</Link>)}
-            </div>
-          </li>
-        ))}
+        {sets.filter(({ id }) => id !== "kildare").map(setCard)}
       </CollectionRail>
     </div>
   );

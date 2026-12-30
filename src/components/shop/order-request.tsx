@@ -107,7 +107,7 @@ export function OrderRequestForm({
       ) : null}
       <p className="text-[13px] leading-relaxed text-[#75695d]">
         Nothing is charged now. Client Services confirms your size, total price and estimated delivery window, then
-        sends a secure payment link. Production begins once payment is confirmed.
+        sends a secure payment link. Production begins once payment is confirmed. See our <a href="/terms" className="underline underline-offset-4">terms</a> and <a href="/privacy" className="underline underline-offset-4">privacy notice</a>.
       </p>
     </form>
   );

@@ -108,7 +108,7 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
       },
       {
         src: "/wardrobe/archive/brooklyn-after-dark-alt.webp",
-        alt: "Alternate view from the Brooklyn After Dark archive chapter",
+        alt: "A woman in a black wool zip jacket, grey roll neck and wide black trouser",
         label: "Alternate styling",
       },
     ],
@@ -130,7 +130,7 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     alternates: [
       {
         src: "/wardrobe/archive/course-to-club-alt.webp",
-        alt: "Alternate view from the Course to Club archive chapter",
+        alt: "A man in a blue printed football jersey over a shirt and tie, with mineral blue suede shorts",
         label: "Alternate styling",
       },
     ],
@@ -147,13 +147,13 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     action: "Explore Camel Residence",
     primary: {
       src: "/wardrobe/archive/camel-residence-primary.webp",
-      alt: "Camel tailored look from the Camel Residence archive chapter, full length",
+      alt: "Camel Forerunner jacket and trouser laid flat, front and back, with Saint John across the back",
       label: "Primary look",
     },
     alternates: [
       {
         src: "/wardrobe/archive/camel-residence-alt.webp",
-        alt: "Alternate view from the Camel Residence archive chapter",
+        alt: "A woman in the camel Forerunner jacket by the sea, Saint John the Baptist artwork across the back",
         label: "Alternate styling",
       },
     ],
@@ -168,7 +168,7 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     action: "Explore Olive Saint",
     primary: {
       src: "/wardrobe/archive/olive-saint-primary.webp",
-      alt: "Olive and chocolate look from the Olive Saint archive chapter, full length",
+      alt: "A man in an olive green overshirt jacket and matching tailored trouser against a stone wall",
       label: "Primary look",
     },
     alternates: [
@@ -176,7 +176,7 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
         src: studioImage("/wardrobe/archive/olive-saint-alt.webp"),
         width: 1536,
         height: 1024,
-        alt: "Alternate view from the Olive Saint archive chapter",
+        alt: "A man seated in a matching olive green jacket and trouser",
         label: "Alternate styling",
       },
     ],
@@ -191,13 +191,13 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     action: "Explore Blue Hour",
     primary: {
       src: "/wardrobe/archive/blue-hour-primary.webp",
-      alt: "Slate blue and charcoal look from the Blue Hour archive chapter, full length",
+      alt: "A man walking in a slate blue jacket and matching trouser with black shoes",
       label: "Primary look",
     },
     alternates: [
       {
         src: "/wardrobe/archive/blue-hour-alt.webp",
-        alt: "Alternate view from the Blue Hour archive chapter",
+        alt: "The slate blue jacket from behind, with saint artwork across the back",
         label: "Alternate styling",
       },
     ],
@@ -253,7 +253,7 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
         src: studioImage("/wardrobe/archive/gallery-opening-alt.webp"),
         width: 1536,
         height: 1024,
-        alt: "Alternate view from the Gallery Opening archive chapter",
+        alt: "A man seated in a dusty rose zip blouson and matching trouser",
         label: "Alternate styling",
       },
     ],
@@ -270,13 +270,13 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     action: "Explore Downtown Denim",
     primary: {
       src: "/wardrobe/archive/downtown-denim-primary.webp",
-      alt: "Washed black denim look from the Downtown Denim archive chapter, full length",
+      alt: "A man in a boxy washed black denim zip jacket over an ivory T-shirt",
       label: "Primary look",
     },
     alternates: [
       {
         src: "/wardrobe/archive/downtown-denim-alt.webp",
-        alt: "Alternate view from the Downtown Denim archive chapter",
+        alt: "A man in a black oversized jacket with a butter yellow suede crossbody and slim black trouser",
         label: "Alternate styling",
       },
     ],
@@ -291,13 +291,13 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     action: "Explore Winter Tunnel",
     primary: {
       src: "/wardrobe/archive/winter-tunnel-primary.webp",
-      alt: "Taupe and butter look from the Winter Tunnel archive chapter, full length",
+      alt: "A man in a taupe velour tracksuit with butter yellow piping",
       label: "Primary look",
     },
     alternates: [
       {
         src: "/wardrobe/archive/winter-tunnel-alt.webp",
-        alt: "Alternate view from the Winter Tunnel archive chapter",
+        alt: "Taupe velour track jacket with butter yellow piping and a crest at the chest",
         label: "Alternate styling",
       },
     ],
@@ -312,13 +312,13 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     action: "Explore Clubhouse Social",
     primary: {
       src: "/wardrobe/archive/clubhouse-social-primary.webp",
-      alt: "Cream jersey look from the Clubhouse Social archive chapter, full length",
+      alt: "A man in a cream printed football jersey over a blue shirt and tie, with wide charcoal trousers",
       label: "Primary look",
     },
     alternates: [
       {
         src: "/wardrobe/archive/clubhouse-social-alt.webp",
-        alt: "Alternate view from the Clubhouse Social archive chapter",
+        alt: "Two men on the steps in cream printed football jerseys over shirts and ties, with brown shorts",
         label: "Alternate styling",
       },
     ],
@@ -333,13 +333,13 @@ export const ARCHIVE_CHAPTERS: ArchiveChapter[] = [
     action: "Explore Weekend Residence",
     primary: {
       src: "/wardrobe/archive/weekend-residence-primary.webp",
-      alt: "Petrol teal and chocolate look from the Weekend Residence archive chapter, full length",
+      alt: "A man in a petrol green velour tracksuit with rust piping",
       label: "Primary look",
     },
     alternates: [
       {
         src: "/wardrobe/archive/weekend-residence-alt.webp",
-        alt: "Alternate view from the Weekend Residence archive chapter",
+        alt: "A man walking in a petrol green velour tracksuit",
         label: "Alternate styling",
       },
     ],

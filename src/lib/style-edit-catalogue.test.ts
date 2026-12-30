@@ -39,11 +39,11 @@ test("real catalogue feedback changes the next edit without exceeding the brief"
 
 test("editorial rack uses only reviewed images and shows trousers in their exact colour",()=>{
   const catalogue=stylingCatalogue();
-  assert.equal(catalogue.length,72);
+  assert.equal(catalogue.length,82);
   assert.ok(catalogue.every(c=>c.presentation && !/\/(?:garments|cutouts)\//.test(c.image)));
   assert.equal(catalogue.find(c=>c.id==="column-trouser"&&c.color==="Forest")?.image,"/house-products/trousers/column-forest.webp");
   assert.equal(catalogue.find(c=>c.id==="column-trouser"&&c.color==="Forest")?.presentation,"product");
-  const trousers=catalogue.filter(c=>c.role==="bottom"); assert.equal(trousers.length,24); assert.equal(new Set(trousers.map(c=>c.image)).size,24);
+  const trousers=catalogue.filter(c=>c.role==="bottom"); assert.equal(trousers.length,29); assert.equal(new Set(trousers.map(c=>c.image)).size,29);
   assert.ok(trousers.every(c=>c.presentation==="product"),"no trouser is shown on someone, or beside another garment");
   assert.deepEqual(trousers.filter(c=>c.id==="carrot-trouser").map(c=>[c.color,c.price]),["Navy","Charcoal","Chocolate","Taupe","Ivory","Camel"].map(c=>[c,350]));
   assert.ok(catalogue.filter(c=>c.role==="bottom").every(c=>c.presentation!=="footwear"));

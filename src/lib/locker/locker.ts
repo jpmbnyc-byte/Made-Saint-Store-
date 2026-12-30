@@ -35,6 +35,7 @@ export function centimetres(id: string): number {
   if (id.startsWith("rugby")) return 75;
   if (id.startsWith("cable")) return 74;
   if (id.startsWith("roll")) return 71;
+  if (id.startsWith("kildare")) return id.includes("trouser") ? 105 : 77;
   if (id.startsWith("leisure-trouser")) return 104;
   if (id.startsWith("carrot")) return 101;
   if (/pant|trouser|nylon|forest|mauve|rose|column/.test(id)) return 106;

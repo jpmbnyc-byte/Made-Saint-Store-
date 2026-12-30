@@ -8,7 +8,7 @@ export const LOOK_JEANS = {
   description: "A straight-leg selvedge jean in Oxblood, finished with five pockets, contrast stitching, a house button and a woven back label.",
 } as const;
 
-export const INTEGRATED_LOOK_PATH = "/liga-retro/integrated-jersey";
+export const INTEGRATED_LOOK_PATH = "/liga-retro/look-03";
 /** Matches the jersey's place on the Liga Retro rack. */
 export const INTEGRATED_LOOK_NUMBER = "03";
 /** Saved closets use this id; keep it stable. */

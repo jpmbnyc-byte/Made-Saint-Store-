@@ -1,20 +1,15 @@
-import { BrooklynLook } from "@/components/house/brooklyn-look";
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { ShopFooter } from "@/components/shop/chrome";
 import { Mast } from "@/components/house/mast";
-import { HomeHero } from "@/components/house/home-hero";
-import { ArrivalSlideshow } from "@/components/house/arrival-slideshow";
-import { SignatureFootwear } from "@/components/house/signature-footwear";
-import { ColourEdit, PiecesTogether } from "@/components/house/home-sections";
-import { EditorialCategoryGrid } from "@/components/house/editorial-category-grid";
-import { WardrobeChapter } from "@/components/house/wardrobe-chapter";
+import { Answers } from "@/components/house/answers";
+import { KildareHero } from "@/components/house/kildare-hero";
 import { EditEntry } from "@/components/house/edit-entry";
-import { HomeArchive } from "@/components/house/home-archive";
-import { TheHouse } from "@/components/house/the-house";
-import { ClientServices } from "@/components/house/client-services";
-import { LigaRetroFilm } from "@/components/house/liga-retro-film";
+import { EditorialCategoryGrid } from "@/components/house/editorial-category-grid";
+import { LivedSaints } from "@/components/house/lived-saints";
+import { SignatureFootwear } from "@/components/house/signature-footwear";
+import { SERVICE_ANSWERS } from "@/lib/answers";
 import { copy } from "@/lib/copy";
 
 export const metadata: Metadata = {
@@ -26,100 +21,47 @@ export const metadata: Metadata = {
     description: copy.seo.home.description,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "MADE SAiNT" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    images: ["/og.png"],
-  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
-const HOME_EDITORIAL = [
-  {
-    label: "The Signature Leisure Suit",
-    href: "/collection/sets/signature-leisure-suit/carbon",
-    image: "/home/editorial-hero/signature-leisure-suit-atelier.webp",
-    alt: "The Carbon Signature Leisure Suit during a private fitting study",
-  },
-  {
-    label: "The Private Wardrobe",
-    href: "/wardrobe",
-    image: "/home/editorial-hero/private-fitting-atelier.webp",
-    alt: "A private fitting of a checked MADE SAiNT jacket",
-  },
-  {
-    label: "The Collection",
-    href: "/collection",
-    image: "/home/editorial-hero/collection-atelier.webp",
-    alt: "A black MADE SAiNT zip blouson and pleated tailoring",
-  },
-  {
-    label: "1212 Runner",
-    href: "/collection/sculpted-runner-black-bone",
-    image: "/house-products/launch/1212-hero.webp",
-    alt: "1212 Runner in Cognac / Oxblood / Ivory, three-quarter design visualization",
-  },
-  {
-    label: "Footwear",
-    href: "/shop",
-    image: "/home/editorial-hero/1101-design-sketch.webp",
-    alt: "1101 Runner design sketch showing the side profile, heel and outsole beside material swatches",
-  },
-] as const;
+const quiet = "inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#B03236] focus-visible:outline-2 focus-visible:outline-offset-2";
 
+/** One picture, one promise, one question, the shop, the saints, the shoes, the tailor. Nothing twice. */
 export default function Home() {
+  const { heading, body, primary, secondary } = copy.home.promise;
   return (
     <div className="bg-[#f5f0e8] text-[#1c1a17]">
       <Mast />
       <main style={{ padding: 0 }}>
-        <section aria-labelledby="editorial-hero-heading">
-          <h1 id="editorial-hero-heading" className="sr-only">MADE SAiNT — Made for the individual</h1>
-          <div className="grid w-full grid-cols-1 bg-[#171717] sm:grid-cols-2">
-            {HOME_EDITORIAL.map((chapter, index) => (
-              <Link
-                key={chapter.href}
-                href={chapter.href}
-                className={`group relative isolate block w-full min-w-0 overflow-hidden focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 ${chapter.label === "Footwear" ? "aspect-video bg-[#d9bca0] text-white sm:col-span-2 sm:max-h-[650px] sm:text-[#1c1a17] focus-visible:outline-[#1c1a17]" : "aspect-[3/4] sm:aspect-[4/5] text-white focus-visible:outline-white"}`}
-              >
-                <Image
-                  src={chapter.image}
-                  alt={chapter.alt}
-                  fill
-                  sizes={chapter.label === "Footwear" ? "100vw" : "(min-width: 640px) 50vw, 100vw"}
-                  priority={index < 2}
-                  className={chapter.label === "Footwear" ? "object-contain object-center" : "object-cover object-center"}
-                />
-                <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-black/60 to-transparent ${chapter.label === "Footwear" ? "sm:hidden" : ""}`} />
-                <span className="absolute inset-x-0 bottom-0 px-5 pb-5 pt-12 font-sans text-[13px] font-normal leading-snug tracking-[0.015em] sm:px-7 sm:pb-7 sm:text-sm lg:px-9 lg:pb-8">
-                  <span className="border-b border-transparent pb-0.5 group-hover:border-current group-focus-visible:border-current">{chapter.label}</span>
-                </span>
-              </Link>
-            ))}
+        <KildareHero />
+        <section aria-labelledby="promise" className="mx-auto grid max-w-[1440px] gap-6 px-5 py-12 sm:px-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:items-end lg:gap-16 lg:py-24">
+          <h1 id="promise" className="ms-display max-w-[15ch]">{heading}</h1>
+          <div>
+            <p className="max-w-[54ch] text-[17px] leading-relaxed text-[#1c1a17]/85">{body}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2 text-[15px]">
+              <Link href="/virtual-tailor" className="inline-flex min-h-12 items-center bg-[#B03236] px-6 text-white hover:bg-[#872027]">{primary}</Link>
+              <Link href="/collection" className={quiet}>{secondary}</Link>
+            </div>
           </div>
-          <p className="bg-[#f5f0e8] px-5 py-3 text-right font-sans text-[11px] text-[#1c1a17]/70 sm:px-9">Editorial design studies.</p>
-          <nav aria-label="Ways to shop" className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-center gap-x-6 px-5 pt-8 pb-12 font-sans sm:gap-x-10 sm:pt-12 sm:pb-16">
-            {[
-              ["Shop sets", "/collection#shop-sets"],
-              ["Shop pieces", "/collection"],
-              ["Shop curated looks", "/pieces"],
-              ["Build a look", "/look"],
-              ["Build a wardrobe", "/wardrobe"],
-            ].map(([label, href]) => <Link key={href} href={href} className="inline-flex min-h-11 items-center justify-center text-center text-[13px] underline decoration-[#1c1a17]/25 underline-offset-4 hover:text-[#B03236] focus-visible:outline-2 focus-visible:outline-offset-2">{label}</Link>)}
-          </nav>
         </section>
         <EditEntry />
-        <div className="px-3 pt-10 lg:px-5 lg:pt-16">
-        <BrooklynLook />
-        <div className="-mx-3 mb-8 lg:-mx-5"><LigaRetroFilm /></div>
-        <WardrobeChapter />
         <EditorialCategoryGrid />
-        <ArrivalSlideshow headingLevel="h2" />
-        <HomeHero />
+        <LivedSaints />
         <SignatureFootwear />
-        <ColourEdit />
-        <PiecesTogether />
-        <HomeArchive />
-        <TheHouse />
-        <ClientServices />
-        </div>
+        <section aria-labelledby="tailor" className="border-t border-[#1c1a17]/10">
+          <div className="mx-auto grid max-w-[1440px] items-start gap-10 px-5 py-14 sm:px-9 lg:grid-cols-[minmax(0,.62fr)_minmax(0,1.38fr)] lg:gap-16 lg:py-24">
+            <div>
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#171717]">
+                <Image src="/home/editorial-hero/private-fitting-atelier.webp" alt="A tailor checks the sleeve of a made-to-measure checked jacket at a private fitting" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
+              </div>
+            </div>
+            <div>
+              <h2 id="tailor" className="ms-title mb-7">Your tailor, wherever you are.</h2>
+              <Answers items={SERVICE_ANSWERS.slice(0, 4)} />
+              <Link href="/virtual-tailor" className={`${quiet} mt-5 text-[15px]`}>How the virtual tailor works</Link>
+            </div>
+          </div>
+        </section>
       </main>
       <ShopFooter />
     </div>

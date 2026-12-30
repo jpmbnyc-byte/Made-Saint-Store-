@@ -19,14 +19,18 @@ import {
   lookBySlug,
   looksForRef,
 } from "@/lib/line-shop";
-import { LINE, frameSrc, lineByRef } from "@/lib/line";
+import { frameSrc, lineByRef } from "@/lib/line";
 import { FRAME_PX, largeFramesFor, productHero } from "@/lib/imagery";
 import { LIGA_RETRO_LOOKS } from "@/lib/liga-retro";
 import { INTEGRATED_LOOK_NUMBER, INTEGRATED_LOOK_PATH, LOOK_JEANS, LOOK_JERSEY } from "@/lib/integrated-denim";
 import { formatUsd } from "@/lib/pricing";
 
+/** Pieces still sold from their own page. Every other old reference redirects to the Collection. */
+const LIVE_LINE_REFS = ["r010", "r042", "r068"];
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return LINE.map((item) => ({ ref: item.ref.toLowerCase() }));
+  return LIVE_LINE_REFS.map((ref) => ({ ref }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ ref: string }> }): Promise<Metadata> {
@@ -70,7 +74,6 @@ export default async function LineProductPage({
   const frames = largeFramesFor(product.ref);
   const status = customerStatus(product);
   const looks = looksForRef(product.ref);
-  const companions = looks.flatMap((look) => look.pieces.filter((item) => item.ref !== product.ref).map((item) => ({ ...item, look })));
   const activeColor = selectedColorway?.color ?? (isJersey ? (isLigaRetro ? "Saint Red" : "Sand") : customerColors(product));
   const ligaLook = isLigaRetro ? LIGA_RETRO_LOOKS.find((look) => look.color === activeColor) : undefined;
   const featuredJersey = product.ref === LOOK_JERSEY.ref && activeColor === LOOK_JERSEY.color;
@@ -258,43 +261,6 @@ export default async function LineProductPage({
           </>
         )}
 
-        {looks.length > 0 && (
-          <section className="mt-16 border-t border-[#111]/10 pt-10">
-            <h2 className="text-[11px] tracking-[0.18em] uppercase">Worn in</h2>
-            <ul className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {looks.map((look) => (
-                <li key={look.slug}>
-                  <Link href={`/line/looks/${look.slug}`}>
-                    <img src={look.image} alt={look.alt} className="aspect-[4/5] w-full max-w-sm bg-[#f3f3f1] object-contain" />
-                    <span className="mt-3 block text-[15px] underline underline-offset-4">Look {look.number} · {look.title}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {companions.length > 0 && (
-          <section className="mt-16 border-t border-[#111]/10 pt-10">
-            <h2 className="text-[11px] tracking-[0.18em] uppercase">Complete the look</h2>
-            <ul className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {companions.map((item) => {
-                const other = lineByRef(item.ref);
-                const offer = other ? customerStatus(other) : null;
-                return (
-                  <li key={`${item.look.slug}-${item.ref}`}>
-                    <Link href={`/line/${item.ref.toLowerCase()}`}>
-                      <img src={item.look.image} alt={item.look.alt} className="aspect-[4/5] w-full max-w-sm bg-[#f3f3f1] object-contain" />
-                      <span className="mt-3 block text-[15px] underline underline-offset-4">{other ? customerName(other) : item.role}</span>
-                    </Link>
-                    <p className="mt-1 text-[13px] text-[#111]/60">{item.color}{offer?.price ? ` · ${offer.price}` : ""}</p>
-                    <Link href={`/line/looks/${item.look.slug}`} className="mt-2 inline-flex h-11 items-center text-[11px] tracking-[0.14em] uppercase">Look {item.look.number}</Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
       </main>
     </div>
   );

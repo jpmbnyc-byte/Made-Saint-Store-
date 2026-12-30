@@ -69,7 +69,7 @@ export default function KildareStory() {
             <div className={body}>
               <p>The best loved story is about land. Brigid asked a king for some, so she could build. He said no. She asked only for what her cloak would cover, and he laughed and agreed.</p>
               <p>She laid the cloak on the grass. It spread until it reached across the plain.</p>
-              <p>We cannot promise that of a jacket. We did cut it with room to reach, and put a second layer at the elbow and the knee. The fleece vest comes out, so there is something to lend when the other person is cold.</p>
+              <p>We cannot promise that of a jacket. We did cut it with room to reach, and put a second layer at the elbow and the knee. A thin layer of fleece buttons into the jacket like a trench coat lining. It sits flat against the shell and comes out on warmer days.</p>
             </div>
           </section>
 
@@ -107,7 +107,7 @@ export default function KildareStory() {
             </div>
             <div className="px-5 pb-12 lg:px-0 lg:pb-0">
               <h2 id="kildare-suit" className="ms-display"><span className="sr-only">The Kildare Suit</span><KildareWord className="block h-auto w-[min(100%,21rem)]" /></h2>
-              <p className="ms-lede mt-5 max-w-[44ch]">For him and for her. Choose the same cloth, or two that sit well together. Jacket, trouser and fleece vest{total ? `, ${formatCollectionPrice(total)}` : ""}.</p>
+              <p className="ms-lede mt-5 max-w-[44ch]">For him and for her. Choose the same cloth, or two that sit well together. Jacket, trouser and removable fleece lining{total ? `, ${formatCollectionPrice(total)}` : ""}.</p>
               <ul className="mt-6 divide-y divide-[#1c1a17]/15 border-y border-[#1c1a17]/15">
                 {KILDARE_CLOTHS.map(({ slug, name, line }) => (
                   <li key={slug}>

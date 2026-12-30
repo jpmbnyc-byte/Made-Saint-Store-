@@ -62,10 +62,10 @@ export function collectionSet(setId: string, tone?: string) {
   const views = hero ? [
     ...(opening ? [opening] : []),
     hero,
-    ...(naturalOak ? jacketFrames.filter((frame) => ["The knee", "The fleece vest, drawn", "Jacket and trouser"].includes(frame.label)) : entry.id === "forerunner"
+    ...(naturalOak ? jacketFrames.filter((frame) => ["The knee", "Removable fleece lining (render)", "Jacket and trouser"].includes(frame.label)) : entry.id === "forerunner"
       ? trouserFrames.filter((frame) => ["On the coast", "From behind"].includes(frame.label))
       : [
-          ...jacketFrames.filter((frame) => ["On her", "On him", "Jacket and trouser", "Inside the collar", "The red line", "The left sleeve", "The oak badge", "The knee", "The fleece vest, drawn", "Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
+          ...jacketFrames.filter((frame) => ["On her", "On him", "Jacket and trouser", "Inside the collar", "The red line", "The left sleeve", "The oak badge", "The knee", "The removable lining, drawn", "Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
             .map((frame) => frame.label === "Front" ? { ...frame, label: "Jacket detail" } : frame),
           ...trouserFrames.filter((frame) => frame.label === "Front").map((frame) => ({ ...frame, label: "Trouser detail" })),
         ]),

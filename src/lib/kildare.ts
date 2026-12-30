@@ -6,7 +6,7 @@ export const KILDARE_TROUSER_ID = "kildare-trouser";
 
 /**
  * Five cloths, one cut, sharpest first: the first cloth fronts the suit wherever one picture stands for all.
- * Codes match the workshop book: R069 jacket with vest, R070 trouser. Only three of the cloths are denim.
+ * Codes match the workshop book: R069 jacket with lining, R070 trouser. Only three of the cloths are denim.
  */
 export const KILDARE_CLOTHS = [
   { slug: "vintage-black", name: "Vintage Black", code: "VB", kind: "selvedge denim", cloth: "Redline selvedge denim, tobacco thread", line: "Black, and already a little worn at the edges.", wear: "The easiest of the five to wear in the evening." },
@@ -45,14 +45,16 @@ const worn = ({ slug, name }: (typeof KILDARE_CLOTHS)[number]) => [
   LEAD[slug],
   [`${slug}-him`, "Worn as a set", "2480 / 3508"] as const,
   ...CLOSE[slug],
-  [`made-saint-kildare-fleece-vest-${slug}-drawing`, "The fleece vest, drawn", "1 / 1"] as const,
+  slug === "natural-oak"
+    ? ["natural-oak-lining", "Removable fleece lining (render)", "1 / 1"] as const
+    : [`made-saint-kildare-fleece-vest-${slug}-drawing`, "The removable lining, drawn", "1 / 1"] as const,
   [`${slug}-flat`, "Jacket and trouser", "1 / 1"] as const,
 ].map(([file, label, aspect]) => ({ src: `${DIR}/${file}.webp`, label, color: name, aspect }));
 
 export const KILDARE_PRODUCTS: HouseProduct[] = [
   {
     id: KILDARE_JACKET_ID, name: "Kildare Jacket", category: "Leisure & Tailoring", colors, status: "enquiry", priceUsd: 1150,
-    description: "A point-collar work jacket with a button-in fleece vest.",
+    description: "A point-collar work jacket with a thin, removable fleece lining bound in matching cotton sateen.",
     image: `${DIR}/vintage-black-jacket-front.webp`, pairWith: KILDARE_TROUSER_ID,
     gallery: KILDARE_CLOTHS.flatMap((cloth) => [
       { src: `${DIR}/${cloth.slug}-jacket-front.webp`, label: "Front", color: cloth.name },
@@ -74,7 +76,7 @@ export const KILDARE_PRODUCTS: HouseProduct[] = [
 
 export const KILDARE_SET = {
   id: "kildare", name: "The Kildare Suit", jacketId: KILDARE_JACKET_ID, openWith: KILDARE_LEAD,
-  description: "Made to be worn, then worn in. A point-collar jacket, a straight trouser with a double knee, and a fleece vest that buttons in when it turns cold. Cut for him and for her, and named for Saint Brigid's church of the oak.",
+  description: "Made to be worn, then worn in. A point-collar jacket, a straight trouser with a double knee, and a lightweight fleece lining that buttons into the jacket. Cut for him and for her, and named for Saint Brigid's church of the oak.",
 };
 
 /** Him and her in one cloth, framed alike: close for two cloths, full length for the rest. */

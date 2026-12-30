@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { MeasureCard } from "@/components/house/measure-card";
-import { type collectionSet, pieceHrefInSet, setEnquiryHref } from "@/lib/collection-sets";
+import { KildareFilm } from "@/components/house/kildare-film";
+import { type collectionSet, toneSlug, pieceHrefInSet, setEnquiryHref } from "@/lib/collection-sets";
 import { saintFoldFitHref } from "@/lib/house-catalogue";
 import { formatCollectionPrice } from "@/lib/launch-assortment";
 
@@ -15,6 +16,7 @@ export function SetSelection({ set }: { set: Set }) {
   const [sizes, setSizes] = useState(["", ""]);
   return (
     <div>
+      {set.id === "kildare" && <KildareFilm key={set.color} slug={toneSlug(set.color)} />}
       <h2 className="ms-title">Pieces in this set</h2>
       <ol className="mt-3 divide-y divide-[#1c1a17]/15 border-y border-[#1c1a17]/15">
         {set.pieces.map((piece, index) => {

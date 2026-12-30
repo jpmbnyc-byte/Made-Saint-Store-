@@ -1,3 +1,4 @@
+import { KildareFilm } from "@/components/house/kildare-film";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,6 +47,14 @@ export default function Home() {
         </section>
         <EditEntry />
         <EditorialCategoryGrid />
+        <section aria-label="Kildare film" className="mx-auto flex max-w-3xl items-center gap-5 border-y border-current/15 px-5 py-6 sm:gap-10 sm:py-9">
+          <KildareFilm slug="atelier" />
+          <div>
+            <p className="text-[10px] uppercase tracking-[.18em]">Kildare · Natural Oak</p>
+            <h2 className="my-2 font-serif text-2xl leading-tight sm:text-4xl">The removable lining</h2>
+            <Link href="/collection/sets/kildare/natural-oak" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">See the suit</Link>
+          </div>
+        </section>
         <LivedSaints />
         <SignatureFootwear />
         <section aria-labelledby="tailor" className="border-t border-[#1c1a17]/10">

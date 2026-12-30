@@ -9,6 +9,8 @@ export const COLLECTION_SETS: readonly {
   jacketId: string;
   description: string;
   mainFabric?: string;
+  /** Label of the picture that opens the page, when it should come before the complete look. */
+  openWith?: string;
 }[] = [
   KILDARE_SET,
   { id: "signature-leisure-suit", name: "The Signature Leisure Suit", jacketId: "tonal-leisure-jacket", description: "Softly structured tailoring in Italian stretch fabric. A notch-lapel jacket with patch pockets and a matching pleated trouser." },
@@ -55,23 +57,25 @@ export function collectionSet(setId: string, tone?: string) {
   const jacketFrames = framesForColor(jacket, color);
   const trouserFrames = framesForColor(trouser, color);
   const hero = [...jacketFrames, ...trouserFrames].find((frame) => /worn as a set|full look/i.test(frame.label));
+  const opening = entry.openWith ? jacketFrames.find((frame) => frame.label === entry.openWith) : undefined;
   const views = hero ? [
+    ...(opening ? [opening] : []),
     hero,
     ...(entry.id === "forerunner"
       ? trouserFrames.filter((frame) => ["On the coast", "From behind"].includes(frame.label))
       : [
-          ...jacketFrames.filter((frame) => ["On her", "Jacket and trouser", "Closer", "Inside the collar", "The red line", "The left sleeve", "The oak badge", "The knee", "Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
+          ...jacketFrames.filter((frame) => ["On her", "On him", "Jacket and trouser", "Inside the collar", "The red line", "The left sleeve", "The oak badge", "The knee", "The fleece vest, drawn", "Front", "Back", "Collar, crest and wave detail"].includes(frame.label))
             .map((frame) => frame.label === "Front" ? { ...frame, label: "Jacket detail" } : frame),
           ...trouserFrames.filter((frame) => frame.label === "Front").map((frame) => ({ ...frame, label: "Trouser detail" })),
         ]),
-  ].map((frame, index) => ({
+  ].map((frame) => ({
     src: frame.src,
     aspect: frame.aspect,
-    label: index === 0 ? "Complete look" : frame.label,
-    alt: `${entry.name} in ${color} · ${index === 0 ? "complete look" : frame.label}`,
+    label: frame === hero ? "Complete look" : frame.label,
+    alt: `${entry.name} in ${color} · ${frame === hero ? "complete look" : frame.label}`,
   })) : [];
   const total = jacket.priceUsd !== undefined && trouser.priceUsd !== undefined ? jacket.priceUsd + trouser.priceUsd : undefined;
-  return { ...entry, color, colors, pieces, hero, views, total };
+  return { ...entry, color, colors, pieces, hero, opening: opening ?? hero, views, total };
 }
 
 export function setEnquiryHref(set: NonNullable<ReturnType<typeof collectionSet>>, sizes: readonly string[]) {

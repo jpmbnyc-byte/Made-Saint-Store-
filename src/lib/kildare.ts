@@ -4,76 +4,77 @@ export const KILDARE_PATH = "/kildare";
 export const KILDARE_JACKET_ID = "kildare-jacket";
 export const KILDARE_TROUSER_ID = "kildare-trouser";
 
-/** Five cloths, one cut. Codes match the workshop book: R069 jacket with vest, R070 trouser. */
+/**
+ * Five cloths, one cut, sharpest first: the first cloth fronts the suit wherever one picture stands for all.
+ * Codes match the workshop book: R069 jacket with vest, R070 trouser. Only three of the cloths are denim.
+ */
 export const KILDARE_CLOTHS = [
-  { slug: "raw-indigo", name: "Raw Indigo", code: "RI", cloth: "Redline selvedge denim, tobacco thread", line: "Deep, dry and new. It will fade where you move." },
-  { slug: "vintage-black", name: "Vintage Black", code: "VB", cloth: "Redline selvedge denim, tobacco thread", line: "Black, and already a little worn at the edges." },
-  { slug: "ice-blue", name: "Ice Blue", code: "IB", cloth: "Washed denim, pale flax thread", line: "Washed pale, and left whole." },
-  { slug: "natural-oak", name: "Natural Oak", code: "OA", cloth: "Cotton and linen basket weave, sand thread", line: "The colour of the wood it is named for." },
-  { slug: "mineral-blue", name: "Mineral Blue", code: "MB", cloth: "Cotton and linen with ivory yarns, flax thread", line: "Blue from across the room. Ivory up close." },
+  { slug: "vintage-black", name: "Vintage Black", code: "VB", kind: "selvedge denim", cloth: "Redline selvedge denim, tobacco thread", line: "Black, and already a little worn at the edges.", wear: "The easiest of the five to wear in the evening." },
+  { slug: "raw-indigo", name: "Raw Indigo", code: "RI", kind: "selvedge denim", cloth: "Redline selvedge denim, tobacco thread", line: "Deep, dry and new. It will fade where you move.", wear: "New indigo can rub off. Keep it from pale seats and pale shoes at first." },
+  { slug: "natural-oak", name: "Natural Oak", code: "OA", kind: "cotton and linen", cloth: "Cotton and linen basket weave, sand thread", line: "The colour of the wood it is named for.", wear: "An open weave can catch. Mind rough walls and loose clasps." },
+  { slug: "mineral-blue", name: "Mineral Blue", code: "MB", kind: "cotton and linen", cloth: "Cotton and linen with ivory yarns, flax thread", line: "Blue from across the room. Ivory up close.", wear: "The pattern is busy. Keep the shirt plain." },
+  { slug: "ice-blue", name: "Ice Blue", code: "IB", kind: "washed denim", cloth: "Washed denim, pale flax thread", line: "Washed pale, and left whole.", wear: "It will show a mark, so wear it somewhere clean." },
 ] as const;
 
 const DIR = "/house-products/kildare";
 const colors = KILDARE_CLOTHS.map(({ name }) => name);
-const notes = (ref: string) => Object.fromEntries(KILDARE_CLOTHS.map(({ name, code, cloth, line }) => [name, `${line} ${cloth}. ${ref}-${code}.`]));
+const notes = (ref: string) => Object.fromEntries(KILDARE_CLOTHS.map(({ name, code, cloth, line, wear }) => [name, `${line} ${cloth}. ${wear} ${ref}-${code}.`]));
 
-/** Close pictures from the client book, each shown with the cloth it was made in. */
-const CLOSE: Record<string, [file: string, label: string, aspect: string][]> = {
-  "raw-indigo": [["detail-label", "Inside the collar", "1 / 1"], ["detail-pocket", "The red line", "1 / 1"]],
-  "vintage-black": [["vintage-black-close", "Closer", "2100 / 2970"]],
-  "ice-blue": [["ice-blue-sleeve", "The left sleeve", "2100 / 2970"], ["detail-oak", "The oak badge", "1 / 1"]],
-  "natural-oak": [["natural-oak-close", "Closer", "2100 / 2970"], ["detail-knee", "The knee", "1 / 1"]],
-  "mineral-blue": [["detail-knee", "The knee", "1 / 1"]],
+type Close = readonly [file: string, label: string, aspect: string];
+
+/** The picture that opens each cloth: near enough to read the stitching and the oak. */
+export const KILDARE_LEAD = "Worn, up close";
+const LEAD: Record<string, Close> = {
+  "vintage-black": ["made-saint-kildare-suit-vintage-black-him-and-her-window-light", KILDARE_LEAD, "4 / 5"],
+  "raw-indigo": ["made-saint-kildare-selvedge-denim-suit-raw-indigo-worn-close", KILDARE_LEAD, "4 / 5"],
+  "natural-oak": ["natural-oak-her", KILDARE_LEAD, "2 / 3"],
+  "mineral-blue": ["made-saint-kildare-cotton-linen-suit-mineral-blue-worn-close", KILDARE_LEAD, "4 / 5"],
+  "ice-blue": ["made-saint-kildare-washed-denim-suit-ice-blue-worn-close", KILDARE_LEAD, "4 / 5"],
+};
+
+/** Then the whole suit, the other wearer, and the parts, each shown with the cloth it was made in. */
+const CLOSE: Record<string, readonly Close[]> = {
+  "vintage-black": [["vintage-black-her", "On her", "2 / 3"], ["vintage-black-close", "On him", "2100 / 2970"]],
+  "raw-indigo": [["raw-indigo-her", "On her", "2 / 3"], ["detail-pocket", "The red line", "1 / 1"], ["detail-label", "Inside the collar", "1 / 1"]],
+  "natural-oak": [["natural-oak-close", "On him", "2100 / 2970"], ["detail-knee", "The knee", "1 / 1"]],
+  "mineral-blue": [["mineral-blue-her", "On her", "2 / 3"], ["detail-knee", "The knee", "1 / 1"]],
+  "ice-blue": [["ice-blue-her", "On her", "2 / 3"], ["detail-oak", "The oak badge", "1 / 1"], ["ice-blue-sleeve", "The left sleeve", "2100 / 2970"]],
 };
 
 const worn = ({ slug, name }: (typeof KILDARE_CLOTHS)[number]) => [
-  { src: `${DIR}/${slug}-him.webp`, label: "Worn as a set", color: name, aspect: "2480 / 3508" },
-  { src: `${DIR}/${slug}-her.webp`, label: "On her", color: name, aspect: "2 / 3" },
-  { src: `${DIR}/${slug}-flat.webp`, label: "Jacket and trouser", color: name, aspect: "1 / 1" },
-  ...CLOSE[slug].map(([file, label, aspect]) => ({ src: `${DIR}/${file}.webp`, label, color: name, aspect })),
-];
+  LEAD[slug],
+  [`${slug}-him`, "Worn as a set", "2480 / 3508"] as const,
+  ...CLOSE[slug],
+  [`made-saint-kildare-fleece-vest-${slug}-drawing`, "The fleece vest, drawn", "1 / 1"] as const,
+  [`${slug}-flat`, "Jacket and trouser", "1 / 1"] as const,
+].map(([file, label, aspect]) => ({ src: `${DIR}/${file}.webp`, label, color: name, aspect }));
 
 export const KILDARE_PRODUCTS: HouseProduct[] = [
   {
     id: KILDARE_JACKET_ID, name: "Kildare Jacket", category: "Leisure & Tailoring", colors, status: "enquiry", priceUsd: 1150,
-    description: "A jacket for people who use their hands, and for the ones they come home to. Room to reach, a second layer at the elbow, and a fleece vest that buttons in when the evening turns cold. Three oak leaves sit on the left sleeve, for Saint Brigid.",
-    image: `${DIR}/raw-indigo-jacket-front.webp`, pairWith: KILDARE_TROUSER_ID,
+    description: "A point-collar work jacket with a button-in fleece vest.",
+    image: `${DIR}/vintage-black-jacket-front.webp`, pairWith: KILDARE_TROUSER_ID,
     gallery: KILDARE_CLOTHS.flatMap((cloth) => [
       { src: `${DIR}/${cloth.slug}-jacket-front.webp`, label: "Front", color: cloth.name },
       ...worn(cloth),
     ]),
     colorNotes: notes("R069"),
-    details: [
-      "Fleece vest included, matched to the cloth. Eleven buttons hold it in; take it out when you are warm",
-      "Second layer of cloth at each elbow",
-      "Inside pocket at the left chest. Only its stitching shows",
-      "Oak badge embroidered on the left sleeve: three leaves and one acorn",
-      "Dark matte buttons, five at the front and one at each cuff",
-      "Cut with ease. Body and sleeve length are set with you",
-    ],
   },
   {
     id: KILDARE_TROUSER_ID, name: "Kildare Trouser", category: "Trousers", colors, status: "enquiry", priceUsd: 450,
-    description: "The other half of the suit, and good on its own. A straight, easy leg with a second layer at the knee, because that is where trousers give out first.",
-    image: `${DIR}/raw-indigo-trouser-front.webp`, pairWith: KILDARE_JACKET_ID,
+    description: "A straight double-knee work trouser.",
+    image: `${DIR}/vintage-black-trouser-front.webp`, pairWith: KILDARE_JACKET_ID,
     gallery: KILDARE_CLOTHS.flatMap((cloth) => [
       { src: `${DIR}/${cloth.slug}-trouser-front.webp`, label: "Front", color: cloth.name },
       ...worn(cloth),
     ]),
     colorNotes: notes("R070"),
-    details: [
-      "Second layer of cloth at each knee",
-      "Two front pockets, reinforced at both corners. None behind",
-      "Concealed zip and one button",
-      "Hidden elastic cuff inside the hem. Wear it straight or gathered",
-      "Rise, leg and hem are set with you",
-    ],
   },
 ];
 
 export const KILDARE_SET = {
-  id: "kildare", name: "The Kildare Suit", jacketId: KILDARE_JACKET_ID,
-  description: "Made to be worn, then worn in. One jacket, one trouser and a fleece vest, cut from the same cloth for him and for her. Named for Saint Brigid's church of the oak.",
+  id: "kildare", name: "The Kildare Suit", jacketId: KILDARE_JACKET_ID, openWith: KILDARE_LEAD,
+  description: "Made to be worn, then worn in. A point-collar jacket, a straight trouser with a double knee, and a fleece vest that buttons in when it turns cold. Cut for him and for her, and named for Saint Brigid's church of the oak.",
 };
 
 /** Him and her in one cloth, framed alike: close for two cloths, full length for the rest. */

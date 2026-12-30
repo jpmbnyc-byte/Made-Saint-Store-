@@ -158,7 +158,7 @@ const PIECES: readonly HouseProduct[] = [
     { src: "/house-products/source-views/made-saint-editions-jacket-trouser-artwork-olive-michael-front-back.webp", label: "Saint Michael, front and back", color: "Olive", aspect: "2 / 3" },
     { src: "/house-products/source-views/made-saint-editions-jacket-trouser-artwork-camel-john-forerunner-front-back.webp", label: "Saint John the Forerunner, front and back", color: "Camel", aspect: "2 / 3" }
   ],
-  status:"development",priceUsd:1250},
+  status:"development",priceUsd:2545},
 {
   id: "oversized-jacket",
   name: "Oversized Jacket",

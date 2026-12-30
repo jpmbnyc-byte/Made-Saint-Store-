@@ -12,7 +12,7 @@ const tones = { "raw-indigo": "#222333", "vintage-black": "#252222", "ice-blue":
 const price = KILDARE_PRODUCTS.reduce((sum, product) => sum + (product.priceUsd ?? 0), 0);
 
 export function KildareHero() {
-  const [cloth, select] = useState<(typeof KILDARE_CLOTHS)[number]>(KILDARE_CLOTHS[3]);
+  const [cloth, select] = useState<(typeof KILDARE_CLOTHS)[number]>(KILDARE_CLOTHS.find(({ slug }) => slug === "natural-oak")!);
   const [her, showHer] = useState(true);
   const pair = kildarePair(cloth.name);
 

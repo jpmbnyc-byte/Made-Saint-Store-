@@ -6,6 +6,16 @@
 export type ProductCopy = { title: string; description: string; info: readonly (readonly [string, string])[] };
 
 export const PRODUCT_COPY: Readonly<Record<string, ProductCopy>> = {
+  "kildare-jacket": {
+    title: "Kildare Work Jacket with Button-In Fleece Vest",
+    description: "A straight work jacket with a point collar and five dark buttons, for people who use their hands. There is room to reach, and a fleece vest that buttons in when the evening turns cold. Three oak leaves sit on the left sleeve, for Saint Brigid.",
+    info: [["Fabric", "Selvedge denim, washed denim, or cotton and linen"], ["Fit", "Easy. Body and sleeve length are set with you"], ["Collar", "Point"], ["Closure", "Five dark matte buttons, one at each cuff"], ["Vest", "Fleece, matched to the cloth and included. Eleven buttons hold it in"], ["Pocket", "Inside, at the left chest. Only its stitching shows"], ["Elbow", "Second layer of cloth"], ["Red line", "Down the front, on Vintage Black and Raw Indigo"], ["Badge", "Three oak leaves and an acorn, embroidered on the left sleeve"]],
+  },
+  "kildare-trouser": {
+    title: "Kildare Double-Knee Work Trouser",
+    description: "A straight, easy trouser with a second layer at each knee, because that is where trousers give out first. Two patch pockets sit at the front, and the back is left plain. It is the other half of the suit, and good on its own.",
+    info: [["Fabric", "Selvedge denim, washed denim, or cotton and linen"], ["Fit", "Straight and easy. Rise, leg and hem are set with you"], ["Closure", "Concealed zip and one button"], ["Knee", "Second layer of cloth, cut to a point"], ["Pockets", "Two at the front, reinforced at the corners. None behind"], ["Hem", "Hidden elastic cuff inside. Wear it straight or gathered"]],
+  },
   "tonal-leisure-jacket": {
     title: "Signature Leisure Jacket in Stretch Fabric, Patch Pockets",
     description: "A single-breasted jacket with a notch lapel, two buttons and patch pockets. The shoulder is lightly structured, and the Italian stretch cloth gives when you reach. Wear it with the matching trouser, or over a roll neck.",

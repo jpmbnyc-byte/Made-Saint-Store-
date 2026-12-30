@@ -20,14 +20,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { set, tone } = await params;
   const look = collectionSet(set, tone);
-  return look ? { title: `${look.name} in ${look.color}`, description: look.description,
-    alternates: { canonical: collectionSetHref(look.id, look.color) } } : {};
+  if (!look) return {};
+  const cloth = look.id === "kildare" ? KILDARE_CLOTHS.find(({ name }) => name === look.color) : undefined;
+  const title = cloth ? `Kildare Suit in ${cloth.name}, ${cloth.kind === "cotton and linen" ? "Cotton and Linen" : cloth.kind === "washed denim" ? "Washed Denim" : "Selvedge Denim"}` : `${look.name} in ${look.color}`;
+  const description = cloth ? `${cloth.line} A made-to-order ${cloth.kind} suit for men and women, with a button-in fleece vest.` : look.description;
+  return { title, description, alternates: { canonical: collectionSetHref(look.id, look.color) },
+    ...(cloth && look.opening ? { openGraph: { title, description, images: [{ url: look.opening.src, alt: `MADE SAiNT Kildare Suit in ${cloth.name}, worn` }] } } : {}) };
 }
 
 export default async function SetPage({ params }: Props) {
   const { set, tone } = await params;
   const look = collectionSet(set, tone);
   if (!look) notFound();
+  const cloth = look.id === "kildare" ? KILDARE_CLOTHS.find(({ name }) => name === look.color) : undefined;
   return (
     <div className="bg-[#f5f0e8] text-[#1c1a17]">
       <SiteHeader active="collection" />
@@ -63,7 +68,8 @@ export default async function SetPage({ params }: Props) {
           <div className="lg:col-start-2 lg:row-start-2">
             {look.id === "kildare" && (
               <div className="mb-8">
-                <p className="font-serif text-xl leading-snug">{KILDARE_CLOTHS.find(({ name }) => name === look.color)?.line}</p>
+                <p className="font-serif text-xl leading-snug">{cloth?.line}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#1c1a17]/75">{cloth?.cloth}. {cloth?.wear}</p>
                 <Link href={KILDARE_PATH} className="mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4">Read the story of Saint Brigid and the oak</Link>
               </div>
             )}
